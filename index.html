@@ -341,7 +341,7 @@ pre.sol{background:var(--sf2);border-radius:12px;padding:12px;overflow:auto;font
 .hw .rich{margin:10px 0}
 .rich p{margin:0 0 .55em}.rich p:last-child{margin-bottom:0}
 .rich img{max-width:100%;height:auto;vertical-align:middle}
-.rich img.m{display:inline;vertical-align:middle;max-height:3.2em;margin:0 1px}
+.rich img.m{display:inline;vertical-align:middle;margin:0 1px;max-width:100%;height:auto}
 .rich img:not(.m){display:block;margin:10px 0;border-radius:10px;background:#fff}
 .rich table{border-collapse:collapse;margin:10px 0;font-size:15px;background:#fff}
 .rich td,.rich th{border:1px solid #DAD6E8;padding:4px 10px;text-align:center}
@@ -525,6 +525,16 @@ input.shake{animation:shake .4s;border-color:var(--red)!important}
 .prtimer .ic{color:var(--vio)}.prtimer.warn{color:var(--red);animation:livep 2s infinite}.prtimer.warn .ic{color:var(--red)}
 .shead:has(.prtimer){position:sticky;top:0;z-index:15;background:var(--bg);padding-top:10px;padding-bottom:10px}
 a.btn.pri{background:var(--vio);border-color:var(--vio);color:#fff;box-shadow:0 8px 20px -10px rgba(107,78,255,.9)}a.btn.pri:hover{background:var(--vio-d);border-color:var(--vio-d)}
+/* повторение ошибок */
+.prrev{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:22px;margin-bottom:14px;background:linear-gradient(135deg,#FFF3D6,#FFE7EA);box-shadow:var(--sh)}
+.prrev .mi{width:46px;height:46px;flex:none;border-radius:15px;display:grid;place-items:center;background:#fff;color:#D9822B}
+.prrev .mi .ic{animation:spinonce 1.2s var(--ease) .3s both}
+@keyframes spinonce{from{transform:rotate(-200deg)}}
+.prrev>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.prrev b{font:800 17px/1.2 var(--fd)}.prrev div span{color:var(--ink2);font-size:14px}
+.prrevsoon{display:flex;align-items:center;gap:8px;margin:-2px 0 14px;color:var(--ink2);font-size:14px}.prrevsoon .ic{color:var(--vio);width:16px;height:16px}
+@media(max-width:640px){.prrev{flex-wrap:wrap}.prrev .btn{width:100%}}
+.vmng li{gap:10px;padding:12px 0}.vmng .grow{display:flex;flex-direction:column;min-width:0}.vmng b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vmng small{color:var(--mut);font-size:13px}.vmng .neg{color:var(--red)}
+.ansl{margin:12px 0;font-weight:600}.ansl .rich{display:inline;font-weight:400}.ansl .rich p{display:inline;margin:0}
 </style>
 </head>
 <body>
@@ -894,7 +904,7 @@ const plural=(n,a,b,c)=>{const m=Math.abs(n)%100,k=m%10;return m>10&&m<20?c:k===
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function dayLabel(date){const n=new Date();if(date===ymd(n))return'Сегодня';if(date===ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)))return'Завтра';
  const[y,m,d]=date.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'})}
-const IC={clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
+const IC={list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',redo:'M20 11a8 8 0 10-2.3 5.7M20 5v6h-6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
  eraser:'M7 20l-3.5-3.5a2 2 0 010-2.8L13 4.2a2 2 0 012.8 0l4 4a2 2 0 010 2.8L11 20H7zM9 9l6 6M11 20h9',erasepx:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 9a3 3 0 100 6 3 3 0 000-6z',text:'M5 7V5h14v2M12 5v14M9 19h6',
  select:'M5 3l14 8-6 2-2 6z',hand:'M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6.5a1.5 1.5 0 013 0v7.5a6 6 0 01-6 6h-1a6 6 0 01-4.6-2.2L3.8 15a1.5 1.5 0 012.3-2l1.9 2',
  img:'M4 5h16v14H4zM4 16l4.5-4.5 4 4 3-3L20 17M14 9.5a1.2 1.2 0 102.4 0 1.2 1.2 0 00-2.4 0',undo:'M8 8L4 12l4 4M4 12h11a4 4 0 010 8h-3',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
@@ -1983,7 +1993,7 @@ async function viewBank(){await Bank.load();document.title='База задан�
  const nums=E.nums.map(([n,t])=>{const c=all.filter(x=>x.num===n).length;return `<button class="nrow${BV.num===n?' act':''}" data-a="bnum" data-v="${esc(n)}"><b>${esc(E.topic?'':n)}</b><span>${esc(t)}</span><i>${c||''}</i></button>`}).join('');
  const extra=[...new Set(all.map(t=>t.num))].filter(n=>!E.nums.some(x=>x[0]===n));
  app.innerHTML=navHTML(`<a class="btn ghost" href="#/">${ic('back')}Кабинет</a>`)+`<main class="wrap"><div class="shead rise"><div><h1>База заданий</h1><p class="hint" style="margin:8px 0 0;font-size:15px">${(()=>{const own=Bank.meta.filter(t=>!/^g-/.test(t.id)).length,pk=(Packs.list||[]).reduce((a,p)=>a+(p.n||0),0);return pk?`В готовой базе ${pk.toLocaleString('ru')} ${plural(pk,'задание','задания','заданий')}, ваших — ${own}.`:`Ваших заданий: ${own}.`})()} PDF вариантов сайт сам разрежет на задания.</p></div>
-  <div class="acts">${Vault.on?`<button data-a="bsk">${ic('down')}<span class="nl">Школково</span></button><button data-a="bfipi">${ic('down')}<span class="nl">С сайта ФИПИ</span></button>`:''}<label class="btn" style="margin:0" title="Готовый набор заданий (.json)">${ic('upl')}<span class="nl">Набор</span><input type="file" id="bpack" accept=".json,application/json" multiple hidden></label><button data-a="bnew">${ic('plus')}Задание</button><label class="btn pri" style="margin:0">${ic('upl')}Загрузить PDF<input type="file" id="bimp" accept="application/pdf,image/*" multiple hidden></label></div></div>
+  <div class="acts">${Vault.on?`<button data-a="bsk">${ic('down')}<span class="nl">Школково</span></button><button data-a="bfipi">${ic('down')}<span class="nl">С сайта ФИПИ</span></button>`:''}<button data-a="bvars">${ic('list')}<span class="nl">Варианты</span></button><label class="btn" style="margin:0" title="Готовый набор заданий (.json)">${ic('upl')}<span class="nl">Набор</span><input type="file" id="bpack" accept=".json,application/json" multiple hidden></label><button data-a="bnew">${ic('plus')}Задание</button><label class="btn pri" style="margin:0">${ic('upl')}Загрузить PDF<input type="file" id="bimp" accept="application/pdf,image/*" multiple hidden></label></div></div>
  ${(Bank.meta||[]).some(t=>/^g-/.test(t.id))&&Packs.on()?`<div class="panel rise prlink" style="margin-bottom:14px"><div><b>Старая версия готовой базы</b><p class="hint" style="margin:4px 0 0">${(Bank.meta||[]).filter(t=>/^g-/.test(t.id)).length} заданий лежат среди ваших. Если вы загрузили новую базу на сервер, старую можно удалить. Задания в выданных домашках останутся.</p></div><button class="danger" data-a="boldclean">Удалить старую</button></div>`:''}
  <div class="extabs rise">${Object.entries(EXAMS).map(([k,v])=>`<button data-a="bex" data-v="${k}" class="${k===ex?'act':''}">${esc(v.t)}<i>${Bank.count(k)||''}</i></button>`).join('')}</div>
  <div class="bankg rise"><aside class="panel nlist"><button class="nrow${BV.num==null?' act':''}" data-a="bnum" data-v=""><b></b><span>Все номера</span><i>${all.length||''}</i></button>${nums}${extra.map(n=>`<button class="nrow${BV.num===n?' act':''}" data-a="bnum" data-v="${esc(n)}"><b>${esc(n)}</b><span>вне каталога</span><i>${all.filter(x=>x.num===n).length}</i></button>`).join('')}
@@ -2062,6 +2072,22 @@ const Imp={
    for(const row of $$('.irow',w)){if(!$('[data-k=on]',row).checked)continue;const r=rows[+row.dataset.i];await Bank.add({exam:exv,num:$('[data-k=num]',row).value||'?',ans:$('[data-k=ans]',row).value.trim().slice(0,200),kind:$('[data-k=kind]',row).value,text:(r.text||'').slice(0,4000),src},r.img);n++}
    await Bank.save();w.remove();toast('Сохранено заданий: '+n);BV.ex=exv;BV.num=null;if(location.hash==='#/bank')viewBank();else location.hash='#/bank'}}};
 
+/* ---------- свои варианты: список и удаление ---------- */
+async function varsOpen(){await Bank.load();const w=document.createElement('div');w.className='modal';
+ const draw=()=>{const g=new Map();for(const t of Bank.meta){const src=t.src&&t.src!=='Своя база'?t.src:'';if(!src)continue;const k=t.exam+'|'+src;const v=g.get(k)||{exam:t.exam,src,n:0,nums:new Set(),noans:0};v.n++;v.nums.add(t.num);if(t.kind!=='photo'&&!t.ans)v.noans++;g.set(k,v)}
+  const list=[...g.values()].sort((a,b)=>a.exam.localeCompare(b.exam)||a.src.localeCompare(b.src,'ru'));
+  w.firstChild.innerHTML=`<h2>Ваши варианты</h2><p>Варианты, загруженные из PDF и с сайта ФИПИ. Удаление стирает все задания варианта из вашей базы; в уже выданных домашках они останутся.</p>
+  ${list.length?`<ul class="list vmng">${list.map(v=>`<li><span class="grow"><b>${esc(v.src)}</b><small>${esc((EXAMS[v.exam]||{t:v.exam}).t)} · ${v.n} ${plural(v.n,'задание','задания','заданий')}${v.noans?` · <span class="neg">без ответа: ${v.noans}</span>`:''}</small></span>
+   <button class="mini" data-vopen="${esc(v.exam+'|'+v.src)}">Показать</button><button class="mini danger" data-vdel="${esc(v.exam+'|'+v.src)}">${ic('x')}Удалить</button></li>`).join('')}</ul>`
+   :'<p class="empty">Своих вариантов пока нет. Задания из готовой базы и Школково удалять не нужно — их можно скрыть от учеников.</p>'}
+  <div class="mact"><button data-m="no">Закрыть</button></div>`};
+ w.innerHTML='<div class="mbox wide"></div>';draw();document.body.appendChild(w);
+ w.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===w||(b&&b.dataset.m==='no'))return w.remove();if(!b)return;
+  if(b.dataset.vopen){const [ex,src]=b.dataset.vopen.split(/\|(.*)/s);w.remove();BV.ex=ex;BV.num=null;BV.q=src;BV.lim=60;location.hash='#/bank';viewBank();return}
+  if(b.dataset.vdel){const [ex,src]=b.dataset.vdel.split(/\|(.*)/s);const ids=Bank.meta.filter(t=>t.exam===ex&&t.src===src).map(t=>t.id);
+   if(!await sure(`Удалить вариант «${src}»?`,`Будет удалено заданий: ${ids.length}. Это нельзя отменить.`,'Удалить',true))return;
+   await Bank.del(ids);for(const id of ids)BV.sel.delete(id);toast('Вариант удалён');draw();if(location.hash.startsWith('#/bank'))viewBank()}})}
+
 /* ---------- задания с разметкой (формулы, таблицы, код) ---------- */
 const RICH_TAGS=new Set('P BR B I U S EM STRONG SUB SUP SPAN DIV TABLE THEAD TBODY TR TD TH PRE CODE UL OL LI IMG CENTER SMALL BIG HR TT'.split(' '));
 const richCache=new Map();
@@ -2074,12 +2100,16 @@ function richSafe(html){if(richCache.has(html))return richCache.get(html);const 
  clean(d.body.firstChild);const out=d.body.firstChild.innerHTML;if(richCache.size>300)richCache.delete(richCache.keys().next().value);richCache.set(html,out);return out}
 function filesHTML(t){return (t.files||[]).filter(f=>f&&/^\/api\/sk\//.test(f.url||'')).map(f=>`<a class="btn mini" href="${esc(f.url)}" download="${esc(f.name||'')}">${ic('down')}Скачать ${esc(f.name||'файл')}</a>`).join(' ')}
 function taskBody(t,img){if(t.html)return `<div class="ttext rich">${richSafe(t.html)}</div>${t.files&&t.files.length?`<p class="tfiles">${filesHTML(t)}</p>`:''}`;return (t.text?`<p class="ttext">${esc(t.text)}</p>`:'')+(img||'')}
+/* строка «Ответ»: формулой, если есть; если ответ из формулы потерял вид, а есть решение — не показываем (ответ есть в конце решения) */
+function ansHTML(r,t){if(r&&r.ansh)return `<div class="ansl">Ответ: <span class="rich">${richSafe(r.ansh)}</span></div>`;
+ const a=String(r&&r.ans||'');if(!a)return (t&&t.kind==='photo')?'':'<p>Ответ: <b>—</b></p>';
+ if(t&&t.kind==='photo'&&r.solh&&/[π∈ℤ√]|\s\d(\s\d)+\s/.test(a))return'';return `<p>Ответ: <b>${esc(a)}</b></p>`}
 function solHTML(r){if(r&&r.solh)return `<details><summary>Решение</summary><div class="sol rich">${richSafe(r.solh)}</div></details>`;if(r&&r.sol&&typeof r.sol==='string')return `<details><summary>Решение</summary><pre class="sol">${esc(r.sol)}</pre></details>`;return''}
 
 /* ---------- карточка задания: просмотр и правка ---------- */
-async function packTaskView(t){if(t.rich&&!t.html){try{await Packs.fill([t])}catch(e){return toast('Не удалось загрузить задание. Проверьте интернет.')}}const img=t.img===false?null:await taskImg(t.id);let sol='';if(t.sol){try{const r=await(await Packs.req('/api/practice/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:t.id}]})})).json();sol=solHTML(r[t.id])}catch(e){}}const w=document.createElement('div');w.className='modal';
+async function packTaskView(t){if(t.rich&&!t.html){try{await Packs.fill([t])}catch(e){return toast('Не удалось загрузить задание. Проверьте интернет.')}}const img=t.img===false?null:await taskImg(t.id);let sol='',solAns=`<p>Ответ: <b>${esc(t.ans||'—')}</b></p>`;if(t.sol||t.rich){try{const r=await(await Packs.req('/api/practice/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:t.id}]})})).json();sol=solHTML(r[t.id]);solAns=ansHTML(r[t.id],t)}catch(e){}}const w=document.createElement('div');w.className='modal';
  w.innerHTML=`<div class="mbox wide"><h2>Задание ${esc(numLabel(t.exam,t.num))}</h2><p class="hint" style="margin-top:-6px">${esc(t.src&&t.src!=='Готовая база'?t.src:'Готовая база')}${t.sub?' · '+esc(t.sub):''}</p>${taskBody(t,img?`<img class="tbig" src="${img}" alt="">`:'')}
-  ${t.file?`<p><button class="mini" data-m="file">${ic('down')}Скачать файл ${esc(t.file.name||'')}</button></p>`:''}<p>Ответ: <b>${esc(t.ans||'—')}</b></p>${sol}
+  ${t.file?`<p><button class="mini" data-m="file">${ic('down')}Скачать файл ${esc(t.file.name||'')}</button></p>`:''}${solAns}${sol}
   <label class="chkl"><input type="checkbox" data-k="hide"${t.hide?' checked':''}> Скрыть из тренажёра учеников</label>
   <div class="mact"><button data-m="no">Закрыть</button></div></div>`;
  document.body.appendChild(w);const close=()=>w.remove();
@@ -2203,7 +2233,7 @@ const Drawer={ex:null,num:null,
   const d=await taskImg(id);if(!d)return;const im=new Image();im.onload=()=>{const R=B.vrect(),vw=R.x1-R.x0,vh=R.y1-R.y0,f=Math.min(vw*.6/(im.width||600),vh*.7/(im.height||400),2),w=(im.width||600)*f,h=(im.height||400)*f;const it={t:'i',id:uid(),x:R.x0+(vw-w)/2,y:R.y0+(t.fig?vh*.45:(vh-h)/2),w,h,src:d};B.addItem(it);B.sel=it;A.tool($('[data-t=select]'));toast('Задание на доске')};im.src=d}};
 
 Object.assign(A,{
- bfipi(){fipiOpen()},bsk(){skOpen()},
+ bfipi(){fipiOpen()},bsk(){skOpen()},bvars(){varsOpen()},
  async boldclean(){const ids=(Bank.meta||[]).filter(t=>/^g-/.test(t.id)).map(t=>t.id);if(!await sure(`Удалить ${ids.length} заданий старой базы?`,'Ваши собственные задания и загруженные PDF останутся.','Удалить',true))return;toast('Удаляю…',60000);Vault.bulk=true;try{await Bank.del(ids)}finally{Vault.bulk=false;Vault.saveMeta();Vault.later(300)}toast('Старая база удалена');viewBank()},
  async bhide(){await Bank.load();for(const t of Bank.meta)if(BV.sel.has(t.id))t.hide=true;await Bank.save();Packs.hide([...BV.sel].filter(id=>Packs.byId.has(id)),true);toast('Скрыто из тренажёра: '+BV.sel.size);viewBank()},
  async bunhide(){await Bank.load();for(const t of Bank.meta)if(BV.sel.has(t.id))delete t.hide;await Bank.save();Packs.hide([...BV.sel].filter(id=>Packs.byId.has(id)),false);toast('Открыто ученикам: '+BV.sel.size);viewBank()},
@@ -2283,6 +2313,9 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
  <section class="prtop rise"><div class="ring" style="--p:${pc}"><b>${ok&&pc<1?'<1':pc}%</b><small>решено</small></div>
   <div class="prtxt"><h2>${ok?`Решено верно ${ok} из ${tot}`:'Начнём!'}</h2><p>${tried?`Точность ${acc}%. ${wrongN?`Ошибок, которые стоит разобрать: ${wrongN}.`:'Ошибок нет — так держать.'}`:'Выберите номер ниже или нажмите «Продолжить» — тренажёр сам подберёт, с чего начать.'}</p></div>
   ${nextN?`<a class="btn pri prgo" href="${url('n',nextN.n)}">${ic('play',1)}<span>Продолжить<small>${esc(numLabel(ex,nextN.n))}${numTitle(ex,nextN.n)?' · '+esc(numTitle(ex,nextN.n)):''}</small></span></a>`:''}</section>
+ ${(()=>{const rv=(cat.review||{})[ex];if(!rv||(!rv.due&&!rv.wait))return'';
+  if(rv.due)return `<section class="prrev rise"><span class="mi">${ic('redo')}</span><div><b>Пора повторить: ${rv.due} ${plural(rv.due,'задание','задания','заданий')}</b><span>Задачи, в которых вы ошиблись пару дней назад. Решите их снова, чтобы закрепить.</span></div><a class="btn pri" href="${url('c',`nums=${nums.join(',')}&per=10&pick=review&tm=0&t=Повторение`)}">Повторить</a></section>`;
+  const d=Math.max(1,Math.ceil((rv.next-Date.now())/864e5));return `<p class="prrevsoon rise">${ic('redo')}Следующее повторение — ${d===1?'завтра':'через '+d+' '+plural(d,'день','дня','дней')}: ${rv.wait} ${plural(rv.wait,'задание','задания','заданий')} с ошибками ${rv.wait%10===1&&rv.wait%100!==11?'вернётся само':'вернутся сами'}.</p>`})()}
  <section class="prmodes rise">
   <a class="prmode exam" href="${url('c',examCfg)}"><span class="mi">${ic('clock')}</span><b>Пробный экзамен</b><span>По одному заданию на каждый номер${PR_EXAM_MIN[ex]?`, таймер ${prDur(PR_EXAM_MIN[ex])}`:''}. Ответы проверяются в конце.</span></a>
   <button class="prmode" data-a="prbuild"><span class="mi">${ic('plus')}</span><b>Собрать свой вариант</b><span>Выберите номера, сколько заданий на каждый и нужен ли таймер.</span></button>
@@ -2323,7 +2356,7 @@ function prTaskHTML(t,i,variant){const done=PR.res[t.id];return `<section class=
   ${t.file?`<p><button class="mini" data-a="prfile" data-id="${esc(t.id)}">${ic('down')}Скачать файл ${esc(t.file.name||'')}</button></p>`:''}
   ${t.kind==='photo'?`<p class="hint">Решите на листе или в редакторе, затем откройте ответ и честно отметьте результат.</p>`:`<div class="form"><input data-pa="${esc(t.id)}" placeholder="${t.kind==='choice'?'Буквы ответа, например AC':'Ваш ответ'}" autocomplete="off" value="${esc(done&&done.given||'')}"${done&&!variant?' disabled':''}></div>`}
   <div class="prfb" id="fb-${esc(t.id)}">${done?prFeedback(t,done):''}</div></section>`}
-function prFeedback(t,r){if(!r||(!r.shown&&r.ok==null))return'';return `${r.ok===false||t.kind==='photo'||r.shown?`<p>Ответ: <b>${esc(r.ans||'—')}</b></p>`:''}${solHTML(r)}
+function prFeedback(t,r){if(!r||(!r.shown&&r.ok==null))return'';return `${r.ok===false||t.kind==='photo'||r.shown?ansHTML(r,t):''}${solHTML(r)}
  ${t.kind==='photo'&&r.self==null?`<div class="form"><button class="mini" data-a="prself" data-id="${esc(t.id)}" data-v="1">${ic('play',1)}Решил верно</button><button class="mini" data-a="prself" data-id="${esc(t.id)}" data-v="0">Ошибся</button></div>`:''}`}
 async function prSolve(ex,mode,arg){const my=rid,tok=PR.token;PR.mode=mode;PR.res={};
  app.innerHTML='<div class="joinbox"><span class="spin"></span>Загружаем задания…</div>';

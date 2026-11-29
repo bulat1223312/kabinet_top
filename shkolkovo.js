@@ -126,7 +126,8 @@ function extract(pp) {
       if (!src && f.File && typeof f.File === 'object') src = f.File.LocationOriginalSrc || f.File.Src || f.File.Url || '';
       const u = src ? imgUrl(src, qs) : null; if (u) files.push({ name: String(name || src.split('/').pop()).slice(0, 120), url: u });
     }
-    out.push({ qid: q.Id, name: String(q.Name || '').trim(), qs, html: clean(qh, qs), sol: ss ? clean(tex(ss), ss) : '', ans: ans.slice(0, 200),
+    const ansh = A && typeof A === 'object' && A.TexSessionId && tex(A.TexSessionId) ? clean(tex(A.TexSessionId), A.TexSessionId) : '';
+    out.push({ qid: q.Id, name: String(q.Name || '').trim(), qs, html: clean(qh, qs), sol: ss ? clean(tex(ss), ss) : '', ans: ans.slice(0, 200), ansh,
       proof: !!q.AnswerIsProof || q.AnswerTypeId === 2 || q.AnswerTypeId === '2', files, diff: q.DifficultyId || 0 });
   }
   return out;
@@ -178,6 +179,7 @@ function build(exam, themes) {
       const t = { id: 'sk-' + q.qid, exam, num: String(th.num), kind, text: plain(q.html).slice(0, 3000), html: q.html, ans: kind === 'photo' ? q.ans : q.ans,
         src: 'Школково' + (q.name ? ' · ' + q.name : ''), sub: sub ? sub[0].toUpperCase() + sub.slice(1) : '', img: false };
       if (q.sol) t.solh = q.sol;
+      if (q.ansh) t.ansh = q.ansh;
       if (q.files && q.files.length) t.files = q.files;
       if (q.name && VAR.test(q.name) && q.name.length < 80) t.var = q.name;
       seen.set(q.qid, t);

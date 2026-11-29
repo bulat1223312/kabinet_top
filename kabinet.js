@@ -269,11 +269,16 @@ const RPC = {
 
 /* ---------------- тренажёр для учеников ---------------- */
 // Задания берутся из базы репетитора (его данные на сервере). Ответы ученику не отдаются, проверка — здесь.
+// повторение ошибок: rv — этап (0 — ждём повтор через 2 дня, 1 — через неделю, 2 — освоено), due — когда повторить
+for (const c of ['rv integer not null default 0', 'due integer not null default 0']) { try { db.exec('alter table practice add column ' + c); } catch (e) {} }
+const DAY = 864e5, RV_EARLY = 12 * 36e5;
 const PQ = {
   get: db.prepare('select ok, last, tries, at from practice where token = ? and id = ?'),
   put: db.prepare(`insert into practice (token, id, ok, last, tries, at) values (?, ?, ?, ?, 1, ?)
     on conflict (token, id) do update set ok = max(practice.ok, excluded.ok), last = excluded.last, tries = practice.tries + 1, at = excluded.at`),
-  all: db.prepare('select id, ok, last, tries, at from practice where token = ?'),
+  all: db.prepare('select id, ok, last, tries, at, rv, due from practice where token = ?'),
+  rvGet: db.prepare('select rv, due from practice where token = ? and id = ?'),
+  rvSet: db.prepare('update practice set rv = ?, due = ? where token = ? and id = ?'),
   asg: db.prepare("select item, body from data where token = ? and substr(item, 1, 4) = 'asg:'"),
   sub: db.prepare("select 1 from data where token = ? and item = ?"),
 };
@@ -308,7 +313,7 @@ function packsFresh() { try { if (fs.statSync(PACK_DIR).mtimeMs !== PK.mt) packs
 packsLoad();
 // в списке для «Базы заданий» — только лёгкая карточка: без разметки и решений, текст укорочен.
 // Полное задание отдаётся отдельно (/api/packs/full), когда его открывают или выдают.
-const packMeta = t => { const { img, solh, sol, html, files, ...rest } = t;
+const packMeta = t => { const { img, solh, sol, html, files, ansh, ...rest } = t;
   const m = { ...rest, img: img ? true : false, sol: !!(sol || solh) };
   if (html) { m.rich = true; m.text = String(t.text || '').slice(0, 400); }
   if (files) m.nfiles = files.length;
@@ -319,6 +324,14 @@ function packsMetaJson(ex) { const p = PK.byExam.get(ex); const key = ex + ':' +
   return c; }
 
 let PC = { bu: -1, su: -1, pv: -1, tasks: [], byId: new Map(), tokens: new Set(), off: false };
+function practiceMark(token, id, ok, now) {
+  const before = PQ.rvGet.get(token, id);
+  PQ.put.run(token, id, +ok, +ok, now);
+  let rv = before ? before.rv : 0, due = before ? before.due : 0;
+  if (!ok) { rv = 0; due = now + 2 * DAY; }
+  else if (due && now >= due - RV_EARLY) { if (rv === 0) { rv = 1; due = now + 7 * DAY; } else { rv = 2; due = 0; } }
+  PQ.rvSet.run(rv, due, token, id);
+}
 function practiceData() {
   packsFresh();
   const b = Q.vGet.get('bank'), st = Q.vGet.get('state');
@@ -353,8 +366,10 @@ async function practice(req, res, url) {
       (ex[t.exam] = ex[t.exam] || {})[t.num] = (ex[t.exam][t.num] || 0) + 1;
       const vn = t.pack ? t.var : (t.src && t.src !== 'Своя база' ? t.src : ''); if (vn) { const k = t.exam + '|' + vn; vars[k] = vars[k] || { exam: t.exam, name: vn, n: 0, nums: new Set() }; vars[k].n++; vars[k].nums.add(t.num); }
     }
-    const prog = {}; for (const r of PQ.all.all(token)) { const t = D.byId.get(r.id); if (t) prog[r.id] = [r.ok, r.last, r.tries, r.at, t.exam, t.num]; }
-    return sendJson(res, 200, { exams: ex, variants: Object.values(vars).filter(v => v.n >= 2 && v.nums.size >= 2).map(v => ({ exam: v.exam, name: v.name, n: v.n })), progress: prog });
+    const prog = {}, review = {}, now = Date.now();
+    for (const r of PQ.all.all(token)) { const t = D.byId.get(r.id); if (!t) continue; prog[r.id] = [r.ok, r.last, r.tries, r.at, t.exam, t.num];
+      if (r.due) { const v = review[t.exam] = review[t.exam] || { due: 0, next: 0, wait: 0 }; if (r.due - RV_EARLY <= now) v.due++; else { v.wait++; if (!v.next || r.due < v.next) v.next = r.due; } } }
+    return sendJson(res, 200, { exams: ex, variants: Object.values(vars).filter(v => v.n >= 2 && v.nums.size >= 2).map(v => ({ exam: v.exam, name: v.name, n: v.n })), progress: prog, review });
   }
   if (p === '/api/practice/list') {
     const ex = q.get('ex'), num = q.get('num');
@@ -370,7 +385,7 @@ async function practice(req, res, url) {
     }
     else {
       // свой вариант: какие номера, сколько заданий на номер, какие задания брать (новые / с ошибками / любые)
-      const rows = PQ.all.all(token), done = new Set(rows.filter(r => r.ok).map(r => r.id)), wrong = new Set(rows.filter(r => !r.ok && r.tries > 0).map(r => r.id));
+      const rows = PQ.all.all(token), done = new Set(rows.filter(r => r.ok).map(r => r.id)), wrong = new Set(rows.filter(r => !r.ok && r.tries > 0).map(r => r.id)), due = new Set(rows.filter(r => r.due && r.due - RV_EARLY <= Date.now()).map(r => r.id));
       const want = q.get('nums') ? new Set(q.get('nums').split(',').map(x => x.trim()).filter(Boolean)) : null;
       const per = Math.max(1, Math.min(10, +q.get('per') || 1)), pick = q.get('pick') || 'new';
       const by = {}; for (const t of T) if (t.exam === ex && (!want || want.has(t.num))) (by[t.num] = by[t.num] || []).push(t);
@@ -378,10 +393,11 @@ async function practice(req, res, url) {
       list = [];
       for (const a of Object.values(by)) {
         let pool;
-        if (pick === 'wrong') pool = shuffle(a.filter(t => wrong.has(t.id)));
+        if (pick === 'review') pool = shuffle(a.filter(t => due.has(t.id)));
+        else if (pick === 'wrong') pool = shuffle(a.filter(t => wrong.has(t.id)));
         else if (pick === 'any') pool = shuffle(a);
         else pool = shuffle(a.filter(t => !done.has(t.id))).concat(shuffle(a.filter(t => done.has(t.id))));
-        list.push(...pool.slice(0, pick === 'wrong' ? Math.max(per, 5) : per));
+        list.push(...pool.slice(0, pick === 'wrong' || pick === 'review' ? Math.max(per, 10) : per));
       }
     }
     list.sort((a, b) => numKey(a.num) - numKey(b.num) || (a.at || 0) - (b.at || 0));
@@ -400,19 +416,19 @@ async function practice(req, res, url) {
     return res.end(buf);
   }
   if (p === '/api/practice/check' && req.method === 'POST') {
-    if (tutor && !token) { const out = {}; for (const it of (Array.isArray(body.items) ? body.items : [])) { const t = PK.byId.get(String(it.id || '')); if (t) out[t.id] = { ans: t.ans || '', sol: t.sol || '', solh: t.solh || '' }; } return sendJson(res, 200, out); }
+    if (tutor && !token) { const out = {}; for (const it of (Array.isArray(body.items) ? body.items : [])) { const t = PK.byId.get(String(it.id || '')); if (t) out[t.id] = { ans: t.ans || '', ansh: t.ansh || '', sol: t.sol || '', solh: t.solh || '' }; } return sendJson(res, 200, out); }
     const out = {};
     const items = Array.isArray(body.items) ? body.items.slice(0, 80) : [];
     for (const it of items) {
       const t = D.byId.get(String(it.id || ''));
       if (!t || hide.has(t.id)) continue;
       const kind = t.kind || 'short';
-      const r = { ans: t.ans || '', sol: t.sol || '', solh: t.solh || '' };
+      const r = { ans: t.ans || '', ansh: t.ansh || '', sol: t.sol || '', solh: t.solh || '' };
       if (kind === 'photo' || it.reveal) {
-        if (typeof it.self === 'boolean' && token && !tutor) PQ.put.run(token, t.id, +it.self, +it.self, Date.now());
+        if (typeof it.self === 'boolean' && token && !tutor) practiceMark(token, t.id, it.self, Date.now());
       } else {
         r.ok = checkOne(kind, t.ans, String(it.answer == null ? '' : it.answer).slice(0, 300));
-        if (token && D.tokens.has(token)) PQ.put.run(token, t.id, +r.ok, +r.ok, Date.now());
+        if (token && D.tokens.has(token)) practiceMark(token, t.id, r.ok, Date.now());
       }
       out[t.id] = r;
     }
@@ -466,6 +482,24 @@ const SK_DIR = path.join(DATA, 'shkolkovo', 'cache');
 const SK_PATH = /^\/api\/sk(\/(?:api\/latex-service\/v1\/GetSession\/\d{1,12}\/[\w.\-]{1,120}|st\/[^?#]{1,300}|public\/[^?#]{1,300}|upload[s]?\/[^?#]{1,300}|files?\/[^?#]{1,300}))$/;
 const SK_TYPES = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', txt: 'text/plain; charset=utf-8', csv: 'text/csv; charset=utf-8', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', ods: 'application/vnd.oasis.opendocument.spreadsheet', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword', zip: 'application/zip', pdf: 'application/pdf', py: 'text/plain; charset=utf-8' };
 const skWait = new Map();
+// постоянные соединения к Школково: картинки формул грузятся параллельно и без повторных рукопожатий.
+// (встроенный fetch в Node 22 иногда падает внутренней ошибкой — здесь обычный модуль https)
+const skAgents = { 'https:': new (require('https').Agent)({ keepAlive: true, maxSockets: 12 }), 'http:': new (require('http').Agent)({ keepAlive: true, maxSockets: 12 }) };
+function skFetch(url, hops = 0) {
+  return new Promise((resolve, reject) => {
+    const U = new URL(url); const mod = U.protocol === 'http:' ? require('http') : require('https');
+    const rq = mod.get(U, { agent: skAgents[U.protocol], headers: { 'User-Agent': 'Mozilla/5.0 (kabinet tutor)', 'Accept-Encoding': 'gzip, deflate, br' }, timeout: 20000 }, r => {
+      if (r.statusCode >= 300 && r.statusCode < 400 && r.headers.location && hops < 3) { r.resume(); return resolve(skFetch(new URL(r.headers.location, U).href, hops + 1)); }
+      if (r.statusCode !== 200) { r.resume(); return reject(new Error('HTTP ' + r.statusCode)); }
+      const enc = String(r.headers['content-encoding'] || ''); const zl = require('zlib');
+      const b = enc === 'gzip' ? r.pipe(zl.createGunzip()) : enc === 'br' ? r.pipe(zl.createBrotliDecompress()) : enc === 'deflate' ? r.pipe(zl.createInflate()) : r;
+      const parts = []; let n = 0;
+      b.on('data', c => { n += c.length; if (n > 30e6) { rq.destroy(new Error('too big')); return; } parts.push(c); });
+      b.on('end', () => resolve(Buffer.concat(parts))); b.on('error', reject); r.on('error', reject);
+    });
+    rq.on('timeout', () => rq.destroy(new Error('timeout'))); rq.on('error', reject);
+  });
+}
 async function skProxy(req, res, url) {
   if (!allow('sk:' + clientIp(req), 60, 600)) return fail(res, 429, 'slow down');
   const m = SK_PATH.exec(url.pathname); if (!m || m[1].includes('..')) return fail(res, 404, 'not found');
@@ -477,9 +511,7 @@ async function skProxy(req, res, url) {
   try { return send(fs.readFileSync(f)); } catch (e) {}
   try {
     if (!skWait.has(f)) skWait.set(f, (async () => {
-      const r = await fetch((process.env.SK_BASE || 'https://3.shkolkovo.online') + m[1], { headers: { 'User-Agent': 'Mozilla/5.0 (kabinet tutor)' }, signal: AbortSignal.timeout(20000) });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      const buf = Buffer.from(await r.arrayBuffer()); if (buf.length > 30e6) throw new Error('too big');
+      const buf = await skFetch((process.env.SK_BASE || 'https://3.shkolkovo.online') + m[1]);
       fs.writeFileSync(f + '.tmp', buf); fs.renameSync(f + '.tmp', f); return buf;
     })().finally(() => setTimeout(() => skWait.delete(f), 1000)));
     return send(await skWait.get(f));
