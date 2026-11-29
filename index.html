@@ -353,6 +353,30 @@ pre.sol{background:var(--sf2);border-radius:12px;padding:12px;overflow:auto;font
 div.sol.rich{background:var(--sf2);border-radius:12px;padding:14px 16px;font-size:15px}
 .tfiles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
 .mbox .rich,.mbox .rich p{color:var(--ink)}.mbox .rich p{margin-top:0}
+.mbox .ttext{color:var(--ink)}
+/* ---------- анимации ---------- */
+@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.ring{animation:ringfill 1.1s var(--ease) .15s both}
+@keyframes ringfill{from{--p:0}}
+.bar i{transform-origin:left;animation:barfill .9s var(--ease) both}
+@keyframes barfill{from{transform:scaleX(0)}}
+.prgrid .prnum{animation:rise .5s var(--ease) both}
+.prgrid .prnum:nth-child(2){animation-delay:.03s}.prgrid .prnum:nth-child(3){animation-delay:.06s}.prgrid .prnum:nth-child(4){animation-delay:.09s}.prgrid .prnum:nth-child(5){animation-delay:.12s}.prgrid .prnum:nth-child(6){animation-delay:.15s}.prgrid .prnum:nth-child(7){animation-delay:.18s}.prgrid .prnum:nth-child(8){animation-delay:.21s}.prgrid .prnum:nth-child(9){animation-delay:.24s}.prgrid .prnum:nth-child(n+10){animation-delay:.27s}
+.prgrid .prnum:nth-child(2) .bar i{animation-delay:.05s}.prgrid .prnum:nth-child(n+3) .bar i{animation-delay:.1s}
+/* ответ: верно / неверно */
+.prt.fx-ok{animation:okglow 1s var(--ease)}
+@keyframes okglow{0%{box-shadow:0 0 0 0 rgba(19,192,142,.55),var(--sh)}100%{box-shadow:0 0 0 18px rgba(19,192,142,0),var(--sh)}}
+.prt.fx-ok .chip.ok{animation:chippop .5s var(--ease) both}
+.prt.fx-no .chip.neg{animation:chippop .4s var(--ease) both}
+@keyframes chippop{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.15);opacity:1}100%{transform:none}}
+.prt.fx-ok .prfb,.prt.fx-no .prfb{animation:rise .45s var(--ease) .1s both}
+input.shake{animation:shake .4s;border-color:var(--red)!important}
+/* итог варианта */
+.shead .prscore{margin-left:auto}
+.prscore{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 10px;border-radius:22px;background:var(--sf);box-shadow:var(--sh);animation:popin .45s var(--ease) both}
+.prscore b{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 26px/1 var(--fd);background:radial-gradient(closest-side,var(--sf) 78%,transparent 79% 100%),conic-gradient(var(--mint-b) calc(var(--p)*1%),var(--line) 0);animation:ringfill 1.4s var(--ease) .1s both}
+.prscore span{font-size:13px;line-height:1.3;color:var(--ink2);font-weight:600}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:95}
 </style>
 </head>
 <body>
@@ -938,7 +962,7 @@ function viewHome(){
   <div class="card addcard" data-a="addst" role="button" tabindex="0">${ic('plus')}Добавить ученика</div></div></div>
  <div class="panel rise"><h3>Ближайшие занятия</h3><ul class="list" style="margin-top:6px">${up.slice(0,15).map(x=>lessonRow(x.s,x.l,true)).join('')||'<li class="empty">На две недели вперёд занятий нет. Добавьте их в карточке ученика.</li>'}</ul></div>
  </section>
- <p class="hint" style="margin-top:34px;max-width:70ch">Все данные хранятся в этом браузере. Время от времени нажимайте «Копия», чтобы не потерять их при очистке браузера или смене компьютера.</p></main>`;
+ ${Vault.on?'':`<p class="hint" style="margin-top:34px;max-width:70ch">Все данные хранятся в этом браузере. Время от времени нажимайте «Копия», чтобы не потерять их при очистке браузера или смене компьютера.</p>`}</main>`;
  $('#imp').onchange=importAll;
 }
 function viewStudent(s){
@@ -2089,22 +2113,35 @@ function prDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex;co
    <div class="prnav${PR.anim?' rise':''}"><button data-a="prprev"${PR.i?'':' disabled'}>${ic('left')}Назад</button>${t&&t.kind!=='photo'&&!PR.res[t.id]?`<button class="pri" data-a="prcheck">Проверить</button><button data-a="prshow">Показать ответ</button>`:t&&t.kind==='photo'&&!PR.res[t.id]?`<button class="pri" data-a="prshow">Показать ответ</button>`:''}<span class="grow"></span><button data-a="prnext"${PR.i<PR.list.length-1?'':' disabled'}>Дальше${ic('right')}</button></div></main>`;
   const inp=$('[data-pa]');if(inp&&!inp.disabled){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')A.prcheck()}}return}
  const fin=PR.fin;const short=PR.list.filter(t=>t.kind!=='photo');const score=short.filter(t=>PR.res[t.id]&&PR.res[t.id].ok).length;
- app.innerHTML=navHTML(back)+`<main class="wrap hw"><div class="shead${PR.anim?' rise':''}"><div><h1>${esc(PR.title)}</h1><p class="hint" style="margin:8px 0 0;font-size:15px">Заданий: ${PR.list.length}${fin?` · краткий ответ: <b>верно ${score} из ${short.length}</b>`:''}</p></div></div>
+ app.innerHTML=navHTML(back)+`<main class="wrap hw"><div class="shead${PR.anim?' rise':''}"><div><h1>${esc(PR.title)}</h1><p class="hint" style="margin:8px 0 0;font-size:15px">Заданий: ${PR.list.length}</p></div>${fin&&short.length?`<div class="prscore"><b id="prscore" data-v="${score}" style="--p:${Math.round(score/short.length*100)}">${score}</b><span>из ${short.length}<br>верно</span></div>`:''}</div>
   ${PR.list.map((t,i)=>prTaskHTML(t,i,true)).join('')}
   <div class="prnav${PR.anim?' rise':''}">${fin?`<a class="btn pri" href="#/practice/${esc(tok)}/${ex}">Готово</a>`:`<button class="pri" data-a="prfinish" style="height:48px;padding:0 24px">${ic('play',1)}Завершить и проверить</button><span class="hint" style="margin:0">Ответы проверятся все сразу, как на экзамене.</span>`}</div></main>`}
+/* анимации ответа и итога варианта */
+const prCalm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function prFlash(id,ok){const c=$(`.prt[data-id="${CSS.escape(id)}"]`);if(!c)return;c.classList.remove('fx-ok','fx-no');void c.offsetWidth;c.classList.add(ok?'fx-ok':'fx-no');
+ if(!ok){const i=c.querySelector('[data-pa]');if(i){i.classList.remove('shake');void i.offsetWidth;i.classList.add('shake')}}}
+function prScoreFx(){const el=$('#prscore');if(!el)return;const v=+el.dataset.v||0,tot=PR.list.filter(t=>t.kind!=='photo').length;
+ if(!prCalm()){const t0=performance.now(),d=Math.min(1400,300+v*80);const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(v*e);if(k<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)}
+ if(tot&&v/tot>=.7)setTimeout(confetti,prCalm()?0:500)}
+function confetti(){if(prCalm())return;const c=document.createElement('canvas');c.className='confetti';document.body.append(c);const k=c.getContext('2d'),W=c.width=innerWidth*devicePixelRatio,H=c.height=innerHeight*devicePixelRatio,dp=devicePixelRatio;
+ const col=['#6B4EFF','#13C08E','#F5AA28','#E3344C','#2F6FEB','#17141F'],P=[];
+ for(let i=0;i<140;i++){const a=-Math.PI/2+(Math.random()-.5)*1.3,sp=(9+Math.random()*9)*dp;P.push({x:W*(.3+Math.random()*.4),y:H*.75,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,r:Math.random()*6.3,vr:(Math.random()-.5)*.35,w:(6+Math.random()*6)*dp,h:(3+Math.random()*4)*dp,c:col[i%col.length]})}
+ const t0=performance.now();const draw=now=>{const t=now-t0;k.clearRect(0,0,W,H);for(const p of P){p.vy+=.38*dp;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;k.save();k.translate(p.x,p.y);k.rotate(p.r);k.globalAlpha=Math.max(0,1-t/2600);k.fillStyle=p.c;k.fillRect(-p.w/2,-p.h/2,p.w,p.h);k.restore()}
+  if(t<2600)requestAnimationFrame(draw);else c.remove()};requestAnimationFrame(draw)}
 async function prSend(items){try{return await prApi('/api/practice/check',{t:PR.token,items})}catch(e){toast(e.message||'Сервер не отвечает');return null}}
 function prRemember(id,ok){const p=PR.cat.progress[id]||[0,0,0,0,PR.ex,(PR.list.find(t=>t.id===id)||{}).num];p[0]=Math.max(p[0],+ok);p[1]=+ok;p[2]++;p[3]=Date.now();PR.cat.progress[id]=p}
 Object.assign(A,{
  prsub(el){PR.sub=el.dataset.v;const prog=PR.cat.progress||{};const l=(PR.all||[]).filter(t=>!PR.sub||t.sub===PR.sub);PR.list=l.filter(t=>!(prog[t.id]&&prog[t.id][0])).concat(l.filter(t=>prog[t.id]&&prog[t.id][0]));PR.i=0;prDraw()},
  prprev(){if(PR.i>0){PR.i--;prDraw()}},prnext(){if(PR.i<PR.list.length-1){PR.i++;prDraw()}},
  async prcheck(){const t=PR.list[PR.i];if(!t||PR.res[t.id])return;const v=($('[data-pa]')||{}).value||'';if(!v.trim())return toast('Впишите ответ');
-  const r=await prSend([{id:t.id,answer:v.trim()}]);if(!r||!r[t.id])return;PR.res[t.id]={...r[t.id],given:v.trim()};prRemember(t.id,r[t.id].ok);prDraw();toast(r[t.id].ok?'Верно!':'Неверно')},
+  const r=await prSend([{id:t.id,answer:v.trim()}]);if(!r||!r[t.id])return;PR.res[t.id]={...r[t.id],given:v.trim()};prRemember(t.id,r[t.id].ok);const okk=!!r[t.id].ok;PR.streak=okk?(PR.streak||0)+1:0;prDraw();prFlash(t.id,okk);
+  toast(okk?(PR.streak>=3?'Верно! Уже '+PR.streak+' подряд':'Верно!'):'Неверно. Посмотрите разбор ниже')},
  async prshow(){const t=PR.list[PR.i];if(!t)return;const r=await prSend([{id:t.id,reveal:true}]);if(!r||!r[t.id])return;PR.res[t.id]={...r[t.id],shown:true};prDraw()},
  async prself(el){const t=PR.list.find(x=>x.id===el.dataset.id);if(!t)return;const v=el.dataset.v==='1';await prSend([{id:t.id,reveal:true,self:v}]);PR.res[t.id]={...PR.res[t.id],self:v,ok:v};prRemember(t.id,v);
   const fb=$('#fb-'+CSS.escape(t.id));if(PR.mode==='n')prDraw();else if(fb)fb.innerHTML=prFeedback(t,PR.res[t.id])},
  async prfinish(){const items=[];for(const t of PR.list){if(t.kind==='photo')items.push({id:t.id,reveal:true});else{const i=$(`[data-pa="${CSS.escape(t.id)}"]`);items.push({id:t.id,answer:(i&&i.value||'').trim()})}}
   const b=$('[data-a=prfinish]');if(b)b.disabled=true;const r=await prSend(items);if(!r){if(b)b.disabled=false;return}
-  for(const it of items){const x=r[it.id];if(!x)continue;PR.res[it.id]={...x,given:it.answer,shown:!!it.reveal};if(!it.reveal)prRemember(it.id,x.ok)}PR.fin=true;prDraw();scrollTo(0,0)},
+  for(const it of items){const x=r[it.id];if(!x)continue;PR.res[it.id]={...x,given:it.answer,shown:!!it.reveal};if(!it.reveal)prRemember(it.id,x.ok)}PR.fin=true;prDraw();scrollTo(0,0);prScoreFx()},
  prfile(el){const t=(PR.list||[]).find(x=>x.id===el.dataset.id)||Bank.get&&Bank.get(el.dataset.id);if(t&&t.file)TaskFiles.download(t.file)}
 });
 
