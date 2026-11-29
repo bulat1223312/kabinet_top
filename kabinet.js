@@ -678,15 +678,24 @@ async function site(req, res, url) {
 const SKJ = { proc: null, lines: [], started: 0, mode: '', code: null };
 const SKJ_FILE = path.join(DATA, 'shkolkovo', 'job.json');
 function skjLog(t) { for (const l of String(t).split('\n')) if (l.trim()) { SKJ.lines.push(l.slice(0, 300)); if (SKJ.lines.length > 300) SKJ.lines.shift(); } }
-function skjStart(args, mode) {
+function skjStart(args, mode, again) {
   const js = path.join(__dirname, 'shkolkovo.js');
   if (!fs.existsSync(js)) throw new HttpErr(400, 'На сервере нет файла shkolkovo.js. Загрузите его в репозиторий рядом с kabinet.js.');
-  if (SKJ.proc) throw new HttpErr(409, 'Загрузка уже идёт');
+  if (SKJ.proc || (SKJ.timer && !again)) throw new HttpErr(409, 'Загрузка уже идёт');
+  if (!again) { SKJ.retries = 0; SKJ.stopped = false; if (SKJ.timer) { clearTimeout(SKJ.timer); SKJ.timer = null; } }
   SKJ.lines = []; SKJ.started = Date.now(); SKJ.mode = mode; SKJ.code = null;
   const ch = require('child_process').spawn(process.execPath, [js, ...args], { env: { ...process.env, KAB_DATA: DATA }, stdio: ['ignore', 'pipe', 'pipe'] });
   SKJ.proc = ch; ch.stdout.on('data', skjLog); ch.stderr.on('data', skjLog);
   ch.on('error', e => skjLog('ошибка запуска: ' + e.message));
-  ch.on('close', code => { SKJ.proc = null; SKJ.code = code; if (mode === 'run') { try { fs.writeFileSync(SKJ_FILE, JSON.stringify({ running: false, code, at: Date.now() })); } catch (e) {} packsFresh(); } });
+  ch.on('close', (code, sig) => { SKJ.proc = null; SKJ.code = code;
+    if (mode !== 'run') return;
+    // упала не по нашей команде — через 20 секунд продолжаем с того же места (до 30 раз подряд)
+    if (code !== 0 && !SKJ.stopped && (SKJ.retries = (SKJ.retries || 0) + 1) <= 30) {
+      skjLog('Загрузка прервалась, продолжу через 20 секунд (попытка ' + SKJ.retries + ')…');
+      SKJ.timer = setTimeout(() => { SKJ.timer = null; const keep = SKJ.lines.slice(); try { skjStart(args, 'run', true); SKJ.lines = keep.concat(SKJ.lines); } catch (e) { skjLog(e.message); } }, 20000);
+      return;
+    }
+    try { fs.writeFileSync(SKJ_FILE, JSON.stringify({ running: false, code, at: Date.now() })); } catch (e) {} packsFresh(); });
   if (mode === 'run') { fs.mkdirSync(path.dirname(SKJ_FILE), { recursive: true }); fs.writeFileSync(SKJ_FILE, JSON.stringify({ running: true, args, at: Date.now() })); }
 }
 async function skjApi(req, res, url) {
@@ -694,7 +703,7 @@ async function skjApi(req, res, url) {
   const p = url.pathname;
   if (p === '/api/shkolkovo/status') {
     let raw = 0; try { raw = fs.readdirSync(path.join(DATA, 'shkolkovo', 'raw')).filter(f => f.endsWith('.json')).length; } catch (e) {}
-    return sendJson(res, 200, { running: !!SKJ.proc, mode: SKJ.mode, code: SKJ.code, started: SKJ.started, lines: SKJ.lines.slice(-80), themes: raw });
+    return sendJson(res, 200, { running: !!SKJ.proc || !!SKJ.timer, mode: SKJ.mode, code: SKJ.code, started: SKJ.started, lines: SKJ.lines.slice(-80), themes: raw });
   }
   if (req.method !== 'POST') return fail(res, 405, 'method not allowed');
   if (p === '/api/shkolkovo/probe') { skjStart(['probe'], 'probe'); return sendJson(res, 200, { ok: true }); }
@@ -702,7 +711,7 @@ async function skjApi(req, res, url) {
     const a = await readJson(req, 2000); const ex = (Array.isArray(a.exams) ? a.exams : []).filter(x => /^[a-z_]{2,20}$/.test(x));
     skjStart(ex, 'run'); return sendJson(res, 200, { ok: true });
   }
-  if (p === '/api/shkolkovo/stop') { if (SKJ.proc) SKJ.proc.kill(); try { fs.writeFileSync(SKJ_FILE, JSON.stringify({ running: false, stopped: true, at: Date.now() })); } catch (e) {} return sendJson(res, 200, { ok: true }); }
+  if (p === '/api/shkolkovo/stop') { SKJ.stopped = true; if (SKJ.timer) { clearTimeout(SKJ.timer); SKJ.timer = null; } if (SKJ.proc) SKJ.proc.kill(); try { fs.writeFileSync(SKJ_FILE, JSON.stringify({ running: false, stopped: true, at: Date.now() })); } catch (e) {} return sendJson(res, 200, { ok: true }); }
   return fail(res, 404, 'not found');
 }
 setTimeout(() => { try { const j = JSON.parse(fs.readFileSync(SKJ_FILE, 'utf8')); if (j.running) { skjStart(j.args || [], 'run'); skjLog('Сервер перезапускался — продолжаю загрузку с того же места.'); } } catch (e) {} }, 5000).unref();

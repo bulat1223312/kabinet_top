@@ -17,17 +17,39 @@ const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 fs.mkdirSync(RAW, { recursive: true }); fs.mkdirSync(PACK_DIR, { recursive: true });
 
+// Свой HTTP-клиент на модулях https/http: встроенный fetch (undici) в Node 22 иногда падает
+// внутренней ошибкой assert(!this.paused) на длинных страницах и роняет весь процесс.
+const zlib = require('zlib');
+function rawGet(url, hops = 0) {
+  return new Promise((resolve, reject) => {
+    const U = new URL(url); const mod = U.protocol === 'http:' ? require('http') : require('https');
+    const req = mod.get(U, { headers: { 'User-Agent': 'Mozilla/5.0 (kabinet tutor import; slow crawler)', 'Accept': 'text/html,application/xhtml+xml', 'Accept-Encoding': 'gzip, deflate, br', 'Accept-Language': 'ru' }, timeout: 60000 }, res => {
+      if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location && hops < 5) { res.resume(); return resolve(rawGet(new URL(res.headers.location, U).href, hops + 1)); }
+      const enc = String(res.headers['content-encoding'] || '').toLowerCase();
+      const body = enc === 'gzip' ? res.pipe(zlib.createGunzip()) : enc === 'deflate' ? res.pipe(zlib.createInflate()) : enc === 'br' ? res.pipe(zlib.createBrotliDecompress()) : res;
+      const parts = []; let n = 0;
+      body.on('data', c => { n += c.length; if (n > 60e6) { req.destroy(new Error('страница слишком большая')); return; } parts.push(c); });
+      body.on('end', () => resolve({ status: res.statusCode, text: Buffer.concat(parts).toString('utf8') }));
+      body.on('error', reject); res.on('error', reject);
+    });
+    req.on('timeout', () => req.destroy(new Error('нет ответа 60 секунд')));
+    req.on('error', reject);
+  });
+}
 async function get(u, tries = 6) {
   for (let i = 0; ; i++) {
     try {
-      const r = await fetch(BASE + u, { headers: { 'User-Agent': 'Mozilla/5.0 (kabinet tutor import; slow crawler)', 'Accept': 'text/html' }, signal: AbortSignal.timeout(60000) });
+      const r = await rawGet(BASE + u);
       if (r.status === 404) return null;
-      if (r.ok) return await r.text();
+      if (r.status >= 200 && r.status < 300) return r.text;
       if (i >= tries) throw new Error('HTTP ' + r.status);
+      log('сайт ответил ' + r.status + ', жду и повторяю');
       await sleep((r.status === 429 ? 30000 : 4000) * (i + 1));
     } catch (e) { if (i >= tries) throw e; log('повтор', u, e.message); await sleep(5000 * (i + 1)); }
   }
 }
+// на всякий случай: любая неожиданная ошибка не роняет загрузку молча
+process.on('uncaughtException', e => { log('сбой:', e.message); process.exit(3); });
 function nextData(html) {
   const m = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(html || '');
   if (!m) throw new Error('на странице нет данных (__NEXT_DATA__) — сайт поменял вёрстку');
