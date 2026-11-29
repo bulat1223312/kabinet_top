@@ -535,6 +535,7 @@ a.btn.pri{background:var(--vio);border-color:var(--vio);color:#fff;box-shadow:0 
 @media(max-width:640px){.prrev{flex-wrap:wrap}.prrev .btn{width:100%}}
 .vmng li{gap:10px;padding:12px 0}.vmng .grow{display:flex;flex-direction:column;min-width:0}.vmng b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vmng small{color:var(--mut);font-size:13px}.vmng .neg{color:var(--red)}
 .ansl{margin:12px 0;font-weight:600}.ansl .rich{display:inline;font-weight:400}.ansl .rich p{display:inline;margin:0}
+.vmng li.dim b{color:var(--mut)}.vmng li.dim small span{color:var(--mut)}
 </style>
 </head>
 <body>
@@ -2080,10 +2081,14 @@ async function varsOpen(){await Bank.load();const w=document.createElement('div'
   ${list.length?`<ul class="list vmng">${list.map(v=>`<li><span class="grow"><b>${esc(v.src)}</b><small>${esc((EXAMS[v.exam]||{t:v.exam}).t)} · ${v.n} ${plural(v.n,'задание','задания','заданий')}${v.noans?` · <span class="neg">без ответа: ${v.noans}</span>`:''}</small></span>
    <button class="mini" data-vopen="${esc(v.exam+'|'+v.src)}">Показать</button><button class="mini danger" data-vdel="${esc(v.exam+'|'+v.src)}">${ic('x')}Удалить</button></li>`).join('')}</ul>`
    :'<p class="empty">Своих вариантов пока нет. Задания из готовой базы и Школково удалять не нужно — их можно скрыть от учеников.</p>'}
+  ${Vault.on?`<h3 style="margin-top:22px">Варианты из готовой базы</h3><p class="hint">Ученики видят только настоящие варианты — где есть задания хотя бы по 60% номеров экзамена. Любой можно скрыть.</p>
+   ${PV?PV.length?`<ul class="list vmng">${PV.map(v=>{const hid=(S.settings.varHide||[]).includes(v.key);return `<li class="${!v.real||hid?'dim':''}"><span class="grow"><b>${esc(v.name)}</b><small>${esc((EXAMS[v.exam]||{t:v.exam}).t)} · номеров: ${v.nums}${v.real?'':' · <span>не показывается: мало номеров</span>'}</small></span>${v.real?`<button class="mini" data-vhide="${esc(v.key)}">${hid?'Показать ученикам':'Скрыть'}</button>`:''}</li>`}).join('')}</ul>`:'<p class="empty">В готовой базе вариантов нет.</p>':'<p class="hint"><span class="spin"></span> Загружаю…</p>'}`:''}
   <div class="mact"><button data-m="no">Закрыть</button></div>`};
- w.innerHTML='<div class="mbox wide"></div>';draw();document.body.appendChild(w);
+ let PV=null;w.innerHTML='<div class="mbox wide tall"></div>';draw();document.body.appendChild(w);
+ if(Vault.on)Packs.req('/api/packs/vars').then(r=>r.json()).then(a=>{PV=a;if(w.isConnected)draw()}).catch(()=>{PV=[];if(w.isConnected)draw()});
  w.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===w||(b&&b.dataset.m==='no'))return w.remove();if(!b)return;
   if(b.dataset.vopen){const [ex,src]=b.dataset.vopen.split(/\|(.*)/s);w.remove();BV.ex=ex;BV.num=null;BV.q=src;BV.lim=60;location.hash='#/bank';viewBank();return}
+  if(b.dataset.vhide){const k=b.dataset.vhide,a=new Set(S.settings.varHide||[]);a.has(k)?a.delete(k):a.add(k);S.settings.varHide=[...a];saveNow();draw();toast(a.has(k)?'Вариант скрыт от учеников':'Вариант снова виден ученикам');return}
   if(b.dataset.vdel){const [ex,src]=b.dataset.vdel.split(/\|(.*)/s);const ids=Bank.meta.filter(t=>t.exam===ex&&t.src===src).map(t=>t.id);
    if(!await sure(`Удалить вариант «${src}»?`,`Будет удалено заданий: ${ids.length}. Это нельзя отменить.`,'Удалить',true))return;
    await Bank.del(ids);for(const id of ids)BV.sel.delete(id);toast('Вариант удалён');draw();if(location.hash.startsWith('#/bank'))viewBank()}})}

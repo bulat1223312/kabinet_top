@@ -337,13 +337,25 @@ function practiceData() {
   const b = Q.vGet.get('bank'), st = Q.vGet.get('state');
   const bu = b ? b.u : 0, su = st ? st.u : 0;
   if (bu === PC.bu && su === PC.su && PK.v === PC.pv) return PC;
-  let tasks = [], tokens = new Set(), off = false, phide = new Set();
+  let tasks = [], tokens = new Set(), off = false, phide = new Set(), vhide = new Set();
   try { const a = b && b.body ? JSON.parse(b.body) : []; if (Array.isArray(a)) tasks = a.filter(t => t && t.id && t.exam && !t.hide); } catch (e) {}
-  try { const sj = st && st.body ? JSON.parse(st.body) : null; if (sj) { for (const x of sj.students || []) if (x && x.token) tokens.add(x.token); off = !!(sj.settings && sj.settings.practiceOff); for (const id of (sj.settings && sj.settings.packHide) || []) phide.add(id); } } catch (e) {}
+  try { const sj = st && st.body ? JSON.parse(st.body) : null; if (sj) { for (const x of sj.students || []) if (x && x.token) tokens.add(x.token); off = !!(sj.settings && sj.settings.practiceOff); for (const id of (sj.settings && sj.settings.packHide) || []) phide.add(id); for (const k of (sj.settings && sj.settings.varHide) || []) vhide.add(k); } } catch (e) {}
   for (const p of PK.byExam.values()) for (const t of p.tasks) if (!phide.has(t.id)) tasks.push(t);
   const byId = new Map(tasks.map(t => [t.id, t]));
-  PC = { bu, su, pv: PK.v, tasks, byId, tokens, off };
+  PC = { bu, su, pv: PK.v, tasks, byId, tokens, off, vhide };
   return PC;
+}
+// варианты: свои — от 2 заданий по 2+ номерам; из готовой базы — только похожие на настоящий вариант
+// (покрывают не меньше 60% номеров экзамена). Репетитор может скрыть любой.
+function variantsOf(D) {
+  const vars = {}, examNums = {};
+  for (const t of D.tasks) {
+    (examNums[t.exam] = examNums[t.exam] || new Set()).add(t.num);
+    const vn = t.pack ? t.var : (t.src && t.src !== 'Своя база' ? t.src : ''); if (!vn) continue;
+    const k = t.exam + '|' + vn; const v = vars[k] = vars[k] || { exam: t.exam, name: vn, n: 0, nums: new Set(), pack: !!t.pack }; v.n++; v.nums.add(t.num);
+  }
+  return Object.entries(vars).map(([k, v]) => { const need = v.pack ? Math.max(4, Math.ceil(0.6 * (examNums[v.exam] || new Set()).size)) : 2;
+    return { key: k, exam: v.exam, name: v.name, n: v.n, nums: v.nums.size, pack: v.pack, real: v.nums.size >= need && v.n >= 2, hidden: D.vhide.has(k) }; });
 }
 const pub = t => ({ id: t.id, exam: t.exam, num: t.num, kind: t.kind || 'short', text: t.img === false || t.fig || (t.pack && !t.img) ? (t.text || '') : '', img: t.pack ? !!t.img : t.img !== false, fig: !!t.fig, file: t.file || null, src: t.src || '', sub: t.sub || '', ...(t.html ? { html: t.html } : {}), ...(t.files ? { files: t.files } : {}) });
 const numKey = n => { const m = /^(\d+)(?:\.(\d+))?/.exec(n || ''); return m ? +m[1] * 100 + (+m[2] || 0) : 1e6; };
@@ -361,15 +373,12 @@ async function practice(req, res, url) {
   const hide = tutor ? new Set() : hwIds(token);
   const T = D.tasks.filter(t => !hide.has(t.id));
   if (p === '/api/practice/catalog') {
-    const ex = {}, vars = {};
-    for (const t of T) {
-      (ex[t.exam] = ex[t.exam] || {})[t.num] = (ex[t.exam][t.num] || 0) + 1;
-      const vn = t.pack ? t.var : (t.src && t.src !== 'Своя база' ? t.src : ''); if (vn) { const k = t.exam + '|' + vn; vars[k] = vars[k] || { exam: t.exam, name: vn, n: 0, nums: new Set() }; vars[k].n++; vars[k].nums.add(t.num); }
-    }
+    const ex = {};
+    for (const t of T) (ex[t.exam] = ex[t.exam] || {})[t.num] = (ex[t.exam][t.num] || 0) + 1;
     const prog = {}, review = {}, now = Date.now();
     for (const r of PQ.all.all(token)) { const t = D.byId.get(r.id); if (!t) continue; prog[r.id] = [r.ok, r.last, r.tries, r.at, t.exam, t.num];
       if (r.due) { const v = review[t.exam] = review[t.exam] || { due: 0, next: 0, wait: 0 }; if (r.due - RV_EARLY <= now) v.due++; else { v.wait++; if (!v.next || r.due < v.next) v.next = r.due; } } }
-    return sendJson(res, 200, { exams: ex, variants: Object.values(vars).filter(v => v.n >= 2 && v.nums.size >= 2).map(v => ({ exam: v.exam, name: v.name, n: v.n })), progress: prog, review });
+    return sendJson(res, 200, { exams: ex, variants: variantsOf(D).filter(v => v.real && !v.hidden).map(v => ({ exam: v.exam, name: v.name, n: v.pack ? v.nums : v.n })), progress: prog, review });
   }
   if (p === '/api/practice/list') {
     const ex = q.get('ex'), num = q.get('num');
@@ -449,6 +458,7 @@ async function packsApi(req, res, url) {
     if (req.headers['if-none-match'] === c.etag) { res.writeHead(304, { ETag: c.etag, 'Cache-Control': 'private, no-cache', ...CORS }); return res.end(); }
     return send(res, 200, c.body, null, { ETag: c.etag, 'Cache-Control': 'private, no-cache' });
   }
+  if (url.pathname === '/api/packs/vars') return sendJson(res, 200, variantsOf(practiceData()).filter(v => v.pack).sort((a, b) => b.real - a.real || b.nums - a.nums));
   if (url.pathname === '/api/packs/full' && req.method === 'POST') {
     const a = await readJson(req, 200000); const ids = (Array.isArray(a.ids) ? a.ids : []).slice(0, 500);
     const out = {}; for (const id of ids) { const t = PK.byId.get(String(id)); if (t) { const { img, ...rest } = t; out[t.id] = { ...rest, img: img ? true : false }; } }
