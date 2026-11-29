@@ -306,7 +306,17 @@ function packsLoad() {
 }
 function packsFresh() { try { if (fs.statSync(PACK_DIR).mtimeMs !== PK.mt) packsLoad(); } catch (e) {} }
 packsLoad();
-const packMeta = t => { const { img, solh, sol, ...rest } = t; return { ...rest, img: img ? true : false, sol: !!(sol || solh) }; };
+// в списке для «Базы заданий» — только лёгкая карточка: без разметки и решений, текст укорочен.
+// Полное задание отдаётся отдельно (/api/packs/full), когда его открывают или выдают.
+const packMeta = t => { const { img, solh, sol, html, files, ...rest } = t;
+  const m = { ...rest, img: img ? true : false, sol: !!(sol || solh) };
+  if (html) { m.rich = true; m.text = String(t.text || '').slice(0, 400); }
+  if (files) m.nfiles = files.length;
+  return m; };
+const PKM = new Map(); // кэш готового JSON списка по экзамену
+function packsMetaJson(ex) { const p = PK.byExam.get(ex); const key = ex + ':' + PK.v;
+  let c = PKM.get(ex); if (!c || c.key !== key) { const body = Buffer.from(JSON.stringify(p ? p.tasks.map(packMeta) : [])); c = { key, body, etag: '"' + crypto.createHash('sha1').update(body).digest('base64').slice(0, 20) + '"' }; PKM.set(ex, c); }
+  return c; }
 
 let PC = { bu: -1, su: -1, pv: -1, tasks: [], byId: new Map(), tokens: new Set(), off: false };
 function practiceData() {
@@ -359,12 +369,23 @@ async function practice(req, res, url) {
       if (list.length && list.every(t => t.pack)) { const by = new Map(); for (const t of list.sort((a, b) => String(a.id) < String(b.id) ? -1 : 1)) if (!by.has(t.num)) by.set(t.num, t); list = [...by.values()]; }
     }
     else {
-      const done = new Set(PQ.all.all(token).filter(r => r.ok).map(r => r.id));
-      const by = {}; for (const t of T) if (t.exam === ex) (by[t.num] = by[t.num] || []).push(t);
-      list = Object.values(by).map(a => { const fresh = a.filter(t => !done.has(t.id)); const pool = fresh.length ? fresh : a; return pool[crypto.randomInt(pool.length)]; });
+      // свой вариант: какие номера, сколько заданий на номер, какие задания брать (новые / с ошибками / любые)
+      const rows = PQ.all.all(token), done = new Set(rows.filter(r => r.ok).map(r => r.id)), wrong = new Set(rows.filter(r => !r.ok && r.tries > 0).map(r => r.id));
+      const want = q.get('nums') ? new Set(q.get('nums').split(',').map(x => x.trim()).filter(Boolean)) : null;
+      const per = Math.max(1, Math.min(10, +q.get('per') || 1)), pick = q.get('pick') || 'new';
+      const by = {}; for (const t of T) if (t.exam === ex && (!want || want.has(t.num))) (by[t.num] = by[t.num] || []).push(t);
+      const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+      list = [];
+      for (const a of Object.values(by)) {
+        let pool;
+        if (pick === 'wrong') pool = shuffle(a.filter(t => wrong.has(t.id)));
+        else if (pick === 'any') pool = shuffle(a);
+        else pool = shuffle(a.filter(t => !done.has(t.id))).concat(shuffle(a.filter(t => done.has(t.id))));
+        list.push(...pool.slice(0, pick === 'wrong' ? Math.max(per, 5) : per));
+      }
     }
     list.sort((a, b) => numKey(a.num) - numKey(b.num) || (a.at || 0) - (b.at || 0));
-    return sendJson(res, 200, list.slice(0, 60).map(pub));
+    return sendJson(res, 200, list.slice(0, 80).map(pub));
   }
   if (p === '/api/practice/img') {
     const id = q.get('id') || '';
@@ -407,7 +428,16 @@ async function packsApi(req, res, url) {
   if (url.pathname === '/api/packs' && req.method === 'GET') {
     return sendJson(res, 200, [...PK.byExam.values()].map(p => { const nums = {}, subs = {}; for (const t of p.tasks) { nums[t.num] = (nums[t.num] || 0) + 1; } return { exam: p.exam, name: p.name, made: p.made, n: p.tasks.length, nums, parts: p.parts }; }));
   }
-  if (url.pathname === '/api/packs/tasks') { const p = PK.byExam.get(ex); return sendJson(res, 200, p ? p.tasks.map(packMeta) : []); }
+  if (url.pathname === '/api/packs/tasks') {
+    const c = packsMetaJson(ex);
+    if (req.headers['if-none-match'] === c.etag) { res.writeHead(304, { ETag: c.etag, 'Cache-Control': 'private, no-cache', ...CORS }); return res.end(); }
+    return send(res, 200, c.body, null, { ETag: c.etag, 'Cache-Control': 'private, no-cache' });
+  }
+  if (url.pathname === '/api/packs/full' && req.method === 'POST') {
+    const a = await readJson(req, 200000); const ids = (Array.isArray(a.ids) ? a.ids : []).slice(0, 500);
+    const out = {}; for (const id of ids) { const t = PK.byId.get(String(id)); if (t) { const { img, ...rest } = t; out[t.id] = { ...rest, img: img ? true : false }; } }
+    return sendJson(res, 200, out);
+  }
   if (url.pathname === '/api/packs/upload' && req.method === 'POST') {
     if (!/^[a-z_]{2,20}$/.test(ex)) return fail(res, 400, 'bad exam');
     const body = await readBody(req, 90e6);
