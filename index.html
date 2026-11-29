@@ -442,6 +442,35 @@ input.shake{animation:shake .4s;border-color:var(--red)!important}
 .form:has(#pd){grid-template-columns:minmax(0,1.5fr) auto 60px minmax(0,1fr) auto}
 .form:has(#ld) input,.form:has(#pd) input{min-width:0;max-width:none;width:100%;padding:0 10px}
 @media(max-width:520px){.form:has(#ld){grid-template-columns:1fr 1fr}.form:has(#pd){grid-template-columns:1fr auto 60px}.form:has(#ld) button,.form:has(#pd) button{grid-column:1/-1}.form:has(#pd) #ps{grid-column:1/-1}}
+/* окно загрузки Школково */
+.skex{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px}.skex .chkl{margin:0}
+.skst{font-size:13px;font-weight:600;color:var(--mut)}.skst.on{color:var(--mint)}.skst.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mint-b);margin-right:7px;animation:livep 2s infinite}
+.skbar{margin:4px 0 0}.skbar small{display:block;margin-top:6px;color:var(--ink2);font-size:13px}.skbar .bar i{transition:width .6s var(--ease);animation:none}
+.sklog{margin:12px 0 0;background:#17141F;color:#D9D5EA;border-radius:14px;padding:12px 14px;font:12.5px/1.55 var(--fm);height:240px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+/* ---------- доска урока ---------- */
+.room .tl{animation:fl-r .55s var(--ease) .05s both}
+.room .tc{animation:fl-d .55s var(--ease) .1s both}
+.room .tr{animation:fl-l .55s var(--ease) .15s both}
+.room .vcard{animation:fl-l .6s var(--ease) .25s both}
+.room .dock{animation:fl-u .6s var(--ease) .2s both}
+.room .zoom{animation:fl-l .55s var(--ease) .3s both}
+.room .tdrawer{animation:fl-r .35s var(--ease) both}
+@keyframes fl-d{from{opacity:0;translate:0 -14px}}
+@keyframes fl-u{from{opacity:0;translate:0 18px}}
+@keyframes fl-l{from{opacity:0;translate:18px 0}}
+@keyframes fl-r{from{opacity:0;translate:-18px 0}}
+.room .tr.joined{animation:joined 1.1s var(--ease)}
+@keyframes joined{0%{box-shadow:0 0 0 0 rgba(19,192,142,.6),var(--shf)}100%{box-shadow:0 0 0 16px rgba(19,192,142,0),var(--shf)}}
+.joinpill{position:absolute;z-index:40;top:70px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;font-size:14px;box-shadow:0 18px 36px -14px rgba(0,0,0,.55);animation:pillin .45s var(--ease) both;white-space:nowrap}
+.joinpill i{width:26px;height:26px;border-radius:50%;background:var(--mint-b);display:grid;place-items:center;flex:none;position:relative}
+.joinpill i::after{content:"";width:9px;height:5px;border:2.5px solid #06261C;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.joinpill.out i{background:#F5AA28}.joinpill.out i::after{width:10px;height:0;border-left:0;transform:none;border-bottom-width:2.5px}
+.joinpill.bye{animation:pillout .35s var(--ease) both}
+@keyframes pillin{from{opacity:0;transform:translate(-50%,-12px) scale(.92)}}
+@keyframes pillout{to{opacity:0;transform:translate(-50%,-8px) scale(.96)}}
+.vid video{animation:fade .5s both}
+.dock button .ic{transition:transform .2s var(--ease)}.dock button:hover .ic{transform:scale(1.12)}
+.dock button.act .ic{animation:chippop .35s var(--ease)}
 </style>
 </head>
 <body>
@@ -1684,7 +1713,14 @@ function ensureTracks(st){st=st||new MediaStream();
  if(!st.getAudioTracks().length){try{const ac=new(window.AudioContext||window.webkitAudioContext)();st.addTrack(ac.createMediaStreamDestination().stream.getAudioTracks()[0])}catch(e){}}
  return st}
 const Net={role:null,token:null,name:'',alive:false,peers:new Map(),local:null,ready:Promise.resolve(null),shareTrack:null,dummyInt:0,wasUp:false,gen:0,
- status(m,kind){const s=$('#st');if(s)s.textContent=m;const d=$('#dot');if(d)d.className='dot '+(kind||'')},
+ status(m,kind){const s=$('#st');if(s)s.textContent=m;const d=$('#dot');if(d)d.className='dot '+(kind||'');
+  // подключился / отключился собеседник: всплывающая плашка и вспышка у статуса
+  const prev=this.lastKind;this.lastKind=kind;
+  if(prev&&prev!==kind&&(kind==='ok'||prev==='ok')){const r=$('.room');if(!r)return;
+   const tr=$('.tr');if(tr&&kind==='ok'){tr.classList.remove('joined');void tr.offsetWidth;tr.classList.add('joined')}
+   const old=$('.joinpill');if(old)old.remove();const p=document.createElement('div');p.className='joinpill'+(kind==='ok'?' in':' out');
+   p.innerHTML=`<i></i>${esc(kind==='ok'?m.replace(/^На связи: /,'')+(this.role==='tutor'?' на уроке':''):(this.role==='tutor'?'Ученик вышел из урока':'Репетитор вышел из урока'))}`;
+   r.appendChild(p);setTimeout(()=>{p.classList.add('bye');setTimeout(()=>p.remove(),400)},3200)}},
  vstat(m){const e=$('#vst');if(e)e.textContent=m},
  async media(){const md=navigator.mediaDevices;if(!md||!md.getUserMedia)return null;
   try{return await md.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true},video:{width:{ideal:640},height:{ideal:480}}})}catch(e){try{return await md.getUserMedia({audio:true})}catch(e2){return null}}},
@@ -1888,7 +1924,7 @@ async function viewBank(){await Bank.load();document.title='База задан�
  const nums=E.nums.map(([n,t])=>{const c=all.filter(x=>x.num===n).length;return `<button class="nrow${BV.num===n?' act':''}" data-a="bnum" data-v="${esc(n)}"><b>${esc(E.topic?'':n)}</b><span>${esc(t)}</span><i>${c||''}</i></button>`}).join('');
  const extra=[...new Set(all.map(t=>t.num))].filter(n=>!E.nums.some(x=>x[0]===n));
  app.innerHTML=navHTML(`<a class="btn ghost" href="#/">${ic('back')}Кабинет</a>`)+`<main class="wrap"><div class="shead rise"><div><h1>База заданий</h1><p class="hint" style="margin:8px 0 0;font-size:15px">${(()=>{const own=Bank.meta.filter(t=>!/^g-/.test(t.id)).length,pk=(Packs.list||[]).reduce((a,p)=>a+(p.n||0),0);return pk?`В готовой базе ${pk.toLocaleString('ru')} ${plural(pk,'задание','задания','заданий')}, ваших — ${own}.`:`Ваших заданий: ${own}.`})()} PDF вариантов сайт сам разрежет на задания.</p></div>
-  <div class="acts">${Vault.on?`<button data-a="bfipi">${ic('down')}<span class="nl">С сайта ФИПИ</span></button>`:''}<label class="btn" style="margin:0" title="Готовый набор заданий (.json)">${ic('upl')}<span class="nl">Набор</span><input type="file" id="bpack" accept=".json,application/json" multiple hidden></label><button data-a="bnew">${ic('plus')}Задание</button><label class="btn pri" style="margin:0">${ic('upl')}Загрузить PDF<input type="file" id="bimp" accept="application/pdf,image/*" multiple hidden></label></div></div>
+  <div class="acts">${Vault.on?`<button data-a="bsk">${ic('down')}<span class="nl">Школково</span></button><button data-a="bfipi">${ic('down')}<span class="nl">С сайта ФИПИ</span></button>`:''}<label class="btn" style="margin:0" title="Готовый набор заданий (.json)">${ic('upl')}<span class="nl">Набор</span><input type="file" id="bpack" accept=".json,application/json" multiple hidden></label><button data-a="bnew">${ic('plus')}Задание</button><label class="btn pri" style="margin:0">${ic('upl')}Загрузить PDF<input type="file" id="bimp" accept="application/pdf,image/*" multiple hidden></label></div></div>
  ${(Bank.meta||[]).some(t=>/^g-/.test(t.id))&&Packs.on()?`<div class="panel rise prlink" style="margin-bottom:14px"><div><b>Старая версия готовой базы</b><p class="hint" style="margin:4px 0 0">${(Bank.meta||[]).filter(t=>/^g-/.test(t.id)).length} заданий лежат среди ваших. Если вы загрузили новую базу на сервер, старую можно удалить. Задания в выданных домашках останутся.</p></div><button class="danger" data-a="boldclean">Удалить старую</button></div>`:''}
  <div class="extabs rise">${Object.entries(EXAMS).map(([k,v])=>`<button data-a="bex" data-v="${k}" class="${k===ex?'act':''}">${esc(v.t)}<i>${Bank.count(k)||''}</i></button>`).join('')}</div>
  <div class="bankg rise"><aside class="panel nlist"><button class="nrow${BV.num==null?' act':''}" data-a="bnum" data-v=""><b></b><span>Все номера</span><i>${all.length||''}</i></button>${nums}${extra.map(n=>`<button class="nrow${BV.num===n?' act':''}" data-a="bnum" data-v="${esc(n)}"><b>${esc(n)}</b><span>вне каталога</span><i>${all.filter(x=>x.num===n).length}</i></button>`).join('')}
@@ -2107,7 +2143,7 @@ const Drawer={ex:null,num:null,
   const d=await taskImg(id);if(!d)return;const im=new Image();im.onload=()=>{const R=B.vrect(),vw=R.x1-R.x0,vh=R.y1-R.y0,f=Math.min(vw*.6/(im.width||600),vh*.7/(im.height||400),2),w=(im.width||600)*f,h=(im.height||400)*f;const it={t:'i',id:uid(),x:R.x0+(vw-w)/2,y:R.y0+(t.fig?vh*.45:(vh-h)/2),w,h,src:d};B.addItem(it);B.sel=it;A.tool($('[data-t=select]'));toast('Задание на доске')};im.src=d}};
 
 Object.assign(A,{
- bfipi(){fipiOpen()},
+ bfipi(){fipiOpen()},bsk(){skOpen()},
  async boldclean(){const ids=(Bank.meta||[]).filter(t=>/^g-/.test(t.id)).map(t=>t.id);if(!await sure(`Удалить ${ids.length} заданий старой базы?`,'Ваши собственные задания и загруженные PDF останутся.','Удалить',true))return;toast('Удаляю…',60000);Vault.bulk=true;try{await Bank.del(ids)}finally{Vault.bulk=false;Vault.saveMeta();Vault.later(300)}toast('Старая база удалена');viewBank()},
  async bhide(){await Bank.load();for(const t of Bank.meta)if(BV.sel.has(t.id))t.hide=true;await Bank.save();Packs.hide([...BV.sel].filter(id=>Packs.byId.has(id)),true);toast('Скрыто из тренажёра: '+BV.sel.size);viewBank()},
  async bunhide(){await Bank.load();for(const t of Bank.meta)if(BV.sel.has(t.id))delete t.hide;await Bank.save();Packs.hide([...BV.sel].filter(id=>Packs.byId.has(id)),false);toast('Открыто ученикам: '+BV.sel.size);viewBank()},
@@ -2251,6 +2287,30 @@ async function prTutorPanel(s){const box=$('#prpanel');if(!box||!Vault.on)return
 
 /* ---------- демоверсии и варианты с сайта ФИПИ (через свой сервер) ---------- */
 const FIPI_PAGES=[['ОГЭ: демоверсии, спецификации, кодификаторы','https://fipi.ru/oge/demoversii-specifikacii-kodifikatory'],['ЕГЭ: демоверсии, спецификации, кодификаторы','https://fipi.ru/ege/demoversii-specifikacii-kodifikatory']];
+/* загрузка каталога Школково силами сервера */
+const SK_EX=[['ege_inf','ЕГЭ информатика'],['oge_inf','ОГЭ информатика'],['oge_math','ОГЭ математика'],['ege_prof','ЕГЭ профильная математика']];
+async function skOpen(){if(!Vault.on||!Vault.tok)return toast('Нужен свой сервер и вход');const w=document.createElement('div');w.className='modal';
+ w.innerHTML=`<div class="mbox wide tall"><h2>Задачи с решениями из Школково</h2><p>Сервер сам скачает каталог задач: условия, ответы, решения, формулы и картинки. Качает аккуратно, по одной странице, поэтому полная загрузка идёт несколько часов. Окно можно закрыть: загрузка продолжится, а если прервётся, следующая начнётся с того же места.</p>
+  <div class="skex">${SK_EX.map(([k,t])=>`<label class="chkl"><input type="checkbox" value="${k}" checked> ${esc(t)}</label>`).join('')}</div>
+  <div class="form"><button class="pri" id="skgo">${ic('play',1)}Начать загрузку</button><button id="skstop" hidden>Остановить</button><button id="skprobe">Проверить связь</button><span class="grow"></span><span class="skst" id="skst"></span></div>
+  <div class="skbar" id="skbar" hidden><div class="bar"><i id="skbi" style="width:0"></i></div><small id="skbt"></small></div>
+  <pre class="sklog" id="sklog">Нажмите «Проверить связь», чтобы убедиться, что сервер видит сайт Школково.</pre>
+  <div class="mact"><button data-m="no">Закрыть</button></div></div>`;
+ document.body.appendChild(w);let alive=true,was=false;const close=()=>{alive=false;w.remove()};w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-m=no]'))close()});
+ const post=async(u,b)=>{const r=await Vault.req('POST',u,JSON.stringify(b||{}));const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||'Ошибка сервера '+r.status);return j};
+ const poll=async()=>{if(!alive)return;let st;try{st=await(await Vault.req('GET','/api/shkolkovo/status')).json()}catch(e){st=null}
+  if(st&&alive){const L=st.lines||[];const log=$('#sklog');if(L.length){const atEnd=log.scrollTop+log.clientHeight>=log.scrollHeight-8;log.textContent=L.join('\n');if(atEnd)log.scrollTop=log.scrollHeight}
+   $('#skgo').hidden=st.running;$('#skstop').hidden=!(st.running&&st.mode==='run');$('#skprobe').disabled=st.running;
+   const last=[...L].reverse().find(x=>/\d+\/\d+/.test(x));const m=last&&/(\w+) (\d+)\/(\d+)/.exec(last);
+   $('#skbar').hidden=!(st.running&&st.mode==='run'&&m);if(m){$('#skbi').style.width=(m[2]/m[3]*100)+'%';$('#skbt').textContent=`${(SK_EX.find(x=>x[0]===m[1])||[0,m[1]])[1]}: тема ${m[2]} из ${m[3]}`}
+   $('#skst').textContent=st.running?(st.mode==='probe'?'Проверяю…':'Идёт загрузка'):st.code===0&&L.length?'Готово':st.code!=null&&L.length?'Остановлено':'';
+   $('#skst').className='skst'+(st.running?' on':'');
+   if(was&&!st.running&&st.mode==='run'){Packs.reset();toast('Загрузка из Школково закончилась');if(location.hash.startsWith('#/bank'))viewBank()}was=st.running}
+  setTimeout(poll,st&&st.running?2000:6000)};
+ $('#skprobe').onclick=async()=>{try{await post('/api/shkolkovo/probe');$('#sklog').textContent='Проверяю связь с сайтом…';setTimeout(poll,800)}catch(e){toast(e.message,5000)}};
+ $('#skgo').onclick=async()=>{const exams=$$('.skex input:checked').map(i=>i.value);if(!exams.length)return toast('Выберите хотя бы один экзамен');try{await post('/api/shkolkovo/start',{exams});toast('Загрузка началась');setTimeout(poll,800)}catch(e){toast(e.message,5000)}};
+ $('#skstop').onclick=async()=>{try{await post('/api/shkolkovo/stop');toast('Остановлено. Можно продолжить позже с того же места.')}catch(e){toast(e.message)}};
+ poll()}
 async function fipiOpen(){if(!Vault.on||!Vault.tok)return toast('Нужен свой сервер и вход');const w=document.createElement('div');w.className='modal';
  w.innerHTML=`<div class="mbox wide tall"><h2>Материалы с сайта ФИПИ</h2><p>Сервер скачает страницу ФИПИ и покажет файлы. Выберите архив или PDF демоверсии — сайт разрежет его на задания, а вы проверите номера и ответы. Каждый загруженный файл станет вариантом в тренажёре учеников.</p>
   <div class="form"><select id="fpg">${FIPI_PAGES.map(([t,u])=>`<option value="${u}">${esc(t)}</option>`).join('')}</select><input id="fpu" placeholder="или вставьте ссылку на страницу или файл с fipi.ru"><button class="pri" id="fpgo">Открыть</button></div>

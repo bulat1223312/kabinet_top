@@ -672,6 +672,41 @@ async function site(req, res, url) {
   if (r === null) return fail(res, 404, 'not found');
 }
 
+/* ---------------- загрузка базы Школково из кабинета ---------------- */
+// Кнопка в «Базе заданий» запускает shkolkovo.js в фоне; ход виден в кабинете.
+// Если сервер перезапустился посреди загрузки, она продолжится сама (скачанное кэшируется).
+const SKJ = { proc: null, lines: [], started: 0, mode: '', code: null };
+const SKJ_FILE = path.join(DATA, 'shkolkovo', 'job.json');
+function skjLog(t) { for (const l of String(t).split('\n')) if (l.trim()) { SKJ.lines.push(l.slice(0, 300)); if (SKJ.lines.length > 300) SKJ.lines.shift(); } }
+function skjStart(args, mode) {
+  const js = path.join(__dirname, 'shkolkovo.js');
+  if (!fs.existsSync(js)) throw new HttpErr(400, 'На сервере нет файла shkolkovo.js. Загрузите его в репозиторий рядом с kabinet.js.');
+  if (SKJ.proc) throw new HttpErr(409, 'Загрузка уже идёт');
+  SKJ.lines = []; SKJ.started = Date.now(); SKJ.mode = mode; SKJ.code = null;
+  const ch = require('child_process').spawn(process.execPath, [js, ...args], { env: { ...process.env, KAB_DATA: DATA }, stdio: ['ignore', 'pipe', 'pipe'] });
+  SKJ.proc = ch; ch.stdout.on('data', skjLog); ch.stderr.on('data', skjLog);
+  ch.on('error', e => skjLog('ошибка запуска: ' + e.message));
+  ch.on('close', code => { SKJ.proc = null; SKJ.code = code; if (mode === 'run') { try { fs.writeFileSync(SKJ_FILE, JSON.stringify({ running: false, code, at: Date.now() })); } catch (e) {} packsFresh(); } });
+  if (mode === 'run') { fs.mkdirSync(path.dirname(SKJ_FILE), { recursive: true }); fs.writeFileSync(SKJ_FILE, JSON.stringify({ running: true, args, at: Date.now() })); }
+}
+async function skjApi(req, res, url) {
+  if (!session(req)) return fail(res, 401, 'Нужно войти');
+  const p = url.pathname;
+  if (p === '/api/shkolkovo/status') {
+    let raw = 0; try { raw = fs.readdirSync(path.join(DATA, 'shkolkovo', 'raw')).filter(f => f.endsWith('.json')).length; } catch (e) {}
+    return sendJson(res, 200, { running: !!SKJ.proc, mode: SKJ.mode, code: SKJ.code, started: SKJ.started, lines: SKJ.lines.slice(-80), themes: raw });
+  }
+  if (req.method !== 'POST') return fail(res, 405, 'method not allowed');
+  if (p === '/api/shkolkovo/probe') { skjStart(['probe'], 'probe'); return sendJson(res, 200, { ok: true }); }
+  if (p === '/api/shkolkovo/start') {
+    const a = await readJson(req, 2000); const ex = (Array.isArray(a.exams) ? a.exams : []).filter(x => /^[a-z_]{2,20}$/.test(x));
+    skjStart(ex, 'run'); return sendJson(res, 200, { ok: true });
+  }
+  if (p === '/api/shkolkovo/stop') { if (SKJ.proc) SKJ.proc.kill(); try { fs.writeFileSync(SKJ_FILE, JSON.stringify({ running: false, stopped: true, at: Date.now() })); } catch (e) {} return sendJson(res, 200, { ok: true }); }
+  return fail(res, 404, 'not found');
+}
+setTimeout(() => { try { const j = JSON.parse(fs.readFileSync(SKJ_FILE, 'utf8')); if (j.running) { skjStart(j.args || [], 'run'); skjLog('Сервер перезапускался — продолжаю загрузку с того же места.'); } } catch (e) {} }, 5000).unref();
+
 /* ---------------- маршрутизация ---------------- */
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -692,6 +727,7 @@ const server = http.createServer(async (req, res) => {
     if (p.startsWith('/api/fipi/')) return await fipi(req, res, url);
     if (p === '/api/packs' || p.startsWith('/api/packs/')) return await packsApi(req, res, url);
     if (p.startsWith('/api/sk/')) return await skProxy(req, res, url);
+    if (p.startsWith('/api/shkolkovo/')) return await skjApi(req, res, url);
     if (p.startsWith('/api/')) return await api(req, res, url);
     if (req.method === 'GET' || req.method === 'HEAD') return await site(req, res, url);
     return fail(res, 405, 'method not allowed');

@@ -171,7 +171,23 @@ function build(exam, themes) {
 module.exports = { clean, plain, extract };
 if (require.main === module) (async () => {
   const args = process.argv.slice(2);
-  if (args[0] === 'probe') { const pp = await page('/catalog/' + (args[1] || 12988)); const qs = extract(pp); console.log(JSON.stringify({ pagination: pp.pagination, n: qs.length, first: qs[0] }, null, 1).slice(0, 4000)); return; }
+  if (args[0] === 'probe') {
+    log('Проверяю связь с ' + BASE + ' …');
+    const sp = await page('/catalog?SubjectId=' + SUBJECTS.ege_inf);
+    if (!sp) throw new Error('каталог не открылся (сайт ответил «не найдено»)');
+    const th = (sp.themeList || []).filter(t => !t.IsHidden);
+    log('Связь есть. В каталоге ЕГЭ по информатике тем: ' + th.length);
+    for (const t of th.slice(0, 5)) {
+      const pp = await page('/catalog/' + t.Id); const qs = pp ? extract(pp) : [];
+      if (!qs.length) continue;
+      const q = qs[0], pg = pp.pagination || {};
+      log('Тема «' + t.Name + '»: задач ' + (pg.TotalRecords || qs.length) + ', страниц ' + (pg.TotalPages || 1));
+      log('Пример (qid ' + q.qid + '): ' + plain(q.html).replace(/\s+/g, ' ').slice(0, 220) + '…');
+      log('Ответ: ' + (q.ans || '— (развёрнутый)') + '. Решение: ' + (q.sol ? 'есть' : 'нет') + '. Формул-картинок: ' + ((q.html.match(/<img/g) || []).length));
+      log('Всё в порядке, можно запускать загрузку.'); return;
+    }
+    throw new Error('страницы тем открываются, но задач в них не нашлось — возможно, сайт поменял устройство страниц');
+  }
   const exams = args.length ? args.filter(a => SUBJECTS[a]) : Object.keys(SUBJECTS);
   let total = 0;
   for (const ex of exams) { try { const th = await crawl(ex); total += build(ex, th); } catch (e) { log('ошибка', ex, e.message); } }
