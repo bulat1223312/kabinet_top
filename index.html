@@ -377,6 +377,71 @@ input.shake{animation:shake .4s;border-color:var(--red)!important}
 .prscore b{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 26px/1 var(--fd);background:radial-gradient(closest-side,var(--sf) 78%,transparent 79% 100%),conic-gradient(var(--mint-b) calc(var(--p)*1%),var(--line) 0);animation:ringfill 1.4s var(--ease) .1s both}
 .prscore span{font-size:13px;line-height:1.3;color:var(--ink2);font-weight:600}
 .confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:95}
+/* ---------- расписание ---------- */
+.list li.lrow{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0}
+.lrow .cal{display:flex;flex-direction:column;align-items:center;justify-content:center;width:58px;height:58px;border-radius:16px;background:var(--sf2);line-height:1}
+.lrow .cal b{font:800 22px/1 var(--fd);letter-spacing:-.02em}
+.lrow .cal small{margin-top:4px;font-size:11px;font-weight:600;color:var(--mut);white-space:nowrap}
+.lrow.today .cal{background:var(--vio);color:#fff}.lrow.today .cal small{color:rgba(255,255,255,.8)}
+.lrow.past .cal{opacity:.55}
+.lrow .lmain{min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px}
+.lrow .lmain>b{font:700 16px/1.2 var(--fd)}
+.lrow .lmain small{flex-basis:100%;font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lrow .ldl{color:var(--ink2);font-size:14px}
+.lrow .lacts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:wrap}
+.lrow .lacts:empty{display:none}
+.list li.lrow{animation:rise .45s var(--ease) both}
+.list li.lrow:nth-child(2){animation-delay:.04s}.list li.lrow:nth-child(3){animation-delay:.08s}.list li.lrow:nth-child(4){animation-delay:.12s}.list li.lrow:nth-child(n+5){animation-delay:.16s}
+@media(max-width:640px){.list li.lrow{grid-template-columns:52px minmax(0,1fr) auto}.lrow .cal{width:52px;height:52px}.lrow .lacts{grid-column:2/-1}}
+/* карточки учеников */
+.nextl{display:inline-flex;align-items:center;gap:6px;color:var(--ink2);font-weight:600}.nextl .ic{width:15px;height:15px;color:var(--vio)}
+.nextl.none{color:var(--mut);font-weight:400}
+/* формы с датой и временем не сжимаются */
+.form input[type=date]{min-width:136px;flex:0 1 148px}.form input[type=time]{min-width:92px;flex:0 1 100px}.form input[type=number]{max-width:72px}
+/* карточка «Следующее занятие»: фигуры медленно плывут, таймер мягко обновляется */
+.next::before{animation:float1 14s ease-in-out infinite alternate}
+.next::after{animation:float2 11s ease-in-out infinite alternate}
+@keyframes float1{to{transform:translate(-26px,18px) scale(1.06)}}
+@keyframes float2{to{transform:translate(-14px,-10px) rotate(34deg)}}
+.next .cd.tick{animation:chippop .4s var(--ease)}
+.next .cd.now{animation:livep 2s infinite}
+/* кабинет ученика */
+.hwl li{padding:0}
+.hwi{display:flex;align-items:center;gap:12px;width:100%;padding:12px 6px;border-radius:14px;transition:background .15s}
+.hwi:hover{background:var(--sf2)}
+.hwi .grow{display:flex;flex-direction:column;min-width:0}.hwi small{color:var(--mut);font-size:13px}
+.hwi .hwic{width:40px;height:40px;border-radius:13px;background:var(--vio-l);color:var(--vio);display:grid;place-items:center;flex:none}
+.hwi>.ic:last-child{color:var(--mut);transition:transform .2s var(--ease)}.hwi:hover>.ic:last-child{transform:translateX(3px);color:var(--vio)}
+.chip.pop{animation:chippop .45s var(--ease) both}
+.promo{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:24px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#6B4EFF,#4B7BFF);box-shadow:0 18px 40px -22px rgba(107,78,255,.9);isolation:isolate;transition:transform .22s var(--ease),box-shadow .22s}
+.promo:hover{transform:translateY(-3px);box-shadow:0 24px 50px -22px rgba(107,78,255,1)}
+.promo b{font:800 26px/1.1 var(--fd);letter-spacing:-.02em}
+.promo>span:not(.pic):not(.go){color:rgba(255,255,255,.86);max-width:calc(100% - 70px)}.promo b{padding-right:70px}
+.promo .go{margin-top:12px;display:inline-flex;align-items:center;gap:6px;font-weight:600;align-self:flex-start;background:#fff;color:var(--vio-d);padding:9px 14px;border-radius:12px}
+.promo .pic{position:absolute;z-index:-1;right:22px;top:22px;display:flex;align-items:flex-end;gap:5px;height:52px;opacity:.45}
+.promo .pic i{width:11px;border-radius:5px;background:#fff;animation:barup 2.4s var(--ease) infinite alternate}
+.promo .pic i:nth-child(1){height:40%}.promo .pic i:nth-child(2){height:75%;animation-delay:.3s}.promo .pic i:nth-child(3){height:100%;animation-delay:.6s}
+@keyframes barup{from{transform:scaleY(.55)}to{transform:none}}
+.promo .pic i{transform-origin:bottom}
+/* домашка: прогресс и кнопка внизу экрана */
+.hwbar{position:sticky;bottom:14px;z-index:20;margin-top:20px;display:flex;align-items:center;gap:16px;padding:12px 12px 12px 20px;border-radius:20px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);box-shadow:0 0 0 1px rgba(23,20,31,.06),0 18px 40px -20px rgba(23,20,31,.45)}
+.hwprog{flex:1;min-width:0;font-size:14px;color:var(--ink2)}.hwprog b{color:var(--ink);font-size:15px}
+.hwprog .bar{margin-top:8px}.hwprog .bar i{transition:width .45s var(--ease);animation:none}
+.hwbar button.pri{height:48px;padding:0 22px}
+.hw input.filled{background:#fff;border-color:var(--mint-b)}
+.hwt{transition:box-shadow .3s}
+.hwt.done{box-shadow:inset 3px 0 0 var(--mint-b),var(--sh)}
+.hwt .rhead .chip.ok,.hwt .rhead .chip.neg{animation:chippop .45s var(--ease) both}
+@media(max-width:640px){.hwbar{bottom:8px;padding:10px 10px 10px 14px;gap:10px}.hwbar button.pri{padding:0 14px}.hwprog span{font-size:13px}}
+.lrow .lmain .chip{align-self:center}
+@media(max-width:1100px){.list li.lrow{grid-template-columns:58px minmax(0,1fr)}.lrow .lacts{grid-column:2/-1;justify-content:flex-start}}
+.lrow .lacts.below{grid-column:2/-1;justify-content:flex-start;margin-top:-2px}
+/* формы занятий и оплат: одна ровная строка */
+.form:has(#ld),.form:has(#pd){display:grid;gap:8px;align-items:center}
+.form:has(#ld){grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto 60px auto}
+.form:has(#pd){grid-template-columns:minmax(0,1.5fr) auto 60px minmax(0,1fr) auto}
+.form:has(#ld) input,.form:has(#pd) input{min-width:0;max-width:none;width:100%;padding:0 10px}
+@media(max-width:520px){.form:has(#ld){grid-template-columns:1fr 1fr}.form:has(#pd){grid-template-columns:1fr auto 60px}.form:has(#ld) button,.form:has(#pd) button{grid-column:1/-1}.form:has(#pd) #ps{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -746,7 +811,7 @@ const plural=(n,a,b,c)=>{const m=Math.abs(n)%100,k=m%10;return m>10&&m<20?c:k===
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function dayLabel(date){const n=new Date();if(date===ymd(n))return'Сегодня';if(date===ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)))return'Завтра';
  const[y,m,d]=date.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'})}
-const IC={pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
+const IC={clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
  eraser:'M7 20l-3.5-3.5a2 2 0 010-2.8L13 4.2a2 2 0 012.8 0l4 4a2 2 0 010 2.8L11 20H7zM9 9l6 6M11 20h9',erasepx:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 9a3 3 0 100 6 3 3 0 000-6z',text:'M5 7V5h14v2M12 5v14M9 19h6',
  select:'M5 3l14 8-6 2-2 6z',hand:'M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6.5a1.5 1.5 0 013 0v7.5a6 6 0 01-6 6h-1a6 6 0 01-4.6-2.2L3.8 15a1.5 1.5 0 012.3-2l1.9 2',
  img:'M4 5h16v14H4zM4 16l4.5-4.5 4 4 3-3L20 17M14 9.5a1.2 1.2 0 102.4 0 1.2 1.2 0 00-2.4 0',undo:'M8 8L4 12l4 4M4 12h11a4 4 0 010 8h-3',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
@@ -935,11 +1000,17 @@ function rerender(){app.classList.remove('enter');if(Room.on)return;const y=wind
 
 /* ---------- кабинет репетитора ---------- */
 const navHTML=right=>`<header class="nav"><a class="logo" href="#/"><i></i>Кабинет</a>${right||''}</header>`;
-function lessonRow(s,l,home){const over=l.status==='plan'&&+lessonAt(l)<Date.now();
+function lessonRow(s,l,home){const at=lessonAt(l),over=l.status==='plan'&&+at<Date.now(),isToday=l.date===today();
  const stt=l.status==='done'?'<span class="chip ok">проведено</span>':l.status==='skip'?'<span class="chip neg">не состоялось</span>':over?'<span class="chip warn">прошло, отметьте</span>':'';
- const d=`data-s="${s.id}" data-id="${l.id}"`;
- return `<li><span class="when"><b>${esc(dayLabel(l.date))}</b> ${esc(l.time||'')}</span>${home?`<a class="who" href="#/s/${s.id}">${esc(s.name)}</a>`:''}${stt}<span class="grow"></span>${
-  l.status==='plan'?`<button class="mini" data-a="lsset" data-v="done" ${d}>Проведено</button><button class="mini" data-a="lsset" data-v="skip" ${d}>Не состоялось</button>`:`<button class="mini" data-a="lsset" data-v="plan" ${d}>Вернуть</button>`}${home?'':`<button class="mini icb" data-a="lsdel" ${d} title="Удалить занятие" aria-label="Удалить занятие">${ic('x')}</button>`}</li>`}
+ const d=`data-s="${s.id}" data-id="${l.id}"`,wd=at.toLocaleDateString('ru-RU',{weekday:'short'}),mo=at.toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
+ // отмечать имеет смысл сегодняшние и прошедшие занятия; будущие на главной — просто строка расписания
+ const canMark=l.status==='plan'&&(isToday||over||!home);
+ const acts=l.status==='plan'?(canMark?`<button class="mini" data-a="lsset" data-v="done" ${d}>Проведено</button><button class="mini" data-a="lsset" data-v="skip" ${d}>Не состоялось</button>`:''):`<button class="mini" data-a="lsset" data-v="plan" ${d}>Вернуть</button>`;
+ return `<li class="lrow${isToday&&l.status==='plan'?' today':''}${l.status!=='plan'?' past':''}"><span class="cal"><b>${at.getDate()}</b><small>${esc(wd)}, ${esc(mo)}</small></span>
+  <span class="lmain"><b>${esc(l.time||'—')}</b>${home?` <a class="who" href="#/s/${s.id}">${esc(s.name)}</a>`:` <span class="ldl">${esc(dayLabel(l.date))}</span>`}${stt}${home&&s.goal?`<small>${esc(s.goal)}</small>`:''}</span>
+  <span class="lacts${home?' below':''}">${acts}${home?'':`<button class="mini icb" data-a="lsdel" ${d} title="Удалить занятие" aria-label="Удалить занятие">${ic('x')}</button>`}</span></li>`}
+function nextOf(s){const n=s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>Date.now()-75*6e4).sort((a,b)=>lessonAt(a)-lessonAt(b))[0];
+ return n?`<span class="nextl">${ic('clock')}${esc(dayLabel(n.date))}, ${esc(n.time||'')}</span>`:'<span class="nextl none">занятий не запланировано</span>'}
 function countdown(at){const m=Math.round((at-Date.now())/6e4);if(m<=0)return{t:'идёт сейчас',now:true};if(m<60)return{t:'через '+m+' мин'};const h=Math.floor(m/60),r=m%60;if(h<24)return{t:'через '+h+' ч'+(r?' '+r+' мин':'')};const d=Math.round(h/24);return{t:'через '+d+' '+plural(d,'день','дня','дней')}}
 function viewHome(){
  document.title='Кабинет — '+S.settings.tutor;
@@ -949,7 +1020,7 @@ function viewHome(){
  const dateLine=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
  let nx;
  if(next){const cd=countdown(next.at);nx=`<div class="next rise"><span class="lbl">Следующее занятие</span><span class="who">${esc(next.s.name)}</span><span class="when">${esc(dayLabel(next.l.date))}, ${esc(next.l.time||'')}${next.s.goal?' · '+esc(next.s.goal):''}</span>
-  <div class="row2"><span class="cd${cd.now?' now':''}">${esc(cd.t)}</span><span class="grow"></span><button class="pri" data-a="startlesson" data-s="${next.s.id}">${ic('play',1)}Начать урок</button></div></div>`}
+  <div class="row2"><span class="cd${cd.now?' now':''}" data-at="${next.at}">${esc(cd.t)}</span><span class="grow"></span><button class="pri" data-a="startlesson" data-s="${next.s.id}">${ic('play',1)}Начать урок</button></div></div>`}
  else nx=`<div class="next rise"><span class="lbl">Следующее занятие</span><span class="who">Пока пусто</span><span class="when">${S.students.length?'Запланируйте занятия в карточке ученика.':'Добавьте первого ученика, чтобы начать.'}</span>
   <div class="row2"><span class="grow"></span><button class="pri" data-a="addst">${ic('plus')}Ученик</button></div></div>`;
  app.innerHTML=navHTML(`<a class="btn ghost" href="#/bank" aria-label="База заданий">${ic('img')}<span class="nl">База заданий</span></a><a class="btn ghost" href="#/settings" aria-label="Настройки">${ic('gear')}<span class="nl">Настройки</span></a><button class="ghost" data-a="export" title="Сохранить копию всех данных в файл" aria-label="Скачать копию">${ic('save')}<span class="nl">Копия</span></button>
@@ -958,12 +1029,13 @@ function viewHome(){
  <section class="hero"><div class="rise"><p class="date">${esc(dateLine[0].toUpperCase()+dateLine.slice(1))}</p><h1>${nt?'Сегодня '+nt+' '+plural(nt,'занятие','занятия','занятий'):'Сегодня занятий нет'}</h1><p class="sub">${esc(S.settings.tutor)}${S.settings.subjects?', '+esc(S.settings.subjects.toLowerCase()):''}</p></div>${nx}</section>
  <section class="cols">
  <div class="rise"><div class="row"><h2>Ученики</h2><button class="pri" data-a="addst">${ic('plus')}Ученик</button></div>
- <div class="grid">${S.students.map(s=>`<a class="card" href="#/s/${s.id}"><span class="tp">${avatar(s.name)}<span><b>${esc(s.name)}</b><span class="goal">${esc(s.goal||'цель не указана')}</span></span></span><span class="meta">Досок: ${s.boards.length} ${balChip(s)}</span></a>`).join('')}
+ <div class="grid">${S.students.map(s=>`<a class="card" href="#/s/${s.id}"><span class="tp">${avatar(s.name)}<span><b>${esc(s.name)}</b><span class="goal">${esc(s.goal||'цель не указана')}</span></span></span><span class="meta">${nextOf(s)} ${balChip(s)}</span></a>`).join('')}
   <div class="card addcard" data-a="addst" role="button" tabindex="0">${ic('plus')}Добавить ученика</div></div></div>
  <div class="panel rise"><h3>Ближайшие занятия</h3><ul class="list" style="margin-top:6px">${up.slice(0,15).map(x=>lessonRow(x.s,x.l,true)).join('')||'<li class="empty">На две недели вперёд занятий нет. Добавьте их в карточке ученика.</li>'}</ul></div>
  </section>
  ${Vault.on?'':`<p class="hint" style="margin-top:34px;max-width:70ch">Все данные хранятся в этом браузере. Время от времени нажимайте «Копия», чтобы не потерять их при очистке браузера или смене компьютера.</p>`}</main>`;
  $('#imp').onchange=importAll;
+ {const my=rid,cdEl=$('.next .cd[data-at]');if(cdEl){const tk=setInterval(()=>{if(my!==rid||!cdEl.isConnected)return clearInterval(tk);const c=countdown(+cdEl.dataset.at);if(cdEl.textContent!==c.t){cdEl.textContent=c.t;cdEl.classList.toggle('now',!!c.now);cdEl.classList.remove('tick');void cdEl.offsetWidth;cdEl.classList.add('tick')}},15000)}}
 }
 function viewStudent(s){
  curS=s;document.title=s.name;
@@ -994,7 +1066,7 @@ function viewStudent(s){
  </section>
  ${Vault.on?'<section class="panel rise" id="prpanel"><h3>Тренажёр</h3><p class="hint"><span class="spin"></span></p></section>':''}
  <section class="panel rise"><h3>Занятия</h3>
-  <div class="form"><input type="date" id="ld" value="${today()}" aria-label="Дата"><input type="time" id="lt" value="${esc(lastTime)}" aria-label="Время"><span>недель подряд</span><input type="number" id="lw" min="1" max="30" value="1" aria-label="Недель подряд"><button class="pri" data-a="lsadd">Добавить</button></div>
+  <div class="form"><input type="date" id="ld" value="${today()}" aria-label="Дата"><input type="time" id="lt" value="${esc(lastTime)}" aria-label="Время"><span>× недель</span><input type="number" id="lw" min="1" max="30" value="1" aria-label="Недель подряд"><button class="pri" data-a="lsadd">Добавить</button></div>
   <ul class="list">${ls.map(l=>lessonRow(s,l,false)).join('')||'<li class="empty">Занятий пока нет.</li>'}</ul>
  </section>
  <section class="panel rise"><h3>Оплаты</h3>
@@ -1068,15 +1140,33 @@ async function viewJoin(token){
  Cloud.last={token,info};
  const bs=Array.isArray(info.boards)?info.boards:[],ls=Array.isArray(info.lessons)?info.lessons:[];
  const when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('ru-RU',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
+ const first=String(info.name||'').split(/\s+/)[0]||'';
+ const lt=ls.map(t=>new Date(t)).filter(d=>!isNaN(d)).sort((a,b)=>a-b),nx=lt.find(d=>+d>Date.now()-75*6e4);
+ const calRow=d=>`<li class="lrow"><span class="cal"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString('ru-RU',{weekday:'short'}))}, ${esc(d.toLocaleDateString('ru-RU',{month:'short'}).replace('.',''))}</small></span><span class="lmain"><b>${esc(d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))}</b> <span class="ldl">${esc(dayLabel(ymd(d)))}</span></span></li>`;
+ const asgs=Array.isArray(info.asgs)?info.asgs:[];
+ const cd=nx?countdown(+nx):null;
  app.innerHTML=navHTML(`<button class="pri" id="jb">${ic('play',1)}Войти на урок</button>`)+`<main class="wrap">
- <div class="shead rise">${avatar(String(info.name||'У'),true)}<div><h1>${esc(info.name||'Ученик')}</h1><p class="hint" style="margin:6px 0 0;font-size:15px">Репетитор: ${esc(info.tutor)}${info.subjects?', '+esc(String(info.subjects).toLowerCase()):''}</p></div></div>
- <div class="two">
- <section class="panel rise"><h3>Домашнее задание</h3>${info.hw?`<div class="hwbig">${esc(info.hw)}</div>`:'<p class="hwbig empty">Пока не задано.</p>'}
-  <h3 style="margin-top:24px">Ближайшие занятия</h3><ul class="list" style="margin-top:6px">${ls.map(t=>`<li>${esc(when(t))}</li>`).join('')||'<li class="empty">Пока не запланированы.</li>'}</ul>
-  <p class="hint" style="margin-bottom:0">Время показано по вашим часам.</p>
-  <h3 style="margin-top:24px">Задания на проверку</h3><ul class="list" style="margin-top:6px">${(Array.isArray(info.asgs)?info.asgs:[]).map(a=>`<li><a class="grow" href="#/hw/${esc(token)}/${esc(a.id)}"><b>${esc(a.title)}</b><br><small class="hint">${esc(a.n)} ${plural(+a.n||0,'задание','задания','заданий')}</small></a><a class="btn mini" href="#/hw/${esc(token)}/${esc(a.id)}">Решать</a></li>`).join('')||'<li class="empty">Пока нет.</li>'}</ul></section>
- ${window.KABINET_SERVER?`<section class="panel rise prlink"><div><h3>Тренажёр</h3><p class="hint" style="margin:6px 0 0">Задания ОГЭ и ЕГЭ по номерам, свои варианты, варианты прошлых лет и прогресс.</p></div><a class="btn pri" href="#/practice/${esc(token)}">${ic('play',1)}Открыть</a></section>`:''}
- <section class="panel rise"><h3>Доски с уроков</h3><ul class="list boards" style="margin-top:6px">${bs.map(b=>`<li><a href="#/view/${esc(token)}/${esc(b.id)}"><b>${esc(b.title)}</b><small>${fmtDate(b.updated)}</small></a></li>`).join('')||'<li class="empty">Досок пока нет.</li>'}</ul></section></div></main>`;
+ <section class="hero"><div class="rise"><p class="date">${esc(new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))}</p><h1>${first?'Привет, '+esc(first)+'!':'Кабинет ученика'}</h1><p class="sub">Репетитор: ${esc(info.tutor)}${info.subjects?', '+esc(String(info.subjects).toLowerCase()):''}</p></div>
+  <div class="next rise"><span class="lbl">Следующее занятие</span>${nx?`<span class="who">${esc(dayLabel(ymd(nx)))}, ${esc(nx.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))}</span><span class="when">${esc(nx.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}))}</span>
+   <div class="row2"><span class="cd${cd.now?' now':''}" data-at="${+nx}">${esc(cd.t)}</span><span class="grow"></span><button class="pri" data-jb>${ic('play',1)}Войти на урок</button></div>`
+   :`<span class="who">Пока не назначено</span><span class="when">Репетитор добавит занятие, и оно появится здесь.</span><div class="row2"><span class="grow"></span><button class="pri" data-jb>${ic('play',1)}Войти на урок</button></div>`}</div></section>
+ <section class="cols">
+ <div class="col">
+ <section class="panel rise"><h3>Домашние задания</h3>
+  ${info.hw?`<div class="hwbig">${esc(info.hw)}</div>`:''}
+  <ul class="list hwl" style="margin-top:6px">${asgs.map(a=>`<li><a class="hwi" href="#/hw/${esc(token)}/${esc(a.id)}"><span class="hwic">${ic('pen')}</span><span class="grow"><b>${esc(a.title)}</b><small>${esc(a.n)} ${plural(+a.n||0,'задание','задания','заданий')}</small></span><span class="chip soft" data-hwst="${esc(a.id)}">…</span>${ic('right')}</a></li>`).join('')||(info.hw?'':'<li class="empty">Пока ничего не задано. Отдыхайте!</li>')}</ul></section>
+ <section class="panel rise"><h3>Ближайшие занятия</h3><ul class="list" style="margin-top:6px">${lt.filter(d=>+d>Date.now()-75*6e4).map(calRow).join('')||'<li class="empty">Пока не запланированы.</li>'}</ul>
+  <p class="hint" style="margin-bottom:0">Время показано по вашим часам.</p></section>
+ </div>
+ <div class="col">
+ ${window.KABINET_SERVER?`<a class="promo rise" href="#/practice/${esc(token)}"><span class="pic" aria-hidden="true"><i></i><i></i><i></i></span><b>Тренажёр</b><span>Задания ОГЭ и ЕГЭ по номерам, свои варианты, варианты прошлых лет и прогресс.</span><span class="go">Открыть тренажёр ${ic('right')}</span></a>`:''}
+ <section class="panel rise"><h3>Доски с уроков</h3><ul class="list boards" style="margin-top:6px">${bs.map(b=>`<li><a href="#/view/${esc(token)}/${esc(b.id)}"><b>${esc(b.title)}</b><small>${fmtDate(b.updated)}</small></a></li>`).join('')||'<li class="empty">Досок пока нет. Они появятся после первого урока.</li>'}</ul></section>
+ </div></section></main>`;
+ for(const b of $$('[data-jb]'))b.onclick=()=>$('#jb').click();
+ for(const el of $$('[data-hwst]'))Promise.all(['sub:','grade:'].map(pf=>Cloud.rpc('kab_get',{p_token:token,p_item:pf+el.dataset.hwst}).catch(()=>null))).then(([sub,gr])=>{if(!el.isConnected)return;
+  if(!sub){el.textContent='не сдано';el.className='chip warn';return}
+  el.textContent=sub.total?`сдано · ${sub.score} из ${sub.total}`:'сдано';el.className='chip ok pop'});
+ {const cdEl=$('.next .cd[data-at]');if(cdEl){const tk=setInterval(()=>{if(my!==rid||!cdEl.isConnected)return clearInterval(tk);const c=countdown(+cdEl.dataset.at);if(cdEl.textContent!==c.t){cdEl.textContent=c.t;cdEl.classList.toggle('now',!!c.now)}},15000)}}
  $('#jb').onclick=()=>{try{localStorage.setItem('kab-name',String(info.name||'Ученик'))}catch(e){}location.hash='#/lesson/'+token};
 }
 function viewLesson(token){
@@ -1984,12 +2074,17 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
    ${taskBody(t,t.img?`<img class="tbig" data-timg="${t.id}" alt="Условие задания">`:'')}${t.file?`<p><button class="mini" data-hwfile="${t.id}">${ic('down')}Скачать файл ${esc(t.file.name||'')}</button></p>`:''}
    ${t.kind==='photo'?`<div class="phs" id="ph-${t.id}"></div><label class="btn">${ic('cam')}Добавить фото решения<input type="file" accept="image/*" multiple hidden data-ph="${t.id}"></label>${gr.com[t.id]?`<p class="hwbig">${esc(gr.com[t.id])}</p>`:''}`
     :`<div class="form"><input data-ans="${t.id}" value="${esc(draft[t.id]??prev[t.id]??'')}" placeholder="Ваш ответ" autocomplete="off">${right[t.id]&&r===false?`<span>правильный ответ: <b>${esc(right[t.id])}</b></span>`:''}</div>`}</section>`}).join('')}
-  <div class="rise" style="display:flex;gap:10px;align-items:center;margin-top:20px"><button class="pri" id="hwsend" style="height:48px;padding:0 24px">${ic('play',1)}${sub?'Отправить ещё раз':'Отправить ответы'}</button><span class="hint" style="margin:0">Ответы проверяются автоматически, решения на фото проверит репетитор.</span></div></main>`;
+  <div class="hwbar rise"><div class="hwprog"><span><b id="hwcnt">0</b> из ${a.tasks.length} — ответы готовы</span><div class="bar"><i id="hwbi" style="width:0"></i></div></div>
+   <button class="pri" id="hwsend">${ic('play',1)}${sub?'Отправить ещё раз':'Отправить ответы'}</button></div>
+  <p class="hint">Ответы проверяются автоматически, решения на фото проверит репетитор.</p></main>`;
  for(const el of $$('[data-timg]'))Cloud.rpc('kab_get',{p_token:token,p_item:'timg:'+el.dataset.timg}).then(d=>{if(d)el.src=d}).catch(()=>{});
- const phs={};const drawPh=id=>{const box=$('#ph-'+id);if(box)box.innerHTML=(phs[id]||[]).map(p=>`<img src="${p}" alt="Фото решения">`).join('')};
+ const phs={};const drawPh=id=>{const box=$('#ph-'+id);if(box)box.innerHTML=(phs[id]||[]).map(p=>`<img src="${p}" alt="Фото решения">`).join('');if(typeof hwProg==='function')hwProg()};
  for(const t of a.tasks)if(t.kind==='photo'){phs[t.id]=[];Promise.all([0,1,2,3].map(i=>Cloud.rpc('kab_get',{p_token:token,p_item:`ph:${aid}:${t.id}:${i}`}).catch(()=>null))).then(l=>{phs[t.id]=l.filter(Boolean);drawPh(t.id)})}
  for(const b of $$('[data-hwfile]'))b.onclick=()=>{const t=a.tasks.find(x=>x.id===b.dataset.hwfile);if(t&&t.file)TaskFiles.download(t.file)};
- for(const i of $$('[data-ans]'))i.oninput=()=>{draft[i.dataset.ans]=i.value;saveDraft()};
+ const hwProg=()=>{let n=0;for(const t of a.tasks){const i=$(`[data-ans="${CSS.escape(t.id)}"]`);const done=t.kind==='photo'?(phs[t.id]||[]).length>0:!!(i&&i.value.trim());if(i)i.classList.toggle('filled',!!i.value.trim());const sec=$(`.hwt[data-id="${CSS.escape(t.id)}"]`);if(sec)sec.classList.toggle('done',done);if(done)n++}
+  const c=$('#hwcnt'),bi=$('#hwbi');if(c)c.textContent=n;if(bi)bi.style.width=(a.tasks.length?n/a.tasks.length*100:0)+'%'};
+ for(const i of $$('[data-ans]'))i.oninput=()=>{draft[i.dataset.ans]=i.value;saveDraft();hwProg()};
+ hwProg();
  for(const f of $$('[data-ph]'))f.onchange=async e=>{const id=f.dataset.ph,files=[...e.target.files].slice(0,4);e.target.value='';toast('Загружаем фото…',30000);
   try{const list=[];for(const file of files){const d=await shrinkPhoto(file);if(d)list.push(d)}const all=[...phs[id],...list].slice(-4);for(let i=0;i<all.length;i++)await Cloud.rpc('kab_photo',{p_token:token,p_item:`ph:${aid}:${id}:${i}`,p_data:all[i]});phs[id]=all;drawPh(id);toast('Фото загружено')}
   catch(err){console.warn(err);toast('Не получилось загрузить фото')}};
