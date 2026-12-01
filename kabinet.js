@@ -489,6 +489,11 @@ async function practice(req, res, url) {
         if (typeof it.self === 'boolean' && token && !tutor) { practiceMark(token, t.id, it.self, Date.now()); if (Number.isInteger(it.pts) && it.pts >= 0 && it.pts <= 10) PQ.ptsSet.run(it.pts, token, t.id); }
       } else {
         r.ok = checkOne(kind, t.ans, String(it.answer == null ? '' : it.answer).slice(0, 300));
+        // ЕГЭ информатика 26 и 27: ответ из двух чисел, за одно верное — 1 балл из 2, как на экзамене
+        if (t.exam === 'ege_inf' && (t.num === '26' || t.num === '27')) {
+          const k = String(t.ans || '').split('|')[0].trim().split(/\s+/), g = String(it.answer || '').trim().split(/[\s,;]+/).filter(Boolean);
+          r.max = 2; r.pts = r.ok ? 2 : (k.length === 2 && g.length === 2 ? (knorm(k[0]) === knorm(g[0])) + (knorm(k[1]) === knorm(g[1])) : 0);
+        }
         if (token && D.tokens.has(token)) practiceMark(token, t.id, r.ok, Date.now());
       }
       out[t.id] = r;
