@@ -245,24 +245,36 @@ const RPC = {
     const k = JSON.parse(kr.body) || {};
     const pr = Q.get.get(t, 'sub:' + asg);
     const prev = pr ? JSON.parse(pr.body) : null;
-    const res = {}, right = {};
+    const gr = (() => { try { const r = Q.get.get(t, 'grade:' + asg); return r ? JSON.parse(r.body) || {} : {}; } catch (e) { return {}; } })();
+    const mark = gr.mark || {};
+    // пересдача: верно решённые задания (и отмеченные репетитором как верные) закрыты, ученик исправляет только ошибки.
+    // Каждая попытка пишется в журнал и засчитывается в тренажёре — ДЗ и тренажёр связаны.
+    const pres = (prev && prev.res) || {}, pans = (prev && prev.answers) || {};
+    const res = {}, right = {}, att = { ...((prev && prev.att) || {}) }, first = { ...((prev && prev.first) || {}) };
     let score = 0, total = 0;
-    const show = k.show === true || k.show === 'true';
+    const show = k.show === true || k.show === 'true', now = Date.now(), student = practiceData().tokens.has(t);
+    const clean = {};
     for (const n of Object.keys(k.ans || {})) {
       const kind = (k.kind && k.kind[n]) || 'short';
-      const given = String(ans[n] == null ? '' : ans[n]).slice(0, 300);
       if (kind === 'photo') { res[n] = null; continue; }
       total++;
+      if (pres[n] === true || mark[n] === true) { res[n] = true; score++; if (pans[n] != null) clean[n] = pans[n]; if (show) right[n] = k.ans[n] == null ? null : String(k.ans[n]); continue; }
+      const given = String(ans[n] == null ? '' : ans[n]).slice(0, 300).trim();
       const good = checkOne(kind, k.ans[n], given);
       if (good) score++;
       res[n] = good;
+      clean[String(n).slice(0, 40)] = given === '' && pans[n] != null ? pans[n] : given;
+      if (given !== '' || !prev) {
+        att[n] = (att[n] || 0) + 1;
+        if (good && !first[n]) first[n] = att[n];
+        if (student && given !== '') practiceMark(t, n, good, now, given, 'hw:' + asg);
+      }
       if (show) right[n] = k.ans[n] == null ? null : String(k.ans[n]);
     }
-    const clean = {};
-    for (const n of Object.keys(ans).slice(0, 200)) clean[String(n).slice(0, 40)] = String(ans[n] == null ? '' : ans[n]).slice(0, 300);
-    const out = { answers: clean, res, score, total, right, at: new Date().toISOString(),
+    const hist = ((prev && prev.hist) || (prev ? [{ at: prev.at, score: prev.score, total: prev.total }] : [])).concat([{ at: new Date(now).toISOString(), score, total }]).slice(-30);
+    const out = { answers: clean, res, score, total, right, att, first, hist, at: new Date(now).toISOString(),
       tries: ((prev && +prev.tries) || 0) + 1 };
-    Q.put.run(t, 'sub:' + asg, JSON.stringify(out), Date.now());
+    Q.put.run(t, 'sub:' + asg, JSON.stringify(out), now);
     return JSON.stringify(out);
   },
 };
@@ -332,7 +344,14 @@ function packsMetaJson(ex) { const p = PK.byExam.get(ex); const key = ex + ':' +
   return c; }
 
 let PC = { bu: -1, su: -1, pv: -1, tasks: [], byId: new Map(), tokens: new Set(), off: false };
-function practiceMark(token, id, ok, now) {
+// журнал всех попыток: где решал (тренажёр / ДЗ / отметил репетитор), что ответил, верно ли, баллы
+db.exec(`create table if not exists pat (rid integer primary key autoincrement, token text not null, id text not null, at integer not null, ok integer not null, ans text, src text not null default 'tr', pts integer);
+create index if not exists pat_t on pat (token, id);`);
+const PL = { add: db.prepare('insert into pat (token, id, at, ok, ans, src, pts) values (?, ?, ?, ?, ?, ?, ?)'),
+  all: db.prepare('select id, at, ok, ans, src, pts from pat where token = ? order by rid'),
+  delSrc: db.prepare('delete from pat where token = ? and id = ? and src = ?') };
+function practiceMark(token, id, ok, now, ans, src, pts) {
+  PL.add.run(token, id, now, +!!ok, ans == null ? null : String(ans).slice(0, 300), src || 'tr', Number.isInteger(pts) ? pts : null);
   const before = PQ.rvGet.get(token, id);
   PQ.put.run(token, id, +ok, +ok, now);
   let rv = before ? before.rv : 0, due = before ? before.due : 0;
@@ -365,14 +384,23 @@ function variantsOf(D) {
   return Object.entries(vars).map(([k, v]) => { const need = v.pack ? Math.max(4, Math.ceil(0.6 * (examNums[v.exam] || new Set()).size)) : 2;
     return { key: k, exam: v.exam, name: v.name, n: v.n, nums: v.nums.size, pack: v.pack, real: v.nums.size >= need && v.n >= 2, hidden: D.vhide.has(k) }; });
 }
+// откуда задание: реальный экзамен (основная волна, досрок, резерв, демоверсия ФИПИ), пробник / СтатГрад или тренировочное
+const SRC_STAT = /статград|пробн|тренировочн/i, SRC_REAL = /досрок|основн|резерв|демо|егкр|апробац|волн|фипи|(егэ|огэ)\s*[-–—]?\s*20\d\d|20\d\d\s*(год|г\.)/i;
+function srcKind(t) { const s = String(t.var || '') + ' ' + String(t.src || '').replace(/^Своя база$/, ''); if (SRC_STAT.test(s)) return 'stat'; if (SRC_REAL.test(s)) return 'real'; return 'train'; }
 const pub = t => ({ id: t.id, exam: t.exam, num: t.num, kind: t.kind || 'short', text: t.img === false || t.fig || (t.pack && !t.img) ? (t.text || '') : '', img: t.pack ? !!t.img : t.img !== false, fig: !!t.fig, file: t.file || null, src: t.src || '', sub: t.sub || '', ...(t.html ? { html: t.html } : {}), ...(t.files ? { files: t.files } : {}) });
 const numKey = n => { const m = /^(\d+)(?:\.(\d+))?/.exec(n || ''); return m ? +m[1] * 100 + (+m[2] || 0) : 1e6; };
 /* решения из тренажёра: ученик прикладывает фото или файл к заданию, репетитор видит их у себя */
 db.exec(`create table if not exists patt (rid integer primary key autoincrement, token text not null, id text not null, name text not null, file text not null, type text not null, size integer not null, at integer not null);
 create index if not exists patt_t on patt (token, id);`);
-const PA = { add: db.prepare('insert into patt (token, id, name, file, type, size, at) values (?, ?, ?, ?, ?, ?, ?)'), list: db.prepare('select rid, id, name, type, size, at from patt where token = ? order by rid desc limit 300'),
-  byTask: db.prepare('select rid, id, name, type, size, at from patt where token = ? and id = ? order by rid'), get: db.prepare('select * from patt where rid = ? and token = ?'),
-  cnt: db.prepare('select count(*) n from patt where token = ? and id = ?'), del: db.prepare('delete from patt where rid = ? and token = ?') };
+try { db.exec("alter table patt add column by text not null default ''"); } catch (e) {}
+// проверка репетитором решений из тренажёра: баллы, комментарий, верно/неверно; фото с пометками — файлы patt с by = 't'
+db.exec(`create table if not exists pgrade (token text not null, id text not null, pts integer, ok integer, com text, at integer not null, primary key (token, id));`);
+const PG = { get: db.prepare('select pts, ok, com, at from pgrade where token = ? and id = ?'), all: db.prepare('select id, pts, ok, com, at from pgrade where token = ?'),
+  put: db.prepare(`insert into pgrade (token, id, pts, ok, com, at) values (?, ?, ?, ?, ?, ?) on conflict (token, id) do update set pts = excluded.pts, ok = excluded.ok, com = excluded.com, at = excluded.at`),
+  seen: db.prepare(`insert into pgrade (token, id, at) values (?, ?, ?) on conflict (token, id) do update set at = excluded.at`) };
+const PA = { add: db.prepare('insert into patt (token, id, name, file, type, size, at, by) values (?, ?, ?, ?, ?, ?, ?, ?)'), list: db.prepare("select rid, id, name, type, size, at, by from patt where token = ? order by rid desc limit 400"),
+  byTask: db.prepare('select rid, id, name, type, size, at, by from patt where token = ? and id = ? order by rid'), get: db.prepare('select * from patt where rid = ? and token = ?'),
+  cnt: db.prepare("select count(*) n from patt where token = ? and id = ? and by = ''"), del: db.prepare('delete from patt where rid = ? and token = ?') };
 const ATT_DIR = path.join(DATA, 'attach');
 const ATT_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'application/pdf': 'pdf', 'text/plain': 'txt', 'text/x-python': 'py',
   'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx', 'application/msword': 'doc' };
@@ -390,7 +418,7 @@ async function practiceAttach(req, res, url, D) {
     const dir = path.join(ATT_DIR, sha(token).slice(0, 24)); fs.mkdirSync(dir, { recursive: true });
     const file = crypto.randomBytes(12).toString('hex') + '.' + ext; fs.writeFileSync(path.join(dir, file), buf);
     const name = String(a.name || ('решение.' + ext)).replace(/[\\/\r\n"]/g, '_').slice(0, 120);
-    const r = PA.add.run(token, id, name, file, a.type, buf.length, Date.now());
+    const r = PA.add.run(token, id, name, file, a.type, buf.length, Date.now(), '');
     return sendJson(res, 200, { rid: Number(r.lastInsertRowid), id, name, type: a.type, size: buf.length, at: Date.now() });
   }
   const token = String(q.get('t') || '');
@@ -401,36 +429,128 @@ async function practiceAttach(req, res, url, D) {
     res.writeHead(200, { 'Content-Type': r.type, 'Content-Length': buf.length, 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff',
       'Content-Disposition': (/^image\//.test(r.type) ? 'inline' : 'attachment') + `; filename*=UTF-8''${encodeURIComponent(r.name)}`, ...CORS }); return res.end(buf);
   }
-  if (req.method === 'DELETE') { if (tutor && !D.tokens.has(token)) return fail(res, 403, 'forbidden'); const r = PA.get.get(+q.get('f') || 0, token); if (r) { try { fs.unlinkSync(path.join(ATT_DIR, sha(token).slice(0, 24), r.file)); } catch (e) {} PA.del.run(r.rid, token); } return sendJson(res, 200, { ok: true }); }
+  if (req.method === 'DELETE') { if (tutor && !D.tokens.has(token)) return fail(res, 403, 'forbidden'); const r = PA.get.get(+q.get('f') || 0, token); if (r && r.by === 't' && !tutor) return fail(res, 403, 'Пометки репетитора удалить нельзя'); if (r) { try { fs.unlinkSync(path.join(ATT_DIR, sha(token).slice(0, 24), r.file)); } catch (e) {} PA.del.run(r.rid, token); } return sendJson(res, 200, { ok: true }); }
   if (q.get('id')) return sendJson(res, 200, PA.byTask.all(token, String(q.get('id'))));
   // для репетитора: последние решения с заданием и самооценкой ученика
   const pts = new Map(PQ.ptsAll.all(token).map(r => [r.id, r]));
   const by = new Map();
-  for (const a of PA.list.all(token)) { const g = by.get(a.id) || { id: a.id, files: [], at: 0 }; g.files.push(a); g.at = Math.max(g.at, a.at); by.set(a.id, g); }
-  return sendJson(res, 200, [...by.values()].map(g => { const t = D.byId.get(g.id) || {}; const pr = pts.get(g.id) || {};
-    return { ...g, exam: t.exam || '', num: t.num || '', text: String(t.text || '').slice(0, 300), sub: t.sub || '', pts: pr.pts ?? null, ok: pr.ok ?? null }; }).slice(0, 60));
+  for (const a of PA.list.all(token)) { const g = by.get(a.id) || { id: a.id, files: [], marks: [], at: 0 }; if (a.by === 't') g.marks.unshift(a); else { g.files.unshift(a); g.at = Math.max(g.at, a.at); } by.set(a.id, g); }
+  const grades = new Map(PG.all.all(token).map(r => [r.id, r]));
+  return sendJson(res, 200, [...by.values()].filter(g => g.files.length).sort((a, b) => b.at - a.at).map(g => { const t = D.byId.get(g.id) || {}; const pr = pts.get(g.id) || {}; const tg = grades.get(g.id) || null;
+    return { ...g, exam: t.exam || '', num: t.num || '', text: String(t.text || '').slice(0, 300), sub: t.sub || '', pts: pr.pts ?? null, ok: pr.ok ?? null,
+      tg: tg && (tg.pts != null || tg.ok != null || tg.com) ? { pts: tg.pts, ok: tg.ok, com: tg.com || '', at: tg.at } : null, fresh: !tg || g.at > tg.at }; }).slice(0, 80));
+}
+/* для репетитора: журнал попыток ученика, проверка ДЗ и решений из тренажёра, что ждёт проверки */
+const PX = { subs: db.prepare("select item, body from data where token = ? and substr(item, 1, 4) = 'sub:'"),
+  attNew: db.prepare("select id, max(at) at from patt where token = ? and by = '' group by id") };
+const jget = (t, item) => { try { const r = Q.get.get(t, item); return r ? JSON.parse(r.body) : null; } catch (e) { return null; } };
+function practiceTutor(req, res, p, q, body, token, D) {
+  const now = Date.now();
+  if (p === '/api/practice/inbox') {
+    const out = {};
+    for (const tk of D.tokens) {
+      const hw = [];
+      for (const r of PX.subs.all(tk)) { let sb; try { sb = JSON.parse(r.body); } catch (e) { continue; } if (!sb || sb.by === 't') continue;
+        const aid = r.item.slice(4); if (!Q.get.get(tk, 'asg:' + aid)) continue; const g = jget(tk, 'grade:' + aid) || {};
+        if (Date.parse(sb.at) > (g.seen || 0)) hw.push(aid); }
+      let tr = 0; for (const a of PX.attNew.all(tk)) { const g = PG.get.get(tk, a.id); if (!g || a.at > g.at) tr++; }
+      if (hw.length || tr) out[tk] = { hw, tr };
+    }
+    return sendJson(res, 200, out);
+  }
+  if (!D.tokens.has(token)) return fail(res, 404, 'Ученик не найден');
+  if (p === '/api/practice/history') {
+    const att = {};
+    for (const r of PL.all.all(token)) (att[r.id] = att[r.id] || []).push([r.at, r.ok, r.ans, r.src, r.pts]);
+    // решения до появления журнала: известны только итог и число попыток
+    for (const r of PQ.all.all(token)) if (!att[r.id]) att[r.id] = [[r.at, r.ok, null, 'old', null, r.tries]];
+    const tasks = {};
+    for (const id of Object.keys(att)) { const t = D.byId.get(id); if (t) tasks[id] = { exam: t.exam, num: t.num, sub: t.sub || '', kind: t.kind || 'short', text: String(t.text || '').slice(0, 260), ans: t.ans || '' }; }
+    const tg = {}; for (const g of PG.all.all(token)) if (g.pts != null || g.ok != null || g.com) tg[g.id] = { pts: g.pts, ok: g.ok, com: g.com || '' };
+    return sendJson(res, 200, { att, tasks, tg });
+  }
+  if (req.method !== 'POST') return fail(res, 405, 'method not allowed');
+  if (p === '/api/practice/hwgrade') {
+    const asg = String(body.asg || ''); if (!/^[A-Za-z0-9_-]{1,40}$/.test(asg)) return fail(res, 400, 'bad request');
+    const key = jget(token, 'key:' + asg); if (!key) return fail(res, 404, 'Задание не найдено');
+    const old = jget(token, 'grade:' + asg) || {}; const ids = Object.keys(key.ans || {});
+    const g = { pts: { ...(old.pts || {}) }, com: { ...(old.com || {}) }, mark: { ...(old.mark || {}) }, done: !!old.done, at: old.at || 0, seen: now };
+    let changed = false;
+    if (body.pts && typeof body.pts === 'object') { g.pts = {}; for (const n of ids) { const v = body.pts[n]; if (v !== undefined && v !== null && v !== '' && Number.isFinite(+v) && +v >= 0 && +v <= 100) g.pts[n] = +v; } changed = true; }
+    if (body.com && typeof body.com === 'object') { g.com = {}; for (const n of ids) { const v = String(body.com[n] || '').trim().slice(0, 1000); if (v) g.com[n] = v; } changed = true; }
+    if (body.mark && typeof body.mark === 'object') { g.mark = {}; for (const n of ids) { const v = body.mark[n]; if (v === true || v === false) g.mark[n] = v; } changed = true; }
+    if ('done' in body) { g.done = !!body.done; changed = true; }
+    if (body.chk && typeof body.chk === 'object') {
+      for (const n of ids) { const L = body.chk[n]; if (!Array.isArray(L)) continue; const pre = 'chk:' + asg + ':' + n + ':'; Q.delPrefix.run(token, pre.length, pre);
+        L.filter(d => typeof d === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(d) && d.length < 8e6).slice(0, 6).forEach((d, i) => Q.put.run(token, pre + i, JSON.stringify(d), now));
+        g.chk = { ...(old.chk || {}), [n]: Math.min(L.length, 6) }; changed = true; }
+      if (old.chk && !g.chk) g.chk = old.chk;
+    } else if (old.chk) g.chk = old.chk;
+    if (changed) g.at = now;
+    // отметки репетитора попадают в журнал попыток и в тренажёр
+    const src = 'tm:' + asg, kind = n => (key.kind && key.kind[n]) || 'short';
+    for (const n of ids) {
+      const om = (old.mark || {})[n], nm = g.mark[n];
+      if (nm !== undefined && nm !== om) practiceMark(token, n, nm, now, null, src);
+      const op = (old.pts || {})[n], np = g.pts[n];
+      if (kind(n) === 'photo' && np !== undefined && np !== op) practiceMark(token, n, np > 0, now, null, src, Math.round(np));
+    }
+    // отметки «верно/неверно» и «выполнено» видны в сданной работе
+    if (Object.keys(g.mark).length || g.done) {
+      const sb = jget(token, 'sub:' + asg) || { answers: {}, res: {}, right: {}, att: {}, first: {}, tries: 0, by: 't', at: new Date(now).toISOString() };
+      sb.res = sb.res || {}; let sc = 0, tot = 0;
+      for (const n of ids) { if (kind(n) === 'photo') { sb.res[n] = null; continue; } tot++; if (g.mark[n] !== undefined) sb.res[n] = g.mark[n]; if (sb.res[n] === true) sc++; }
+      sb.score = sc; sb.total = tot; Q.put.run(token, 'sub:' + asg, JSON.stringify(sb), now);
+    }
+    Q.put.run(token, 'grade:' + asg, JSON.stringify(g), now);
+    return sendJson(res, 200, g);
+  }
+  if (p === '/api/practice/tgrade') {
+    const id = String(body.id || ''); if (!id || id.length > 120) return fail(res, 400, 'bad request');
+    if (body.seen && !('pts' in body) && !('ok' in body) && !('com' in body)) { PG.seen.run(token, id, now); return sendJson(res, 200, { ok: true }); }
+    const old = PG.get.get(token, id) || {};
+    const pts = Number.isInteger(body.pts) && body.pts >= 0 && body.pts <= 100 ? body.pts : null;
+    const ok = body.ok === true || body.ok === false ? +body.ok : (pts != null ? +(pts > 0) : null);
+    const com = String(body.com || '').trim().slice(0, 1000);
+    const dir = path.join(ATT_DIR, sha(token).slice(0, 24));
+    for (const rid of (Array.isArray(body.drop) ? body.drop : []).slice(0, 20)) { const r = PA.get.get(+rid || 0, token); if (r && r.by === 't') { try { fs.unlinkSync(path.join(dir, r.file)); } catch (e) {} PA.del.run(r.rid, token); } }
+    for (const d of (Array.isArray(body.marks) ? body.marks : []).slice(0, 6)) {
+      const m = /^data:image\/jpeg;base64,([A-Za-z0-9+/=]+)$/.exec(String(d || '')); if (!m) continue; const buf = Buffer.from(m[1], 'base64'); if (!buf.length || buf.length > 8e6) continue;
+      fs.mkdirSync(dir, { recursive: true }); const file = crypto.randomBytes(12).toString('hex') + '.jpg'; fs.writeFileSync(path.join(dir, file), buf);
+      PA.add.run(token, id, 'проверено.jpg', file, 'image/jpeg', buf.length, now, 't');
+    }
+    if ((ok != null && ok !== old.ok) || (pts != null && pts !== old.pts)) practiceMark(token, id, !!ok, now, null, 'tg', pts);
+    PG.put.run(token, id, pts, ok, com, now);
+    return sendJson(res, 200, { pts, ok, com, at: now, marks: PA.byTask.all(token, id).filter(r => r.by === 't') });
+  }
+  return fail(res, 404, 'not found');
 }
 async function practice(req, res, url) {
   if (/^\/api\/practice\/(attach|attfile)$/.test(url.pathname)) { if (!allow('pr:' + clientIp(req), 15, 300)) return fail(res, 429, 'slow down'); return practiceAttach(req, res, url, practiceData()); }
   const ip = clientIp(req);
   if (!allow('pr:' + ip, 15, 300)) return fail(res, 429, 'slow down');
   const q = url.searchParams;
-  const body = req.method === 'POST' ? await readJson(req, 64 * 1024) : {};
+  const big = /^\/api\/practice\/(tgrade|hwgrade)$/.test(url.pathname);
+  const body = req.method === 'POST' ? await readJson(req, big ? 40e6 : 64 * 1024) : {};
   const token = String(body.t || q.get('t') || '');
   const D = practiceData();
   // доступ: ученик по своей ссылке или репетитор после входа
   const tutor = !!session(req);
+  if (!tutor && url.pathname === '/api/practice/inbox') return sendJson(res, 200, {}); // вход устарел — просто нечего показать
   if (!tutor && (!D.tokens.has(token) || D.off)) return fail(res, 403, D.off ? 'Тренажёр выключен репетитором' : 'forbidden');
   const p = url.pathname;
+  if (/^\/api\/practice\/(history|hwgrade|tgrade|inbox)$/.test(p)) { if (!tutor) return fail(res, 403, 'forbidden'); return practiceTutor(req, res, p, q, body, token, D); }
   const hide = tutor ? new Set() : hwIds(token);
   const T = D.tasks.filter(t => !hide.has(t.id));
   if (p === '/api/practice/catalog') {
     const ex = {};
-    for (const t of T) (ex[t.exam] = ex[t.exam] || {})[t.num] = (ex[t.exam][t.num] || 0) + 1;
+    const src = {};
+    for (const t of T) { (ex[t.exam] = ex[t.exam] || {})[t.num] = (ex[t.exam][t.num] || 0) + 1; const k = srcKind(t), e = src[t.exam] = src[t.exam] || { real: {}, stat: {}, train: {} }; e[k][t.num] = (e[k][t.num] || 0) + 1; }
     const prog = {}, review = {}, now = Date.now();
     for (const r of PQ.all.all(token)) { const t = D.byId.get(r.id); if (!t) continue; prog[r.id] = [r.ok, r.last, r.tries, r.at, t.exam, t.num];
       if (r.due) { const v = review[t.exam] = review[t.exam] || { due: 0, next: 0, wait: 0 }; if (r.due - RV_EARLY <= now) v.due++; else { v.wait++; if (!v.next || r.due < v.next) v.next = r.due; } } }
-    return sendJson(res, 200, { exams: ex, variants: variantsOf(D).filter(v => v.real && !v.hidden).map(v => ({ exam: v.exam, name: v.name, n: v.pack ? v.nums : v.n })), progress: prog, review });
+    const fb = {}; for (const g of PG.all.all(token)) if (g.pts != null || g.ok != null || g.com) fb[g.id] = { pts: g.pts, ok: g.ok, com: g.com || '', at: g.at };
+    return sendJson(res, 200, { fb, src, exams: ex, variants: variantsOf(D).filter(v => v.real && !v.hidden).map(v => ({ exam: v.exam, name: v.name, n: v.pack ? v.nums : v.n })), progress: prog, review });
   }
   if (p === '/api/practice/list') {
     const ex = q.get('ex'), num = q.get('num');
@@ -449,7 +569,10 @@ async function practice(req, res, url) {
       const rows = PQ.all.all(token), done = new Set(rows.filter(r => r.ok).map(r => r.id)), wrong = new Set(rows.filter(r => !r.ok && r.tries > 0).map(r => r.id)), due = new Set(rows.filter(r => r.due && r.due - RV_EARLY <= Date.now()).map(r => r.id));
       const want = q.get('nums') ? new Set(q.get('nums').split(',').map(x => x.trim()).filter(Boolean)) : null;
       const per = Math.max(1, Math.min(10, +q.get('per') || 1)), pick = q.get('pick') || 'new';
-      const by = {}; for (const t of T) if (t.exam === ex && (!want || want.has(t.num))) (by[t.num] = by[t.num] || []).push(t);
+      const from = q.get('from') || '';
+      const by = {}; for (const t of T) if (t.exam === ex && (!want || want.has(t.num)) && (!from || from === 'mix' || srcKind(t) === from)) (by[t.num] = by[t.num] || []).push(t);
+      // «реальные, где есть»: в номере берём задания с экзаменов, а если их нет — любые
+      if (from === 'mix') for (const n of Object.keys(by)) { const r = by[n].filter(t => srcKind(t) === 'real'); if (r.length) by[n] = r; }
       const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
       list = [];
       for (const a of Object.values(by)) {
@@ -486,7 +609,7 @@ async function practice(req, res, url) {
       const kind = t.kind || 'short';
       const r = { ans: t.ans || '', ansh: t.ansh || '', sol: t.sol || '', solh: t.solh || '' };
       if (kind === 'photo' || it.reveal) {
-        if (typeof it.self === 'boolean' && token && !tutor) { practiceMark(token, t.id, it.self, Date.now()); if (Number.isInteger(it.pts) && it.pts >= 0 && it.pts <= 10) PQ.ptsSet.run(it.pts, token, t.id); }
+        if (typeof it.self === 'boolean' && token && !tutor) { const pts = Number.isInteger(it.pts) && it.pts >= 0 && it.pts <= 10 ? it.pts : null; practiceMark(token, t.id, it.self, Date.now(), null, 'tr', pts); if (pts != null) PQ.ptsSet.run(pts, token, t.id); }
       } else {
         r.ok = checkOne(kind, t.ans, String(it.answer == null ? '' : it.answer).slice(0, 300));
         // ЕГЭ информатика 26 и 27: ответ из двух чисел, за одно верное — 1 балл из 2, как на экзамене
@@ -494,7 +617,7 @@ async function practice(req, res, url) {
           const k = String(t.ans || '').split('|')[0].trim().split(/\s+/), g = String(it.answer || '').trim().split(/[\s,;]+/).filter(Boolean);
           r.max = 2; r.pts = r.ok ? 2 : (k.length === 2 && g.length === 2 ? (knorm(k[0]) === knorm(g[0])) + (knorm(k[1]) === knorm(g[1])) : 0);
         }
-        if (token && D.tokens.has(token)) practiceMark(token, t.id, r.ok, Date.now());
+        if (token && D.tokens.has(token)) practiceMark(token, t.id, r.ok, Date.now(), String(it.answer == null ? '' : it.answer).slice(0, 300), 'tr', r.max ? r.pts : null);
       }
       out[t.id] = r;
     }
