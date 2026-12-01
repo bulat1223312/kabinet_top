@@ -525,6 +525,18 @@ function practiceTutor(req, res, p, q, body, token, D) {
   }
   return fail(res, 404, 'not found');
 }
+// решение задания из ДЗ для ученика — только после сдачи: сразу для решённых верно, для ошибок — если репетитор
+// разрешил показывать ответы или отметил ДЗ выполненным; развёрнутые — после проверки
+function hwSol(res, q, D) {
+  const token = String(q.get('t') || ''), asg = String(q.get('asg') || ''), id = String(q.get('id') || '');
+  if (!/^[A-Za-z0-9_-]{1,40}$/.test(asg)) return fail(res, 400, 'bad request');
+  const key = jget(token, 'key:' + asg), sub = jget(token, 'sub:' + asg); if (!key || !sub || !Object.hasOwn(key.ans || {}, id)) return fail(res, 403, 'Решение откроется после сдачи');
+  const g = jget(token, 'grade:' + asg) || {}, photo = ((key.kind || {})[id]) === 'photo', show = key.show === true || key.show === 'true';
+  const ok = (sub.res || {})[id] === true || (g.mark || {})[id] === true || g.done || (photo ? (g.pts || {})[id] != null : show);
+  if (!ok) return fail(res, 403, 'Решение откроется, когда исправите ошибку или репетитор проверит работу');
+  const t = D.byId.get(id) || PK.byId.get(id); if (!t) return sendJson(res, 200, { ans: String(key.ans[id] || ''), sol: '', solh: '' });
+  return sendJson(res, 200, { ans: t.ans || String(key.ans[id] || ''), ansh: t.ansh || '', sol: t.sol || '', solh: t.solh || '' });
+}
 async function practice(req, res, url) {
   if (/^\/api\/practice\/(attach|attfile)$/.test(url.pathname)) { if (!allow('pr:' + clientIp(req), 15, 300)) return fail(res, 429, 'slow down'); return practiceAttach(req, res, url, practiceData()); }
   const ip = clientIp(req);
@@ -536,6 +548,7 @@ async function practice(req, res, url) {
   const D = practiceData();
   // доступ: ученик по своей ссылке или репетитор после входа
   const tutor = !!session(req);
+  if (url.pathname === '/api/practice/hwsol') return hwSol(res, q, D);
   if (!tutor && url.pathname === '/api/practice/inbox') return sendJson(res, 200, {}); // вход устарел — просто нечего показать
   if (!tutor && (!D.tokens.has(token) || D.off)) return fail(res, 403, D.off ? 'Тренажёр выключен репетитором' : 'forbidden');
   const p = url.pathname;

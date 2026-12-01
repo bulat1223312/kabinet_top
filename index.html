@@ -654,6 +654,7 @@ input.locked{background:var(--mint-l);border-color:transparent;color:var(--mint)
 .prchk .grow{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:var(--ink2)}.prchk b.ok{color:var(--mint)}.prchk b.no{color:var(--red)}
 .pseg button i{font-style:normal;font-size:11.5px;opacity:.6;margin-left:6px}.pseg button:disabled{opacity:.4;cursor:not-allowed}
 .pcnums button.off{opacity:.3;cursor:not-allowed}
+.hwsol{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);animation:tdin .2s ease}
 </style>
 </head>
 <body>
@@ -2433,7 +2434,7 @@ async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('di
     ${taskBody(t,img?`<img class="tbig" src="${img}" alt="">`:'')}
     ${ph.length?`<p class="rlab">Решение ученика — нажмите «Отметить ошибки», чтобы нарисовать на фото</p><div class="phs">${ph.map((p,i)=>`<span class="phi"><a href="${p}" target="_blank" rel="noopener"><img src="${p}" alt="Фото решения"></a><button class="mini" data-mph="${t.id}" data-i="${i}">${ic('pen')}Отметить ошибки</button></span>`).join('')}</div>`:''}
     ${(G.chk[t.id]||[]).length?`<p class="rlab">Проверено — это увидит ученик</p><div class="phs">${G.chk[t.id].map((p,i)=>`<span class="phi"><a href="${p}" target="_blank" rel="noopener"><img src="${p}" alt="Проверенное фото"></a><button class="mini" data-rmchk="${t.id}" data-i="${i}">${ic('trash')}Убрать</button></span>`).join('')}</div>`:''}
-    <div class="form"><input data-cm="${t.id}" placeholder="Комментарий ученику" value="${esc(G.com[t.id]||'')}"><label class="btn mini">${ic('cam')}Своё фото<input type="file" accept="image/*" hidden data-myph="${t.id}"></label></div></div>`}).join('')}
+    <div class="form"><button class="mini" data-rsol="${t.id}">${ic('eye')}Решение</button><input data-cm="${t.id}" placeholder="Комментарий ученику" value="${esc(G.com[t.id]||'')}"><label class="btn mini">${ic('cam')}Своё фото<input type="file" accept="image/*" hidden data-myph="${t.id}"></label></div></div>`}).join('')}
   <div class="mact"><button class="danger" data-m="del">${ic('trash')}Удалить</button><span class="grow"></span><button data-m="done">${G.done?'Снять отметку «выполнено»':ic('check')+'Отметить выполненным'}</button><button data-m="no">Закрыть</button><button class="pri" data-m="ok">Сохранить проверку</button></div>`;
   box.scrollTop=top;
   for(const i of $$('[data-cm]',w))i.oninput=()=>{G.com[i.dataset.cm]=i.value};
@@ -2445,6 +2446,7 @@ async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('di
    const chk={...(gr.chk||{})};for(const id of G.chkDirty)chk[id]=(G.chk[id]||[]).length;await Cloud.rpc('kab_put',{p_token:s.token,p_key:k,p_item:'grade:'+a.id,p_data:{pts:G.pts,com:G.com,mark:G.mark,done:G.done,chk,at:Date.now(),seen:Date.now()}})}
   G.chkDirty.clear();delete HIST[s.id]};
  w.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===w||b&&b.dataset.m==='no')return w.remove();if(!b)return;const d=b.dataset;
+  if(d.rsol){await Bank.load();const r=data.find(x=>x.t.id===d.rsol);tutorSolution(Bank.get(d.rsol)||r.t);return}
   if(d.mk){if(d.v==='')delete G.mark[d.mk];else G.mark[d.mk]=d.v==='1';return draw()}
   if(d.pv){G.pts[d.pv]=G.pts[d.pv]===+d.v?undefined:+d.v;if(G.pts[d.pv]===undefined)delete G.pts[d.pv];return draw()}
   if(d.mph){const r=data.find(x=>x.t.id===d.mph);const m=await markPhoto(r.ph[+d.i]);if(m){(G.chk[d.mph]=G.chk[d.mph]||[]).push(m);G.chkDirty.add(d.mph);draw()}return}
@@ -2460,7 +2462,8 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
  if(my!==rid)return;if(!a){app.innerHTML=`<div class="joinbox"><p>Задание не найдено.</p><a class="back" href="#/join/${esc(token)}" style="margin-top:14px">${ic('back')}Назад</a></div>`;return}
  const draft=(()=>{try{return JSON.parse(localStorage.getItem('kab-hw-'+aid)||'{}')}catch(_){return{}}})();const saveDraft=()=>{try{localStorage.setItem('kab-hw-'+aid,JSON.stringify(draft))}catch(_){}};
  const res=sub&&sub.res||{},right=sub&&sub.right||{},prev=sub&&sub.answers||{};gr=gr||{};gr.pts=gr.pts||{};gr.com=gr.com||{};const mk=gr.mark||{},att=sub&&sub.att||{};
- const lock=t=>t.kind!=='photo'&&(res[t.id]===true||mk[t.id]===true);const nOpen=a.tasks.filter(t=>t.kind!=='photo'&&!lock(t)).length;
+ const lock=t=>t.kind!=='photo'&&(res[t.id]===true||mk[t.id]===true);
+ const canSol=t=>!!sub&&(lock(t)||gr.done||(t.kind==='photo'?gr.pts[t.id]!=null:a.show===true||a.show==='true'));const nOpen=a.tasks.filter(t=>t.kind!=='photo'&&!lock(t)).length;
  app.innerHTML=navHTML(`<a class="btn ghost" href="#/join/${esc(token)}">${ic('back')}Кабинет</a>`)+`<main class="wrap hw"><div class="shead rise"><div><h1>${esc(a.title)}</h1><p class="hint" style="margin:8px 0 0;font-size:15px">Заданий: ${a.tasks.length}${sub?` · верно: <b>${sub.score} из ${sub.total}</b>`:''}</p></div></div>
   ${gr.done?`<p class="hwdone rise">${ic('check')}Репетитор отметил домашку выполненной</p>`:sub&&nOpen&&sub.tries?`<p class="hwfix rise">Верные задания закрыты. Исправьте ошибки и отправьте ещё раз — каждая попытка сохраняется.</p>`:''}
   ${a.tasks.map((t,i)=>{const r=res[t.id];return `<section class="panel hwt rise" data-id="${t.id}"><div class="rhead"><b>${i+1}.</b><span class="chip">${esc(numLabel(t.exam,t.num))}</span>
@@ -2468,11 +2471,16 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
    ${taskBody(t,t.img?`<img class="tbig" data-timg="${t.id}" alt="Условие задания">`:'')}${t.file?`<p><button class="mini" data-hwfile="${t.id}">${ic('down')}Скачать файл ${esc(t.file.name||'')}</button></p>`:''}
    ${t.kind==='photo'?`<div class="phs" id="ph-${t.id}"></div><label class="btn">${ic('cam')}Добавить фото решения<input type="file" accept="image/*" multiple hidden data-ph="${t.id}"></label>`
     :lock(t)?`<div class="form"><input class="locked" value="${esc(prev[t.id]??'')}" readonly aria-label="Ваш ответ (верно)"></div>`:`<div class="form"><input data-ans="${t.id}" value="${esc(draft[t.id]??(r===false?'':prev[t.id])??'')}" placeholder="${r===false&&prev[t.id]?'Было: '+esc(prev[t.id])+' — впишите новый ответ':'Ваш ответ'}" autocomplete="off">${right[t.id]&&r===false?`<span>правильный ответ: <b>${esc(right[t.id])}</b></span>`:''}</div>`}
-   ${(gr.chk||{})[t.id]?`<div class="chkbox"><p class="rlab">Проверено репетитором</p><div class="phs" id="chk-${t.id}"></div></div>`:''}${gr.com[t.id]?`<p class="hwbig">${esc(gr.com[t.id])}</p>`:''}</section>`}).join('')}
+   ${(gr.chk||{})[t.id]?`<div class="chkbox"><p class="rlab">Проверено репетитором</p><div class="phs" id="chk-${t.id}"></div></div>`:''}${gr.com[t.id]?`<p class="hwbig">${esc(gr.com[t.id])}</p>`:''}
+   ${canSol(t)?`<div class="hwsol" data-solbox="${t.id}"><button class="mini" data-hwsol="${t.id}">${ic('eye')}Посмотреть решение</button></div>`:sub&&t.kind!=='photo'?'<p class="hint" style="margin:10px 0 0">Решение откроется, когда исправите ответ.</p>':sub?'<p class="hint" style="margin:10px 0 0">Решение откроется после проверки репетитором.</p>':''}</section>`}).join('')}
   <div class="hwbar rise"><div class="hwprog"><span><b id="hwcnt">0</b> из ${a.tasks.length} — ответы готовы</span><div class="bar"><i id="hwbi" style="width:0"></i></div></div>
    <button class="pri" id="hwsend"${sub&&!nOpen&&!a.tasks.some(t=>t.kind==='photo')?' disabled':''}>${ic('play',1)}${!sub?'Отправить ответы':nOpen?'Отправить исправления':a.tasks.some(t=>t.kind==='photo')?'Отправить ещё раз':'Всё решено'}</button></div>
   <p class="hint">Ответы проверяются автоматически, решения на фото проверит репетитор.</p></main>`;
  for(const t of a.tasks){const n=(gr.chk||{})[t.id];if(n)Promise.all([...Array(n).keys()].map(i=>Cloud.rpc('kab_get',{p_token:token,p_item:`chk:${aid}:${t.id}:${i}`}).catch(()=>null))).then(l=>{const el=$('#chk-'+CSS.escape(t.id));if(el)el.innerHTML=l.filter(Boolean).map(p=>`<a href="${p}" target="_blank" rel="noopener"><img src="${p}" alt="Проверенное решение"></a>`).join('')})}
+ for(const btn of $$('[data-hwsol]'))btn.onclick=async()=>{const id=btn.dataset.hwsol,box=btn.parentElement,t=a.tasks.find(x=>x.id===id);btn.disabled=true;
+  try{PR.student=true;const r=await prApi(`/api/practice/hwsol?t=${encodeURIComponent(token)}&asg=${encodeURIComponent(aid)}&id=${encodeURIComponent(id)}`);
+   box.innerHTML=`${ansHTML(r,t)||`<p>Ответ: <b>${esc(r.ans||'—')}</b></p>`}${(r.solh||r.sol)?solHTML(r).replace('<details>','<details open>'):'<p class="hint">Подробного решения к этому заданию нет.</p>'}`}
+  catch(e){btn.disabled=false;toast(e.message||'Не удалось загрузить решение')}};
  for(const el of $$('[data-timg]'))Cloud.rpc('kab_get',{p_token:token,p_item:'timg:'+el.dataset.timg}).then(d=>{if(d)el.src=d}).catch(()=>{});
  const phs={};const drawPh=id=>{const box=$('#ph-'+id);if(box)box.innerHTML=(phs[id]||[]).map(p=>`<img src="${p}" alt="Фото решения">`).join('');if(typeof hwProg==='function')hwProg()};
  for(const t of a.tasks)if(t.kind==='photo'){phs[t.id]=[];Promise.all([0,1,2,3].map(i=>Cloud.rpc('kab_get',{p_token:token,p_item:`ph:${aid}:${t.id}:${i}`}).catch(()=>null))).then(l=>{phs[t.id]=l.filter(Boolean);drawPh(t.id)})}
@@ -2541,7 +2549,7 @@ async function taskPicture(t){
 /* ответ и решение для репетитора (на доске ученик их не видит) */
 async function tutorSolution(t){if(t.rich&&!t.html){try{await Packs.fill([t])}catch(e){}}let r={ans:t.ans,sol:typeof t.sol==='string'?t.sol:''};
  if(Packs.byId.has(t.id)||Vault.on){try{const j=await(await Packs.req('/api/practice/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:[{id:t.id}]})})).json();if(j[t.id])r=j[t.id]}catch(e){}}
- const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox wide"><h2>${esc(numLabel(t.exam,t.num))} · ответ и решение</h2><p class="hint" style="margin-top:-6px">Видите только вы — на доску это не попадает.</p>
+ const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox wide"><h2>${esc(numLabel(t.exam,t.num))} · ответ и решение</h2><p class="hint" style="margin-top:-6px">Видите только вы — ученику это не показывается.</p>
   <div class="solbox">${taskBody(t)}</div>${ansHTML(r,t)||`<p>Ответ: <b>${esc(r.ans||'—')}</b></p>`}${(r.solh||r.sol)?solHTML(r).replace('<details>','<details open>'):'<p class="hint">Решения в базе нет.</p>'}
   <div class="mact"><button data-m="no">Закрыть</button></div></div>`;
  document.body.appendChild(w);w.addEventListener('click',e=>{if(e.target===w||e.target.closest('[data-m=no]'))w.remove()})}
