@@ -175,7 +175,7 @@ function build(exam, themes) {
     const sub = String(th.name || '').replace(/^Задач[аи]\s*№\s*\d+\s*/i, '').replace(/^\d+(\.\d+)?\s*/, '').trim();
     for (const q of d.qs) {
       if (seen.has(q.qid)) continue;
-      const kind = q.proof || !q.ans ? 'photo' : 'short';
+      const kind = q.proof || !q.ans || /[π∈ℤℝ√∞∪∩≤≥]|(^|\s)[аб]\)/.test(q.ans) ? 'photo' : 'short';
       const t = { id: 'sk-' + q.qid, exam, num: String(th.num), kind, text: plain(q.html).slice(0, 3000), html: q.html, ans: kind === 'photo' ? q.ans : q.ans,
         src: 'Школково' + (q.name ? ' · ' + q.name : ''), sub: sub ? sub[0].toUpperCase() + sub.slice(1) : '', img: false };
       if (q.sol) t.solh = q.sol;

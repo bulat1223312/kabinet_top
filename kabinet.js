@@ -270,7 +270,7 @@ const RPC = {
 /* ---------------- тренажёр для учеников ---------------- */
 // Задания берутся из базы репетитора (его данные на сервере). Ответы ученику не отдаются, проверка — здесь.
 // повторение ошибок: rv — этап (0 — ждём повтор через 2 дня, 1 — через неделю, 2 — освоено), due — когда повторить
-for (const c of ['rv integer not null default 0', 'due integer not null default 0']) { try { db.exec('alter table practice add column ' + c); } catch (e) {} }
+for (const c of ['rv integer not null default 0', 'due integer not null default 0', 'pts integer']) { try { db.exec('alter table practice add column ' + c); } catch (e) {} }
 const DAY = 864e5, RV_EARLY = 12 * 36e5;
 const PQ = {
   get: db.prepare('select ok, last, tries, at from practice where token = ? and id = ?'),
@@ -278,6 +278,8 @@ const PQ = {
     on conflict (token, id) do update set ok = max(practice.ok, excluded.ok), last = excluded.last, tries = practice.tries + 1, at = excluded.at`),
   all: db.prepare('select id, ok, last, tries, at, rv, due from practice where token = ?'),
   rvGet: db.prepare('select rv, due from practice where token = ? and id = ?'),
+  ptsSet: db.prepare('update practice set pts = ? where token = ? and id = ?'),
+  ptsAll: db.prepare('select id, pts, ok, at from practice where token = ?'),
   rvSet: db.prepare('update practice set rv = ?, due = ? where token = ? and id = ?'),
   asg: db.prepare("select item, body from data where token = ? and substr(item, 1, 4) = 'asg:'"),
   sub: db.prepare("select 1 from data where token = ? and item = ?"),
@@ -295,12 +297,18 @@ function hwIds(token) {
 const PACK_DIR = path.join(DATA, 'packs');
 fs.mkdirSync(PACK_DIR, { recursive: true });
 const PK = { v: 0, byExam: new Map(), byId: new Map() };
+// ответ, который не набрать с клавиатуры (серии корней, π, ∈, промежутки, «а) … б) …») — это развёрнутый ответ:
+// ученик решает на листе, открывает решение и оценивает себя по критериям
+function longAnswer(t) {
+  if (t.kind === 'photo') return true;
+  return /[π∈ℤℝ√∞∪∩≤≥]|(^|\s)[аб]\)|\bk\b/.test(String(t.ans || ''));
+}
 function packsLoad() {
   PK.byExam = new Map(); PK.byId = new Map();
   const files = fs.readdirSync(PACK_DIR).filter(f => /^[a-z_]+(\.[a-z0-9_]+)?\.json$/.test(f)).sort();
   for (const f of files) {
     try { const d = JSON.parse(fs.readFileSync(path.join(PACK_DIR, f), 'utf8')); const ex = f.split('.')[0], tag = f.split('.').length > 2 ? f.split('.')[1] : '';
-      const tasks = (d.tasks || []).filter(t => t && t.id && t.exam === ex && !PK.byId.has(t.id)).map(t => ({ ...t, pack: true }));
+      const tasks = (d.tasks || []).filter(t => t && t.id && t.exam === ex && !PK.byId.has(t.id)).map(t => ({ ...t, pack: true, kind: longAnswer(t) ? 'photo' : t.kind }));
       const cur = PK.byExam.get(ex) || { exam: ex, name: d.name || 'Готовая база', made: d.made || '', tasks: [], parts: [] };
       cur.tasks = cur.tasks.concat(tasks); cur.parts.push({ tag, name: d.name || 'Готовая база', n: tasks.length, made: d.made || '' }); PK.byExam.set(ex, cur);
       for (const t of tasks) PK.byId.set(t.id, t);
@@ -359,7 +367,51 @@ function variantsOf(D) {
 }
 const pub = t => ({ id: t.id, exam: t.exam, num: t.num, kind: t.kind || 'short', text: t.img === false || t.fig || (t.pack && !t.img) ? (t.text || '') : '', img: t.pack ? !!t.img : t.img !== false, fig: !!t.fig, file: t.file || null, src: t.src || '', sub: t.sub || '', ...(t.html ? { html: t.html } : {}), ...(t.files ? { files: t.files } : {}) });
 const numKey = n => { const m = /^(\d+)(?:\.(\d+))?/.exec(n || ''); return m ? +m[1] * 100 + (+m[2] || 0) : 1e6; };
+/* решения из тренажёра: ученик прикладывает фото или файл к заданию, репетитор видит их у себя */
+db.exec(`create table if not exists patt (rid integer primary key autoincrement, token text not null, id text not null, name text not null, file text not null, type text not null, size integer not null, at integer not null);
+create index if not exists patt_t on patt (token, id);`);
+const PA = { add: db.prepare('insert into patt (token, id, name, file, type, size, at) values (?, ?, ?, ?, ?, ?, ?)'), list: db.prepare('select rid, id, name, type, size, at from patt where token = ? order by rid desc limit 300'),
+  byTask: db.prepare('select rid, id, name, type, size, at from patt where token = ? and id = ? order by rid'), get: db.prepare('select * from patt where rid = ? and token = ?'),
+  cnt: db.prepare('select count(*) n from patt where token = ? and id = ?'), del: db.prepare('delete from patt where rid = ? and token = ?') };
+const ATT_DIR = path.join(DATA, 'attach');
+const ATT_TYPES = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'application/pdf': 'pdf', 'text/plain': 'txt', 'text/x-python': 'py',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document': 'docx', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet': 'xlsx', 'application/msword': 'doc' };
+async function practiceAttach(req, res, url, D) {
+  const q = url.searchParams, tutor = !!session(req);
+  if (req.method === 'POST') {
+    if (!allow('patt:' + clientIp(req), 1, 30)) return fail(res, 429, 'Слишком много файлов подряд, подождите минуту');
+    const a = await readJson(req, 16e6); const token = String(a.t || ''), id = String(a.id || '');
+    if (!D.tokens.has(token) || D.off) return fail(res, 403, 'forbidden');
+    if (!D.byId.has(id)) return fail(res, 404, 'Задание не найдено');
+    const ext = ATT_TYPES[a.type]; if (!ext) return fail(res, 400, 'Можно прикладывать фото, PDF, Word, Excel, текст или .py');
+    const m = /^data:[\w/.+-]+;base64,([A-Za-z0-9+/=]+)$/.exec(String(a.data || '')); if (!m) return fail(res, 400, 'Пустой файл');
+    const buf = Buffer.from(m[1], 'base64'); if (!buf.length || buf.length > 12e6) return fail(res, 400, 'Файл больше 12 МБ');
+    if (PA.cnt.get(token, id).n >= 10) return fail(res, 400, 'К одному заданию можно приложить не больше 10 файлов');
+    const dir = path.join(ATT_DIR, sha(token).slice(0, 24)); fs.mkdirSync(dir, { recursive: true });
+    const file = crypto.randomBytes(12).toString('hex') + '.' + ext; fs.writeFileSync(path.join(dir, file), buf);
+    const name = String(a.name || ('решение.' + ext)).replace(/[\\/\r\n"]/g, '_').slice(0, 120);
+    const r = PA.add.run(token, id, name, file, a.type, buf.length, Date.now());
+    return sendJson(res, 200, { rid: Number(r.lastInsertRowid), id, name, type: a.type, size: buf.length, at: Date.now() });
+  }
+  const token = String(q.get('t') || '');
+  if (!tutor && (!D.tokens.has(token) || D.off)) return fail(res, 403, 'forbidden');
+  if (url.pathname === '/api/practice/attfile') {
+    const r = PA.get.get(+q.get('f') || 0, token); if (!r) return fail(res, 404, 'not found');
+    const buf = (() => { try { return fs.readFileSync(path.join(ATT_DIR, sha(token).slice(0, 24), r.file)); } catch (e) { return null; } })(); if (!buf) return fail(res, 404, 'not found');
+    res.writeHead(200, { 'Content-Type': r.type, 'Content-Length': buf.length, 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff',
+      'Content-Disposition': (/^image\//.test(r.type) ? 'inline' : 'attachment') + `; filename*=UTF-8''${encodeURIComponent(r.name)}`, ...CORS }); return res.end(buf);
+  }
+  if (req.method === 'DELETE') { if (tutor && !D.tokens.has(token)) return fail(res, 403, 'forbidden'); const r = PA.get.get(+q.get('f') || 0, token); if (r) { try { fs.unlinkSync(path.join(ATT_DIR, sha(token).slice(0, 24), r.file)); } catch (e) {} PA.del.run(r.rid, token); } return sendJson(res, 200, { ok: true }); }
+  if (q.get('id')) return sendJson(res, 200, PA.byTask.all(token, String(q.get('id'))));
+  // для репетитора: последние решения с заданием и самооценкой ученика
+  const pts = new Map(PQ.ptsAll.all(token).map(r => [r.id, r]));
+  const by = new Map();
+  for (const a of PA.list.all(token)) { const g = by.get(a.id) || { id: a.id, files: [], at: 0 }; g.files.push(a); g.at = Math.max(g.at, a.at); by.set(a.id, g); }
+  return sendJson(res, 200, [...by.values()].map(g => { const t = D.byId.get(g.id) || {}; const pr = pts.get(g.id) || {};
+    return { ...g, exam: t.exam || '', num: t.num || '', text: String(t.text || '').slice(0, 300), sub: t.sub || '', pts: pr.pts ?? null, ok: pr.ok ?? null }; }).slice(0, 60));
+}
 async function practice(req, res, url) {
+  if (/^\/api\/practice\/(attach|attfile)$/.test(url.pathname)) { if (!allow('pr:' + clientIp(req), 15, 300)) return fail(res, 429, 'slow down'); return practiceAttach(req, res, url, practiceData()); }
   const ip = clientIp(req);
   if (!allow('pr:' + ip, 15, 300)) return fail(res, 429, 'slow down');
   const q = url.searchParams;
@@ -434,7 +486,7 @@ async function practice(req, res, url) {
       const kind = t.kind || 'short';
       const r = { ans: t.ans || '', ansh: t.ansh || '', sol: t.sol || '', solh: t.solh || '' };
       if (kind === 'photo' || it.reveal) {
-        if (typeof it.self === 'boolean' && token && !tutor) practiceMark(token, t.id, it.self, Date.now());
+        if (typeof it.self === 'boolean' && token && !tutor) { practiceMark(token, t.id, it.self, Date.now()); if (Number.isInteger(it.pts) && it.pts >= 0 && it.pts <= 10) PQ.ptsSet.run(it.pts, token, t.id); }
       } else {
         r.ok = checkOne(kind, t.ans, String(it.answer == null ? '' : it.answer).slice(0, 300));
         if (token && D.tokens.has(token)) practiceMark(token, t.id, r.ok, Date.now());
@@ -629,6 +681,18 @@ async function api(req, res, url) {
   if (!allow(sid ? 'apit' : 'api:' + ip, sid ? 300 : 20, sid ? 3000 : 100)) return fail(res, 429, 'slow down');
   if (!sid) return fail(res, 401, 'Нужно войти');
   if (p === '/api/logout' && req.method === 'POST') { Q.sDel.run(sha(sid)); return sendJson(res, 200, { ok: true }); }
+  if (p === '/api/passwd' && req.method === 'POST') {
+    // смена пароля из настроек: нужен текущий пароль; остальные устройства выходят, это остаётся
+    if (!allow('pw:' + ip, 5 / 900, 5)) return fail(res, 429, 'Слишком много попыток. Подождите 15 минут.');
+    const b = await readJson(req, 4096);
+    if (!checkPass(b.old)) return fail(res, 403, 'Текущий пароль неверный');
+    const np = String(b.new || '');
+    if (np.length < 8) return fail(res, 400, 'Новый пароль должен быть не короче 8 символов');
+    Q.mSet.run('pass', hashPass(np)); Q.sAll.run();
+    const id = crypto.randomBytes(32).toString('base64url'), exp = Date.now() + SESSION_DAYS * 864e5;
+    Q.sAdd.run(sha(id), exp, ip, String(req.headers['user-agent'] || '').slice(0, 200), Date.now());
+    return sendJson(res, 200, { token: id, exp });
+  }
   if (p === '/api/vault' && req.method === 'GET') {
     return sendJson(res, 200, { now: Date.now(), items: Q.vList.all().map(r => ({ k: r.k, u: r.u, n: r.size, d: r.d ? 1 : 0 })) });
   }
