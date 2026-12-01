@@ -442,7 +442,8 @@ async function practiceAttach(req, res, url, D) {
 }
 /* для репетитора: журнал попыток ученика, проверка ДЗ и решений из тренажёра, что ждёт проверки */
 const PX = { subs: db.prepare("select item, body from data where token = ? and substr(item, 1, 4) = 'sub:'"),
-  attNew: db.prepare("select id, max(at) at from patt where token = ? and by = '' group by id") };
+  attNew: db.prepare("select id, max(at) at from patt where token = ? and by = '' group by id"),
+  acts: db.prepare("select at, ok from pat where token = ? and at > ? order by rid desc limit 4000") };
 const jget = (t, item) => { try { const r = Q.get.get(t, item); return r ? JSON.parse(r.body) : null; } catch (e) { return null; } };
 function practiceTutor(req, res, p, q, body, token, D) {
   const now = Date.now();
@@ -563,7 +564,9 @@ async function practice(req, res, url) {
     for (const r of PQ.all.all(token)) { const t = D.byId.get(r.id); if (!t) continue; prog[r.id] = [r.ok, r.last, r.tries, r.at, t.exam, t.num];
       if (r.due) { const v = review[t.exam] = review[t.exam] || { due: 0, next: 0, wait: 0 }; if (r.due - RV_EARLY <= now) v.due++; else { v.wait++; if (!v.next || r.due < v.next) v.next = r.due; } } }
     const fb = {}; for (const g of PG.all.all(token)) if (g.pts != null || g.ok != null || g.com) fb[g.id] = { pts: g.pts, ok: g.ok, com: g.com || '', at: g.at };
-    return sendJson(res, 200, { fb, src, exams: ex, variants: variantsOf(D).filter(v => v.real && !v.hidden).map(v => ({ exam: v.exam, name: v.name, n: v.pack ? v.nums : v.n })), progress: prog, review });
+    // для мотивации ученика: когда и как решал за последние 60 дней (серия дней, неделя)
+    const acts = []; if (token) for (const r of PX.acts.all(token, now - 60 * DAY)) acts.push([r.at, r.ok]);
+    return sendJson(res, 200, { fb, src, acts, exams: ex, variants: variantsOf(D).filter(v => v.real && !v.hidden).map(v => ({ exam: v.exam, name: v.name, n: v.pack ? v.nums : v.n })), progress: prog, review });
   }
   if (p === '/api/practice/list') {
     const ex = q.get('ex'), num = q.get('num');

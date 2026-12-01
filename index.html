@@ -655,6 +655,75 @@ input.locked{background:var(--mint-l);border-color:transparent;color:var(--mint)
 .pseg button i{font-style:normal;font-size:11.5px;opacity:.6;margin-left:6px}.pseg button:disabled{opacity:.4;cursor:not-allowed}
 .pcnums button.off{opacity:.3;cursor:not-allowed}
 .hwsol{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);animation:tdin .2s ease}
+/* статистика ученика */
+.stats .extabs{margin-top:4px}
+.sttop{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.stbig,.sttile{background:var(--sf);border-radius:22px;padding:18px 20px;box-shadow:0 0 0 1px rgba(23,20,31,.04),0 10px 30px -22px rgba(23,20,31,.35)}
+.stbig{display:flex;gap:18px;align-items:center}.stbig .ring{width:96px;height:96px}.stbig .ring b{font-size:26px}
+.stbig h3{margin:0 0 4px;font-size:18px}.stbig p{margin:0;color:var(--mut);font-size:14px;line-height:1.45}
+.sttile{display:flex;flex-direction:column;gap:2px;justify-content:center}.sttile b{font:800 30px/1.05 var(--fd)}.sttile span{font-weight:600;font-size:14px}.sttile small{color:var(--mut);font-size:12.5px}
+.lg{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mut)}.lg i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-left:8px}
+.lg i.ok,.stact i.ok{background:var(--mint-b,var(--mint))}.lg i.no,.stact i.no{background:#F4A3AE}.lg i.l1{background:#F4A3AE}.lg i.l2{background:#F5AA28}.lg i.l3{background:var(--mint-b,var(--mint))}
+.stact{display:grid;grid-template-columns:repeat(28,1fr);gap:4px;height:120px;align-items:end;margin:14px 0 22px}
+.ab:last-child small{left:auto;right:0}
+.ab{position:relative;height:100%;display:flex;flex-direction:column-reverse;background:var(--sf2);border-radius:6px;overflow:visible}
+.ab i{display:block;width:100%;border-radius:4px;transition:height .6s var(--ease)}.ab i.ok{border-radius:4px 4px 0 0}
+.ab small{position:absolute;top:100%;left:0;margin-top:6px;font-size:10.5px;color:var(--mut);white-space:nowrap}
+.stnums{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.stn{display:flex;flex-direction:column;align-items:stretch;gap:10px;height:auto;padding:14px 16px;border-radius:18px;background:var(--sf);border:0;box-shadow:0 0 0 1px rgba(23,20,31,.05);text-align:left;font-weight:400;white-space:normal;position:relative;overflow:hidden;transition:transform .15s var(--ease),box-shadow .15s}
+.stn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+.stn.l1::before{background:#E3344C}.stn.l2::before{background:#F5AA28}.stn.l3::before{background:var(--mint)}
+.stn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(23,20,31,.06),0 14px 28px -20px rgba(23,20,31,.5)}
+.stn.on{box-shadow:0 0 0 2px var(--vio)}
+.stn .h{display:flex;flex-direction:column}.stn .h b{font:800 18px/1.1 var(--fd)}.stn .h small{color:var(--mut);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stn .bar{height:7px;background:var(--sf2);border-radius:99px;overflow:hidden}.stn .bar i{display:block;height:100%;background:var(--mint-b,var(--mint));border-radius:99px;animation:barfill .8s var(--ease) both}
+.stn.l1 .bar i{background:#E3344C}.stn.l2 .bar i{background:#F5AA28}
+.stn .f{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mut)}.stn .f b{color:var(--ink);font-size:14px}
+.stchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px;scroll-margin-top:80px}
+.stchips button{height:34px;padding:0 13px;border-radius:99px;font-size:13px;font-weight:600;background:var(--sf);border:1px solid var(--line);color:var(--ink2)}
+.stchips button.act{background:var(--ink);color:#fff;border-color:var(--ink)}.stchips button .ic{width:14px;height:14px}
+.stchips .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.stg{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px;font:800 17px/1.2 var(--fd)}.stg small{font:400 13px/1.2 var(--fb,inherit);color:var(--mut)}
+.stcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:12px}
+.stc{background:var(--sf);border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 1px rgba(23,20,31,.05);border-top:3px solid var(--line)}
+.stc.g{border-top-color:var(--mint)}.stc.y{border-top-color:#F5AA28}.stc.r{border-top-color:#E3344C}
+.stch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.stch small{color:var(--mut);font-size:12px}
+.stct{margin:0;font-size:14px;line-height:1.5;color:var(--ink2);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.apills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.apill{display:inline-flex;align-items:center;gap:6px;padding:4px 8px 4px 4px;border-radius:99px;font-size:12.5px;background:var(--red-l);color:#9b1c2e}
+.apill.ok{background:var(--mint-l);color:#0b7a55}
+.apill>i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-content:center;background:#fff;font-weight:700;font-size:11px}
+.apill .aw{opacity:.85}.apill b{font-weight:700;background:rgba(255,255,255,.65);padding:0 6px;border-radius:6px}
+.apill em{display:inline-flex}.apill em .ic{width:14px;height:14px}
+.aarr{color:var(--mut);font-size:12px}
+.stcom{margin:0;display:flex;gap:6px;align-items:flex-start;font-size:13.5px;background:var(--vio-l);padding:8px 10px;border-radius:12px}.stcom .ic{width:15px;height:15px;flex:none;margin-top:2px}
+.stcf{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:auto}.stcf b{color:var(--ink)}
+@media(max-width:900px){.sttop{grid-template-columns:repeat(3,1fr)}.stbig{grid-column:1/-1}}
+@media(max-width:640px){.sttop{gap:8px}.sttile{padding:12px 12px;border-radius:16px}.sttile b{font-size:22px}.sttile span{font-size:12.5px}.sttile small{display:none}
+ .stact{height:90px;gap:2px}.ab small{font-size:9px}
+ .stcards{grid-template-columns:1fr}.stnums{grid-template-columns:repeat(2,1fr)}.stn{padding:12px}.stn .f{flex-direction:column;gap:2px}.stchips .sep{display:none}}
+/* телефон: проверка ДЗ */
+.rrow .form input[data-cm]{flex:1 1 220px;min-width:0}
+@media(max-width:640px){.rrow .rhead{flex-wrap:wrap}.rrow .rhead .hseg{width:100%}.rrow .rhead .hseg button{flex:1}.ptsin{flex-wrap:wrap}.weak li{grid-template-columns:1fr}.weak .wp{white-space:normal}}
+/* кабинет ученика: мои успехи */
+.mystat{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin:0 0 18px}
+.mscard,.msfix,.msfirst{background:var(--sf);border-radius:26px;padding:20px 22px;box-shadow:0 0 0 1px rgba(23,20,31,.04),0 14px 34px -26px rgba(23,20,31,.4)}
+.msmain{display:flex;gap:20px;align-items:center}.msmain .ring{width:104px;height:104px}.msmain .ring b{font-size:28px}
+.msmain h3{margin:0 0 4px;font-size:19px}.msmain p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.45}
+.mswk{display:flex;gap:8px;margin-top:12px}.mswk span{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11.5px;color:var(--mut)}
+.mswk i{width:28px;height:28px;border-radius:50%;background:var(--sf2);display:grid;place-content:center;box-shadow:inset 0 0 0 1.5px var(--line)}
+.mswk .on i{background:var(--mint-b);box-shadow:none;color:#fff;animation:chippop .4s var(--ease) both}.mswk .on .ic{width:15px;height:15px;stroke:#fff}
+.mswk .now i{box-shadow:inset 0 0 0 2px var(--vio)}.mswk .now.on i{box-shadow:0 0 0 3px var(--vio-l)}.mswk .now{color:var(--vio);font-weight:700}.mswk .fut i{opacity:.5}
+.mstiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.mstiles span{background:var(--sf2);border-radius:16px;padding:10px 12px;font-size:12.5px;color:var(--mut);display:flex;flex-direction:column}
+.mstiles b{font:800 24px/1.1 var(--fd);color:var(--ink)}.mstiles .hot{background:linear-gradient(135deg,#FFF2CF,#FFE0E5)}.mstiles .hot b{color:#C2410C}
+.msfix h3{display:flex;align-items:center;gap:8px;margin:0 0 6px}.msfix h3 .ic{color:var(--vio)}
+.msfix li{display:flex;align-items:center;gap:10px;padding:10px 0}.msfix li .grow{display:flex;flex-direction:column}.msfix small{color:var(--mut);font-size:12.5px}
+.mszero{display:flex;gap:8px;align-items:center;color:var(--mint);font-weight:600;margin:10px 0 0}
+.msfirst{grid-column:1/-1;display:flex;gap:16px;align-items:center}.msfirst .mi{width:48px;height:48px;border-radius:16px;background:var(--vio-l);color:var(--vio);display:grid;place-content:center}
+.msfirst div{display:flex;flex-direction:column;flex:1}.msfirst span{color:var(--mut);font-size:14px}
+@media(max-width:860px){.mystat{grid-template-columns:1fr}}
+@media(max-width:520px){.msmain{align-items:flex-start}.msmain .ring{width:84px;height:84px}.msmain .ring b{font-size:22px}.mswk{gap:5px}.mswk i{width:26px;height:26px}.mstiles b{font-size:20px}}
 </style>
 </head>
 <body>
@@ -1194,6 +1263,8 @@ async function route(){
  curS=curB=null;rid++;
  app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');
  const h=location.hash.replace(/^#\/?/,'').split('/');
+ // ученик по своей ссылке: логотип ведёт в его кабинет, а не на вход репетитора
+ HOMEH=['join','hw','practice','view','lesson'].includes(h[0])&&h[1]?'#/join/'+h[1]:'#/';
  if(h[0]==='join'&&h[1])return viewJoin(h[1]);
  if(h[0]==='lesson'&&h[1])return viewLesson(h[1]);
  if(h[0]==='view'&&h[1]&&h[2])return viewView(h[1],h[2]);
@@ -1204,15 +1275,17 @@ async function route(){
  if(h[0]==='settings')return viewSettings();
  if(h[0]==='bank')return viewBank();
  const s=S.students.find(x=>x.id===h[1]);
+ if(h[0]==='s'&&s&&h[2]==='stats')return viewStats(s);
  if(h[0]==='s'&&s)return viewStudent(s);
  if(h[0]==='b'&&s){const b=s.boards.find(x=>x.id===h[2]);if(b)return viewRoom(s,b)}
  viewHome();
 }
 window.addEventListener('hashchange',route);
-function rerender(){app.classList.remove('enter');if(Room.on)return;const y=window.scrollY;if(curS)viewStudent(curS);else viewHome();window.scrollTo(0,y)}
+function rerender(){app.classList.remove('enter');if(Room.on)return;if(/\/stats$/.test(location.hash))return;const y=window.scrollY;if(curS)viewStudent(curS);else viewHome();window.scrollTo(0,y)}
 
 /* ---------- кабинет репетитора ---------- */
-const navHTML=right=>`<header class="nav"><a class="logo" href="#/"><i></i>Кабинет</a>${right||''}</header>`;
+let HOMEH='#/';
+const navHTML=right=>`<header class="nav"><a class="logo" href="${HOMEH}"><i></i>Кабинет</a>${right||''}</header>`;
 function lessonRow(s,l,home){const at=lessonAt(l),over=l.status==='plan'&&+at<Date.now(),isToday=l.date===today();
  const stt=l.status==='done'?'<span class="chip ok">проведено</span>':l.status==='skip'?'<span class="chip neg">не состоялось</span>':over?'<span class="chip warn">прошло, отметьте</span>':'';
  const d=`data-s="${s.id}" data-id="${l.id}"`,wd=at.toLocaleDateString('ru-RU',{weekday:'short'}),mo=at.toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
@@ -1363,6 +1436,7 @@ async function viewJoin(token){
   <div class="next rise"><span class="lbl">Следующее занятие</span>${nx?`<span class="who">${esc(dayLabel(ymd(nx)))}, ${esc(nx.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))}</span><span class="when">${esc(nx.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}))}</span>
    <div class="row2"><span class="cd${cd.now?' now':''}" data-at="${+nx}">${esc(cd.t)}</span><span class="grow"></span><button class="pri" data-jb>${ic('play',1)}Войти на урок</button></div>`
    :`<span class="who">Пока не назначено</span><span class="when">Репетитор добавит занятие, и оно появится здесь.</span><div class="row2"><span class="grow"></span><button class="pri" data-jb>${ic('play',1)}Войти на урок</button></div>`}</div></section>
+ <section class="mystat rise" id="mystat" hidden></section>
  <section class="cols">
  <div class="col">
  <section class="panel rise"><h3>Домашние задания</h3>
@@ -1376,6 +1450,7 @@ async function viewJoin(token){
  <section class="panel rise"><h3>Доски с уроков</h3><ul class="list boards" style="margin-top:6px">${bs.map(b=>`<li><a href="#/view/${esc(token)}/${esc(b.id)}"><b>${esc(b.title)}</b><small>${fmtDate(b.updated)}</small></a></li>`).join('')||'<li class="empty">Досок пока нет. Они появятся после первого урока.</li>'}</ul></section>
  </div></section></main>`;
  for(const b of $$('[data-jb]'))b.onclick=()=>$('#jb').click();
+ if(window.KABINET_SERVER)myStats(token,my);
  for(const el of $$('[data-hwst]'))Promise.all(['sub:','grade:'].map(pf=>Cloud.rpc('kab_get',{p_token:token,p_item:pf+el.dataset.hwst}).catch(()=>null))).then(([sub,gr])=>{if(!el.isConnected)return;
   if(!sub){el.textContent='не сдано';el.className='chip warn';return}
   gr=gr||{};const fix=sub.total&&sub.score<sub.total&&!gr.done;
@@ -2848,37 +2923,70 @@ async function prTutorPanel(s){const box=$('#prpanel');if(!box||!Vault.on)return
  PR.student=false;prTutorAtt(s);
  try{const H=await stHist(s,true);if(!$('#prpanel')||!curS||curS.id!==s.id)return;const ids=Object.keys(H.st);const ok=ids.filter(id=>H.st[id].ok).length,first=ids.filter(id=>H.st[id].first===1).length,last=Math.max(0,...ids.map(id=>H.st[id].last));
   const exs=[...new Set(ids.map(id=>(stMeta(H,id)||{}).exam).filter(Boolean))];
-  box.innerHTML=`<div class="row"><h3>Успехи ученика</h3><span class="grow"></span>${ids.length?`<button class="mini" data-a="stprog" data-sid="${s.id}">${ic('list')}Все задания и попытки</button>`:''}</div>${ids.length?`
+  box.innerHTML=`<div class="row"><h3>Успехи ученика</h3><span class="grow"></span>${ids.length?`<a class="btn mini pri" href="#/s/${s.id}/stats">${ic('list')}Подробная статистика</a>`:''}</div>${ids.length?`
    <div class="sttiles"><span><b>${ids.length}</b>заданий решал</span><span><b>${ok}</b>решено верно</span><span><b>${ids.length?Math.round(first/ids.length*100):0}%</b>с первой попытки</span></div>
    <p class="hint" style="margin-top:8px">Тренажёр и домашки вместе · последний раз ${fmtDate(last)}</p>
    ${exs.map(ex=>`<h4 class="wh">${esc((EXAMS[ex]||{t:ex}).t)}: слабые темы</h4>${weakHTML(ex,stWeak(H,ex),s)}`).join('')}`
    :'<p class="hint">Ученик ещё не решал задания: ни в тренажёре, ни в домашках.</p>'}`}
  catch(e){box.innerHTML=`<h3>Успехи ученика</h3><p class="hint">${esc(e.message)}</p>`}}
-async function stProgress(s){let H;try{H=await stHist(s,true)}catch(e){return toast(e.message)}
- const ids=Object.keys(H.st);const exs=[...new Set(ids.map(id=>(stMeta(H,id)||{}).exam).filter(Boolean))];if(!exs.length)return toast('Ученик ещё не решал задания');
- const V={ex:exs[0],f:'all',src:'all',open:null,lim:60};const w=document.createElement('div');w.className='modal';w.innerHTML='<div class="mbox wide tall stp"></div>';document.body.appendChild(w);
- const dots=L=>L.map((a,i)=>`<i class="adot ${a[1]?'ok':'no'}${a[3]==='old'?' old':''}" title="${esc(`${i+1}. ${new Date(a[0]).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${SRC_T(s,a[3])} · ${a[1]?'верно':'неверно'}${a[2]?' · ответ: '+a[2]:''}${a[4]!=null?' · баллы: '+a[4]:''}`)}"></i>`).join('');
- const draw=()=>{const list=ids.filter(id=>{const m=stMeta(H,id),o=H.st[id],L=H.att[id];if(!m||m.exam!==V.ex)return false;
+/* ---------- статистика ученика: отдельная страница ---------- */
+const STV={};
+const fmtDay=t=>new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+const fmtDT=t=>new Date(t).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+function stLevel(v){return !v.n?'':v.ok/v.n>=.85&&v.p>=60?'l3':v.ok/v.n>=.6?'l2':'l1'}
+async function viewStats(s){const my=rid;curS=s;document.title='Статистика — '+s.name;
+ app.innerHTML=navHTML()+`<main class="wrap"><a class="back" href="#/s/${s.id}">${ic('back')}${esc(s.name)}</a><div class="joinbox"><span class="spin"></span>Собираю статистику…</div></main>`;
+ let H;try{await Bank.load();H=await stHist(s,true)}catch(e){if(my===rid)app.querySelector('.joinbox').textContent=e.message;return}if(my!==rid)return;
+ const ids=Object.keys(H.st);const exs=[...new Set(ids.map(id=>(stMeta(H,id)||{}).exam).filter(Boolean))];
+ const V=STV[s.id]=STV[s.id]||{ex:null,f:'all',src:'all',num:null,lim:30};if(!exs.includes(V.ex))V.ex=exs[0]||null;
+ const draw=()=>{if(my!==rid)return;const ex=V.ex;
+  if(!ex){app.innerHTML=navHTML()+`<main class="wrap"><a class="back" href="#/s/${s.id}">${ic('back')}${esc(s.name)}</a><div class="shead rise"><h1>Статистика</h1></div><section class="panel rise"><p class="empty">Ученик ещё не решал задания — ни в тренажёре, ни в домашках. Статистика появится после первых ответов.</p></section></main>`;return}
+  const mine=ids.filter(id=>(stMeta(H,id)||{}).exam===ex),E=EXAMS[ex]||{};
+  const okN=mine.filter(id=>H.st[id].ok).length,firstN=mine.filter(id=>H.st[id].first===1).length,fixedN=mine.filter(id=>H.st[id].ok&&H.st[id].wrong>0).length;
+  let attN=0;const day=new Map();const t0=new Date();t0.setHours(0,0,0,0);const D0=+t0-27*864e5;
+  for(const id of mine)for(const a of H.att[id]){if(a[3]==='old'){attN+=a[5]||1;continue}attN++;if(a[0]>=D0){const k=Math.floor((a[0]-D0)/864e5);const d=day.get(k)||{ok:0,no:0};a[1]?d.ok++:d.no++;day.set(k,d)}}
+  const mx=Math.max(1,...[...day.values()].map(d=>d.ok+d.no));
+  // по номерам
+  const byN=new Map();for(const id of mine){const m=stMeta(H,id),o=H.st[id];const v=byN.get(m.num)||{num:m.num,n:0,ok:0,first:0,wrong:0,last:0};v.n++;if(o.ok)v.ok++;if(o.first===1)v.first++;v.wrong+=o.wrong;v.last=Math.max(v.last,o.last);byN.set(m.num,v)}
+  const nums=[...byN.values()].map(v=>({...v,p:Math.round(v.first/v.n*100)})).sort((a,b)=>numSort(a.num,b.num));
+  // список
+  const list=mine.filter(id=>{const m=stMeta(H,id),o=H.st[id],L=H.att[id];if(V.num&&m.num!==V.num)return false;
    if(V.src==='tr'&&!L.some(a=>!a[3]||a[3]==='tr'||a[3]==='old'||a[3]==='tg'))return false;if(V.src==='hw'&&!o.hw)return false;
    if(V.f==='wrong')return o.wrong>0;if(V.f==='notok')return !o.ok;if(V.f==='late')return o.ok&&o.first!==1;if(V.f==='first')return o.first===1;return true})
    .sort((a,b)=>numSort(stMeta(H,a).num,stMeta(H,b).num)||H.st[b].last-H.st[a].last);
-  const box=w.firstChild,top=box.scrollTop;
-  box.innerHTML=`<div class="row"><h2 style="margin:0">${esc(s.name)}: все задания</h2><span class="grow"></span><button class="mini icb" data-m="no" aria-label="Закрыть">${ic('x')}</button></div>
-  ${exs.length>1?`<div class="extabs">${exs.map(k=>`<button class="${k===V.ex?'act':''}" data-pex="${k}">${esc((EXAMS[k]||{t:k}).t)}</button>`).join('')}</div>`:''}
-  <h4 class="wh">Слабые темы</h4>${weakHTML(V.ex,stWeak(H,V.ex),s)}
-  <div class="stf"><span class="hseg">${[['all','Все'],['wrong','Были ошибки'],['late','Верно не сразу'],['notok','Не решено'],['first','С первого раза']].map(([k,t])=>`<button class="${V.f===k?'act':''}" data-pf="${k}">${t}</button>`).join('')}</span>
-   <span class="hseg">${[['all','Везде'],['tr','Тренажёр'],['hw','Домашки']].map(([k,t])=>`<button class="${V.src===k?'act':''}" data-ps="${k}">${t}</button>`).join('')}</span><span class="grow"></span><small class="hint" style="margin:0">${list.length} ${plural(list.length,'задание','задания','заданий')}</small></div>
-  <ul class="list stlist">${list.slice(0,V.lim).map(id=>{const m=stMeta(H,id),o=H.st[id],L=H.att[id],tg=H.tg[id];
-   return `<li class="${V.open===id?'open':''}"><button class="sth" data-po="${esc(id)}"><span class="chip">${esc(numLabel(m.exam,m.num))}</span><span class="stt">${m.sub?`<b>${esc(m.sub)}</b> `:''}${esc(String(m.text||'').replace(/\s+/g,' ').slice(0,110))}</span>
-    <span class="stm">${histChip(o)}<span class="adots">${dots(L)}</span></span></button>
-    ${V.open===id?`<div class="stdet"><table class="attt"><thead><tr><th>#</th><th>Когда</th><th>Где</th><th>Ответ</th><th>Итог</th></tr></thead><tbody>${L.map((a,i)=>`<tr><td>${a[3]==='old'?'—':i+1}</td><td>${new Date(a[0]).toLocaleString('ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</td><td>${esc(SRC_T(s,a[3]))}${a[3]==='old'?` <small>(попыток: ${a[5]||1}, подробностей нет)</small>`:''}</td><td>${a[2]?`<code>${esc(a[2])}</code>`:'<span class="hint" style="margin:0">—</span>'}</td><td>${a[1]?'<span class="chip ok">верно</span>':'<span class="chip neg">неверно</span>'}${a[4]!=null?` <small>${a[4]} б.</small>`:''}</td></tr>`).join('')}</tbody></table>
-     <p class="stans">Правильный ответ: <b>${esc(m.ans||'—')}</b>${tg&&tg.com?` · ваш комментарий: ${esc(tg.com)}`:''}</p><div class="form"><button class="mini" data-psol="${esc(id)}">${ic('eye')}Условие и решение</button></div></div>`:''}</li>`}).join('')||'<li class="empty">Под этот фильтр заданий нет.</li>'}</ul>
-  ${list.length>V.lim?`<button class="mini" data-pmore="1">Показать ещё</button>`:''}`;box.scrollTop=top};
+  const groups=[];let shown=0;for(const id of list){if(shown>=V.lim)break;shown++;const n=stMeta(H,id).num;let g=groups[groups.length-1];if(!g||g.num!==n){g={num:n,ids:[]};groups.push(g)}g.ids.push(id)}
+  const pill=(a,i)=>{const leg=a[3]==='old';return `<span class="apill ${a[1]?'ok':'no'}" title="${esc(fmtDT(a[0]))}"><i>${leg?'·':i+1}</i><span class="aw">${esc(SRC_T(s,a[3]).replace(/^отметка в ДЗ/,'ваша отметка'))}${leg?` · попыток: ${a[5]||1}`:''}</span>${a[2]?`<b>${esc(String(a[2]).slice(0,24))}</b>`:''}${a[4]!=null?`<b>${a[4]} б.</b>`:''}<em>${a[1]?ic('check'):ic('xx')}</em></span>`};
+  const W=stWeak(H,ex);
+  app.innerHTML=navHTML(`<button class="pri" data-a="weakhw" data-ex="${ex}" data-sid="${s.id}"${W.length?'':' hidden'}>${ic('plus')}<span class="nl">ДЗ по слабым</span></button>`)+`<main class="wrap stats"><a class="back" href="#/s/${s.id}">${ic('back')}${esc(s.name)}</a>
+  <div class="shead rise"><div><h1>Статистика</h1><p class="hint" style="margin:8px 0 0;font-size:15px">${esc(s.name)} · тренажёр и домашки вместе · последний раз ${fmtDate(Math.max(...mine.map(id=>H.st[id].last)))}</p></div></div>
+  ${exs.length>1?`<div class="extabs rise">${exs.map(k=>`<button class="${k===ex?'act':''}" data-sx="${k}">${esc((EXAMS[k]||{t:k}).t)}</button>`).join('')}</div>`:''}
+  <section class="sttop rise">
+   <div class="stbig"><div class="ring" style="--p:${mine.length?Math.round(okN/mine.length*100):0}"><b>${okN}</b><small>из ${mine.length}</small></div><div><h3>Решено верно</h3><p>${okN} ${plural(okN,'задание','задания','заданий')} из ${mine.length}, которые ученик пробовал</p></div></div>
+   <div class="sttile"><b>${mine.length?Math.round(firstN/mine.length*100):0}%</b><span>с первой попытки</span><small>${firstN} из ${mine.length}</small></div>
+   <div class="sttile"><b>${fixedN}</b><span>${plural(fixedN,'ошибка исправлена','ошибки исправлены','ошибок исправлено')}</span><small>сначала неверно, потом верно</small></div>
+   <div class="sttile"><b>${attN}</b><span>${plural(attN,'попытка','попытки','попыток')}</span><small>всего ответов</small></div>
+  </section>
+  <section class="panel rise"><div class="row"><h3>Активность за 4 недели</h3><span class="grow"></span><span class="lg"><i class="ok"></i>верно<i class="no"></i>неверно</span></div>
+   <div class="stact">${[...Array(28).keys()].map(k=>{const d=day.get(k)||{ok:0,no:0},t=D0+k*864e5,dt=new Date(t);return `<span class="ab${dt.getDay()===1&&k<25?' mon':''}" title="${esc(fmtDay(t))}: верно ${d.ok}, неверно ${d.no}"><i class="no" style="height:${d.no/mx*100}%"></i><i class="ok" style="height:${d.ok/mx*100}%"></i>${(dt.getDay()===1&&k<25)||k===27?`<small>${k===27?'сегодня':esc(fmtDay(t))}</small>`:''}</span>`}).join('')}</div></section>
+  <section class="rise"><div class="row" style="margin:26px 0 12px"><h2 style="margin:0">По номерам</h2><span class="grow"></span><span class="lg"><i class="l1"></i>слабо<i class="l2"></i>неплохо<i class="l3"></i>уверенно</span></div>
+   <div class="stnums">${nums.map(v=>`<button class="stn ${stLevel(v)}${V.num===v.num?' on':''}" data-sn="${esc(v.num)}"><span class="h"><b>${esc(numLabel(ex,v.num))}</b><small>${esc(numTitle(ex,v.num)||'')}</small></span>
+    <span class="bar"><i style="width:${Math.round(v.ok/v.n*100)}%"></i></span><span class="f"><span><b>${v.ok}</b> из ${v.n} верно</span><span>${v.p}% сразу</span></span></button>`).join('')}</div></section>
+  ${W.length?`<section class="panel rise" style="margin-top:22px"><h3>Слабые темы</h3>${weakHTML(ex,W,s)}</section>`:''}
+  <section class="rise"><div class="row" style="margin:26px 0 10px"><h2 style="margin:0">Задания</h2><span class="grow"></span><small class="hint" style="margin:0">${list.length} ${plural(list.length,'задание','задания','заданий')}</small></div>
+   <div class="stchips">${V.num?`<button class="act" data-sn="${esc(V.num)}">${esc(numLabel(ex,V.num))} ${ic('x')}</button>`:''}${[['all','Все'],['wrong','Были ошибки'],['late','Верно не сразу'],['notok','Не решено'],['first','С первого раза']].map(([k,t])=>`<button class="${V.f===k?'act':''}" data-sf="${k}">${t}</button>`).join('')}<span class="sep"></span>${[['all','Везде'],['tr','Тренажёр'],['hw','Домашки']].map(([k,t])=>`<button class="${V.src===k?'act':''}" data-ss="${k}">${t}</button>`).join('')}</div>
+   ${groups.map(g=>`<h4 class="stg">${esc(numLabel(ex,g.num))}<small>${esc(numTitle(ex,g.num)||'')}</small></h4><div class="stcards">${g.ids.map(id=>{const m=stMeta(H,id),o=H.st[id],L=H.att[id],tg=H.tg[id];
+    return `<article class="stc ${o.ok?(o.first===1?'g':'y'):'r'}"><div class="stch">${histChip(o)}${m.sub?`<span class="chip soft">${esc(m.sub)}</span>`:''}<span class="grow"></span><small>${esc(fmtDay(o.last))}</small></div>
+     <p class="stct">${esc(String(m.text||'').replace(/\s+/g,' ').slice(0,260))}</p>
+     <div class="apills">${L.map(pill).join('<span class="aarr">→</span>')}</div>
+     ${tg&&tg.com?`<p class="stcom">${ic('pen')}${esc(tg.com)}</p>`:''}
+     <div class="stcf"><span>Правильный ответ: <b>${esc(m.ans||'—')}</b></span><span class="grow"></span><button class="mini" data-sv="${esc(id)}">${ic('eye')}Условие и решение</button></div></article>`}).join('')}</div>`).join('')||'<p class="panel empty">Под этот фильтр заданий нет.</p>'}
+   ${list.length>shown?`<div style="text-align:center;margin-top:16px"><button data-smore="1">Показать ещё ${Math.min(30,list.length-shown)}</button></div>`:''}</section></main>`};
  draw();
- w.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===w||(b&&b.dataset.m==='no'))return w.remove();if(!b)return;const d=b.dataset;
-  if(d.pex){V.ex=d.pex;V.open=null}else if(d.pf)V.f=d.pf;else if(d.ps)V.src=d.ps;else if(d.po)V.open=V.open===d.po?null:d.po;else if(d.pmore)V.lim+=60;
-  else if(d.psol){const t=Bank.get(d.psol)||{id:d.psol,...stMeta(H,d.psol)};tutorSolution(t);return}else if(d.a==='weakhw'){w.remove();return}else return;draw()})}
-Object.assign(A,{stprog(el){const s=S.students.find(x=>x.id===el.dataset.sid);if(s)stProgress(s)},
+ app.onclick=e=>{const b=e.target.closest('button');if(!b||!app.querySelector('.stats'))return;const d=b.dataset;
+  if(d.sx){V.ex=d.sx;V.num=null;V.lim=30}else if(d.sn!=null){V.num=V.num===d.sn?null:d.sn;V.lim=30;draw();const L=app.querySelector('.stchips');if(L)L.scrollIntoView({behavior:'smooth',block:'start'});return}
+  else if(d.sf)V.f=d.sf;else if(d.ss)V.src=d.ss;else if(d.smore)V.lim+=30;
+  else if(d.sv){const t=Bank.get(d.sv)||{id:d.sv,...stMeta(H,d.sv)};tutorSolution(t);return}else return;draw()}}
+Object.assign(A,{stprog(el){location.hash='#/s/'+el.dataset.sid+'/stats'},
  async weakhw(el){const s=S.students.find(x=>x.id===el.dataset.sid);if(!s)return;const H=await stHist(s);const W=stWeak(H,el.dataset.ex);if(!W.length)return;
   hwBuild(s,{ex:el.dataset.ex,rows:W.map(v=>({n:v.num,sub:v.sub,count:3}))})}});
 
@@ -2953,6 +3061,32 @@ function inboxDraw(){for(const el of $$('[data-inb]')){const x=INBOX[el.dataset.
  const box=$('#inbox');if(box){const rows=S.students.map(s=>({s,x:INBOX[s.token]})).filter(r=>r.x);box.hidden=!rows.length;
   if(rows.length)box.innerHTML=`<h3>На проверку</h3><ul class="list" style="margin-top:6px">${rows.map(({s,x})=>`<li><a class="grow" href="#/s/${s.id}"><b>${esc(s.name)}</b><br><small class="hint">${[x.hw.length?`${x.hw.length} ${plural(x.hw.length,'домашка сдана','домашки сданы','домашек сдано')}`:'',x.tr?`${x.tr} ${plural(x.tr,'решение','решения','решений')} из тренажёра`:''].filter(Boolean).join(' · ')}</small></a><a class="btn mini" href="#/s/${s.id}">Открыть</a></li>`).join('')}</ul>`}
  if(curS){const x=INBOX[curS.token]||{hw:[]};for(const b of $$('.list [data-a=asgopen].grow')){const li=b.closest('li'),on=x.hw.includes(b.dataset.id);let c=li.querySelector('.inbchip');if(on&&!c){c=document.createElement('span');c.className='chip warn inbchip';c.textContent='новое';b.after(c)}else if(!on&&c)c.remove()}}}
+
+/* ---------- кабинет ученика: мои успехи, серия дней, работа над ошибками ---------- */
+async function myStats(token,my){const box=$('#mystat');if(!box)return;let c;
+ try{PR.student=true;c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){return}
+ if(my!==rid||!box.isConnected)return;
+ const P=Object.entries(c.progress||{}),okN=P.filter(([,p])=>p[0]).length;const acts=c.acts||[];
+ if(!P.length&&!acts.length){box.hidden=false;box.innerHTML=`<div class="msfirst"><span class="mi">${ic('play',1)}</span><div><b>Начни с тренажёра</b><span>Реши первые задания — здесь появятся твои успехи, серия дней и работа над ошибками.</span></div><a class="btn pri" href="#/practice/${esc(token)}">Решать</a></div>`;return}
+ const dk=t=>{const d=new Date(t);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};const days=new Set(acts.map(a=>dk(a[0])));
+ const today=new Date();today.setHours(0,0,0,0);let streak=0;for(let i=days.has(dk(+today))?0:1;;i++){if(days.has(dk(+today-i*864e5)))streak++;else break}
+ const wk0=+today-((today.getDay()+6)%7)*864e5,week=acts.filter(a=>a[0]>=wk0),weekOk=week.filter(a=>a[1]).length,todayN=acts.filter(a=>a[0]>=+today).length;
+ const wd=['пн','вт','ср','чт','пт','сб','вс'].map((n,i)=>{const t=wk0+i*864e5;return {n,on:days.has(dk(t)),now:t===+today,fut:t>+today}});
+ const MS=[10,25,50,100,150,200,300,500,750,1000,1500,2000],next=MS.find(m=>m>okN);
+ const motiv=todayN&&streak>1?`Серия ${streak} ${plural(streak,'день','дня','дней')} подряд — так держать!`:streak>1?`Серия ${streak} ${plural(streak,'день','дня','дней')} подряд. Реши хотя бы одно задание сегодня, чтобы не прервать её.`:todayN?`Сегодня уже ${todayN} ${plural(todayN,'ответ','ответа','ответов')} — отличное начало!`:`Реши хоть одно задание сегодня — начнёшь серию дней.`;
+ // работа над ошибками: задания, где ошибся и пока не решил верно, плюс те, что пора повторить
+ const byEx={};for(const [,p] of P){if(p[0]||!p[2])continue;const e=byEx[p[4]]=byEx[p[4]]||{n:0,nums:new Set()};e.n++;e.nums.add(p[5])}
+ const due=c.review||{};for(const [ex,r] of Object.entries(due))if(r.due){const e=byEx[ex]=byEx[ex]||{n:0,nums:new Set()};e.due=r.due}
+ const errN=Object.values(byEx).reduce((a,e)=>a+e.n,0);
+ const fix=Object.entries(byEx).filter(([ex])=>EXAMS[ex]).map(([ex,e])=>{const nums=[...e.nums].sort(numSort).join(',');
+  return `<li><span class="grow"><b>${esc(EXAMS[ex].t)}</b><small>${e.n?`${e.n} ${plural(e.n,'задание','задания','заданий')} с ошибкой`:''}${e.n&&e.due?' · ':''}${e.due?`${e.due} пора повторить`:''}</small></span>
+   ${e.n?`<a class="btn mini pri" href="#/practice/${esc(token)}/${ex}/c/${encodeURIComponent(`nums=${nums}&per=10&pick=wrong&tm=0&t=Работа над ошибками`)}">${ic('redo')}Исправить</a>`:`<a class="btn mini" href="#/practice/${esc(token)}/${ex}">Повторить</a>`}</li>`}).join('');
+ const first=P.length?Math.round(P.filter(([,p])=>p[0]&&p[2]===1).length/P.length*100):0;
+ box.hidden=false;box.innerHTML=`<div class="mscard"><div class="msmain"><div class="ring" style="--p:${next?Math.round(okN/next*100):100}"><b>${okN}</b><small>${next?'из '+next:'решено'}</small></div>
+   <div><h3>Решено верно: ${okN} ${plural(okN,'задание','задания','заданий')}</h3><p>${next?`Ещё ${next-okN} до отметки ${next}.`:'Ты прошёл все отметки — мощно!'} ${esc(motiv)}</p>
+   <div class="mswk">${wd.map(d=>`<span class="${d.on?'on':''}${d.now?' now':''}${d.fut?' fut':''}" title="${d.n}"><i>${d.on?ic('check'):''}</i>${d.n}</span>`).join('')}</div></div></div>
+  <div class="mstiles"><span class="${streak>1?'hot':''}"><b>${streak}</b>${plural(streak,'день','дня','дней')} подряд</span><span><b>${weekOk}</b>верно за неделю</span><span><b>${first}%</b>с первой попытки</span></div></div>
+  <div class="msfix"><h3>${ic('redo')}Работа над ошибками</h3>${errN||fix?`<ul class="list">${fix}</ul>`:`<p class="mszero">${ic('check')}Ошибок нет — все решённые задания засчитаны. Так держать!</p>`}</div>`}
 </script>
 </body>
 </html>
