@@ -571,9 +571,21 @@ a.btn.pri{background:var(--vio);border-color:var(--vio);color:#fff;box-shadow:0 
 .tat{margin:8px 0;color:var(--ink2);font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .tatt .pfl{margin-top:6px}
 /* список заданий на доске: кнопка «Решение» для репетитора */
-.tdw{display:flex;flex-direction:column;gap:4px}
-.tdw .tdsol{align-self:flex-end;height:28px;font-size:12px;padding:0 10px;margin-top:-2px}
+.tdw{display:flex;flex-direction:column;gap:4px;position:relative}
+.tdw .tdsol{position:absolute;right:6px;bottom:5px;height:26px;font-size:12px;padding:0 9px;background:#fff;box-shadow:0 1px 3px rgba(40,30,80,.12)}
+.room .tdw .tdi>span{min-height:26px;display:flex;align-items:center;padding-right:96px}
 .solbox{background:var(--sf2);border-radius:14px;padding:14px 16px;margin:10px 0}
+
+/* список заданий у доски: условие с формулами, как на доске */
+.tdrich{position:relative;max-height:190px;overflow:hidden;font-size:13.5px;line-height:1.5;color:var(--ink,#17141F);text-align:left;padding:2px 2px 0}
+.tdrich::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(transparent,var(--sf2,#F4F2F9));pointer-events:none}
+.tdrich p{margin:0 0 6px}.room .tdi .tdrich img{width:auto;max-width:100%;height:auto;background:none;border-radius:0;aspect-ratio:auto;object-fit:initial}.room .tdi .tdrich img.m{display:inline;vertical-align:middle;margin:0 1px}
+.tdrich table{font-size:12px;border-collapse:collapse}.tdrich td,.tdrich th{border:1px solid #D9D5E5;padding:2px 5px}
+.tdrich pre{font-size:11.5px;white-space:pre-wrap}
+.tdrich .tdwait{color:#8E89A3}
+.tdrich.in{animation:tdin .25s ease}
+@keyframes tdin{from{opacity:.35}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tdrich.in{animation:none}}
 </style>
 </head>
 <body>
@@ -2038,6 +2050,12 @@ const imgCache=new Map();
 async function taskImg(id){if(imgCache.has(id))return imgCache.get(id);const d=await Bank.img(id);if(d)imgCache.set(id,d);if(imgCache.size>400)imgCache.delete(imgCache.keys().next().value);return d||null}
 function lazyImgs(root){const els=$$('img[data-tid]',root);const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);fill(e.target)}},{rootMargin:'300px'}):null;
  const fill=async el=>{const d=await taskImg(el.dataset.tid);if(d)el.src=d;else el.alt='нет картинки'};for(const el of els){if(io)io.observe(el);else fill(el)}}
+// задания с формулами в списке: подгружаем разметку пачками по мере прокрутки и показываем как на доске
+function lazyRich(root){const els=$$('[data-rid]',root).filter(el=>el.querySelector('.tdwait'));if(!els.length)return;let q=new Set(),tm=0;
+ const run=async()=>{tm=0;const ids=[...q];q=new Set();const ts=ids.map(id=>Bank.get(id)).filter(Boolean);try{await Packs.fill(ts)}catch(e){return}
+  for(const t of ts){const el=root.querySelector(`[data-rid="${CSS.escape(t.id)}"]`);if(el&&t.html){el.innerHTML=richSafe(t.html);el.classList.add('in')}}};
+ const io='IntersectionObserver' in window?new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){io.unobserve(e.target);q.add(e.target.dataset.rid);if(!tm)tm=setTimeout(run,80)}},{root:root.querySelector('.tdlist'),rootMargin:'400px'}):null;
+ for(const el of els){if(io)io.observe(el);else{q.add(el.dataset.rid)}}if(!io)run()}
 
 /* ---------- страница базы ---------- */
 const BV={ex:'oge_inf',num:null,q:'',sel:new Set(),lim:60,pick:null};
@@ -2374,8 +2392,8 @@ const Drawer={ex:null,num:null,
   d.innerHTML=`<div class="cardh"><h3>Задания</h3><button class="mini icb" data-a="tdclose" aria-label="Закрыть">${ic('x')}</button></div>
    <select id="tdex">${Object.entries(EXAMS).map(([k,v])=>`<option value="${k}"${k===this.ex?' selected':''}>${esc(v.t)} (${Bank.count(k)})</option>`).join('')}</select>
    <select id="tdn"><option value="">Все номера</option>${E.nums.map(([n,t])=>`<option value="${esc(n)}"${n===this.num?' selected':''}>${esc(E.topic?t:n+' · '+t)}</option>`).join('')}</select>
-   <div class="tdlist">${list.map(t=>`<div class="tdw"><button class="tdi" data-a="tdadd" data-id="${t.id}" title="Положить на доску">${t.img===false?`<p>${esc((t.text||'').slice(0,160))}</p>`:`<img data-tid="${t.id}" alt="">`}<span>${esc(numLabel(t.exam,t.num))}${t.ans&&t.kind!=='photo'?' · ответ '+esc(t.ans):''}</span></button><button class="mini tdsol" data-a="tdsol" data-id="${t.id}" title="Ответ и решение — видите только вы">${ic('eye')}Решение</button></div>`).join('')||'<p class="empty">Здесь пусто. Загрузите задания на странице «База заданий».</p>'}</div>`;
-  lazyImgs(d);$('#tdex',d).onchange=e=>{this.ex=e.target.value;this.num=null;this.draw()};$('#tdn',d).onchange=e=>{this.num=e.target.value||null;this.draw()}},
+   <div class="tdlist">${list.map(t=>`<div class="tdw"><button class="tdi" data-a="tdadd" data-id="${t.id}" title="Положить на доску">${t.rich||t.html?`<div class="tdrich rich" data-rid="${t.id}">${t.html?richSafe(t.html):`<p class="tdwait">${esc((t.text||'').slice(0,160))}</p>`}</div>`:t.img===false?`<p>${esc((t.text||'').slice(0,160))}</p>`:`<img data-tid="${t.id}" alt="">`}<span>${esc(numLabel(t.exam,t.num))}${t.ans&&t.kind!=='photo'?' · ответ '+esc(t.ans):''}</span></button><button class="mini tdsol" data-a="tdsol" data-id="${t.id}" title="Ответ и решение — видите только вы">${ic('eye')}Решение</button></div>`).join('')||'<p class="empty">Здесь пусто. Загрузите задания на странице «База заданий».</p>'}</div>`;
+  lazyImgs(d);lazyRich(d);$('#tdex',d).onchange=e=>{this.ex=e.target.value;this.num=null;this.draw()};$('#tdn',d).onchange=e=>{this.num=e.target.value||null;this.draw()}},
  async add(id){const t=Bank.get(id);if(!t)return;if(t.rich&&!t.html){try{await Packs.fill([t])}catch(e){return toast('Не удалось загрузить задание')}}
   if(t.img===false||t.fig||t.html){toast('Кладу задание на доску…');let p;try{p=await taskPicture(t)}catch(e){p=null}
    if(p){const R=B.vrect(),vw=R.x1-R.x0,vh=R.y1-R.y0,f=Math.min(vw*.62/p.w,vh*.8/p.h,1.4),w=p.w*f,h=p.h*f;const it={t:'i',id:uid(),x:R.x0+(vw-w)/2,y:R.y0+Math.max(vh*.06,(vh-h)/2),w,h,src:p.src,task:t.id};B.addItem(it);B.sel=it;A.tool($('[data-t=select]'));return toast('Задание на доске. «Решение» в списке заданий — только для вас')}
