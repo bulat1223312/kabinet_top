@@ -751,8 +751,9 @@ input.locked{background:var(--mint-l);border-color:transparent;color:var(--mint)
 #shcells .vl{position:absolute;width:1px;background:#E6E4EE;pointer-events:none}
 #shcells .sc.n{text-align:right;font-variant-numeric:tabular-nums}#shcells .sc.b{text-align:center}#shcells .sc.e{color:#E3344C;font-weight:600;text-align:right}
 #shcells .sc.fh{background:#F6F4FF;font-weight:700;padding-right:26px}#shcells .sc.fh.on{background:#E9E3FF}
-.fbtn{position:absolute;right:2px;top:3px;width:20px;height:20px;padding:0;border-radius:6px;font-size:11px;line-height:1;background:#fff;border:1px solid #CFC9EA;color:var(--vio-d);cursor:pointer;display:grid;place-content:center}
-.sc.fh.on .fbtn{background:var(--vio);color:#fff;border-color:var(--vio)}
+#shcells .fbtn{position:absolute;right:3px;top:3px;width:20px;height:20px;min-height:0;padding:0;margin:0;border-radius:6px;font-size:10px;line-height:1;background:#fff;border:1px solid #CFC9EA;color:var(--vio-d);cursor:pointer;display:grid;place-content:center;box-shadow:none}
+#shcells .fbtn:hover{background:var(--vio-l)}
+#shcells .sc.fh.on .fbtn{background:var(--vio);color:#fff;border-color:var(--vio)}
 .shgrid{background-image:none}
 .shin::after{content:"";position:absolute;inset:0;pointer-events:none}
 .shselb{position:absolute;border:2px solid var(--vio);pointer-events:none;z-index:3;box-sizing:border-box;border-radius:2px}
@@ -769,10 +770,19 @@ input.locked{background:var(--mint-l);border-color:transparent;color:var(--mint)
 .shtabs button.act{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(23,20,31,.15);font-weight:700}.shtabs .add{padding:0 8px}.shtabs .add .ic{width:16px;height:16px}
 .shstat{margin-left:auto;font-size:12.5px;color:var(--mut);display:flex;gap:10px;align-items:center;white-space:nowrap;overflow:hidden}.shstat b{color:var(--ink)}.shstat i{width:1px;height:14px;background:var(--line)}
 .shflt{background:var(--vio-l);color:var(--vio-d);padding:3px 8px;border-radius:8px}.shflt b{color:var(--vio-d)}
-.shpop{position:fixed;z-index:200;width:300px;background:#fff;border-radius:16px;box-shadow:0 20px 50px -14px rgba(23,20,31,.45),0 0 0 1px rgba(23,20,31,.06);padding:12px;display:flex;flex-direction:column;gap:8px;max-height:min(560px,90vh)}
-.shpop h4{margin:0;font-size:14px}.shpop label{font-size:12px;font-weight:600;color:var(--mut)}.shpop .row{display:flex;gap:6px;align-items:center}.shpop select,.shpop input{height:34px;font-size:13px}.shpop select{flex:1}.shpop #fpx{flex:1;min-width:0}
-.fpl{overflow:auto;max-height:220px;border:1px solid var(--line);border-radius:10px;padding:4px}.fpl label{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:6px;font-weight:400;color:var(--ink);font-size:13px;cursor:pointer}.fpl label:hover{background:var(--sf2)}.fpl span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fpl small{color:var(--mut)}
-.fps{width:100%}
+.shpop{position:fixed;z-index:200;width:290px;background:#fff;border-radius:18px;box-shadow:0 24px 60px -18px rgba(23,20,31,.45),0 0 0 1px rgba(23,20,31,.06);padding:12px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 16px);animation:fade .15s both}
+.shpop label{margin:0}.shpop input[type=checkbox]{width:17px;height:17px;flex:none;margin:0;padding:0;accent-color:var(--vio);cursor:pointer}
+.fph{display:flex;align-items:center;gap:8px;min-width:0}.fph b{font-size:14px;white-space:nowrap}.fph span{color:var(--mut);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+.fpx{margin-left:auto;width:30px;height:30px;padding:0;border:0;background:none;display:grid;place-content:center;border-radius:9px;color:var(--mut)}.fpx:hover{background:var(--sf2)}.fpx .ic{width:16px;height:16px}
+.fpsort{display:grid;grid-template-columns:1.6fr 1fr;gap:6px}.fpsort button{height:34px;padding:0 8px;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:5px}.fpsort .ic{width:15px;height:15px}
+.fps{height:36px!important;font-size:13.5px!important}
+.fpall,.fpl label{display:flex;gap:9px;align-items:center;padding:6px 8px;border-radius:8px;font-weight:400;font-size:13.5px;color:var(--ink);cursor:pointer}
+.fpall{font-weight:600;border-bottom:1px solid var(--line);border-radius:8px 8px 0 0;margin:0 0 -6px}
+.fpall span,.fpl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fpall small,.fpl small{color:var(--mut);font-size:12px;font-variant-numeric:tabular-nums}
+.fpl{overflow:auto;max-height:210px;min-height:40px}.fpl label:hover,.fpall:hover{background:var(--sf2)}.fpl .hint{margin:6px 8px;font-size:12px}
+.fpcond{border-top:1px solid var(--line);padding-top:8px}.fpcond summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ink2);list-style:none;display:flex;align-items:center;gap:6px}.fpcond summary::before{content:"▸";color:var(--mut);transition:transform .15s}.fpcond[open] summary::before{transform:rotate(90deg)}
+.fprow{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}.fprow select,.fprow input{height:36px;font-size:13px;padding:0 10px}
+.fpfoot{display:flex;gap:6px;align-items:center;border-top:1px solid var(--line);padding-top:10px}.fpfoot button{height:34px;padding:0 12px;font-size:13px}.fplink{background:none!important;border:0!important;color:var(--mut);padding:0 4px!important}.fplink:hover{color:var(--red)}
 .sdk{display:grid;grid-template-columns:110px 1fr 160px;gap:8px;align-items:center;margin:8px 0}.sdk span{color:var(--mut);font-size:14px}
 .shchart{position:absolute;z-index:4;background:#fff;border-radius:16px;box-shadow:0 14px 40px -16px rgba(23,20,31,.45),0 0 0 1px rgba(23,20,31,.07);overflow:hidden}
 .shct{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;cursor:move;background:#FBFBFD;border-bottom:1px solid var(--line);user-select:none}.shct small{color:var(--mut);font-size:11.5px}.shct .mini{height:28px;width:28px;padding:0;justify-content:center}
@@ -786,6 +796,7 @@ input.locked{background:var(--mint-l);border-color:transparent;color:var(--mint)
 @media(max-width:900px){.sheetv{inset:112px 8px 8px}.room.sheet .vcard{display:none}.shbar .mini span{display:none}.shbar .mini{padding:0 8px}.shtabs{max-width:55%}.shstat{font-size:11.5px}.chgrid{grid-template-columns:1fr}.sdk{grid-template-columns:1fr 1fr}.sdk span{grid-column:1/-1}}
 @media(max-width:560px){.room .seg button{padding:0 9px;font-size:13px}.tl .ttl{display:none}.shbar [data-s=sortdlg]{display:none}.shbar{gap:2px;padding:6px}.shbar .sep{margin:0 2px}.shname{width:70px!important}}
 .tdw .tdxl{right:100px;width:30px;padding:0;justify-content:center}.room .tdw:has(.tdxl) .tdi>span{padding-right:134px}
+#shch span.full,#shrh span.full{background:var(--vio);color:#fff}
 </style>
 </head>
 <body>
@@ -1475,20 +1486,21 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
     out+=`<div class="sc ${cls}${head?' fh'+(f.k[c]?' on':''):''}${wd>X[c+1]-X[c]?' ov':''}" style="left:${X[c]}px;top:${y}px;width:${wd}px">${esc(t)}${head?`<button class="fbtn" data-fc="${c}" aria-label="Фильтр по столбцу ${SC.colName(c)}">▾</button>`:''}</div>`}}
   let vl='';for(let c=c0;c<c1;c++)vl+=`<i class="vl" style="left:${X[c+1]-1}px;top:${i0*RH}px;height:${(i1-i0)*RH}px"></i>`;
   $('#shcells').innerHTML=vl+out;
-  let ch='';for(let c=c0;c<c1;c++)ch+=`<span class="${c>=Math.min(this.sel.c,this.sel.c2)&&c<=Math.max(this.sel.c,this.sel.c2)?'on':''}" style="left:${X[c]}px;width:${X[c+1]-X[c]}px">${SC.colName(c)}<i data-cw="${c}"></i></span>`;
+  const fc=Math.abs(this.sel.r2-this.sel.r)>=SC.MAXR-1,fr=Math.abs(this.sel.c2-this.sel.c)>=SC.MAXC-1;let ch='';for(let c=c0;c<c1;c++)ch+=`<span class="${c>=Math.min(this.sel.c,this.sel.c2)&&c<=Math.max(this.sel.c,this.sel.c2)?(fc?'on full':'on'):''}" style="left:${X[c]}px;width:${X[c+1]-X[c]}px">${SC.colName(c)}<i data-cw="${c}"></i></span>`;
   const chE=$('#shch');chE.innerHTML=ch;chE.style.transform=`translateX(${-sl}px)`;
-  const r0=Math.min(this.sel.r,this.sel.r2),r1=Math.max(this.sel.r,this.sel.r2);let rh='';for(let i=i0;i<i1;i++){const r=R[i];rh+=`<span class="${r>=r0&&r<=r1?'on':''}${f&&r>f.r0&&r<=f.r1&&i>0&&R[i-1]!==r-1?' gap':''}" style="top:${i*RH}px">${r+1}</span>`}
+  const r0=Math.min(this.sel.r,this.sel.r2),r1=Math.max(this.sel.r,this.sel.r2);let rh='';for(let i=i0;i<i1;i++){const r=R[i];rh+=`<span class="${r>=r0&&r<=r1?(fr?'on full':'on'):''}${f&&r>f.r0&&r<=f.r1&&i>0&&R[i-1]!==r-1?' gap':''}" style="top:${i*RH}px">${r+1}</span>`}
   const rhE=$('#shrh');rhE.innerHTML=rh;rhE.style.transform=`translateY(${-st}px)`;
   this.drawSel();this.drawPeers();this.status();$('#shfb').classList.toggle('act',!!f)},
  rect(r0,c0,r1,c1){const X=this.colX();const i0=this.rowIdx(Math.min(r0,r1)),i1=this.rowIdx(Math.max(r0,r1));const a=Math.min(c0,c1),b=Math.max(c0,c1);return {x:X[a],y:i0*this.RH,w:X[Math.min(b+1,X.length-1)]-X[a],h:(i1-i0+1)*this.RH}},
  drawSel(){const s=this.sel,R=this.rect(s.r,s.c,s.r2,s.c2),e=$('#shselb');Object.assign(e.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px'});e.classList.toggle('multi',s.r!==s.r2||s.c!==s.c2);
   const A=this.rect(s.r,s.c,s.r,s.c);e.style.setProperty('--ax',(A.x-R.x)+'px');e.style.setProperty('--ay',(A.y-R.y)+'px');e.style.setProperty('--aw',A.w+'px');e.style.setProperty('--ah',A.h+'px');$('#shfill').hidden=this.ro;
-  const nm=$('#shname');if(nm&&document.activeElement!==nm)nm.value=(s.r!==s.r2||s.c!==s.c2)?SC.key(Math.min(s.r,s.r2),Math.min(s.c,s.c2))+':'+SC.key(Math.max(s.r,s.r2),Math.max(s.c,s.c2)):SC.key(s.r,s.c);
+  const full=Math.abs(s.r2-s.r)>=SC.MAXR-1,fullR=Math.abs(s.c2-s.c)>=SC.MAXC-1;
+  const nm=$('#shname');if(nm&&document.activeElement!==nm)nm.value=full?SC.colName(Math.min(s.c,s.c2))+':'+SC.colName(Math.max(s.c,s.c2)):fullR?(Math.min(s.r,s.r2)+1)+':'+(Math.max(s.r,s.r2)+1):(s.r!==s.r2||s.c!==s.c2)?SC.key(Math.min(s.r,s.r2),Math.min(s.c,s.c2))+':'+SC.key(Math.max(s.r,s.r2),Math.max(s.c,s.c2)):SC.key(s.r,s.c);
   const fb=$('#shf');if(fb&&document.activeElement!==fb&&!this.ed)fb.value=this.raw(s.r,s.c)},
  drawPeers(){const box=$('#shpeers');if(!box||!this.on)return;let h='';const now=Date.now();let i=0;
   for(const [id,p] of this.peers){if(now-p.t>60000||p.s!==this.a)continue;const R=this.rect(p.r,p.c,p.r2,p.c2),col=['#E3344C','#0E9F74','#2F6FEB','#F5AA28'][i++%4];h+=`<div class="shpeer" style="left:${R.x}px;top:${R.y}px;width:${R.w}px;height:${R.h}px;--pc:${col}"><b>${esc(p.n||'собеседник')}</b></div>`}box.innerHTML=h},
  status(){const s=this.sel,el=$('#shstat');if(!el)return;const r0=Math.min(s.r,s.r2),r1=Math.max(s.r,s.r2),c0=Math.min(s.c,s.c2),c1=Math.max(s.c,s.c2);let parts=[];
-  if(r0!==r1||c0!==c1){let sum=0,n=0,cnt=0;const h=this.hidden(this.a);const lim=(r1-r0+1)*(c1-c0+1)>300000;const uR=this.used().R;if(!lim)for(let r=r0;r<=Math.min(r1,uR);r++){if(h.has(r))continue;for(let c=c0;c<=c1;c++){const v=this.val(r,c);if(v!=null&&v!=='')cnt++;if(typeof v==='number'){sum+=v;n++}}}
+  if(r0!==r1||c0!==c1){const G=this.selRangeExact();let sum=0,n=0,cnt=0;const h=this.hidden(this.a);const lim=false;const uR=this.used().R;if(!lim||G)for(let r=G.r0;r<=Math.min(G.r1,uR);r++){if(h.has(r))continue;for(let c=G.c0;c<=G.c1;c++){const v=this.val(r,c);if(v!=null&&v!=='')cnt++;if(typeof v==='number'){sum+=v;n++}}}
    parts.push(`Количество: <b>${cnt}</b>`);if(n)parts.push(`Сумма: <b>${esc(SC.fmtNum(sum))}</b>`,`Среднее: <b>${esc(SC.fmtNum(sum/n))}</b>`)}
   const f=this.S().f;if(f&&Object.keys(f.k).length){const h=this.hidden(this.a).size,tot=f.r1-f.r0;parts.unshift(`<span class="shflt">Фильтр: показано <b>${tot-h}</b> из ${tot} строк</span>`)}
   el.innerHTML=parts.join('<i></i>')},
@@ -1508,7 +1520,7 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
   while(grow&&guard++<200){grow=false;const rowHas=rr=>{for(let x=c0-1;x<=c1+1;x++)if(has(rr,x))return true;return false},colHas=cc=>{for(let y=r0-1;y<=r1+1;y++)if(has(y,cc))return true;return false};
    if(r0>0&&rowHas(r0-1)){r0--;grow=true}if(rowHas(r1+1)){r1++;grow=true;while(rowHas(r1+1)&&r1<SC.MAXR-1)r1++}if(c0>0&&colHas(c0-1)){c0--;grow=true}if(colHas(c1+1)&&c1<SC.MAXC-1){c1++;grow=true}}
   return {r0,c0,r1,c1}},
- selRange(){const s=this.sel;if(s.r!==s.r2||s.c!==s.c2)return {r0:Math.min(s.r,s.r2),r1:Math.max(s.r,s.r2),c0:Math.min(s.c,s.c2),c1:Math.max(s.c,s.c2)};return this.region(s.r,s.c)},
+ selRange(){const s=this.sel;if(s.r!==s.r2||s.c!==s.c2)return this.selRangeExact();return this.region(s.r,s.c)},
  startEdit(text,viaBar){if(this.ro)return;const s=this.sel;this.ed={r:s.r,c:s.c,orig:this.raw(s.r,s.c),ins:null,typed:text!=null};const e=$('#shed'),R=this.rect(s.r,s.c,s.r,s.c);
   if(viaBar){this.ed.bar=true;return}
   Object.assign(e.style,{left:R.x+'px',top:R.y+'px',minWidth:R.w+'px',height:R.h+'px'});e.hidden=false;e.value=text!=null?text:this.ed.orig;this.edW();$('#shf').value=e.value;e.focus({preventScroll:true});const n=e.value.length;e.setSelectionRange(n,n);this.hint()},
@@ -1544,7 +1556,9 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
   const probe=c=>{if(c<0||c>=SC.MAXC)return;let r=s.r1;const has=rr=>{for(let x=Math.max(0,c-25);x<=c;x++)if(this.raw(rr,x))return true;return false};
    if(c<s.c0){while(r+1<SC.MAXR&&has(r+1))r++}else{while(r+1<SC.MAXR&&this.raw(r+1,c))r++}end=Math.max(end,r)};
   probe(s.c0-1);if(end===s.r1)probe(s.c1+1);if(end===s.r1)return toast('Рядом нет данных, до которых тянуть',1500);this.fill(s,{r0:s.r0,c0:s.c0,r1:end,c1:s.c1})},
- selRangeExact(){const s=this.sel;return {r0:Math.min(s.r,s.r2),r1:Math.max(s.r,s.r2),c0:Math.min(s.c,s.c2),c1:Math.max(s.c,s.c2)}},
+ selRangeExact(){const s=this.sel,u=this.used();const g={r0:Math.min(s.r,s.r2),r1:Math.max(s.r,s.r2),c0:Math.min(s.c,s.c2),c1:Math.max(s.c,s.c2)};
+  // целый столбец/строка: действия только над заполненной частью
+  if(g.r1-g.r0>=SC.MAXR-1)g.r1=Math.max(g.r0,u.R-1);if(g.c1-g.c0>=SC.MAXC-1)g.c1=Math.max(g.c0,u.C-1);return g},
  /* ---------- буфер обмена ---------- */
  copy(e,cut){const s=this.selRangeExact();if((s.r1-s.r0+1)*(s.c1-s.c0+1)>500000)return toast('Слишком большое выделение');const raws=[],lines=[];
   for(let r=s.r0;r<=s.r1;r++){if(this.hidden(this.a).has(r))continue;const R=[],T=[];for(let c=s.c0;c<=s.c1;c++){R.push(this.raw(r,c));T.push(SC.display(this.val(r,c)))}raws.push({r,R});lines.push(T.join('\t'))}
@@ -1590,8 +1604,13 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
   $('#shwrap').querySelector('.shcolh').addEventListener('pointerdown',e=>{const h=e.target.closest('[data-cw]');const sp=e.target.closest('#shch>span');
    if(h&&!this.ro){e.preventDefault();const c=+h.dataset.cw,x0=e.clientX,w0=this.colW(c);const mv=ev=>{const w=clamp(w0+ev.clientX-x0,24,800);this.S().w[c]=Math.round(w);this.render();this.charts()};
     const end=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',end);this.setMeta({w:{...this.S().w}})};addEventListener('pointermove',mv);addEventListener('pointerup',end);return}
-   if(sp){const c=[...sp.parentNode.children].indexOf(sp);const X=this.colX();const left=parseFloat(sp.style.left);let cc=0;while(cc<X.length-1&&X[cc]<left)cc++;this.sel={r:0,c:cc,r2:Math.max(this.used().R-1,0),c2:cc};this.render();this.focus()}});
-  $('#shwrap').querySelector('.shrowh').addEventListener('pointerdown',e=>{const sp=e.target.closest('#shrh>span');if(!sp)return;const r=+sp.textContent-1;this.sel={r,c:0,r2:r,c2:Math.max(this.used().C-1,0)};this.render();this.focus()});
+   if(sp){e.preventDefault();if(this.ed)this.endEdit(false);const colOf=x=>{const X=this.colX(),b=$('#shgrid').getBoundingClientRect();const xx=x-b.left+$('#shgrid').scrollLeft;let c=0;while(c<X.length-2&&X[c+1]<=xx)c++;return c};
+    const c=colOf(e.clientX),a=e.shiftKey&&this.sel.r===0&&this.sel.r2===SC.MAXR-1?this.sel.c:c;this.sel={r:0,c:a,r2:SC.MAXR-1,c2:c};this.render();this.status();this.focus();
+    const mv=ev=>{const cc=colOf(ev.clientX);if(cc!==this.sel.c2){this.sel.c2=cc;this.render()}};const end=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',end);this.sendSel()};addEventListener('pointermove',mv);addEventListener('pointerup',end)}});
+  $('#shwrap').querySelector('.shrowh').addEventListener('pointerdown',e=>{const sp=e.target.closest('#shrh>span');if(!sp)return;e.preventDefault();if(this.ed)this.endEdit(false);
+   const rowOf=y=>{const b=$('#shgrid').getBoundingClientRect(),R=this.rows();return R[clamp(Math.floor((y-b.top+$('#shgrid').scrollTop)/this.RH),0,R.length-1)]};
+   const r=rowOf(e.clientY),a=e.shiftKey&&this.sel.c===0&&this.sel.c2===SC.MAXC-1?this.sel.r:r;this.sel={r:a,c:0,r2:r,c2:SC.MAXC-1};this.render();this.status();this.focus();
+   const mv=ev=>{const rr=rowOf(ev.clientY);if(rr!==this.sel.r2){this.sel.r2=rr;this.render()}};const end=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',end);this.sendSel()};addEventListener('pointermove',mv);addEventListener('pointerup',end)});
   $('#shwrap').querySelector('.shcorner').addEventListener('click',()=>{const u=this.used();this.sel={r:0,c:0,r2:Math.max(0,u.R-1),c2:Math.max(0,u.C-1)};this.render();this.focus()});
   $('#sheetv').addEventListener('click',e=>{const b=e.target.closest('[data-s],[data-tab],[data-fc]');if(!b)return;const d=b.dataset;
    if(d.tab!=null){const i=+d.tab;if(i!==this.a){this.endEdit(false);this.a=i;this.sel={r:0,c:0,r2:0,c2:0};this.VR=null;this.hid.clear();$('#shgrid').scrollTo(0,0);this.tabs();this.render();this.charts();this.sendSel()}return}
@@ -1612,6 +1631,7 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
   if(k==='F2'){e.preventDefault();this.startEdit();return}
   if(k==='Delete'||k==='Backspace'){e.preventDefault();if(!this.ro)this.clearSel();return}
   if(ctrl&&(k==='z'||k==='я'||k==='Z')){e.preventDefault();this.undoDo(!e.shiftKey);return}if(ctrl&&(k==='y'||k==='н')){e.preventDefault();this.undoDo(false);return}
+  if(k===' '&&(ctrl||e.shiftKey)){e.preventDefault();if(ctrl)this.sel={r:0,c:s.c,r2:SC.MAXR-1,c2:s.c2};else this.sel={r:s.r,c:0,r2:s.r2,c2:SC.MAXC-1};this.render();return}
   if(ctrl&&(k==='a'||k==='ф')){e.preventDefault();const u=this.used();this.sel={r:0,c:0,r2:Math.max(0,u.R-1),c2:Math.max(0,u.C-1)};this.render();return}
   if(ctrl&&(k==='d'||k==='в')){e.preventDefault();const x=this.selRangeExact();if(x.r1>x.r0)this.fill({...x,r1:x.r0},x,true);return}},
  edKey(e){const k=e.key;if(k==='Enter'){e.preventDefault();this.endEdit(false,e.shiftKey?'up':'down');return}if(k==='Tab'){e.preventDefault();this.endEdit(false,e.shiftKey?'left':'right');return}
@@ -1641,17 +1661,21 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
  filterPop(c,btn){$$('.shpop').forEach(x=>x.remove());const sh=this.S(),f=sh.f;if(!f)return;const k=f.k[c]||{vals:null,op:'',x:''};const cnt=new Map();
   for(let r=f.r0+1;r<=f.r1;r++){const d=SC.display(this.val(r,c));cnt.set(d,(cnt.get(d)||0)+1)}
   const vals=[...cnt.keys()].sort((a,b)=>{const x=SC.literal(a),y=SC.literal(b);return SC.cmpVals(x===''?null:x,y===''?null:y)});const sel=new Set(k.vals||vals);
-  const p=document.createElement('div');p.className='shpop';const big=vals.length>400;
-  p.innerHTML=`<h4>${esc(SC.display(this.val(f.r0,c))||'Столбец '+SC.colName(c))}</h4>
-   <div class="row"><button class="mini" data-p="asc">${ic('sortup')}По возрастанию</button><button class="mini" data-p="desc">${ic('sortdn')}По убыванию</button></div>
-   <label>Условие</label><div class="row"><select id="fpo">${[['','—'],['=','равно'],['<>','не равно'],['>','больше'],['<','меньше'],['>=','больше или равно'],['<=','меньше или равно'],['~','содержит'],['!~','не содержит'],['^','начинается с'],['$','заканчивается на']].map(([v,t])=>`<option value="${esc(v)}"${k.op===v?' selected':''}>${t}</option>`).join('')}</select><input id="fpx" value="${esc(k.x)}" placeholder="значение"></div>
-   <label>Значения <small>(${vals.length})</small></label><input id="fps" placeholder="Поиск" class="fps"><div class="fpl" id="fpl">${(big?vals.slice(0,400):vals).map(v=>`<label><input type="checkbox" data-v="${esc(v)}"${sel.has(v)?' checked':''}> <span>${esc(v===''?'(пусто)':v)}</span><small>${cnt.get(v)}</small></label>`).join('')}${big?`<p class="hint">Показаны первые 400 — найдите остальное поиском или задайте условие.</p>`:''}</div>
-   <div class="row"><button class="mini" data-p="all">Все</button><button class="mini" data-p="none">Ничего</button><span class="grow"></span><button class="mini" data-p="reset">Сбросить</button><button class="mini pri" data-p="ok">Применить</button></div>`;
-  document.body.appendChild(p);const r=btn.getBoundingClientRect();p.style.left=Math.max(8,Math.min(r.left-200,innerWidth-p.offsetWidth-8))+'px';p.style.top=Math.min(r.bottom+4,innerHeight-p.offsetHeight-8)+'px';
-  $('#fps',p).oninput=e=>{const q=e.target.value.toLowerCase();for(const l of $$('#fpl label',p))l.hidden=!l.textContent.toLowerCase().includes(q)};
+  const p=document.createElement('div');p.className='shpop';const big=vals.length>400;const hd=SC.display(this.val(f.r0,c));
+  p.innerHTML=`<div class="fph"><b>Столбец ${SC.colName(c)}</b>${hd?`<span>${esc(hd)}</span>`:''}<button class="fpx" data-p="close" aria-label="Закрыть">${ic('x')}</button></div>
+   <div class="fpsort"><button data-p="asc" title="По возрастанию">${ic('sortup')}Сортировать А→Я</button><button data-p="desc" title="По убыванию">${ic('sortdn')}Я→А</button></div>
+   <input id="fps" class="fps" placeholder="Поиск значения" autocomplete="off">
+   <label class="fpall"><input type="checkbox" id="fpall"${!k.vals?' checked':''}><span>Выбрать все</span><small>${vals.length}</small></label>
+   <div class="fpl" id="fpl">${(big?vals.slice(0,400):vals).map(v=>`<label><input type="checkbox" data-v="${esc(v)}"${sel.has(v)?' checked':''}><span>${esc(v===''?'(пусто)':v)}</span><small>${cnt.get(v)}</small></label>`).join('')}${big?`<p class="hint">Показаны первые 400 — остальные найдите поиском или задайте условие.</p>`:''}</div>
+   <details class="fpcond"${k.op?' open':''}><summary>Условие</summary><div class="fprow"><select id="fpo">${[['','нет'],['=','равно'],['<>','не равно'],['>','больше'],['<','меньше'],['>=','больше или равно'],['<=','меньше или равно'],['~','содержит'],['!~','не содержит'],['^','начинается с'],['$','заканчивается на']].map(([v,t])=>`<option value="${esc(v)}"${k.op===v?' selected':''}>${t}</option>`).join('')}</select><input id="fpx" value="${esc(k.x)}" placeholder="значение"></div></details>
+   <div class="fpfoot"><button class="fplink" data-p="reset">Сбросить</button><span class="grow"></span><button data-p="close">Отмена</button><button class="pri" data-p="ok">Применить</button></div>`;
+  document.body.appendChild(p);const r=btn.getBoundingClientRect();p.style.left=Math.max(8,Math.min(r.right-p.offsetWidth+10,innerWidth-p.offsetWidth-8))+'px';p.style.top=Math.max(8,Math.min(r.bottom+6,innerHeight-p.offsetHeight-8))+'px';
+  const all=$('#fpall',p),boxes=()=>$$('#fpl input',p).filter(i=>!i.closest('label').hidden),sync=()=>{const L=boxes();all.checked=L.length&&L.every(i=>i.checked);all.indeterminate=!all.checked&&L.some(i=>i.checked)};sync();
+  all.onchange=()=>{for(const i of boxes())i.checked=all.checked;sync()};$('#fpl',p).addEventListener('change',sync);
+  $('#fps',p).oninput=e=>{const q=e.target.value.toLowerCase();for(const l of $$('#fpl label',p))l.hidden=!l.textContent.toLowerCase().includes(q);sync()};setTimeout(()=>$('#fps',p).focus(),30);
   const close=()=>{p.remove();removeEventListener('pointerdown',out,true)};const out=e=>{if(!p.contains(e.target))close()};setTimeout(()=>addEventListener('pointerdown',out,true),0);
   p.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const a=b.dataset.p;
-   if(a==='all'||a==='none'){for(const i of $$('#fpl input',p))if(!i.closest('label').hidden)i.checked=a==='all';return}
+   if(a==='close')return close();
    if(a==='asc'||a==='desc'){close();this.sortRange({r0:f.r0,r1:f.r1,c0:f.c0,c1:f.c1},[{c,asc:a==='asc'}],true);return}
    const nk={...f.k};if(a==='reset')delete nk[c];else{const ch=$$('#fpl input',p);let picked=ch.filter(i=>i.checked).map(i=>i.dataset.v);if(!big&&picked.length===vals.length)picked=null;else if(big){const shown=new Set(ch.map(i=>i.dataset.v));picked=picked.concat(vals.filter(v=>!shown.has(v)))}
     const op=$('#fpo',p).value,x=$('#fpx',p).value;if(!picked&&!op)delete nk[c];else nk[c]={vals:picked,op,x}}
