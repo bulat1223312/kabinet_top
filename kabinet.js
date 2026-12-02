@@ -459,7 +459,7 @@ function practiceTutor(req, res, p, q, body, token, D) {
     }
     return sendJson(res, 200, out);
   }
-  if (!D.tokens.has(token)) return fail(res, 404, 'Ученик не найден');
+  if (!D.tokens.has(token)) return p === '/api/practice/history' ? sendJson(res, 200, { att: {}, tasks: {}, tg: {} }) : fail(res, 404, 'Ученик не найден');
   if (p === '/api/practice/history') {
     const att = {};
     for (const r of PL.all.all(token)) (att[r.id] = att[r.id] || []).push([r.at, r.ok, r.ans, r.src, r.pts]);

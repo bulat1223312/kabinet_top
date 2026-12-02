@@ -724,6 +724,68 @@ input.locked{background:var(--mint-l);border-color:transparent;color:var(--mint)
 .msfirst div{display:flex;flex-direction:column;flex:1}.msfirst span{color:var(--mut);font-size:14px}
 @media(max-width:860px){.mystat{grid-template-columns:1fr}}
 @media(max-width:520px){.msmain{align-items:flex-start}.msmain .ring{width:84px;height:84px}.msmain .ring b{font-size:22px}.mswk{gap:5px}.mswk i{width:26px;height:26px}.mstiles b{font-size:20px}}
+/* ---------- таблица на доске ---------- */
+#seg{grid-template-columns:1fr 1fr 1fr}#seg::before{width:calc(33.333% - 2px)}#seg.r2::before{transform:translateX(200%)}
+.sheetv{position:absolute;inset:66px 292px 12px 12px;display:flex;flex-direction:column;background:#fff;border-radius:22px;box-shadow:var(--shf);overflow:hidden;animation:fade .2s both}
+.room.vmin .sheetv,.room.ro .sheetv{right:12px}
+.shbar{display:flex;align-items:center;gap:4px;padding:8px 10px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.shbar .mini{height:34px;padding:0 10px;font-size:13px;display:inline-flex;align-items:center;gap:5px}.shbar .mini .ic{width:17px;height:17px}.shbar .sep{width:1px;height:22px;background:var(--line);margin:0 4px}
+.shbar .mini.act{background:var(--vio-l);color:var(--vio-d);border-color:transparent}
+.shfx{display:flex;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line);background:#FBFBFD}
+.shname{width:96px!important;height:32px!important;font:600 13px/1 ui-monospace,Menlo,Consolas,monospace!important;text-align:center;border-radius:9px!important;padding:0 6px!important}
+.shfx .fx{font:italic 600 14px/1 Georgia,serif;color:var(--mut);padding:0 4px}
+.shf{flex:1;height:32px!important;font:14px/1.2 ui-monospace,Menlo,Consolas,monospace!important;border-radius:9px!important;padding:0 10px!important}
+.shwrap{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:52px 1fr;grid-template-rows:28px 1fr}
+.shcorner{background:#F1F0F6;border-right:1px solid #DCDAE5;border-bottom:1px solid #DCDAE5;cursor:pointer}
+.shcolh{position:relative;overflow:hidden;background:#F1F0F6;border-bottom:1px solid #DCDAE5}
+.shrowh{position:relative;overflow:hidden;background:#F1F0F6;border-right:1px solid #DCDAE5}
+#shch,#shrh{position:absolute;left:0;top:0;will-change:transform}
+#shch span{position:absolute;top:0;height:28px;display:grid;place-content:center;font:600 12px/1 var(--fb,inherit);color:#5C5873;border-right:1px solid #DCDAE5;user-select:none;cursor:pointer}
+#shch span.on,#shrh span.on{background:#E2DCFF;color:var(--vio-d)}
+#shch i{position:absolute;right:-4px;top:0;bottom:0;width:8px;cursor:col-resize;z-index:2}
+#shrh span{position:absolute;left:0;width:52px;height:26px;display:grid;place-content:center;font:600 11.5px/1 var(--fb,inherit);color:#5C5873;border-bottom:1px solid #DCDAE5;user-select:none;cursor:pointer}
+#shrh span.gap{color:var(--vio);box-shadow:inset 0 2px 0 var(--vio)}
+.shgrid{position:relative;overflow:auto;background:#fff;outline:none;overscroll-behavior:contain;touch-action:pan-x pan-y}
+.shin{position:relative;background-image:linear-gradient(#E6E4EE 1px,transparent 1px);background-size:100% 26px;background-position:0 25px}
+#shcells .sc{position:absolute;height:26px;line-height:25px;padding:0 6px;font:14px/25px var(--fb,inherit);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#17141F;border-right:1px solid #E6E4EE;box-shadow:inset 0 -1px #E6E4EE;box-sizing:border-box;background:#fff}
+#shcells .vl{position:absolute;width:1px;background:#E6E4EE;pointer-events:none}
+#shcells .sc.n{text-align:right;font-variant-numeric:tabular-nums}#shcells .sc.b{text-align:center}#shcells .sc.e{color:#E3344C;font-weight:600;text-align:right}
+#shcells .sc.fh{background:#F6F4FF;font-weight:700;padding-right:26px}#shcells .sc.fh.on{background:#E9E3FF}
+.fbtn{position:absolute;right:2px;top:3px;width:20px;height:20px;padding:0;border-radius:6px;font-size:11px;line-height:1;background:#fff;border:1px solid #CFC9EA;color:var(--vio-d);cursor:pointer;display:grid;place-content:center}
+.sc.fh.on .fbtn{background:var(--vio);color:#fff;border-color:var(--vio)}
+.shgrid{background-image:none}
+.shin::after{content:"";position:absolute;inset:0;pointer-events:none}
+.shselb{position:absolute;border:2px solid var(--vio);pointer-events:none;z-index:3;box-sizing:border-box;border-radius:2px}
+.shselb.multi{background:rgba(107,78,255,.08)}.shselb.multi::before{content:"";position:absolute;left:calc(var(--ax) - 2px);top:calc(var(--ay) - 2px);width:var(--aw);height:var(--ah);background:#fff;mix-blend-mode:normal;opacity:0}
+.shselb.filling{border-style:dashed;background:rgba(19,192,142,.08);border-color:var(--mint)}
+.shfill{position:absolute;right:-5px;bottom:-5px;width:9px;height:9px;background:var(--vio);border:2px solid #fff;border-radius:2px;pointer-events:auto;cursor:crosshair;box-sizing:content-box}
+.shpeer{position:absolute;border:2px dashed var(--pc);pointer-events:none;z-index:2;box-sizing:border-box}.shpeer b{position:absolute;left:-2px;top:-18px;font-size:10.5px;background:var(--pc);color:#fff;padding:1px 6px;border-radius:5px 5px 5px 0;white-space:nowrap}
+.shed{position:absolute;z-index:5;margin:0;max-width:none;border:2px solid var(--vio)!important;border-radius:2px!important;padding:0 5px!important;font:14px/22px var(--fb,inherit)!important;background:#fff;box-shadow:0 6px 20px -8px rgba(23,20,31,.35);outline:none;box-sizing:border-box}
+.shkb{position:absolute;left:-9999px;top:0;width:10px;height:10px;opacity:0}
+.shhint{position:absolute;z-index:20;max-width:380px;background:#17141F;color:#fff;border-radius:12px;padding:6px;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);font-size:13px}
+.shhint p{margin:4px 6px}.shhint button{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;padding:6px 8px;border-radius:8px;font-size:13px;height:auto;font-weight:400;white-space:normal}.shhint button:hover{background:rgba(255,255,255,.12)}
+.shfoot{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line);padding:4px 10px;min-height:40px;background:#FBFBFD}
+.shtabs{display:flex;gap:2px;overflow:auto;max-width:60%}.shtabs button{height:30px;padding:0 12px;font-size:13px;border-radius:8px;background:none;border:0;color:var(--mut);white-space:nowrap}
+.shtabs button.act{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(23,20,31,.15);font-weight:700}.shtabs .add{padding:0 8px}.shtabs .add .ic{width:16px;height:16px}
+.shstat{margin-left:auto;font-size:12.5px;color:var(--mut);display:flex;gap:10px;align-items:center;white-space:nowrap;overflow:hidden}.shstat b{color:var(--ink)}.shstat i{width:1px;height:14px;background:var(--line)}
+.shflt{background:var(--vio-l);color:var(--vio-d);padding:3px 8px;border-radius:8px}.shflt b{color:var(--vio-d)}
+.shpop{position:fixed;z-index:200;width:300px;background:#fff;border-radius:16px;box-shadow:0 20px 50px -14px rgba(23,20,31,.45),0 0 0 1px rgba(23,20,31,.06);padding:12px;display:flex;flex-direction:column;gap:8px;max-height:min(560px,90vh)}
+.shpop h4{margin:0;font-size:14px}.shpop label{font-size:12px;font-weight:600;color:var(--mut)}.shpop .row{display:flex;gap:6px;align-items:center}.shpop select,.shpop input{height:34px;font-size:13px}.shpop select{flex:1}.shpop #fpx{flex:1;min-width:0}
+.fpl{overflow:auto;max-height:220px;border:1px solid var(--line);border-radius:10px;padding:4px}.fpl label{display:flex;gap:8px;align-items:center;padding:4px 6px;border-radius:6px;font-weight:400;color:var(--ink);font-size:13px;cursor:pointer}.fpl label:hover{background:var(--sf2)}.fpl span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fpl small{color:var(--mut)}
+.fps{width:100%}
+.sdk{display:grid;grid-template-columns:110px 1fr 160px;gap:8px;align-items:center;margin:8px 0}.sdk span{color:var(--mut);font-size:14px}
+.shchart{position:absolute;z-index:4;background:#fff;border-radius:16px;box-shadow:0 14px 40px -16px rgba(23,20,31,.45),0 0 0 1px rgba(23,20,31,.07);overflow:hidden}
+.shct{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;cursor:move;background:#FBFBFD;border-bottom:1px solid var(--line);user-select:none}.shct small{color:var(--mut);font-size:11.5px}.shct .mini{height:28px;width:28px;padding:0;justify-content:center}
+.shcb{padding:6px 10px 10px}.shcb svg,.chprev svg{display:block;max-width:100%;height:auto}
+.shcb .gl,.chprev .gl{stroke:#ECEAF2;stroke-width:1}.shcb .ax,.chprev .ax{font-size:11px;fill:#6E6A82}.shcb .lg,.chprev .lg{font-size:12px;fill:#2A2638}.shcb .pl,.chprev .pl{font-size:12px;font-weight:700;fill:#fff}
+.shcr{position:absolute;right:0;bottom:0;width:16px;height:16px;cursor:nwse-resize;background:linear-gradient(135deg,transparent 50%,#CFC9EA 50%)}
+.chtypes{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.chtypes button{height:36px}.chtypes button.act{background:var(--vio);color:#fff;border-color:var(--vio)}
+.chgrid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}.chgrid label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600;margin-bottom:10px}.chgrid label.chkl{flex-direction:row;font-weight:400}
+.chprev{background:var(--sf2);border-radius:14px;padding:10px;min-height:240px;display:grid;place-content:center}
+.sheetv.ro .shfill{display:none}
+@media(max-width:900px){.sheetv{inset:112px 8px 8px}.room.sheet .vcard{display:none}.shbar .mini span{display:none}.shbar .mini{padding:0 8px}.shtabs{max-width:55%}.shstat{font-size:11.5px}.chgrid{grid-template-columns:1fr}.sdk{grid-template-columns:1fr 1fr}.sdk span{grid-column:1/-1}}
+@media(max-width:560px){.room .seg button{padding:0 9px;font-size:13px}.tl .ttl{display:none}.shbar [data-s=sortdlg]{display:none}.shbar{gap:2px;padding:6px}.shbar .sep{margin:0 2px}.shname{width:70px!important}}
+.tdw .tdxl{right:100px;width:30px;padding:0;justify-content:center}.room .tdw:has(.tdxl) .tdi>span{padding-right:134px}
 </style>
 </head>
 <body>
@@ -1079,6 +1141,643 @@ return{parse,exec,Input,Robot,KErr,envClean,fmt,KW,ROBOT_CMDS,ROBOT_CONDS}
 })();
 </script>
 <script>
+/* ---------- таблица: движок формул (как в LibreOffice Calc / Excel) ---------- */
+// Ячейки хранятся как то, что ввёл человек: число, текст или формула «=…». Значения считаются здесь.
+// Функции понимаются по-русски и по-английски, разделитель аргументов «;» (тогда десятичная — запятая) или «,».
+const SheetCalc=(()=>{
+ const MAXR=20000,MAXC=52;
+ class Er{constructor(e){this.e=e}toString(){return this.e}}
+ const E={div:new Er('#ДЕЛ/0!'),val:new Er('#ЗНАЧ!'),name:new Er('#ИМЯ?'),ref:new Er('#ССЫЛКА!'),na:new Er('#Н/Д'),num:new Er('#ЧИСЛО!'),cyc:new Er('#ЦИКЛ!')};
+ const isE=v=>v instanceof Er;
+ const colName=c=>{let s='';c++;while(c>0){const m=(c-1)%26;s=String.fromCharCode(65+m)+s;c=Math.floor((c-1)/26)}return s};
+ const colIdx=s=>{let n=0;for(const ch of s.toUpperCase())n=n*26+(ch.charCodeAt(0)-64);return n-1};
+ const CN=Array.from({length:MAXC},(_,i)=>colName(i));const key=(r,c)=>CN[c]+(r+1);
+ const parseKey=k=>{const m=/^([A-Z]{1,2})(\d+)$/.exec(k);return m?{r:+m[2]-1,c:colIdx(m[1])}:null};
+ // кириллица, похожая на латиницу: «А1» в русской раскладке тоже ссылка
+ const CYR={'А':'A','В':'B','С':'C','Е':'E','Н':'H','К':'K','М':'M','О':'O','Р':'P','Т':'T','Х':'X','а':'A','в':'B','с':'C','е':'E','н':'H','к':'K','м':'M','о':'O','р':'P','т':'T','х':'X'};
+ const latin=s=>{let o='';for(const ch of s){if(/[A-Za-z]/.test(ch))o+=ch.toUpperCase();else if(CYR[ch])o+=CYR[ch];else return null}return o};
+
+ /* ---------- разбор ---------- */
+ const REF=/^(?:(\$?)(?:'((?:[^']|'')+)'|([A-Za-zА-Яа-яЁё_][\wА-Яа-яЁё]*))[!.])?(\$?)([A-Za-zА-Яа-яЁё]{1,2})(\$?)(\d{1,6})(?![\wА-Яа-яЁё(])/;
+ const COLR=/^(?:(\$?)(?:'((?:[^']|'')+)'|([A-Za-zА-Яа-яЁё_][\wА-Яа-яЁё]*))[!.])?(\$?)([A-Za-z]{1,2}):(\$?)([A-Za-z]{1,2})(?![\wА-Яа-яЁё(])/;
+ function tokenize(src){
+  // «;» или русские имена функций → русская запись: запятая — десятичная (ОКРУГЛ(2,5;0)); иначе как в английском Excel
+  const T=[];let i=0;const semi=(()=>{let q=false;for(const ch of src){if(ch==='"')q=!q;else if(!q&&(ch===';'||/[А-Яа-яЁё]/.test(ch)))return true}return false})();
+  while(i<src.length){const s=src.slice(i),ch=src[i];
+   if(/\s/.test(ch)){i++;continue}
+   if(ch==='"'){let j=i+1,v='';for(;j<src.length;j++){if(src[j]==='"'){if(src[j+1]==='"'){v+='"';j++;continue}break}v+=src[j]}T.push({t:'str',v,raw:src.slice(i,j+1)});i=j+1;continue}
+   let m;
+   if((m=COLR.exec(s))){const sh=m[2]!=null?m[2].replace(/''/g,"'"):m[3];T.push({t:'col',sh:sh||null,a0:!!m[4],c0:colIdx(m[5]),a1:!!m[6],c1:colIdx(m[7]),raw:m[0]});i+=m[0].length;continue}
+   if((m=REF.exec(s))){const L=latin(m[5]);if(L){const sh=m[2]!=null?m[2].replace(/''/g,"'"):m[3];
+     T.push({t:'ref',sh:sh||null,ac:!!m[4],c:colIdx(L),ar:!!m[6],r:+m[7]-1,raw:m[0]});i+=m[0].length;continue}}
+   if((m=(semi?/^(\d+(?:[.,]\d+)?|[.,]\d+)(?:[eE][+-]?\d+)?/:/^(\d+(?:\.\d+)?|\.\d+)(?:[eE][+-]?\d+)?/).exec(s))){T.push({t:'num',v:parseFloat(m[0].replace(',','.')),raw:m[0]});i+=m[0].length;continue}
+   if((m=/^[A-Za-zА-Яа-яЁё_][\wА-Яа-яЁё.]*/.exec(s))){T.push({t:'name',v:m[0],raw:m[0]});i+=m[0].length;continue}
+   if((m=/^(<=|>=|<>|[-+*/^&=<>%(),;:])/.exec(s))){T.push({t:'op',v:m[0],raw:m[0]});i+=m[0].length;continue}
+   if(ch==='#'){m=/^#[^\s,;)]*/.exec(s);T.push({t:'err',v:m[0],raw:m[0]});i+=m[0].length;continue}
+   T.push({t:'bad',v:ch,raw:ch});i++}
+  return {T,semi}}
+ function parse(src){const {T,semi}=tokenize(src);let p=0;const peek=()=>T[p],eat=v=>{const t=T[p];if(t&&t.t==='op'&&t.v===v){p++;return true}return false};
+  const isSep=t=>t&&t.t==='op'&&(t.v===';'||t.v===',');
+  const fail=()=>{throw E.name};
+  function prim(){const t=T[p++];if(!t)fail();
+   if(t.t==='num')return {k:'n',v:t.v};
+   if(t.t==='str')return {k:'s',v:t.v};
+   if(t.t==='err')return {k:'e',v:new Er(t.v)};
+   if(t.t==='ref'){if(eat(':')){const u=T[p++];if(!u||u.t!=='ref')fail();return {k:'rg',sh:t.sh,r0:t.r,c0:t.c,r1:u.r,c1:u.c}}return {k:'r',sh:t.sh,r:t.r,c:t.c}}
+   if(t.t==='col')return {k:'rg',sh:t.sh,r0:0,c0:t.c0,r1:MAXR-1,c1:t.c1,col:1};
+   if(t.t==='name'){if(eat('(')){const args=[];if(!eat(')')){for(;;){const nt=peek();if(isSep(nt)||(nt&&nt.t==='op'&&nt.v===')'))args.push({k:'emp'});else args.push(cmp());if(isSep(peek())){p++;continue}if(eat(')'))break;fail()}}return {k:'f',n:t.v,a:args}}
+    const u=t.v.toUpperCase();if(u==='TRUE'||u==='ИСТИНА')return {k:'b',v:true};if(u==='FALSE'||u==='ЛОЖЬ')return {k:'b',v:false};return {k:'e',v:E.name}}
+   if(t.t==='op'&&t.v==='('){const e=cmp();if(!eat(')'))fail();return e}
+   fail()}
+  function post(){let e=prim();while(peek()&&peek().t==='op'&&peek().v==='%'){p++;e={k:'%',a:e}}return e}
+  function un(){if(eat('-'))return {k:'neg',a:un()};if(eat('+'))return un();return post()}
+  function pw(){let e=un();while(eat('^'))e={k:'^',a:e,b:un()};return e}
+  function mul(){let e=pw();for(;;){if(eat('*'))e={k:'*',a:e,b:pw()};else if(eat('/'))e={k:'/',a:e,b:pw()};else return e}}
+  function add(){let e=mul();for(;;){if(eat('+'))e={k:'+',a:e,b:mul()};else if(eat('-'))e={k:'-',a:e,b:mul()};else return e}}
+  function cat(){let e=add();while(eat('&'))e={k:'&',a:e,b:add()};return e}
+  function cmp(){let e=cat();for(;;){const t=peek();if(t&&t.t==='op'&&['=','<>','<','>','<=','>='].includes(t.v)){p++;e={k:'cmp',o:t.v,a:e,b:cat()}}else return e}}
+  const e=cmp();if(p<T.length)fail();return e}
+
+ /* ---------- значения ---------- */
+ function literal(raw){if(raw==null||raw==='')return null;const s=String(raw);
+  if(s[0]==="'")return s.slice(1);
+  const t=s.trim();
+  if(/^[-+]?(\d+([.,]\d*)?|[.,]\d+)([eE][-+]?\d+)?$/.test(t))return parseFloat(t.replace(',','.'));
+  if(/^[-+]?(\d+([.,]\d*)?|[.,]\d+)%$/.test(t))return parseFloat(t.replace(',','.'))/100;
+  const u=t.toUpperCase();if(u==='ИСТИНА'||u==='TRUE')return true;if(u==='ЛОЖЬ'||u==='FALSE')return false;
+  return s}
+ const toNum=v=>{if(isE(v))return v;if(v==null)return 0;if(typeof v==='number')return v;if(typeof v==='boolean')return v?1:0;const t=String(v).trim();if(t==='')return 0;const x=literal(t);return typeof x==='number'?x:E.val};
+ const toStr=v=>{if(v==null)return '';if(typeof v==='boolean')return v?'ИСТИНА':'ЛОЖЬ';if(typeof v==='number')return fmtNum(v);return String(v)};
+ const toBool=v=>{if(isE(v))return v;if(v==null)return false;if(typeof v==='boolean')return v;if(typeof v==='number')return v!==0;const u=String(v).toUpperCase();if(u==='ИСТИНА'||u==='TRUE')return true;if(u==='ЛОЖЬ'||u==='FALSE')return false;return E.val};
+ function fmtNum(n){if(!isFinite(n))return '#ЧИСЛО!';if(Number.isInteger(n)&&Math.abs(n)<1e15)return String(n);let s=String(+n.toPrecision(12));if(/e/.test(s)){s=n.toExponential(6).replace(/\.?0+e/,'e')}return s.replace('.',',')}
+ const display=v=>v==null?'':isE(v)?v.e:toStr(v);
+ const typeRank=v=>typeof v==='number'?1:typeof v==='string'?2:typeof v==='boolean'?3:0;
+ function cmpVals(a,b){if(a==null&&b==null)return 0;if(a==null)a=typeof b==='string'?'':typeof b==='boolean'?false:0;if(b==null)b=typeof a==='string'?'':typeof a==='boolean'?false:0;
+  const ra=typeRank(a),rb=typeRank(b);if(ra!==rb)return ra-rb;if(typeof a==='string'){const x=a.toLowerCase(),y=b.toLowerCase();return x<y?-1:x>y?1:0}if(typeof a==='boolean')return (a?1:0)-(b?1:0);return a<b?-1:a>b?1:0}
+
+ /* ---------- условия СЧЁТЕСЛИ / СУММЕСЛИ ---------- */
+ function crit(c){if(isE(c))return ()=>false;if(typeof c==='number')return v=>typeof v==='number'?v===c:(typeof v==='string'&&literal(v)===c);if(typeof c==='boolean')return v=>v===c;
+  const m=/^(<=|>=|<>|<|>|=)?([\s\S]*)$/.exec(String(c));const op=m[1]||'=',rest=m[2];const n=literal(rest);
+  if(rest===''){if(op==='=')return v=>v==null||v==='';if(op==='<>')return v=>!(v==null||v==='');}
+  if(typeof n==='number'){const f={'=':(a)=>a===n,'<>':a=>a!==n,'<':a=>a<n,'>':a=>a>n,'<=':a=>a<=n,'>=':a=>a>=n}[op];return v=>{if(typeof v==='number')return f(v);if(op==='<>')return true;return false}}
+  if(typeof n==='boolean')return v=>op==='<>'?v!==n:v===n;
+  const s=rest.toLowerCase();
+  if((op==='='||op==='<>')&&/[*?]/.test(s)){const re=new RegExp('^'+s.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/~\*/g,'\u0001').replace(/\*/g,'[\\s\\S]*').replace(/\?/g,'.').replace(/\u0001/g,'\\*')+'$','i');return v=>{const t=re.test(toStr(v));return op==='='?t:!t}}
+  const f={'=':(a)=>a===s,'<>':a=>a!==s,'<':a=>a<s,'>':a=>a>s,'<=':a=>a<=s,'>=':a=>a>=s}[op];
+  return v=>{if(typeof v==='number'||v==null){if(op==='<>')return v==null?s!=='':true;return op==='='?false:false}return f(String(v).toLowerCase())}}
+
+ /* ---------- функции ---------- */
+ const AL={'СУММ':'SUM','СРЗНАЧ':'AVERAGE','МАКС':'MAX','МИН':'MIN','СЧЁТ':'COUNT','СЧЕТ':'COUNT','СЧЁТЗ':'COUNTA','СЧЕТЗ':'COUNTA','СЧЁТЕСЛИ':'COUNTIF','СЧЕТЕСЛИ':'COUNTIF','СЧЁТЕСЛИМН':'COUNTIFS','СЧЕТЕСЛИМН':'COUNTIFS',
+  'СУММЕСЛИ':'SUMIF','СУММЕСЛИМН':'SUMIFS','СРЗНАЧЕСЛИ':'AVERAGEIF','СРЗНАЧЕСЛИМН':'AVERAGEIFS','МАКСЕСЛИ':'MAXIFS','МИНЕСЛИ':'MINIFS','ЕСЛИ':'IF','И':'AND','ИЛИ':'OR','НЕ':'NOT','ИСКЛИЛИ':'XOR','ОСТАТ':'MOD','ЦЕЛОЕ':'INT','ОТБР':'TRUNC',
+  'ОКРУГЛ':'ROUND','ОКРУГЛВНИЗ':'ROUNDDOWN','ОКРУГЛВВЕРХ':'ROUNDUP','КОРЕНЬ':'SQRT','СТЕПЕНЬ':'POWER','ВПР':'VLOOKUP','ГПР':'HLOOKUP','ПОИСКПОЗ':'MATCH','ИНДЕКС':'INDEX','НАИБОЛЬШИЙ':'LARGE','НАИМЕНЬШИЙ':'SMALL',
+  'РАНГ':'RANK','МЕДИАНА':'MEDIAN','ПРОИЗВЕД':'PRODUCT','СУММПРОИЗВ':'SUMPRODUCT','СУММКВ':'SUMSQ','ДЛСТР':'LEN','ЛЕВСИМВ':'LEFT','ПРАВСИМВ':'RIGHT','ПСТР':'MID','СЦЕП':'CONCAT','СЦЕПИТЬ':'CONCATENATE',
+  'ЕЧИСЛО':'ISNUMBER','ЕТЕКСТ':'ISTEXT','ЕПУСТО':'ISBLANK','ЕОШИБКА':'ISERROR','ЕЧЁТН':'ISEVEN','ЕЧЕТН':'ISEVEN','ЕНЕЧЁТ':'ISODD','ЕНЕЧЕТ':'ISODD','СТРОКА':'ROW','СТОЛБЕЦ':'COLUMN','ЗНАЧЕН':'VALUE','ПИ':'PI',
+  'ЕСЛИОШИБКА':'IFERROR','СЧИТАТЬПУСТОТЫ':'COUNTBLANK','ПРОМЕЖУТОЧНЫЕ.ИТОГИ':'SUBTOTAL','ЧАСТНОЕ':'QUOTIENT','НОД':'GCD','НОК':'LCM','ЗНАК':'SIGN','LN':'LN','LOG10':'LOG10','LOG':'LOG','EXP':'EXP','ABS':'ABS',
+  'ПРОПИСН':'UPPER','СТРОЧН':'LOWER','СОВПАД':'EXACT','НАЙТИ':'FIND','ПОИСК':'SEARCH','ПОДСТАВИТЬ':'SUBSTITUTE','ПОВТОР':'REPT','СЖПРОБЕЛЫ':'TRIM','ЧИСЛСТОЛБ':'COLUMNS','ЧСТРОК':'ROWS','МОДА':'MODE','СЛЧИС':'RAND',
+  'СЛУЧМЕЖДУ':'RANDBETWEEN','ДВ.В.ДЕС':'BIN2DEC','ДЕС.В.ДВ':'DEC2BIN','ДЕС.В.ШЕСТН':'DEC2HEX','ШЕСТН.В.ДЕС':'HEX2DEC','ДЕС.В.ВОСЬМ':'DEC2OCT','ВОСЬМ.В.ДЕС':'OCT2DEC','ОСНОВАНИЕ':'BASE','ДЕС':'DECIMAL','ФАКТР':'FACT',
+  'ЧИСЛКОМБ':'COMBIN','СИМВОЛ':'CHAR','КОДСИМВ':'CODE','ЕСЛИМН':'IFS','СУММ.ЕСЛИ':'SUMIF','СЧЁТ.ЕСЛИ':'COUNTIF'};
+ const fname=n=>{const u=n.toUpperCase();return AL[u]||AL[u.replace(/Ё/g,'Е')]||u.replace(/^_XLFN\./,'')};
+ const RUNAMES=Object.keys(AL).filter(n=>!/Е/.test(n)||!Object.keys(AL).includes(n.replace(/Е/g,'Ё')));
+
+ function Book(getSheets){
+  // getSheets() → [{n, c:{A1:raw}}]; значения кэшируются до invalidate()
+  const AST=new Map();let memo=new Map(),busy=new Set(),hidden=null;
+  const sheets=()=>getSheets();
+  const sIdx=(name,cur)=>{if(name==null)return cur;const L=sheets(),u=String(name).toLowerCase();const i=L.findIndex(s=>s.n.toLowerCase()===u);return i};
+  function ast(raw){let a=AST.get(raw);if(a)return a;try{a=parse(raw.slice(1))}catch(e){a={k:'e',v:isE(e)?e:E.name}}if(AST.size>200000)AST.clear();AST.set(raw,a);return a}
+  function val(s,r,c){if(r<0||c<0||r>=MAXR||c>=MAXC)return E.ref;const sh=sheets()[s];if(!sh)return E.ref;const k=s*MAXR*MAXC+r*MAXC+c;
+   if(memo.has(k))return memo.get(k);const raw=sh.c[key(r,c)];let v;
+   if(raw==null||raw==='')v=null;else if(raw[0]!=='='){v=literal(raw)}
+   else{if(busy.has(k))return E.cyc;busy.add(k);try{v=ev(ast(raw),{s,r,c});if(v&&v.rg)v=implicit(v,r,c);if(v==null)v=0}catch(e){v=isE(e)?e:e instanceof RangeError?E.cyc:E.val}busy.delete(k)}
+   memo.set(k,v);return v}
+  function implicit(g,r,c){if(g.r0===g.r1&&g.c0===g.c1)return val(g.s,g.r0,g.c0);if(g.c0===g.c1&&r>=g.r0&&r<=g.r1)return val(g.s,r,g.c0);if(g.r0===g.r1&&c>=g.c0&&c<=g.c1)return val(g.s,g.r0,c);return E.val}
+  let U=new Map();
+  function used(s){let u=U.get(s);if(u)return u;const sh=sheets()[s];let R=0,C=0;if(sh)for(const k in sh.c){const p=parseKey(k);if(p){if(p.r+1>R)R=p.r+1;if(p.c+1>C)C=p.c+1}}u={R,C};U.set(s,u);return u}
+  function cells(g){// значения диапазона построчно; целые столбцы обрезаются по заполненной части
+   let r1=g.r1,c1=g.c1;if(g.col||r1-g.r0>2000){const u=used(g.s);r1=Math.min(r1,u.R-1)}const out=[];for(let r=g.r0;r<=r1;r++)for(let c=g.c0;c<=c1;c++)out.push(val(g.s,r,c));return out}
+  function rows(g){let r1=g.r1;if(g.col||r1-g.r0>2000)r1=Math.min(r1,used(g.s).R-1);return Math.max(0,r1-g.r0+1)}
+  const at=(g,i,j)=>val(g.s,g.r0+i,g.c0+j);
+  function ev(n,x){switch(n.k){
+   case'n':case's':case'b':return n.v;case'e':return n.v;case'emp':return null;
+   case'r':{const s=sIdx(n.sh,x.s);if(s<0)return E.ref;return val(s,n.r,n.c)}
+   case'rg':{const s=sIdx(n.sh,x.s);if(s<0)return E.ref;return {rg:1,s,r0:Math.min(n.r0,n.r1),r1:Math.max(n.r0,n.r1),c0:Math.min(n.c0,n.c1),c1:Math.max(n.c0,n.c1),col:n.col}}
+   case'neg':{const v=sc(ev(n.a,x),x);if(isE(v))return v;const t=toNum(v);return isE(t)?t:-t}
+   case'%':{const t=toNum(sc(ev(n.a,x),x));return isE(t)?t:t/100}
+   case'+':case'-':case'*':case'/':case'^':{const a=toNum(sc(ev(n.a,x),x));if(isE(a))return a;const b=toNum(sc(ev(n.b,x),x));if(isE(b))return b;
+    if(n.k==='+')return a+b;if(n.k==='-')return a-b;if(n.k==='*')return a*b;if(n.k==='/')return b===0?E.div:a/b;const p=Math.pow(a,b);return isFinite(p)?p:E.num}
+   case'&':{const a=sc(ev(n.a,x),x);if(isE(a))return a;const b=sc(ev(n.b,x),x);if(isE(b))return b;return toStr(a)+toStr(b)}
+   case'cmp':{const a=sc(ev(n.a,x),x);if(isE(a))return a;const b=sc(ev(n.b,x),x);if(isE(b))return b;const d=cmpVals(a,b);return {'=':d===0,'<>':d!==0,'<':d<0,'>':d>0,'<=':d<=0,'>=':d>=0}[n.o]}
+   case'f':return call(fname(n.n),n.a,x)}
+   return E.val}
+  const sc=(v,x)=>v&&v.rg?implicit(v,x.r,x.c):v;
+  // числа для СУММ/МАКС…: из диапазонов только числа, прямые аргументы приводятся к числу
+  function nums(args,x){const out=[];for(const a of args){const v=ev(a,x);if(v&&v.rg){for(const t of cells(v)){if(isE(t))throw t;if(typeof t==='number')out.push(t)}}else{if(a.k==='emp')continue;if(isE(v))throw v;const t=toNum(v);if(isE(t))throw t;out.push(t)}}return out}
+  function vals(args,x){const out=[];for(const a of args){const v=ev(a,x);if(v&&v.rg)out.push(...cells(v));else out.push(v)}return out}
+  const one=(a,x)=>{const v=sc(ev(a,x),x);if(isE(v))throw v;return v};
+  const n1=(a,x)=>{const v=toNum(one(a,x));if(isE(v))throw v;return v};
+  const rg=(a,x)=>{const v=ev(a,x);if(isE(v))throw v;if(!v||!v.rg)throw E.val;return v};
+  function ifs(args,x,base){// пары (диапазон; условие)
+   const P=[];for(let i=base;i+1<args.length;i+=2){const g=rg(args[i],x);P.push({g,f:crit(one(args[i+1],x))})}
+   if(!P.length)throw E.val;const n=rows(P[0].g),w=P[0].g.c1-P[0].g.c0+1;const idx=[];
+   for(let i=0;i<n;i++)for(let j=0;j<w;j++){let ok=true;for(const p of P){if(!p.f(at(p.g,i,j))){ok=false;break}}if(ok)idx.push([i,j])}return idx}
+  function call(F,a,x){try{switch(F){
+   case'SUM':return nums(a,x).reduce((s,v)=>s+v,0);
+   case'AVERAGE':{const L=nums(a,x);return L.length?L.reduce((s,v)=>s+v,0)/L.length:E.div}
+   case'MAX':{const L=nums(a,x);return L.length?Math.max(...L):0}
+   case'MIN':{const L=nums(a,x);return L.length?Math.min(...L):0}
+   case'PRODUCT':return nums(a,x).reduce((s,v)=>s*v,1);
+   case'SUMSQ':return nums(a,x).reduce((s,v)=>s+v*v,0);
+   case'MEDIAN':{const L=nums(a,x).sort((p,q)=>p-q);if(!L.length)return E.num;const m=L.length>>1;return L.length%2?L[m]:(L[m-1]+L[m])/2}
+   case'MODE':{const L=nums(a,x),cnt=new Map();let best=null,bc=1;for(const v of L){const k=(cnt.get(v)||0)+1;cnt.set(v,k);if(k>bc){bc=k;best=v}}return best==null?E.na:best}
+   case'COUNT':{let n=0;for(const ar of a){const v=ev(ar,x);if(v&&v.rg){for(const t of cells(v))if(typeof t==='number')n++}else if(ar.k!=='emp'&&typeof toNum(v)==='number'&&!isE(v))n++}return n}
+   case'COUNTA':return vals(a,x).filter(v=>v!=null&&v!=='').length;
+   case'COUNTBLANK':return vals(a,x).filter(v=>v==null||v==='').length;
+   case'COUNTIF':{const g=rg(a[0],x),f=crit(one(a[1],x));return cells(g).filter(f).length}
+   case'COUNTIFS':return ifs(a,x,0).length;
+   case'SUMIF':case'AVERAGEIF':{const g=rg(a[0],x),f=crit(one(a[1],x));const s=a[2]&&a[2].k!=='emp'?rg(a[2],x):g;const n=rows(g),w=g.c1-g.c0+1;let t=0,k=0;
+    for(let i=0;i<n;i++)for(let j=0;j<w;j++)if(f(at(g,i,j))){const v=at(s,i,j);if(typeof v==='number'){t+=v;k++}}return F==='SUMIF'?t:k?t/k:E.div}
+   case'SUMIFS':case'AVERAGEIFS':case'MAXIFS':case'MINIFS':{const s=rg(a[0],x),L=ifs(a,x,1).map(([i,j])=>at(s,i,j)).filter(v=>typeof v==='number');
+    if(F==='SUMIFS')return L.reduce((p,v)=>p+v,0);if(F==='AVERAGEIFS')return L.length?L.reduce((p,v)=>p+v,0)/L.length:E.div;if(!L.length)return 0;return F==='MAXIFS'?Math.max(...L):Math.min(...L)}
+   case'IF':{const c=toBool(one(a[0],x));if(isE(c))return c;const b=c?a[1]:a[2];if(!b||b.k==='emp')return b?0:c;return sc(ev(b,x),x)}
+   case'IFS':{for(let i=0;i+1<a.length;i+=2){const c=toBool(one(a[i],x));if(isE(c))return c;if(c)return sc(ev(a[i+1],x),x)}return E.na}
+   case'IFERROR':{let v;try{v=sc(ev(a[0],x),x)}catch(e){v=isE(e)?e:E.val}return isE(v)?sc(ev(a[1],x),x):v}
+   case'AND':case'OR':case'XOR':{const L=vals(a,x).filter(v=>v!=null&&v!=='').map(v=>{const b=typeof v==='string'?null:toBool(v);if(isE(b))throw b;return b}).filter(v=>v!=null);if(!L.length)return E.val;
+    return F==='AND'?L.every(Boolean):F==='OR'?L.some(Boolean):L.filter(Boolean).length%2===1}
+   case'NOT':{const b=toBool(one(a[0],x));return isE(b)?b:!b}
+   case'MOD':{const p=n1(a[0],x),q=n1(a[1],x);if(q===0)return E.div;const m=p-q*Math.floor(p/q);return Math.abs(m)<1e-12?0:+m.toPrecision(15)}
+   case'QUOTIENT':{const q=n1(a[1],x);return q===0?E.div:Math.trunc(n1(a[0],x)/q)}
+   case'INT':return Math.floor(n1(a[0],x));
+   case'TRUNC':{const d=a[1]?n1(a[1],x):0,k=Math.pow(10,d);return Math.trunc(n1(a[0],x)*k)/k}
+   case'ROUND':case'ROUNDDOWN':case'ROUNDUP':{const v=n1(a[0],x),d=a[1]&&a[1].k!=='emp'?Math.trunc(n1(a[1],x)):0,k=Math.pow(10,d),y=+(Math.abs(v)*k).toPrecision(15);
+    const r=F==='ROUND'?Math.round(y):F==='ROUNDDOWN'?Math.floor(y):Math.ceil(y);return Math.sign(v)*r/k}
+   case'ABS':return Math.abs(n1(a[0],x));case'SIGN':return Math.sign(n1(a[0],x));
+   case'SQRT':{const v=n1(a[0],x);return v<0?E.num:Math.sqrt(v)}
+   case'POWER':{const p=Math.pow(n1(a[0],x),n1(a[1],x));return isFinite(p)?p:E.num}
+   case'LN':{const v=n1(a[0],x);return v<=0?E.num:Math.log(v)}case'LOG10':{const v=n1(a[0],x);return v<=0?E.num:Math.log10(v)}
+   case'LOG':{const v=n1(a[0],x),b=a[1]?n1(a[1],x):10;return v<=0||b<=0||b===1?E.num:Math.log(v)/Math.log(b)}case'EXP':return Math.exp(n1(a[0],x));
+   case'PI':return Math.PI;case'RAND':return Math.random();case'RANDBETWEEN':{const l=Math.ceil(n1(a[0],x)),h=Math.floor(n1(a[1],x));return l+Math.floor(Math.random()*(h-l+1))}
+   case'FACT':{let v=Math.floor(n1(a[0],x)),r=1;if(v<0)return E.num;for(;v>1;v--)r*=v;return r}
+   case'COMBIN':{const n=Math.floor(n1(a[0],x)),k=Math.floor(n1(a[1],x));if(k<0||n<k)return E.num;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)}
+   case'GCD':case'LCM':{const L=nums(a,x).map(v=>Math.floor(Math.abs(v)));const g=(p,q)=>q?g(q,p%q):p;if(F==='GCD')return L.reduce(g,0);return L.reduce((p,q)=>p&&q?p/g(p,q)*q:0,1)}
+   case'LARGE':case'SMALL':{const L=nums([a[0]],x).sort((p,q)=>F==='LARGE'?q-p:p-q),k=Math.floor(n1(a[1],x));return k<1||k>L.length?E.num:L[k-1]}
+   case'RANK':{const v=n1(a[0],x),L=nums([a[1]],x),asc=a[2]&&n1(a[2],x)!==0;if(!L.includes(v))return E.na;return 1+L.filter(t=>asc?t<v:t>v).length}
+   case'SUMPRODUCT':{const G=a.map(t=>{const v=ev(t,x);return v&&v.rg?cells(v):[v]});const n=G[0].length;if(G.some(L=>L.length!==n))return E.val;let s=0;for(let i=0;i<n;i++){let p=1;for(const L of G){const v=L[i];if(isE(v))throw v;p*=typeof v==='number'?v:typeof v==='boolean'?+v:0}s+=p}return s}
+   case'LEN':return toStr(one(a[0],x)).length;
+   case'LEFT':{const s=toStr(one(a[0],x)),k=a[1]?n1(a[1],x):1;return s.slice(0,Math.max(0,k))}
+   case'RIGHT':{const s=toStr(one(a[0],x)),k=a[1]?n1(a[1],x):1;return k<=0?'':s.slice(-k)}
+   case'MID':{const s=toStr(one(a[0],x)),p=n1(a[1],x),k=n1(a[2],x);return p<1||k<0?E.val:s.substr(p-1,k)}
+   case'CONCAT':case'CONCATENATE':return vals(a,x).map(v=>{if(isE(v))throw v;return toStr(v)}).join('');
+   case'UPPER':return toStr(one(a[0],x)).toUpperCase();case'LOWER':return toStr(one(a[0],x)).toLowerCase();case'TRIM':return toStr(one(a[0],x)).trim().replace(/ +/g,' ');
+   case'EXACT':return toStr(one(a[0],x))===toStr(one(a[1],x));
+   case'FIND':case'SEARCH':{let w=toStr(one(a[0],x)),s=toStr(one(a[1],x));const st=a[2]?n1(a[2],x):1;if(F==='SEARCH'){w=w.toLowerCase();s=s.toLowerCase()}const i=s.indexOf(w,st-1);return i<0?E.val:i+1}
+   case'SUBSTITUTE':{const s=toStr(one(a[0],x)),o=toStr(one(a[1],x)),nw=toStr(one(a[2],x));return o?s.split(o).join(nw):s}
+   case'REPT':return toStr(one(a[0],x)).repeat(Math.max(0,Math.min(10000,n1(a[1],x))));
+   case'CHAR':return String.fromCharCode(n1(a[0],x));case'CODE':{const s=toStr(one(a[0],x));return s?s.charCodeAt(0):E.val}
+   case'VALUE':{const v=one(a[0],x);const t=toNum(v);return t}
+   case'ISNUMBER':{const v=sc(ev(a[0],x),x);return typeof v==='number'}case'ISTEXT':{const v=sc(ev(a[0],x),x);return typeof v==='string'}
+   case'ISBLANK':{const v=sc(ev(a[0],x),x);return v==null}case'ISERROR':{let v;try{v=sc(ev(a[0],x),x)}catch(e){return true}return isE(v)}
+   case'ISEVEN':return Math.floor(Math.abs(n1(a[0],x)))%2===0;case'ISODD':return Math.floor(Math.abs(n1(a[0],x)))%2===1;
+   case'ROW':{if(!a.length||a[0].k==='emp')return x.r+1;const v=ev(a[0],x);return v&&v.rg?v.r0+1:a[0].k==='r'?a[0].r+1:E.val}
+   case'COLUMN':{if(!a.length||a[0].k==='emp')return x.c+1;const v=ev(a[0],x);return v&&v.rg?v.c0+1:a[0].k==='r'?a[0].c+1:E.val}
+   case'ROWS':{const g=rg(a[0],x);return g.r1-g.r0+1}case'COLUMNS':{const g=rg(a[0],x);return g.c1-g.c0+1}
+   case'VLOOKUP':case'HLOOKUP':{const v=one(a[0],x),g=rg(a[1],x),k=Math.floor(n1(a[2],x)),exact=a[3]&&a[3].k!=='emp'?!toBool(one(a[3],x)):false;const H=F==='HLOOKUP';
+    const n=H?g.c1-g.c0+1:rows(g),w=H?rows(g):g.c1-g.c0+1;if(k<1||k>w)return E.ref;const key=i=>H?at(g,0,i):at(g,i,0),res=i=>H?at(g,k-1,i):at(g,i,k-1);
+    if(exact){const f=typeof v==='string'?crit('='+v):(t=>cmpVals(t,v)===0);for(let i=0;i<n;i++)if(f(key(i)))return res(i);return E.na}
+    let best=-1;for(let i=0;i<n;i++){const t=key(i);if(t==null)continue;if(typeRank(t)!==typeRank(v))continue;if(cmpVals(t,v)<=0)best=i;else break}return best<0?E.na:res(best)}
+   case'MATCH':{const v=one(a[0],x),g=rg(a[1],x),t=a[2]&&a[2].k!=='emp'?n1(a[2],x):1;const L=cells(g);
+    if(t===0){const f=typeof v==='string'?crit('='+v):(q=>cmpVals(q,v)===0);const i=L.findIndex(f);return i<0?E.na:i+1}
+    let best=-1;for(let i=0;i<L.length;i++){const q=L[i];if(q==null)continue;const d=cmpVals(q,v);if(t>0?d<=0:d>=0)best=i;else break}return best<0?E.na:best+1}
+   case'INDEX':{const g=rg(a[0],x);let r=a[1]&&a[1].k!=='emp'?Math.floor(n1(a[1],x)):0,c=a[2]&&a[2].k!=='emp'?Math.floor(n1(a[2],x)):0;
+    if(g.r0===g.r1&&!c&&r){c=r;r=1}if(!c)c=1;if(!r)r=1;if(r<1||c<1||g.r0+r-1>g.r1||g.c0+c-1>g.c1)return E.ref;return val(g.s,g.r0+r-1,g.c0+c-1)}
+   case'SUBTOTAL':{const f=Math.floor(n1(a[0],x))%100,rest=a.slice(1);const L=[];for(const ar of rest){const g=rg(ar,x);let r1=g.r1;if(g.col)r1=Math.min(r1,used(g.s).R-1);
+     for(let r=g.r0;r<=r1;r++){if(hidden&&hidden(g.s,r))continue;for(let c=g.c0;c<=g.c1;c++)L.push(val(g.s,r,c))}}
+    const N=L.filter(v=>typeof v==='number');if(L.some(isE))throw L.find(isE);
+    switch(f){case 1:return N.length?N.reduce((p,q)=>p+q,0)/N.length:E.div;case 2:return N.length;case 3:return L.filter(v=>v!=null&&v!=='').length;case 4:return N.length?Math.max(...N):0;case 5:return N.length?Math.min(...N):0;case 6:return N.reduce((p,q)=>p*q,1);case 9:return N.reduce((p,q)=>p+q,0);default:return E.val}}
+   case'BIN2DEC':case'HEX2DEC':case'OCT2DEC':{const s=toStr(one(a[0],x)).trim(),b=F==='BIN2DEC'?2:F==='OCT2DEC'?8:16;if(!s||!new RegExp('^['+'0123456789ABCDEF'.slice(0,b)+']+$','i').test(s))return E.num;return parseInt(s,b)}
+   case'DEC2BIN':case'DEC2HEX':case'DEC2OCT':{const v=Math.floor(n1(a[0],x)),b=F==='DEC2BIN'?2:F==='DEC2OCT'?8:16;if(v<0)return E.num;let s=v.toString(b).toUpperCase();const p=a[1]?n1(a[1],x):0;if(p)s=s.padStart(p,'0');return s}
+   case'BASE':{const v=Math.floor(n1(a[0],x)),b=Math.floor(n1(a[1],x));if(v<0||b<2||b>36)return E.num;let s=v.toString(b).toUpperCase();const p=a[2]?n1(a[2],x):0;if(p)s=s.padStart(p,'0');return s}
+   case'DECIMAL':{const s=toStr(one(a[0],x)).trim(),b=Math.floor(n1(a[1],x));const v=parseInt(s,b);return isNaN(v)?E.num:v}
+   default:return E.name}}catch(e){if(isE(e))return e;if(e instanceof RangeError)return E.cyc;throw e}}
+  return {val,display,used,
+   invalidate(){memo=new Map();busy=new Set();U=new Map()},
+   setHidden(f){hidden=f},
+   // посчитать всё по порядку сверху вниз: так длинные цепочки (B2=B1+A2) не уходят в глубокую рекурсию
+   warm(){const L=sheets();L.forEach((sh,s)=>{const ks=Object.keys(sh.c).filter(k=>sh.c[k]&&sh.c[k][0]==='=').map(parseKey).filter(Boolean).sort((p,q)=>p.r-q.r||p.c-q.c);for(const p of ks)val(s,p.r,p.c)})}}}
+
+ /* ---------- правка формул: сдвиг ссылок, перевод для Excel ---------- */
+ function rebuild(raw,fn){if(!raw||raw[0]!=='=')return raw;let T,semi;try{({T,semi}=tokenize(raw.slice(1)))}catch(e){return raw}
+  // восстанавливаем исходный текст с пробелами: идём по строке и подменяем токены
+  let out='=',i=1;const src=raw;for(const t of T){const j=src.indexOf(t.raw,i);if(j<0)return raw;out+=src.slice(i,j)+fn(t,semi);i=j+t.raw.length}return out+src.slice(i)}
+ const refText=(t,dr,dc)=>{const r=t.ar?t.r:t.r+dr,c=t.ac?t.c:t.c+dc;if(r<0||c<0||r>=MAXR||c>=MAXC)return null;const sh=t.raw.match(/^(.*[!.])/);return (sh?sh[1]:'')+(t.ac?'$':'')+colName(c)+(t.ar?'$':'')+(r+1)};
+ function shift(raw,dr,dc){let bad=false;const o=rebuild(raw,t=>{if(t.t==='ref'){const s=refText(t,dr,dc);if(s==null){bad=true;return '#ССЫЛКА!'}return s}
+   if(t.t==='col'){const c0=t.a0?t.c0:t.c0+dc,c1=t.a1?t.c1:t.c1+dc;if(c0<0||c1<0||c1>=MAXC){bad=true;return '#ССЫЛКА!'}const sh=t.raw.match(/^(.*[!.])/);return (sh?sh[1]:'')+(t.a0?'$':'')+colName(c0)+':'+(t.a1?'$':'')+colName(c1)}
+   return t.raw});return o}
+ function toExcel(raw){return rebuild(raw,(t,semi)=>{if(t.t==='name'){const F=fname(t.v);return /^[A-Z][A-Z0-9.]*$/.test(F)&&F!==t.v.toUpperCase()?F:t.v.toUpperCase()===F?F:t.v}
+   if(t.t==='op'&&t.v===';')return ',';if(t.t==='num')return t.raw.replace(',','.');
+   if(t.t==='ref'||t.t==='col'){const m=/^\$?(?:'((?:[^']|'')+)'|([^!.]+))[.](.*)$/.exec(t.raw);if(m)return "'"+(m[1]||m[2])+"'!"+m[3];return t.raw}
+   if(t.t==='name'&&/^(ИСТИНА|ЛОЖЬ)$/i.test(t.v))return t.v.toUpperCase()==='ИСТИНА'?'TRUE':'FALSE';return t.raw})}
+ // OpenDocument: of:=SUM([.A1:.A3]) → =SUM(A1:A3)
+ function fromOds(f){let s=String(f).replace(/^of:/,'');s=s.replace(/\[\$?'?([^\].']*)'?\.(\$?[A-Z]+\$?\d+)(?::\$?'?[^\].']*'?\.(\$?[A-Z]+\$?\d+))?\]/g,(m,sh,a,b)=>(sh?(/[^\wА-Яа-яЁё]/.test(sh)?"'"+sh+"'":sh)+'!':'')+a+(b?':'+b:''));return s[0]==='='?s:'='+s}
+ return {Book,Er,E,isE,literal,display,toNum,toStr,fmtNum,cmpVals,crit,parse,tokenize,shift,toExcel,fromOds,colName,colIdx,key,parseKey,fname,MAXR,MAXC,RUNAMES,AL}})();
+
+/* ---------- таблица на доске: как LibreOffice Calc, но вдвоём в реальном времени ---------- */
+const SC=SheetCalc;
+const FN_HELP={'СУММ':'СУММ(числа; …) — сумма','СРЗНАЧ':'СРЗНАЧ(числа; …) — среднее','МАКС':'МАКС(числа; …) — наибольшее','МИН':'МИН(числа; …) — наименьшее','СЧЁТ':'СЧЁТ(диапазон) — сколько чисел',
+ 'СЧЁТЗ':'СЧЁТЗ(диапазон) — сколько непустых','СЧЁТЕСЛИ':'СЧЁТЕСЛИ(диапазон; условие) — сколько подходит, например ">10"','СЧЁТЕСЛИМН':'СЧЁТЕСЛИМН(диапазон1; условие1; диапазон2; условие2; …)',
+ 'СУММЕСЛИ':'СУММЕСЛИ(диапазон; условие; [что суммировать])','СУММЕСЛИМН':'СУММЕСЛИМН(что суммировать; диапазон1; условие1; …)','СРЗНАЧЕСЛИ':'СРЗНАЧЕСЛИ(диапазон; условие; [что усреднять])',
+ 'ЕСЛИ':'ЕСЛИ(условие; если да; если нет)','И':'И(условие1; условие2; …) — все верны','ИЛИ':'ИЛИ(условие1; условие2; …) — хотя бы одно','НЕ':'НЕ(условие)','ОСТАТ':'ОСТАТ(число; делитель) — остаток',
+ 'ЦЕЛОЕ':'ЦЕЛОЕ(число) — округлить вниз до целого','ОКРУГЛ':'ОКРУГЛ(число; знаков)','ОКРУГЛВНИЗ':'ОКРУГЛВНИЗ(число; знаков)','ОКРУГЛВВЕРХ':'ОКРУГЛВВЕРХ(число; знаков)','КОРЕНЬ':'КОРЕНЬ(число)',
+ 'СТЕПЕНЬ':'СТЕПЕНЬ(число; степень)','ABS':'ABS(число) — модуль','ВПР':'ВПР(что ищем; таблица; номер столбца; 0) — найти в первом столбце','ПОИСКПОЗ':'ПОИСКПОЗ(что ищем; диапазон; 0) — номер позиции',
+ 'ИНДЕКС':'ИНДЕКС(диапазон; строка; [столбец])','НАИБОЛЬШИЙ':'НАИБОЛЬШИЙ(диапазон; k) — k-е по величине','НАИМЕНЬШИЙ':'НАИМЕНЬШИЙ(диапазон; k)','МЕДИАНА':'МЕДИАНА(числа)','СУММПРОИЗВ':'СУММПРОИЗВ(диапазон1; диапазон2)',
+ 'ДЛСТР':'ДЛСТР(текст) — длина','ЛЕВСИМВ':'ЛЕВСИМВ(текст; сколько)','ПРАВСИМВ':'ПРАВСИМВ(текст; сколько)','ПСТР':'ПСТР(текст; начало; сколько)','СЦЕП':'СЦЕП(текст1; текст2; …)','ЕСЛИОШИБКА':'ЕСЛИОШИБКА(значение; если ошибка)',
+ 'МАКСЕСЛИ':'МАКСЕСЛИ(где максимум; диапазон1; условие1; …)','МИНЕСЛИ':'МИНЕСЛИ(где минимум; диапазон1; условие1; …)','ПРОМЕЖУТОЧНЫЕ.ИТОГИ':'ПРОМЕЖУТОЧНЫЕ.ИТОГИ(9; диапазон) — сумма только видимых после фильтра',
+ 'СТРОКА':'СТРОКА() — номер строки','ДЕС.В.ДВ':'ДЕС.В.ДВ(число) — в двоичную','ДВ.В.ДЕС':'ДВ.В.ДЕС(текст) — из двоичной','ОСНОВАНИЕ':'ОСНОВАНИЕ(число; основание) — в любую систему','ЕЧЁТН':'ЕЧЁТН(число)','ЕНЕЧЁТ':'ЕНЕЧЁТ(число)',
+ 'ПРОИЗВЕД':'ПРОИЗВЕД(числа)','РАНГ':'РАНГ(число; диапазон)','ЧАСТНОЕ':'ЧАСТНОЕ(делимое; делитель) — целая часть'};
+const CH_COL=['#6B4EFF','#13C08E','#F5AA28','#E3344C','#2F6FEB','#9B7BFF','#0E9F74','#FF7A45','#5B6B8C','#C2410C'];
+const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers:new Map(),clip:null,ro:false,on:false,VR:null,hid:new Map(),dirtyV:true,
+ RH:26,CW:96,HW:52,HH:28,
+ clean(x){const o={sh:[]};const L=x&&Array.isArray(x.sh)?x.sh.slice(0,12):[];const names=new Set();
+  for(const s of L){if(!s||typeof s!=='object')continue;let n=String(s.n||'Лист'+(o.sh.length+1)).slice(0,40).replace(/[\[\]*?:/\\']/g,'')||'Лист'+(o.sh.length+1);while(names.has(n.toLowerCase()))n+='_';names.add(n.toLowerCase());
+   const c={};if(s.c&&typeof s.c==='object'){let k=0;for(const [kk,v] of Object.entries(s.c)){if(typeof v!=='string'||!v||v.length>4000)continue;const p=SC.parseKey(kk);if(!p||p.r>=SC.MAXR||p.c>=SC.MAXC)continue;c[kk]=v;if(++k>400000)break}}
+   const w={};if(s.w&&typeof s.w==='object')for(const [k,v] of Object.entries(s.w))if(/^\d+$/.test(k)&&+k<SC.MAXC&&typeof v==='number'&&v>=24&&v<=800)w[k]=Math.round(v);
+   let f=null;if(s.f&&typeof s.f==='object'&&['r0','c0','r1','c1'].every(k=>Number.isInteger(s.f[k])&&s.f[k]>=0)){f={r0:s.f.r0,c0:s.f.c0,r1:Math.min(s.f.r1,SC.MAXR-1),c1:Math.min(s.f.c1,SC.MAXC-1),k:{}};
+    for(const [k,v] of Object.entries(s.f.k||{}))if(/^\d+$/.test(k)&&v&&typeof v==='object')f.k[k]={vals:Array.isArray(v.vals)?v.vals.slice(0,2000).map(String):null,op:typeof v.op==='string'?v.op.slice(0,4):'',x:typeof v.x==='string'?v.x.slice(0,200):''}}
+   const ch=(Array.isArray(s.ch)?s.ch:[]).slice(0,12).filter(g=>g&&typeof g==='object'&&/^[\w-]{1,30}$/.test(g.id||'')&&['pie','col','bar','line'].includes(g.t)&&typeof g.rg==='string'&&/^\$?[A-Z]{1,2}\$?\d+:\$?[A-Z]{1,2}\$?\d+$/.test(g.rg))
+    .map(g=>({id:g.id,t:g.t,rg:g.rg,ti:String(g.ti||'').slice(0,120),x:+g.x||0,y:+g.y||0,w:Math.min(1200,Math.max(240,+g.w||440)),h:Math.min(900,Math.max(180,+g.h||300)),hr:!!g.hr,lc:!!g.lc}));
+   o.sh.push({n,c,w,f,ch})}
+  if(!o.sh.length)o.sh.push({n:'Лист1',c:{},w:{},f:null,ch:[]});return o},
+ /* ---------- состояние и операции ---------- */
+ S(){return this.st.sh[this.a]||this.st.sh[0]},
+ get st(){return B.board&&B.board.sheet||{sh:[]}},
+ reset(){this.a=0;this.sel={r:0,c:0,r2:0,c2:0};this.ed=null;this.undo=[];this.redo=[];this.peers.clear();this.VR=null;this.hid.clear();if(!this.calc){this.calc=SC.Book(()=>this.st.sh);this.calc.setHidden((s,r)=>this.hidden(s).has(r))}this.changed()},
+ load(){if(!this.calc)this.reset();if(this.a>=this.st.sh.length)this.a=0;this.changed();this.ro=B.ro},
+ changed(){if(!this.calc)return;this.calc.invalidate();this.hid.clear();this.VR=null;let n=0;for(const s of this.st.sh)for(const k in s.c)if(s.c[k][0]==='='&&++n>400)break;if(n>400)try{this.calc.warm()}catch(e){}this.schedule()},
+ applyOp(o,from){if(!this.st)return false;const L=this.st.sh;
+  switch(o.op){
+   case'sc':{const s=L[o.s];if(!s||!o.set||typeof o.set!=='object')return false;let k=0;for(const [kk,v] of Object.entries(o.set)){if(++k>420000)break;const p=SC.parseKey(kk);if(!p||p.r>=SC.MAXR||p.c>=SC.MAXC)continue;if(typeof v==='string'&&v)s.c[kk]=v.slice(0,4000);else delete s.c[kk]}break}
+   case'sf':{if(!Number.isInteger(o.s)||o.s<0||o.s>L.length||L.length>=12&&o.s===L.length)return false;const one=this.clean({sh:[o.sheet]}).sh[0];const names=L.filter((_,i)=>i!==o.s).map(x=>x.n.toLowerCase());while(names.includes(one.n.toLowerCase()))one.n+='_';L[o.s]=one;break}
+   case'sm':{const s=L[o.s];if(!s||!o.m)return false;const t=this.clean({sh:[{...s,...o.m,c:{}}]}).sh[0];if('n' in o.m){const nm=t.n;if(!L.some((x,i)=>i!==o.s&&x.n.toLowerCase()===nm.toLowerCase()))s.n=nm}if('w' in o.m)s.w=t.w;if('f' in o.m)s.f=t.f;if('ch' in o.m)s.ch=t.ch;break}
+   case'sdel':{if(!L[o.s]||L.length<2)return false;L.splice(o.s,1);if(this.a>=L.length)this.a=L.length-1;break}
+   case'ssel':{if(!from)return false;this.peers.set(from,{s:o.s,r:o.r,c:o.c,r2:o.r2,c2:o.c2,n:String(o.n||'').slice(0,24),t:Date.now()});this.drawPeers();return false}
+   default:return false}
+  this.changed();if(this.on){this.tabs();this.charts()}return true},
+ doOp(o){B.doOp(o)},
+ setCells(set,s=this.a,noUndo){if(this.ro)return;const sh=this.st.sh[s];const before={};for(const k in set)before[k]=sh.c[k]||'';if(!noUndo){this.undo.push({s,before,after:set});if(this.undo.length>100)this.undo.shift();this.redo=[]}this.doOp({op:'sc',s,set})},
+ setMeta(m,s=this.a){if(this.ro)return;this.doOp({op:'sm',s,m})},
+ undoDo(back){const st=back?this.undo:this.redo,u=st.pop();if(!u)return toast(back?'Нечего отменять':'Нечего возвращать',1200);(back?this.redo:this.undo).push(u);
+  if(u.full){this.doOp({op:'sf',s:u.s,sheet:back?u.before:u.after})}else this.doOp({op:'sc',s:u.s,set:back?u.before:u.after});this.a=Math.min(u.s,this.st.sh.length-1);this.render()},
+ /* ---------- значения ---------- */
+ raw(r,c,s=this.a){return (this.st.sh[s]||{c:{}}).c[SC.key(r,c)]||''},
+ val(r,c,s=this.a){return this.calc.val(s,r,c)},
+ used(s=this.a){return this.calc.used(s)},
+ hidden(s){let h=this.hid.get(s);if(h)return h;h=new Set();const sh=this.st.sh[s];const f=sh&&sh.f;
+  if(f&&Object.keys(f.k).length){const conds=Object.entries(f.k).map(([c,k])=>({c:+c,k,test:this.condFn(k)}));
+   for(let r=f.r0+1;r<=f.r1;r++){for(const q of conds){if(!q.test(this.calc.val(s,r,q.c))){h.add(r);break}}}}
+  this.hid.set(s,h);return h},
+ condFn(k){const vals=k.vals?new Set(k.vals):null;const x=k.x||'',xl=x.toLowerCase(),xn=SC.literal(x);
+  const opf=!k.op?null:(v=>{const d=SC.display(v),dl=d.toLowerCase();switch(k.op){
+   case'=':return typeof xn==='number'?v===xn:dl===xl;case'<>':return typeof xn==='number'?v!==xn:dl!==xl;
+   case'>':case'<':case'>=':case'<=':{const c=SC.cmpVals(v,typeof xn==='number'?xn:x);return k.op==='>'?c>0:k.op==='<'?c<0:k.op==='>='?c>=0:c<=0}
+   case'~':return dl.includes(xl);case'!~':return !dl.includes(xl);case'^':return dl.startsWith(xl);case'$':return dl.endsWith(xl);default:return true}});
+  return v=>(!vals||vals.has(SC.display(v)))&&(!opf||opf(v))},
+ rows(){if(this.VR)return this.VR;const u=this.used();const n=Math.min(SC.MAXR,Math.max(u.R+80,200));const h=this.hidden(this.a);const L=[];for(let r=0;r<n;r++)if(!h.has(r))L.push(r);this.VR=L;this.RI=new Map(L.map((r,i)=>[r,i]));return L},
+ ncols(){const u=this.used();return Math.min(SC.MAXC,Math.max(u.C+6,26))},
+ colW(c){return this.S().w[c]||this.CW},
+ colX(){const n=this.ncols(),sh=this.S(),key=n+'|'+JSON.stringify(sh.w);if(this.cx&&this.cx.k===key&&this.cx.s===sh)return this.cx.X;const X=[0];for(let c=0;c<n;c++)X.push(X[c]+this.colW(c));this.cx={k:key,s:sh,X};return X},
+ rowIdx(r){this.rows();const i=this.RI.get(r);if(i!=null)return i;// скрытая фильтром: ближайшая видимая ниже
+  const L=this.VR;let lo=0,hi=L.length;while(lo<hi){const m=lo+hi>>1;if(L[m]<r)lo=m+1;else hi=m}return lo},
+ /* ---------- разметка ---------- */
+ html(){return `<div class="shbar">
+  <button class="mini" data-s="undo" title="Отменить (Ctrl+Z)" aria-label="Отменить">${ic('undo')}</button><button class="mini" data-s="redo" title="Вернуть (Ctrl+Y)" aria-label="Вернуть">${ic('redo')}</button><span class="sep"></span>
+  <button class="mini" data-s="sortup" title="Сортировать по возрастанию по выбранному столбцу">${ic('sortup')}<span>А→Я</span></button><button class="mini" data-s="sortdn" title="Сортировать по убыванию">${ic('sortdn')}<span>Я→А</span></button><button class="mini" data-s="sortdlg" title="Сортировка по нескольким столбцам">Сортировка…</button>
+  <button class="mini" data-s="filter" id="shfb" title="Автофильтр: стрелки в заголовках столбцов">${ic('filter')}<span>Фильтр</span></button><button class="mini" data-s="chart" title="Диаграмма из выделенных ячеек">${ic('chart')}<span>Диаграмма</span></button>
+  <span class="grow"></span><label class="btn mini" title="Открыть xlsx, ods, csv или txt">${ic('upl')}<span>Открыть</span><input type="file" id="shfile" accept=".xlsx,.ods,.csv,.txt,.tsv" hidden></label><button class="mini" data-s="save" title="Скачать как .xlsx — откроется в LibreOffice и Excel">${ic('down')}<span>.xlsx</span></button></div>
+ <div class="shfx"><input class="shname" id="shname" aria-label="Ячейка" spellcheck="false"><span class="fx">fx</span><input class="shf" id="shf" aria-label="Содержимое ячейки или формула" spellcheck="false" autocomplete="off"></div>
+ <div class="shwrap" id="shwrap"><div class="shcorner"></div><div class="shcolh"><div id="shch"></div></div><div class="shrowh"><div id="shrh"></div></div>
+  <div class="shgrid" id="shgrid"><div class="shin" id="shin"><div id="shcells"></div><div class="shselb" id="shselb"><i class="shfill" id="shfill" title="Потяните, чтобы заполнить; двойной щелчок — до конца данных"></i></div><div id="shpeers"></div><div id="shcharts"></div>
+   <input class="shed" id="shed" hidden spellcheck="false" autocomplete="off" aria-label="Правка ячейки"></div></div>
+  <textarea class="shkb" id="shkb" aria-label="Таблица" spellcheck="false" autocomplete="off"></textarea><div class="shhint" id="shhint" hidden></div></div>
+ <div class="shfoot"><div class="shtabs" id="shtabs"></div><span class="shstat" id="shstat"></span></div>`},
+ mount(){const box=$('#sheetv');if(!box)return;if(!box.dataset.ok){box.innerHTML=this.html();box.dataset.ok=1;this.bind()}this.on=true;this.load();this.ro=B.ro;box.classList.toggle('ro',this.ro);this.tabs();this.render();this.charts();setTimeout(()=>{if(this.on)this.focus()},50)},
+ unmount(){this.on=false;this.endEdit(true)},
+ focus(){const k=$('#shkb');if(k&&!this.ed&&document.activeElement!==$('#shf'))k.focus({preventScroll:true})},
+ schedule(){if(!this.on||this.raf)return;this.raf=requestAnimationFrame(()=>{this.raf=0;this.render()})},
+ /* ---------- отрисовка видимой части ---------- */
+ render(){if(!this.on||!$('#shgrid'))return;const g=$('#shgrid'),X=this.colX(),R=this.rows(),RH=this.RH,nc=X.length-1;
+  $('#shin').style.width=(X[nc]+200)+'px';$('#shin').style.height=(R.length*RH+120)+'px';
+  const st=g.scrollTop,sl=g.scrollLeft,H=g.clientHeight,W=g.clientWidth;const i0=Math.max(0,Math.floor(st/RH)-2),i1=Math.min(R.length,Math.ceil((st+H)/RH)+2);
+  let c0=0;while(c0<nc&&X[c0+1]<sl)c0++;let c1=c0;while(c1<nc&&X[c1]<sl+W)c1++;c0=Math.max(0,c0-1);c1=Math.min(nc,c1+1);
+  const f=this.S().f;let out='';
+  for(let i=i0;i<i1;i++){const r=R[i],y=i*RH;for(let c=c0;c<c1;c++){const raw=this.raw(r,c);const head=f&&r===f.r0&&c>=f.c0&&c<=f.c1;if(!raw&&!head)continue;
+    const v=raw?this.val(r,c):null,t=SC.display(v),cls=SC.isE(v)?'e':typeof v==='number'?'n':typeof v==='boolean'?'b':'';
+    // текст, как в Calc, выходит на соседние пустые ячейки справа
+    let wd=X[c+1]-X[c];if(cls===''&&!head&&t){let cc=c+1;while(cc<nc&&cc<c+12&&!this.raw(r,cc)&&!(f&&r===f.r0&&cc>=f.c0&&cc<=f.c1)&&wd<t.length*8.5+14){wd+=X[cc+1]-X[cc];cc++}}
+    out+=`<div class="sc ${cls}${head?' fh'+(f.k[c]?' on':''):''}${wd>X[c+1]-X[c]?' ov':''}" style="left:${X[c]}px;top:${y}px;width:${wd}px">${esc(t)}${head?`<button class="fbtn" data-fc="${c}" aria-label="Фильтр по столбцу ${SC.colName(c)}">▾</button>`:''}</div>`}}
+  let vl='';for(let c=c0;c<c1;c++)vl+=`<i class="vl" style="left:${X[c+1]-1}px;top:${i0*RH}px;height:${(i1-i0)*RH}px"></i>`;
+  $('#shcells').innerHTML=vl+out;
+  let ch='';for(let c=c0;c<c1;c++)ch+=`<span class="${c>=Math.min(this.sel.c,this.sel.c2)&&c<=Math.max(this.sel.c,this.sel.c2)?'on':''}" style="left:${X[c]}px;width:${X[c+1]-X[c]}px">${SC.colName(c)}<i data-cw="${c}"></i></span>`;
+  const chE=$('#shch');chE.innerHTML=ch;chE.style.transform=`translateX(${-sl}px)`;
+  const r0=Math.min(this.sel.r,this.sel.r2),r1=Math.max(this.sel.r,this.sel.r2);let rh='';for(let i=i0;i<i1;i++){const r=R[i];rh+=`<span class="${r>=r0&&r<=r1?'on':''}${f&&r>f.r0&&r<=f.r1&&i>0&&R[i-1]!==r-1?' gap':''}" style="top:${i*RH}px">${r+1}</span>`}
+  const rhE=$('#shrh');rhE.innerHTML=rh;rhE.style.transform=`translateY(${-st}px)`;
+  this.drawSel();this.drawPeers();this.status();$('#shfb').classList.toggle('act',!!f)},
+ rect(r0,c0,r1,c1){const X=this.colX();const i0=this.rowIdx(Math.min(r0,r1)),i1=this.rowIdx(Math.max(r0,r1));const a=Math.min(c0,c1),b=Math.max(c0,c1);return {x:X[a],y:i0*this.RH,w:X[Math.min(b+1,X.length-1)]-X[a],h:(i1-i0+1)*this.RH}},
+ drawSel(){const s=this.sel,R=this.rect(s.r,s.c,s.r2,s.c2),e=$('#shselb');Object.assign(e.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px'});e.classList.toggle('multi',s.r!==s.r2||s.c!==s.c2);
+  const A=this.rect(s.r,s.c,s.r,s.c);e.style.setProperty('--ax',(A.x-R.x)+'px');e.style.setProperty('--ay',(A.y-R.y)+'px');e.style.setProperty('--aw',A.w+'px');e.style.setProperty('--ah',A.h+'px');$('#shfill').hidden=this.ro;
+  const nm=$('#shname');if(nm&&document.activeElement!==nm)nm.value=(s.r!==s.r2||s.c!==s.c2)?SC.key(Math.min(s.r,s.r2),Math.min(s.c,s.c2))+':'+SC.key(Math.max(s.r,s.r2),Math.max(s.c,s.c2)):SC.key(s.r,s.c);
+  const fb=$('#shf');if(fb&&document.activeElement!==fb&&!this.ed)fb.value=this.raw(s.r,s.c)},
+ drawPeers(){const box=$('#shpeers');if(!box||!this.on)return;let h='';const now=Date.now();let i=0;
+  for(const [id,p] of this.peers){if(now-p.t>60000||p.s!==this.a)continue;const R=this.rect(p.r,p.c,p.r2,p.c2),col=['#E3344C','#0E9F74','#2F6FEB','#F5AA28'][i++%4];h+=`<div class="shpeer" style="left:${R.x}px;top:${R.y}px;width:${R.w}px;height:${R.h}px;--pc:${col}"><b>${esc(p.n||'собеседник')}</b></div>`}box.innerHTML=h},
+ status(){const s=this.sel,el=$('#shstat');if(!el)return;const r0=Math.min(s.r,s.r2),r1=Math.max(s.r,s.r2),c0=Math.min(s.c,s.c2),c1=Math.max(s.c,s.c2);let parts=[];
+  if(r0!==r1||c0!==c1){let sum=0,n=0,cnt=0;const h=this.hidden(this.a);const lim=(r1-r0+1)*(c1-c0+1)>300000;const uR=this.used().R;if(!lim)for(let r=r0;r<=Math.min(r1,uR);r++){if(h.has(r))continue;for(let c=c0;c<=c1;c++){const v=this.val(r,c);if(v!=null&&v!=='')cnt++;if(typeof v==='number'){sum+=v;n++}}}
+   parts.push(`Количество: <b>${cnt}</b>`);if(n)parts.push(`Сумма: <b>${esc(SC.fmtNum(sum))}</b>`,`Среднее: <b>${esc(SC.fmtNum(sum/n))}</b>`)}
+  const f=this.S().f;if(f&&Object.keys(f.k).length){const h=this.hidden(this.a).size,tot=f.r1-f.r0;parts.unshift(`<span class="shflt">Фильтр: показано <b>${tot-h}</b> из ${tot} строк</span>`)}
+  el.innerHTML=parts.join('<i></i>')},
+ tabs(){const t=$('#shtabs');if(!t)return;t.innerHTML=this.st.sh.map((s,i)=>`<button class="${i===this.a?'act':''}" data-tab="${i}" title="Двойной щелчок — переименовать">${esc(s.n)}</button>`).join('')+(this.ro?'':`<button class="add" data-s="addsheet" title="Новый лист" aria-label="Новый лист">${ic('plus')}</button>${this.st.sh.length>1?`<button class="add" data-s="delsheet" title="Удалить этот лист" aria-label="Удалить лист">${ic('trash')}</button>`:''}`)},
+ /* ---------- выделение и правка ---------- */
+ cellAt(e){const g=$('#shgrid'),b=$('#shin').getBoundingClientRect();const x=e.clientX-b.left,y=e.clientY-b.top;const X=this.colX();let c=0;while(c<X.length-2&&X[c+1]<=x)c++;const R=this.rows();const i=clamp(Math.floor(y/this.RH),0,R.length-1);return {r:R[i],c}},
+ select(r,c,ext){r=clamp(r,0,SC.MAXR-1);c=clamp(c,0,SC.MAXC-1);if(ext){this.sel.r2=r;this.sel.c2=c}else this.sel={r,c,r2:r,c2:c};this.drawSel();this.status();this.sendSel();this.scrollTo(ext?r:this.sel.r,ext?c:this.sel.c);this.schedule()},
+ sendSel(){clearTimeout(this.selT);this.selT=setTimeout(()=>{if(this.on)Net.send({op:'ssel',s:this.a,...this.sel,n:Net.name||''})},120)},
+ scrollTo(r,c){const g=$('#shgrid'),X=this.colX(),i=this.rowIdx(r),y=i*this.RH;if(y<g.scrollTop)g.scrollTop=y;else if(y+this.RH>g.scrollTop+g.clientHeight)g.scrollTop=y+this.RH-g.clientHeight;
+  if(X[c]<g.scrollLeft)g.scrollLeft=X[c];else if(X[c+1]>g.scrollLeft+g.clientWidth)g.scrollLeft=X[c+1]-g.clientWidth},
+ edge(r,c,dr,dc){// Ctrl+стрелка: к краю заполненного блока, как в Calc
+  const has=(r,c)=>r>=0&&c>=0&&r<SC.MAXR&&c<SC.MAXC&&!!this.raw(r,c);const u=this.used();const R=Math.max(u.R,r+1),C=Math.max(u.C,c+1);
+  if(has(r,c)&&has(r+dr,c+dc)){while(has(r+dr,c+dc))r+=dr,c+=dc;return {r,c}}
+  r+=dr;c+=dc;while(r>=0&&c>=0&&r<R&&c<C&&!has(r,c)){r+=dr;c+=dc}if(r<0||c<0)return {r:Math.max(0,r),c:Math.max(0,c)};if(r>=R)return {r:dr?Math.min(SC.MAXR-1,R-1):r,c};if(c>=C)return {r,c:Math.min(SC.MAXC-1,C-1)};return {r,c}},
+ region(r,c){// текущая область: сплошной блок данных вокруг ячейки
+  let r0=r,r1=r,c0=c,c1=c;const has=(r,c)=>r>=0&&c>=0&&!!this.raw(r,c);let grow=true,guard=0;
+  while(grow&&guard++<200){grow=false;const rowHas=rr=>{for(let x=c0-1;x<=c1+1;x++)if(has(rr,x))return true;return false},colHas=cc=>{for(let y=r0-1;y<=r1+1;y++)if(has(y,cc))return true;return false};
+   if(r0>0&&rowHas(r0-1)){r0--;grow=true}if(rowHas(r1+1)){r1++;grow=true;while(rowHas(r1+1)&&r1<SC.MAXR-1)r1++}if(c0>0&&colHas(c0-1)){c0--;grow=true}if(colHas(c1+1)&&c1<SC.MAXC-1){c1++;grow=true}}
+  return {r0,c0,r1,c1}},
+ selRange(){const s=this.sel;if(s.r!==s.r2||s.c!==s.c2)return {r0:Math.min(s.r,s.r2),r1:Math.max(s.r,s.r2),c0:Math.min(s.c,s.c2),c1:Math.max(s.c,s.c2)};return this.region(s.r,s.c)},
+ startEdit(text,viaBar){if(this.ro)return;const s=this.sel;this.ed={r:s.r,c:s.c,orig:this.raw(s.r,s.c),ins:null,typed:text!=null};const e=$('#shed'),R=this.rect(s.r,s.c,s.r,s.c);
+  if(viaBar){this.ed.bar=true;return}
+  Object.assign(e.style,{left:R.x+'px',top:R.y+'px',minWidth:R.w+'px',height:R.h+'px'});e.hidden=false;e.value=text!=null?text:this.ed.orig;this.edW();$('#shf').value=e.value;e.focus({preventScroll:true});const n=e.value.length;e.setSelectionRange(n,n);this.hint()},
+ edW(){const e=$('#shed');if(!e||!this.ed)return;const R=this.rect(this.ed.r,this.ed.c,this.ed.r,this.ed.c),g=$('#shgrid');e.style.width=Math.min(Math.max(R.w,e.value.length*8.6+24),Math.max(R.w,g.scrollLeft+g.clientWidth-R.x-8))+'px'},
+ edInput(){return this.ed&&this.ed.bar?$('#shf'):$('#shed')},
+ endEdit(cancel,move){const ed=this.ed;if(!ed)return;const inp=this.edInput();const v=inp.value;this.ed=null;$('#shed').hidden=true;$('#shhint').hidden=true;
+  if(!cancel&&v!==ed.orig){let t=v;if(t[0]==='='&&t.length>1){t='='+t.slice(1).replace(/^\s+/,'');const bal=(t.match(/\(/g)||[]).length-(t.match(/\)/g)||[]).length;if(bal>0&&!/"/.test(t))t+=')'.repeat(bal)}
+   this.setCells({[SC.key(ed.r,ed.c)]:t})}
+  if(move){const R=this.rows();if(move==='down'){const i=this.rowIdx(ed.r);this.select(R[Math.min(R.length-1,i+1)],ed.c)}else if(move==='up'){const i=this.rowIdx(ed.r);this.select(R[Math.max(0,i-1)],ed.c)}else if(move==='right')this.select(ed.r,ed.c+1);else if(move==='left')this.select(ed.r,Math.max(0,ed.c-1))}
+  else this.drawSel();this.focus()},
+ refMode(){const ed=this.ed;if(!ed)return false;const inp=this.edInput(),v=inp.value;if(v[0]!=='=')return false;const p=inp.selectionStart;if(ed.ins&&p===ed.ins.a+ed.ins.len)return true;const prev=v.slice(0,p).trimEnd().slice(-1);return /[=(;,+\-*/^&<>:]/.test(prev)},
+ insertRef(r0,c0,r1,c1){const ed=this.ed,inp=this.edInput();let v=inp.value,p=inp.selectionStart;const t=r0===r1&&c0===c1?SC.key(r0,c0):SC.key(Math.min(r0,r1),Math.min(c0,c1))+':'+SC.key(Math.max(r0,r1),Math.max(c0,c1));
+  if(ed.ins&&p===ed.ins.a+ed.ins.len){v=v.slice(0,ed.ins.a)+v.slice(ed.ins.a+ed.ins.len);p=ed.ins.a}inp.value=v.slice(0,p)+t+v.slice(p);ed.ins={a:p,len:t.length};const q=p+t.length;inp.focus();inp.setSelectionRange(q,q);if(!ed.bar)$('#shf').value=inp.value;else{const e=$('#shed');e.value=inp.value}this.hint()},
+ hint(){const h=$('#shhint'),inp=this.edInput();if(!h||!inp||!this.ed){if(h)h.hidden=true;return}const v=inp.value.slice(0,inp.selectionStart);if(v[0]!=='='){h.hidden=true;return}
+  const m=/([A-Za-zА-Яа-яЁё.]+)$/.exec(v);let html='';if(m&&m[1].length>=1&&!/\d$/.test(v)){const q=m[1].toUpperCase();const L=Object.keys(FN_HELP).filter(n=>n.startsWith(q)||n.replace(/Ё/g,'Е').startsWith(q)).slice(0,7);if(L.length&&!(L.length===1&&L[0]===q))html=L.map(n=>`<button data-fn="${n}">${esc(FN_HELP[n])}</button>`).join('')}
+  if(!html){let d=0,fn=null;for(let i=v.length-1;i>=0;i--){if(v[i]===')')d++;else if(v[i]==='('){if(d)d--;else{const mm=/([A-Za-zА-Яа-яЁё.]+)$/.exec(v.slice(0,i));if(mm)fn=SC.fname(mm[1]);break}}}
+   if(fn){const ru=Object.keys(FN_HELP).find(n=>SC.fname(n)===fn);if(ru)html=`<p>${esc(FN_HELP[ru])}</p>`}}
+  if(!html){h.hidden=true;return}h.innerHTML=html;h.hidden=false;const r=inp.getBoundingClientRect(),w=$('#shwrap').getBoundingClientRect();h.style.left=Math.max(0,Math.min(r.left-w.left,w.width-340))+'px';h.style.top=(r.bottom-w.top+4)+'px'},
+ /* ---------- заполнение (маркер в углу) ---------- */
+ fill(src,dst,copy){const set={};const s0=src;const n=s0.r1-s0.r0+1,m=s0.c1-s0.c0+1;const down=dst.r1>s0.r1||dst.r0<s0.r0;
+  const series=(vals,k)=>{// числа: одно → +1 (как в Calc), несколько с равным шагом → продолжаем
+   if(copy)return null;if(vals.every(v=>typeof v.n==='number')){if(vals.length===1)return vals[0].n+k;const d=vals[1].n-vals[0].n;if(vals.every((v,i)=>!i||Math.abs(v.n-vals[i-1].n-d)<1e-9))return vals[0].n+d*k}
+   if(vals.length===1&&typeof vals[0].raw==='string'){const mm=/^(.*?)(\d+)$/.exec(vals[0].raw);if(mm&&vals[0].raw[0]!=='=')return mm[1]+(+mm[2]+k)}return null};
+  if(down){for(let c=s0.c0;c<=s0.c1;c++){const L=[];for(let r=s0.r0;r<=s0.r1;r++){const raw=this.raw(r,c);L.push({raw,n:raw&&raw[0]!=='='?SC.literal(raw):null})}const num=L.every(v=>typeof v.n==='number')||L.length===1;
+    for(let r=dst.r0;r<=dst.r1;r++){if(r>=s0.r0&&r<=s0.r1)continue;const k=r-s0.r0,i=((k%n)+n)%n,sr=s0.r0+i,raw=L[i].raw;let out=raw;
+     if(raw&&raw[0]==='=')out=SC.shift(raw,r-sr,0);else if(raw&&num){const sv=series(L,k);if(sv!=null)out=typeof sv==='number'?String(+sv.toPrecision(15)).replace('.',','):sv}set[SC.key(r,c)]=out||''}}}
+  else{for(let r=s0.r0;r<=s0.r1;r++){const L=[];for(let c=s0.c0;c<=s0.c1;c++){const raw=this.raw(r,c);L.push({raw,n:raw&&raw[0]!=='='?SC.literal(raw):null})}const num=L.every(v=>typeof v.n==='number')||L.length===1;
+    for(let c=dst.c0;c<=dst.c1;c++){if(c>=s0.c0&&c<=s0.c1)continue;const k=c-s0.c0,i=((k%m)+m)%m,scc=s0.c0+i,raw=L[i].raw;let out=raw;
+     if(raw&&raw[0]==='=')out=SC.shift(raw,0,c-scc);else if(raw&&num){const sv=series(L,k);if(sv!=null)out=typeof sv==='number'?String(+sv.toPrecision(15)).replace('.',','):sv}set[SC.key(r,c)]=out||''}}}
+  this.setCells(set);this.sel={r:dst.r0,c:dst.c0,r2:dst.r1,c2:dst.c1};this.render()},
+ fillDown(){// двойной щелчок по маркеру: до конца соседней таблицы с данными (как в Calc)
+  const s=this.selRangeExact();let end=s.r1;
+  const probe=c=>{if(c<0||c>=SC.MAXC)return;let r=s.r1;const has=rr=>{for(let x=Math.max(0,c-25);x<=c;x++)if(this.raw(rr,x))return true;return false};
+   if(c<s.c0){while(r+1<SC.MAXR&&has(r+1))r++}else{while(r+1<SC.MAXR&&this.raw(r+1,c))r++}end=Math.max(end,r)};
+  probe(s.c0-1);if(end===s.r1)probe(s.c1+1);if(end===s.r1)return toast('Рядом нет данных, до которых тянуть',1500);this.fill(s,{r0:s.r0,c0:s.c0,r1:end,c1:s.c1})},
+ selRangeExact(){const s=this.sel;return {r0:Math.min(s.r,s.r2),r1:Math.max(s.r,s.r2),c0:Math.min(s.c,s.c2),c1:Math.max(s.c,s.c2)}},
+ /* ---------- буфер обмена ---------- */
+ copy(e,cut){const s=this.selRangeExact();if((s.r1-s.r0+1)*(s.c1-s.c0+1)>500000)return toast('Слишком большое выделение');const raws=[],lines=[];
+  for(let r=s.r0;r<=s.r1;r++){if(this.hidden(this.a).has(r))continue;const R=[],T=[];for(let c=s.c0;c<=s.c1;c++){R.push(this.raw(r,c));T.push(SC.display(this.val(r,c)))}raws.push({r,R});lines.push(T.join('\t'))}
+  const tsv=lines.join('\n');this.clip={...s,raws,tsv,cut};if(e&&e.clipboardData){e.clipboardData.setData('text/plain',tsv);e.preventDefault()}else{try{navigator.clipboard.writeText(tsv)}catch(_){}}
+  if(cut&&!this.ro){const set={};for(const {r,R} of raws)R.forEach((_,j)=>set[SC.key(r,s.c0+j)]='');this.setCells(set)}toast(cut?'Вырезано':'Скопировано',900)},
+ paste(text){if(this.ro)return;const s=this.sel,r0=Math.min(s.r,s.r2),c0=Math.min(s.c,s.c2);const set={};
+  if(this.clip&&text===this.clip.tsv){const C=this.clip;C.raws.forEach(({r,R},i)=>R.forEach((raw,j)=>{const tr=r0+i,tc=c0+j;if(tr>=SC.MAXR||tc>=SC.MAXC)return;set[SC.key(tr,tc)]=raw&&raw[0]==='='?SC.shift(raw,tr-r,tc-(C.c0+j)):raw}))}
+  else{const L=text.replace(/\r/g,'').replace(/\n$/,'').split('\n');if(L.length>SC.MAXR)L.length=SC.MAXR;L.forEach((line,i)=>line.split('\t').forEach((v,j)=>{const tr=r0+i,tc=c0+j;if(tr<SC.MAXR&&tc<SC.MAXC)set[SC.key(tr,tc)]=v}))}
+  const n=Object.keys(set).length;if(!n)return;this.setCells(set);const ks=Object.keys(set).map(SC.parseKey);this.sel={r:r0,c:c0,r2:Math.max(...ks.map(k=>k.r)),c2:Math.max(...ks.map(k=>k.c))};this.render()},
+ clearSel(){const s=this.selRangeExact(),set={};const sh=this.S();for(const k in sh.c){const p=SC.parseKey(k);if(p.r>=s.r0&&p.r<=s.r1&&p.c>=s.c0&&p.c<=s.c1)set[k]=''}if(Object.keys(set).length)this.setCells(set)},
+ /* ---------- события ---------- */
+ bind(){const g=$('#shgrid'),kb=$('#shkb'),ed=$('#shed'),fb=$('#shf'),me=this;
+  g.addEventListener('scroll',()=>this.schedule(),{passive:true});
+  new ResizeObserver(()=>this.schedule()).observe(g);
+  let drag=null;
+  g.addEventListener('pointerdown',e=>{if(e.target.closest('.shchart,.fbtn'))return;if(e.button>0)return;const isFill=e.target.id==='shfill';const p=this.cellAt(e);
+   if(e.pointerType==='touch'&&!isFill){drag={touch:1,x:e.clientX,y:e.clientY,p};return}
+   if(isFill){if(this.ro)return;e.preventDefault();drag={fill:1,src:this.selRangeExact()};g.setPointerCapture(e.pointerId);return}
+   if(this.ed&&this.refMode()){e.preventDefault();drag={ref:1,a:p};this.insertRef(p.r,p.c,p.r,p.c);g.setPointerCapture(e.pointerId);return}
+   if(this.ed)this.endEdit(false);e.preventDefault();this.select(p.r,p.c,e.shiftKey);drag={sel:1};g.setPointerCapture(e.pointerId);this.focus()});
+  g.addEventListener('pointermove',e=>{if(!drag||drag.touch)return;const p=this.cellAt(e);
+   if(drag.sel){if(p.r!==this.sel.r2||p.c!==this.sel.c2){this.sel.r2=p.r;this.sel.c2=p.c;this.drawSel();this.status();this.render()}}
+   else if(drag.ref){this.insertRef(drag.a.r,drag.a.c,p.r,p.c)}
+   else if(drag.fill){const s=drag.src;const dv=p.r>s.r1?p.r-s.r1:p.r<s.r0?s.r0-p.r:0,dh=p.c>s.c1?p.c-s.c1:p.c<s.c0?s.c0-p.c:0;
+    drag.dst=dv>=dh?{r0:Math.min(s.r0,p.r),r1:Math.max(s.r1,p.r),c0:s.c0,c1:s.c1}:{r0:s.r0,r1:s.r1,c0:Math.min(s.c0,p.c),c1:Math.max(s.c1,p.c)};const R=this.rect(drag.dst.r0,drag.dst.c0,drag.dst.r1,drag.dst.c1);
+    const e2=$('#shselb');Object.assign(e2.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px'});e2.classList.add('filling')}});
+  const up=e=>{const d=drag;drag=null;if(!d)return;$('#shselb').classList.remove('filling');
+   if(d.touch){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<8){if(this.ed&&this.refMode()){this.insertRef(d.p.r,d.p.c,d.p.r,d.p.c);return}if(this.ed)this.endEdit(false);const same=d.p.r===this.sel.r&&d.p.c===this.sel.c&&this.sel.r===this.sel.r2&&this.sel.c===this.sel.c2;this.select(d.p.r,d.p.c);if(same&&!this.ro){fb.focus()}}return}
+   if(d.fill&&d.dst)this.fill(d.src,d.dst,e.ctrlKey||e.metaKey);if(d.sel)this.sendSel()};
+  g.addEventListener('pointerup',up);g.addEventListener('pointercancel',()=>{drag=null});
+  g.addEventListener('dblclick',e=>{if(e.target.id==='shfill'){this.fillDown();return}if(e.target.closest('.shchart'))return;const p=this.cellAt(e);this.select(p.r,p.c);this.startEdit()});
+  // клавиатура
+  kb.addEventListener('keydown',e=>this.key(e));
+  kb.addEventListener('copy',e=>this.copy(e));kb.addEventListener('cut',e=>{if(!this.ro)this.copy(e,true)});kb.addEventListener('paste',e=>{e.preventDefault();this.paste(e.clipboardData.getData('text/plain'))});
+  kb.addEventListener('input',()=>{const v=kb.value;kb.value='';if(v&&!this.ro&&!this.ed)this.startEdit(v)});
+  ed.addEventListener('keydown',e=>this.edKey(e));ed.addEventListener('input',()=>{fb.value=ed.value;this.edW();if(this.ed)this.ed.ins=null;this.hint()});ed.addEventListener('click',()=>this.hint());
+  fb.addEventListener('focus',()=>{if(this.ro){fb.blur();return}if(!this.ed)this.startEdit(null,true)});fb.addEventListener('keydown',e=>this.edKey(e));fb.addEventListener('input',()=>{if(this.ed)this.ed.ins=null;this.hint()});
+  fb.addEventListener('blur',()=>setTimeout(()=>{if(this.ed&&this.ed.bar&&document.activeElement!==fb&&!this.keepBar)this.endEdit(false)},120));
+  $('#shname').addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const v=e.target.value.trim().toUpperCase();const m=/^([A-Z]{1,2}\d+)(?::([A-Z]{1,2}\d+))?$/.exec(latinize(v));if(!m)return toast('Введите адрес, например B12 или A1:C10');const a=SC.parseKey(m[1]),b=m[2]?SC.parseKey(m[2]):a;this.sel={r:a.r,c:a.c,r2:b.r,c2:b.c};this.scrollTo(b.r,b.c);this.scrollTo(a.r,a.c);this.render();this.focus()});
+  $('#shhint').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-fn]');if(!b)return;e.preventDefault();const inp=this.edInput(),v=inp.value,p=inp.selectionStart;const m=/([A-Za-zА-Яа-яЁё.]+)$/.exec(v.slice(0,p));const a=m?p-m[1].length:p;
+   inp.value=v.slice(0,a)+b.dataset.fn+'('+v.slice(p);const q=a+b.dataset.fn.length+1;inp.focus();inp.setSelectionRange(q,q);if(inp===ed)fb.value=inp.value;this.hint()});
+  // столбцы: ширина перетаскиванием
+  $('#shwrap').querySelector('.shcolh').addEventListener('pointerdown',e=>{const h=e.target.closest('[data-cw]');const sp=e.target.closest('#shch>span');
+   if(h&&!this.ro){e.preventDefault();const c=+h.dataset.cw,x0=e.clientX,w0=this.colW(c);const mv=ev=>{const w=clamp(w0+ev.clientX-x0,24,800);this.S().w[c]=Math.round(w);this.render();this.charts()};
+    const end=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',end);this.setMeta({w:{...this.S().w}})};addEventListener('pointermove',mv);addEventListener('pointerup',end);return}
+   if(sp){const c=[...sp.parentNode.children].indexOf(sp);const X=this.colX();const left=parseFloat(sp.style.left);let cc=0;while(cc<X.length-1&&X[cc]<left)cc++;this.sel={r:0,c:cc,r2:Math.max(this.used().R-1,0),c2:cc};this.render();this.focus()}});
+  $('#shwrap').querySelector('.shrowh').addEventListener('pointerdown',e=>{const sp=e.target.closest('#shrh>span');if(!sp)return;const r=+sp.textContent-1;this.sel={r,c:0,r2:r,c2:Math.max(this.used().C-1,0)};this.render();this.focus()});
+  $('#shwrap').querySelector('.shcorner').addEventListener('click',()=>{const u=this.used();this.sel={r:0,c:0,r2:Math.max(0,u.R-1),c2:Math.max(0,u.C-1)};this.render();this.focus()});
+  $('#sheetv').addEventListener('click',e=>{const b=e.target.closest('[data-s],[data-tab],[data-fc]');if(!b)return;const d=b.dataset;
+   if(d.tab!=null){const i=+d.tab;if(i!==this.a){this.endEdit(false);this.a=i;this.sel={r:0,c:0,r2:0,c2:0};this.VR=null;this.hid.clear();$('#shgrid').scrollTo(0,0);this.tabs();this.render();this.charts();this.sendSel()}return}
+   if(d.fc!=null){e.stopPropagation();this.filterPop(+d.fc,b);return}
+   const s=d.s;if(s==='undo')this.undoDo(true);else if(s==='redo')this.undoDo(false);else if(this.ro&&s!=='save')return toast('Это просмотр: менять таблицу нельзя');
+   else if(s==='sortup'||s==='sortdn')this.quickSort(s==='sortup');else if(s==='sortdlg')this.sortDlg();else if(s==='filter')this.toggleFilter();else if(s==='chart')this.chartDlg();
+   else if(s==='addsheet')this.addSheet();else if(s==='delsheet')this.delSheet();if(s==='save')this.save()});
+  $('#sheetv').addEventListener('dblclick',e=>{const b=e.target.closest('[data-tab]');if(!b||this.ro)return;const i=+b.dataset.tab;ask('Название листа',this.st.sh[i].n,'Переименовать').then(n=>{if(n&&n.trim())this.setMeta({n:n.trim()},i)})});
+  $('#shfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)this.openFile(f)};
+  g.addEventListener('dragover',e=>e.preventDefault());g.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)this.openFile(f)})},
+ key(e){if(this.ed)return;const s=this.sel,k=e.key,ctrl=e.ctrlKey||e.metaKey;const R=this.rows();
+  const mv=(dr,dc)=>{e.preventDefault();let r=e.shiftKey?s.r2:s.r,c=e.shiftKey?s.c2:s.c;if(ctrl){const p=this.edge(r,c,dr,dc);r=p.r;c=p.c}else{if(dr){const i=this.rowIdx(r);r=R[clamp(i+dr,0,R.length-1)]}c=clamp(c+dc,0,SC.MAXC-1)}this.select(r,c,e.shiftKey)};
+  if(k==='ArrowDown')return mv(1,0);if(k==='ArrowUp')return mv(-1,0);if(k==='ArrowRight')return mv(0,1);if(k==='ArrowLeft')return mv(0,-1);
+  if(k==='PageDown'||k==='PageUp'){e.preventDefault();const n=Math.floor($('#shgrid').clientHeight/this.RH)*(k==='PageDown'?1:-1);const i=this.rowIdx(s.r);this.select(R[clamp(i+n,0,R.length-1)],s.c,e.shiftKey);return}
+  if(k==='Home'){e.preventDefault();this.select(ctrl?0:s.r,0,e.shiftKey);return}if(k==='End'&&ctrl){e.preventDefault();const u=this.used();this.select(Math.max(0,u.R-1),Math.max(0,u.C-1),e.shiftKey);return}
+  if(k==='Enter'){e.preventDefault();if(this.ro)return;if(e.shiftKey)return mv(-1,0);this.startEdit();return}
+  if(k==='Tab'){e.preventDefault();this.select(s.r,clamp(s.c+(e.shiftKey?-1:1),0,SC.MAXC-1));return}
+  if(k==='F2'){e.preventDefault();this.startEdit();return}
+  if(k==='Delete'||k==='Backspace'){e.preventDefault();if(!this.ro)this.clearSel();return}
+  if(ctrl&&(k==='z'||k==='я'||k==='Z')){e.preventDefault();this.undoDo(!e.shiftKey);return}if(ctrl&&(k==='y'||k==='н')){e.preventDefault();this.undoDo(false);return}
+  if(ctrl&&(k==='a'||k==='ф')){e.preventDefault();const u=this.used();this.sel={r:0,c:0,r2:Math.max(0,u.R-1),c2:Math.max(0,u.C-1)};this.render();return}
+  if(ctrl&&(k==='d'||k==='в')){e.preventDefault();const x=this.selRangeExact();if(x.r1>x.r0)this.fill({...x,r1:x.r0},x,true);return}},
+ edKey(e){const k=e.key;if(k==='Enter'){e.preventDefault();this.endEdit(false,e.shiftKey?'up':'down');return}if(k==='Tab'){e.preventDefault();this.endEdit(false,e.shiftKey?'left':'right');return}
+  if(k==='Escape'){e.preventDefault();this.endEdit(true);return}
+  // начали печатать в пустую ячейку — стрелки, как в Calc, сохраняют и переходят дальше
+  if(this.ed&&!this.ed.bar&&this.ed.typed&&/^Arrow(Down|Up|Right|Left)$/.test(k)&&$('#shed').value[0]!=='='){e.preventDefault();this.endEdit(false,{ArrowDown:'down',ArrowUp:'up',ArrowRight:'right',ArrowLeft:'left'}[k])}},
+ /* ---------- сортировка ---------- */
+ sortRange(g,keys,head){const r0=head?g.r0+1:g.r0;if(g.r1<=r0)return toast('Нечего сортировать');const rowsL=[];for(let r=r0;r<=g.r1;r++)rowsL.push(r);
+  const kv=r=>keys.map(k=>this.val(r,k.c));
+  const L=rowsL.map(r=>({r,k:kv(r)}));L.sort((p,q)=>{for(let i=0;i<keys.length;i++){const a=p.k[i],b=q.k[i];const ea=a==null||a==='',eb=b==null||b==='';if(ea||eb){if(ea&&eb)continue;return ea?1:-1}const d=SC.cmpVals(a,b);if(d)return keys[i].asc?d:-d}return p.r-q.r});
+  const set={};L.forEach((x,i)=>{const nr=r0+i;for(let c=g.c0;c<=g.c1;c++){const raw=this.raw(x.r,c);set[SC.key(nr,c)]=raw&&raw[0]==='='?SC.shift(raw,nr-x.r,0):raw}});
+  this.setCells(set);toast('Отсортировано: '+L.length+' '+plural(L.length,'строка','строки','строк'),1400)},
+ headGuess(g){if(g.r1<=g.r0)return false;for(let c=g.c0;c<=g.c1;c++){const a=this.val(g.r0,c),b=this.val(g.r0+1,c);if(typeof a==='string'&&a&&typeof b==='number')return true}
+  let txt=0,n=0;for(let c=g.c0;c<=g.c1;c++){const a=this.val(g.r0,c);if(a!=null){n++;if(typeof a==='string')txt++}}return n>0&&txt===n&&g.r1-g.r0>1&&(()=>{for(let c=g.c0;c<=g.c1;c++){const b=this.val(g.r0+1,c);if(typeof b!=='string')return true}return false})()},
+ quickSort(asc){const f=this.S().f;const g=f&&this.sel.c>=f.c0&&this.sel.c<=f.c1?{r0:f.r0,r1:f.r1,c0:f.c0,c1:f.c1}:this.region(this.sel.r,this.sel.c);if(g.r1===g.r0&&!this.raw(g.r0,g.c0))return toast('Выберите ячейку в таблице с данными');
+  const head=f?true:this.headGuess(g);this.sortRange(g,[{c:this.sel.c,asc}],head)},
+ sortDlg(){const g=this.selRange();const head0=this.headGuess(g);const opt=h=>{let o='';for(let c=g.c0;c<=g.c1;c++){const nm=h?SC.display(this.val(g.r0,c)):'';o+=`<option value="${c}">Столбец ${SC.colName(c)}${nm?' — '+esc(nm).slice(0,30):''}</option>`}return o};
+  const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox"><h2>Сортировка</h2><p>Диапазон <b>${SC.key(g.r0,g.c0)}:${SC.key(g.r1,g.c1)}</b> — строки переставляются целиком.</p>
+   <label class="chkl"><input type="checkbox" id="sdh"${head0?' checked':''}> Первая строка — заголовки (не сортировать её)</label>
+   <div class="sdk"><span>Сначала по</span><select id="sk1">${opt(head0)}</select><select id="so1"><option value="1">по возрастанию</option><option value="0">по убыванию</option></select></div>
+   <div class="sdk"><span>Затем по</span><select id="sk2"><option value="">—</option>${opt(head0)}</select><select id="so2"><option value="1">по возрастанию</option><option value="0">по убыванию</option></select></div>
+   <div class="mact"><button data-m="no">Отмена</button><button class="pri" data-m="ok">Сортировать</button></div></div>`;document.body.appendChild(w);$('#sk1',w).value=String(clamp(this.sel.c,g.c0,g.c1));
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(e.target===w||b&&b.dataset.m==='no')return w.remove();if(!b)return;const keys=[{c:+$('#sk1',w).value,asc:$('#so1',w).value==='1'}];if($('#sk2',w).value!=='')keys.push({c:+$('#sk2',w).value,asc:$('#so2',w).value==='1'});
+   w.remove();this.sortRange(g,keys,$('#sdh',w).checked)})},
+ /* ---------- автофильтр ---------- */
+ toggleFilter(){const sh=this.S();if(sh.f){this.setMeta({f:null});toast('Фильтр снят',1000);return}const g=this.selRange();if(g.r1<=g.r0)return toast('Выделите таблицу с заголовками или встаньте в неё');this.setMeta({f:{r0:g.r0,c0:g.c0,r1:g.r1,c1:g.c1,k:{}}});toast('В заголовках появились стрелки ▾ — нажмите, чтобы отфильтровать',2200)},
+ filterPop(c,btn){$$('.shpop').forEach(x=>x.remove());const sh=this.S(),f=sh.f;if(!f)return;const k=f.k[c]||{vals:null,op:'',x:''};const cnt=new Map();
+  for(let r=f.r0+1;r<=f.r1;r++){const d=SC.display(this.val(r,c));cnt.set(d,(cnt.get(d)||0)+1)}
+  const vals=[...cnt.keys()].sort((a,b)=>{const x=SC.literal(a),y=SC.literal(b);return SC.cmpVals(x===''?null:x,y===''?null:y)});const sel=new Set(k.vals||vals);
+  const p=document.createElement('div');p.className='shpop';const big=vals.length>400;
+  p.innerHTML=`<h4>${esc(SC.display(this.val(f.r0,c))||'Столбец '+SC.colName(c))}</h4>
+   <div class="row"><button class="mini" data-p="asc">${ic('sortup')}По возрастанию</button><button class="mini" data-p="desc">${ic('sortdn')}По убыванию</button></div>
+   <label>Условие</label><div class="row"><select id="fpo">${[['','—'],['=','равно'],['<>','не равно'],['>','больше'],['<','меньше'],['>=','больше или равно'],['<=','меньше или равно'],['~','содержит'],['!~','не содержит'],['^','начинается с'],['$','заканчивается на']].map(([v,t])=>`<option value="${esc(v)}"${k.op===v?' selected':''}>${t}</option>`).join('')}</select><input id="fpx" value="${esc(k.x)}" placeholder="значение"></div>
+   <label>Значения <small>(${vals.length})</small></label><input id="fps" placeholder="Поиск" class="fps"><div class="fpl" id="fpl">${(big?vals.slice(0,400):vals).map(v=>`<label><input type="checkbox" data-v="${esc(v)}"${sel.has(v)?' checked':''}> <span>${esc(v===''?'(пусто)':v)}</span><small>${cnt.get(v)}</small></label>`).join('')}${big?`<p class="hint">Показаны первые 400 — найдите остальное поиском или задайте условие.</p>`:''}</div>
+   <div class="row"><button class="mini" data-p="all">Все</button><button class="mini" data-p="none">Ничего</button><span class="grow"></span><button class="mini" data-p="reset">Сбросить</button><button class="mini pri" data-p="ok">Применить</button></div>`;
+  document.body.appendChild(p);const r=btn.getBoundingClientRect();p.style.left=Math.max(8,Math.min(r.left-200,innerWidth-p.offsetWidth-8))+'px';p.style.top=Math.min(r.bottom+4,innerHeight-p.offsetHeight-8)+'px';
+  $('#fps',p).oninput=e=>{const q=e.target.value.toLowerCase();for(const l of $$('#fpl label',p))l.hidden=!l.textContent.toLowerCase().includes(q)};
+  const close=()=>{p.remove();removeEventListener('pointerdown',out,true)};const out=e=>{if(!p.contains(e.target))close()};setTimeout(()=>addEventListener('pointerdown',out,true),0);
+  p.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const a=b.dataset.p;
+   if(a==='all'||a==='none'){for(const i of $$('#fpl input',p))if(!i.closest('label').hidden)i.checked=a==='all';return}
+   if(a==='asc'||a==='desc'){close();this.sortRange({r0:f.r0,r1:f.r1,c0:f.c0,c1:f.c1},[{c,asc:a==='asc'}],true);return}
+   const nk={...f.k};if(a==='reset')delete nk[c];else{const ch=$$('#fpl input',p);let picked=ch.filter(i=>i.checked).map(i=>i.dataset.v);if(!big&&picked.length===vals.length)picked=null;else if(big){const shown=new Set(ch.map(i=>i.dataset.v));picked=picked.concat(vals.filter(v=>!shown.has(v)))}
+    const op=$('#fpo',p).value,x=$('#fpx',p).value;if(!picked&&!op)delete nk[c];else nk[c]={vals:picked,op,x}}
+   close();this.setMeta({f:{...f,k:nk}})})},
+ /* ---------- новый лист ---------- */
+ addSheet(){const L=this.st.sh;if(L.length>=12)return toast('Не больше 12 листов');let i=L.length+1;while(L.some(s=>s.n.toLowerCase()==='лист'+i))i++;this.doOp({op:'sf',s:L.length,sheet:{n:'Лист'+i,c:{},w:{},f:null,ch:[]}});this.a=L.length-1;this.sel={r:0,c:0,r2:0,c2:0};this.VR=null;this.tabs();this.render();this.charts()},
+ async delSheet(){if(!await sure('Удалить лист «'+this.S().n+'»?','Всё, что на нём, пропадёт.','Удалить',true))return;this.doOp({op:'sdel',s:this.a});this.undo=[];this.redo=[];this.VR=null;this.tabs();this.render();this.charts()},
+ /* ---------- диаграммы (для ОГЭ №14) ---------- */
+ chartData(g){const P=/^\$?([A-Z]{1,2})\$?(\d+):\$?([A-Z]{1,2})\$?(\d+)$/.exec(g.rg);if(!P)return null;const r0=+P[2]-1,c0=SC.colIdx(P[1]),r1=+P[4]-1,c1=SC.colIdx(P[3]);
+  const V=[];for(let r=r0;r<=r1;r++){const row=[];for(let c=c0;c<=c1;c++)row.push(this.val(r,c));V.push(row)}
+  const body=g.hr?V.slice(1):V,lc=g.lc&&c1>c0;const labels=body.map((row,i)=>lc?SC.display(row[0]):String(i+1));const series=[];for(let j=lc?1:0;j<=c1-c0;j++)series.push({n:g.hr?SC.display(V[0][j]):'Ряд '+(series.length+1),v:body.map(row=>typeof row[j]==='number'?row[j]:0)});
+  return {labels,series}},
+ chartGuess(g){const V=[];for(let r=g.r0;r<=Math.min(g.r1,g.r0+1);r++){const row=[];for(let c=g.c0;c<=g.c1;c++)row.push(this.val(r,c));V.push(row)}const hr=V[0].some(v=>typeof v==='string')&&(V.length<2||V[1].some(v=>typeof v==='number'));
+  const b=V[hr&&V.length>1?1:0]||[];const lc=g.c1>g.c0&&typeof b[0]==='string';return {hr,lc}},
+ svg(g,W,H){const d=this.chartData(g);if(!d||!d.series.length)return '<p class="hint">Нет данных</p>';const S=d.series,L=d.labels;const fmt=v=>SC.fmtNum(+v.toPrecision(6));
+  if(g.t==='pie'){const v=S[0].v.map(x=>Math.max(0,x)),tot=v.reduce((a,b)=>a+b,0);if(!tot)return '<p class="hint">Все значения нулевые</p>';const R=Math.min(W*.5,H)/2-14,cx=R+14,cy=H/2;let a=-Math.PI/2,out='';
+   v.forEach((x,i)=>{if(!x)return;const da=x/tot*Math.PI*2,a2=a+da,big=da>Math.PI?1:0;const p1=[cx+R*Math.cos(a),cy+R*Math.sin(a)],p2=[cx+R*Math.cos(a2),cy+R*Math.sin(a2)];
+    out+=da>=Math.PI*2-1e-9?`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${CH_COL[i%10]}"/>`:`<path d="M${cx},${cy}L${p1}A${R},${R} 0 ${big} 1 ${p2}Z" fill="${CH_COL[i%10]}" stroke="#fff" stroke-width="2"/>`;
+    const m=a+da/2,pc=Math.round(x/tot*100);if(pc>=4)out+=`<text x="${cx+R*.62*Math.cos(m)}" y="${cy+R*.62*Math.sin(m)+4}" text-anchor="middle" class="pl">${pc}%</text>`;a=a2});
+   const lx=2*R+40;out+=L.map((l,i)=>i<14?`<rect x="${lx}" y="${18+i*22}" width="12" height="12" rx="3" fill="${CH_COL[i%10]}"/><text x="${lx+18}" y="${28+i*22}" class="lg">${esc(String(l).slice(0,22))} — ${esc(fmt(v[i]))}</text>`:'').join('');return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${out}</svg>`}
+  const all=S.flatMap(s=>s.v);let lo=Math.min(0,...all),hi=Math.max(0,...all);if(hi===lo)hi=lo+1;const step=(()=>{const r=(hi-lo)/5,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return (m<=1?1:m<=2?2:m<=5?5:10)*p})();lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+  const hor=g.t==='bar',pl=hor?Math.min(110,10+Math.max(...L.map(l=>String(l).length))*7):46,pr=14,pt=S.length>1?28:12,pb=hor?26:34,iw=W-pl-pr,ih=H-pt-pb;let out='';
+  const scl=v=>(v-lo)/(hi-lo);
+  for(let t=lo;t<=hi+1e-9;t+=step){if(hor){const x=pl+scl(t)*iw;out+=`<line x1="${x}" y1="${pt}" x2="${x}" y2="${pt+ih}" class="gl"/><text x="${x}" y="${H-8}" text-anchor="middle" class="ax">${esc(fmt(t))}</text>`}else{const y=pt+ih-scl(t)*ih;out+=`<line x1="${pl}" y1="${y}" x2="${pl+iw}" y2="${y}" class="gl"/><text x="${pl-6}" y="${y+4}" text-anchor="end" class="ax">${esc(fmt(t))}</text>`}}
+  const n=L.length,bw=(hor?ih:iw)/Math.max(1,n);
+  if(g.t==='line'){S.forEach((s,j)=>{const pts=s.v.map((v,i)=>[pl+bw*(i+.5),pt+ih-scl(v)*ih]);out+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${CH_COL[j%10]}" stroke-width="2.5"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${CH_COL[j%10]}"/>`).join('')})}
+  else{const k=S.length,inner=bw*.72/k;S.forEach((s,j)=>s.v.forEach((v,i)=>{const a=scl(Math.min(0,v)),b=scl(Math.max(0,v));if(hor){const y=pt+bw*i+bw*.14+inner*j;out+=`<rect x="${pl+a*iw}" y="${y}" width="${Math.max(1,(b-a)*iw)}" height="${inner-2}" rx="3" fill="${CH_COL[j%10]}"/>`}
+    else{const x=pl+bw*i+bw*.14+inner*j;out+=`<rect x="${x}" y="${pt+ih-b*ih}" width="${inner-2}" height="${Math.max(1,(b-a)*ih)}" rx="3" fill="${CH_COL[j%10]}"/>`}}))}
+  const every=Math.ceil(n/(hor?ih/16:iw/46));L.forEach((l,i)=>{if(i%every)return;const t=esc(String(l).slice(0,hor?16:10));out+=hor?`<text x="${pl-6}" y="${pt+bw*(i+.5)+4}" text-anchor="end" class="ax">${t}</text>`:`<text x="${pl+bw*(i+.5)}" y="${pt+ih+16}" text-anchor="middle" class="ax">${t}</text>`});
+  if(S.length>1)out+=S.map((s,j)=>`<rect x="${pl+j*110}" y="6" width="12" height="12" rx="3" fill="${CH_COL[j%10]}"/><text x="${pl+j*110+17}" y="16" class="lg">${esc(String(s.n).slice(0,14))}</text>`).join('');
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">${out}</svg>`},
+ charts(){const box=$('#shcharts');if(!box||!this.on)return;box.innerHTML=(this.S().ch||[]).map(g=>`<div class="shchart" data-ch="${g.id}" style="left:${g.x}px;top:${g.y}px;width:${g.w}px"><div class="shct"><b>${esc(g.ti||'Диаграмма')}</b><small>${esc(g.rg)}</small><span class="grow"></span>${this.ro?'':`<button class="mini icb" data-chedit="${g.id}" title="Изменить" aria-label="Изменить диаграмму">${ic('gear')}</button><button class="mini icb" data-chdel="${g.id}" title="Удалить" aria-label="Удалить диаграмму">${ic('trash')}</button>`}</div><div class="shcb">${this.svg(g,g.w-20,g.h)}</div>${this.ro?'':'<i class="shcr" title="Размер"></i>'}</div>`).join('');
+  if(!box.dataset.ok){box.dataset.ok=1;box.addEventListener('click',e=>{const b=e.target.closest('[data-chdel],[data-chedit]');if(!b)return;if(b.dataset.chdel)this.setMeta({ch:this.S().ch.filter(g=>g.id!==b.dataset.chdel)});else this.chartDlg(this.S().ch.find(g=>g.id===b.dataset.chedit))});
+   box.addEventListener('pointerdown',e=>{if(this.ro)return;const card=e.target.closest('.shchart');if(!card||e.target.closest('button'))return;const rs=e.target.classList.contains('shcr');if(!rs&&!e.target.closest('.shct'))return;e.preventDefault();e.stopPropagation();
+    const g=this.S().ch.find(x=>x.id===card.dataset.ch);const x0=e.clientX,y0=e.clientY,o={...g};
+    const mv=ev=>{if(rs){g.w=clamp(o.w+ev.clientX-x0,240,1200);g.h=clamp(o.h+ev.clientY-y0,180,900)}else{g.x=Math.max(0,o.x+ev.clientX-x0);g.y=Math.max(0,o.y+ev.clientY-y0)}this.charts()};
+    const end=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',end);this.setMeta({ch:this.S().ch.map(x=>({...x}))})};addEventListener('pointermove',mv);addEventListener('pointerup',end)})}},
+ chartDlg(edit){const g=edit?null:this.selRange();if(!edit&&g.r0===g.r1&&g.c0===g.c1)return toast('Выделите ячейки с данными для диаграммы');const gs=edit?null:this.chartGuess(g);
+  const C=edit?{...edit}:{t:'pie',rg:SC.key(g.r0,g.c0)+':'+SC.key(g.r1,g.c1),ti:'',hr:gs.hr,lc:gs.lc};
+  const w=document.createElement('div');w.className='modal';const draw=()=>{w.innerHTML=`<div class="mbox wide"><h2>${edit?'Диаграмма':'Новая диаграмма'}</h2>
+   <div class="chtypes">${[['pie','Круговая'],['col','Гистограмма'],['bar','Линейчатая'],['line','График']].map(([k,t])=>`<button class="${C.t===k?'act':''}" data-ct="${k}">${t}</button>`).join('')}</div>
+   <div class="chgrid"><div><label>Диапазон данных<input id="chrg" value="${esc(C.rg)}"></label><label>Заголовок<input id="chti" value="${esc(C.ti)}" placeholder="например: Участники по округам"></label>
+    <label class="chkl"><input type="checkbox" id="chhr"${C.hr?' checked':''}> Первая строка — названия</label><label class="chkl"><input type="checkbox" id="chlc"${C.lc?' checked':''}> Первый столбец — подписи</label></div>
+    <div class="chprev">${this.svg(C,360,240)}</div></div>
+   <div class="mact"><button data-m="no">Отмена</button><button class="pri" data-m="ok">${edit?'Сохранить':'Вставить'}</button></div></div>`;
+   const rd=()=>{C.rg=$('#chrg',w).value.trim().toUpperCase();C.ti=$('#chti',w).value;C.hr=$('#chhr',w).checked;C.lc=$('#chlc',w).checked;$('.chprev',w).innerHTML=/^\$?[A-Z]{1,2}\$?\d+:\$?[A-Z]{1,2}\$?\d+$/.test(C.rg)?this.svg(C,360,240):'<p class="hint">Диапазон вида A1:B6</p>'};
+   for(const i of $$('input',w))i.oninput=i.onchange=rd};draw();document.body.appendChild(w);
+  w.addEventListener('click',e=>{const b=e.target.closest('[data-m],[data-ct]');if(e.target===w||b&&b.dataset.m==='no')return w.remove();if(!b)return;if(b.dataset.ct){C.rg=$('#chrg',w).value.trim().toUpperCase();C.ti=$('#chti',w).value;C.t=b.dataset.ct;draw();return}
+   if(!/^\$?[A-Z]{1,2}\$?\d+:\$?[A-Z]{1,2}\$?\d+$/.test(C.rg))return toast('Диапазон вида A1:B6');w.remove();const L=(this.S().ch||[]).map(x=>({...x}));
+   if(edit){const i=L.findIndex(x=>x.id===edit.id);if(i>=0)L[i]={...L[i],...C}}else{const X=this.colX(),gg=$('#shgrid');let x=X[Math.min(g.c1+1,X.length-1)]+24;if(x+480>gg.scrollLeft+gg.clientWidth)x=Math.max(gg.scrollLeft+24,gg.scrollLeft+gg.clientWidth-490);const y=Math.max(gg.scrollTop+20,this.rowIdx(g.r0)*this.RH);L.push({...C,id:uid(),x,y,w:460,h:300})}
+   this.setMeta({ch:L})})},
+ /* ---------- файлы ---------- */
+ async openFile(f){if(this.ro)return;const ext=(/\.([a-z0-9]+)$/i.exec(f.name)||[])[1]||'';try{toast('Открываю '+f.name+'…',20000);let L;
+   if(/^xlsx$/i.test(ext))L=await this.readXlsx(await f.arrayBuffer());else if(/^ods$/i.test(ext))L=await this.readOds(await f.arrayBuffer());else if(/^xls$/i.test(ext))return toast('Старый формат .xls не читается — сохраните файл как .xlsx',4000);else L=[{n:f.name.replace(/\.[^.]*$/,'').slice(0,30),c:this.readText(await f.text())}];
+   this.addSheets(L,f.name)}catch(e){console.warn(e);toast('Не получилось открыть файл: '+(e.message||e),4000)}},
+ addSheets(L,name){L=L.filter(s=>Object.keys(s.c).length||L.length===1);if(!L.length)return toast('В файле нет данных');const cur=this.st.sh;const empty=cur.length===1&&!Object.keys(cur[0].c).length&&!cur[0].ch.length;let at=empty?0:cur.length;
+  if(at+L.length>12)L=L.slice(0,12-at);if(!L.length)return toast('Не больше 12 листов');
+  L.forEach((s,i)=>{this.undo.push({s:at+i,full:1,before:at+i<cur.length?JSON.parse(JSON.stringify(cur[at+i])):{n:'Лист',c:{}},after:{n:s.n,c:s.c,w:s.w||{}}});this.doOp({op:'sf',s:at+i,sheet:{n:s.n,c:s.c,w:s.w||{},f:null,ch:[]}})});
+  this.a=at;this.sel={r:0,c:0,r2:0,c2:0};this.VR=null;$('#shgrid').scrollTo(0,0);this.tabs();this.render();this.charts();const n=Object.keys(this.S().c).length;toast(`Открыто: ${name}${L.length>1?' · листов '+L.length:''} · ячеек ${n}`,2400)},
+ readText(t){t=t.replace(/^﻿/,'').replace(/\r/g,'');const lines=t.split('\n');while(lines.length&&!lines[lines.length-1])lines.pop();const probe=lines.slice(0,50).join('\n');
+  const d=/\t/.test(probe)?'\t':/;/.test(probe)?';':/,/.test(probe)&&!/\d,\d/.test(probe.replace(/,(?=\s)/g,''))?',':/\S\s+\S/.test(probe)&&lines.slice(0,20).every(l=>/^[-\d.,\s]*$/.test(l))?/\s+/:null;
+  const c={};if(lines.length>SC.MAXR)toast('Показаны первые '+SC.MAXR+' строк',3000);lines.slice(0,SC.MAXR).forEach((l,r)=>{const P=d?l.trim().split(d):[l];P.slice(0,SC.MAXC).forEach((v,j)=>{if(v!=='')c[SC.key(r,j)]=v.length>4000?v.slice(0,4000):v})});return c},
+ async unzip(buf){const u8=new Uint8Array(buf),dv=new DataView(buf);let e=u8.length-22;while(e>=0&&dv.getUint32(e,true)!==0x06054b50)e--;if(e<0)throw new Error('файл повреждён');
+  const n=dv.getUint16(e+10,true);let o=dv.getUint32(e+16,true);const files={};const dec=new TextDecoder();
+  for(let i=0;i<n;i++){if(dv.getUint32(o,true)!==0x02014b50)break;const method=dv.getUint16(o+10,true),cs=dv.getUint32(o+20,true),nl=dv.getUint16(o+28,true),xl=dv.getUint16(o+30,true),cl=dv.getUint16(o+32,true),lo=dv.getUint32(o+42,true);
+   const name=dec.decode(u8.subarray(o+46,o+46+nl));files[name]={method,cs,lo};o+=46+nl+xl+cl}
+  const get=async name=>{const f=files[name];if(!f)return null;const st=f.lo+30+dv.getUint16(f.lo+26,true)+dv.getUint16(f.lo+28,true);const data=u8.subarray(st,st+f.cs);
+   if(f.method===0)return dec.decode(data);if(f.method!==8)throw new Error('неизвестное сжатие');if(typeof DecompressionStream==='undefined')throw new Error('браузер слишком старый для этого файла');
+   const s=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(s).text()};return {files,get}},
+ async readXlsx(buf){const z=await this.unzip(buf);const P=new DOMParser(),X=t=>P.parseFromString(t,'application/xml'),tags=(d,n)=>[...d.getElementsByTagNameNS('*',n)];
+  const wb=X(await z.get('xl/workbook.xml')||'');const rels=X(await z.get('xl/_rels/workbook.xml.rels')||'<r/>');const rmap={};for(const r of tags(rels,'Relationship'))rmap[r.getAttribute('Id')]=r.getAttribute('Target');
+  const ss=[];const sst=await z.get('xl/sharedStrings.xml');if(sst)for(const si of tags(X(sst),'si'))ss.push(tags(si,'t').map(t=>t.textContent).join(''));
+  const out=[];for(const s of tags(wb,'sheet').slice(0,12)){const rid=s.getAttribute('r:id')||s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');let tg=rmap[rid]||'';tg=tg.replace(/^\/?xl\//,'').replace(/^\//,'');
+   const txt=await z.get('xl/'+tg);if(!txt)continue;const d=X(txt);const c={},w={},shared={};let cells=0;
+   for(const col of tags(d,'col')){const a=+col.getAttribute('min')-1,b=+col.getAttribute('max')-1,wd=+col.getAttribute('width');if(wd&&a<SC.MAXC)for(let i=a;i<=Math.min(b,SC.MAXC-1,a+60);i++)w[i]=Math.round(clamp(wd*7.2+10,24,800))}
+   for(const cel of tags(d,'c')){const ref=cel.getAttribute('r');const p=ref&&SC.parseKey(ref);if(!p||p.r>=SC.MAXR||p.c>=SC.MAXC)continue;const t=cel.getAttribute('t'),fe=tags(cel,'f')[0],ve=tags(cel,'v')[0];let raw=null;
+    if(fe){const si=fe.getAttribute('si');let ft=fe.textContent;if(fe.getAttribute('t')==='shared'){if(ft)shared[si]={ft,r:p.r,c:p.c};else if(shared[si])ft=SC.shift('='+shared[si].ft,p.r-shared[si].r,p.c-shared[si].c).slice(1)}if(ft)raw='='+ft.replace(/_xlfn\./gi,'')}
+    if(raw==null){const v=ve?ve.textContent:'';if(t==='s')raw=ss[+v]??'';else if(t==='inlineStr')raw=tags(cel,'t').map(x=>x.textContent).join('');else if(t==='b')raw=v==='1'?'ИСТИНА':'ЛОЖЬ';else if(t==='str'||t==='e')raw=v;else raw=v;
+     if(typeof raw==='string'&&t!=='s'&&t!=='inlineStr'&&t!=='str'&&/^-?\d/.test(raw)){const nv=+raw;if(isFinite(nv))raw=String(+nv.toPrecision(15)).replace('.',',')}
+     else if(typeof raw==='string'&&(t==='s'||t==='inlineStr'||t==='str')&&(raw[0]==='='||typeof SC.literal(raw)!=='string'))raw="'"+raw}
+    if(raw!==''&&raw!=null){c[SC.key(p.r,p.c)]=raw.slice(0,4000);if(++cells>400000)break}}
+   out.push({n:(s.getAttribute('name')||'Лист').slice(0,40),c,w})}
+  return out},
+ async readOds(buf){const z=await this.unzip(buf);const d=new DOMParser().parseFromString(await z.get('content.xml')||'','application/xml');const T='urn:oasis:names:tc:opendocument:xmlns:table:1.0',O='urn:oasis:names:tc:opendocument:xmlns:office:1.0',TX='urn:oasis:names:tc:opendocument:xmlns:text:1.0';
+  const out=[];for(const tb of [...d.getElementsByTagNameNS(T,'table')].slice(0,12)){const c={};let r=0;
+   for(const row of [...tb.getElementsByTagNameNS(T,'table-row')]){const rr=Math.min(+row.getAttributeNS(T,'number-rows-repeated')||1,SC.MAXR);let cc=0;const cl=[...row.children].filter(x=>x.localName==='table-cell'||x.localName==='covered-table-cell');
+    const rowVals=[];for(const cell of cl){const rep=+cell.getAttributeNS(T,'number-columns-repeated')||1;const f=cell.getAttributeNS(T,'formula');const vt=cell.getAttributeNS(O,'value-type');let raw='';
+     if(f)raw=SC.fromOds(f);else if(vt==='float'||vt==='percentage'||vt==='currency')raw=String(+(+cell.getAttributeNS(O,'value')).toPrecision(15)).replace('.',',');else if(vt==='boolean')raw=cell.getAttributeNS(O,'boolean-value')==='true'?'ИСТИНА':'ЛОЖЬ';
+     else{raw=[...cell.getElementsByTagNameNS(TX,'p')].map(p=>p.textContent).join('\n');if(raw&&typeof SC.literal(raw)!=='string')raw="'"+raw}
+     if(raw)for(let k=0;k<Math.min(rep,SC.MAXC);k++)rowVals.push([cc+k,raw]);cc+=rep;if(cc>=SC.MAXC)break}
+    if(rowVals.length){for(let k=0;k<rr&&r+k<SC.MAXR&&k<1000;k++)for(const [j,raw] of rowVals)if(j<SC.MAXC)c[SC.key(r+k,j)]=raw}r+=rr;if(r>=SC.MAXR)break}
+   out.push({n:(tb.getAttributeNS(T,'name')||'Лист').slice(0,40),c,w:{}})}
+  return out},
+ save(){const enc=new TextEncoder(),xe=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+  const files=[];const L=this.st.sh;
+  files.push(['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${L.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`]);
+  files.push(['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>']);
+  files.push(['xl/workbook.xml',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${L.map((s,i)=>`<sheet name="${xe(s.n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`]);
+  files.push(['xl/_rels/workbook.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${L.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')}<Relationship Id="rId${L.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`]);
+  files.push(['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="1"><xf xfId="0"/></cellXfs></styleSheet>']);
+  L.forEach((s,i)=>{const byR=new Map();for(const k in s.c){const p=SC.parseKey(k);if(!p)continue;if(!byR.has(p.r))byR.set(p.r,[]);byR.get(p.r).push(p.c)}
+   const rows=[...byR.keys()].sort((a,b)=>a-b).map(r=>`<row r="${r+1}">${byR.get(r).sort((a,b)=>a-b).map(c=>{const k=SC.key(r,c),raw=s.c[k],v=this.calc.val(i,r,c);
+    if(raw[0]==='='){const f=xe(SC.toExcel(raw).slice(1));if(SC.isE(v))return `<c r="${k}" t="e"><f>${f}</f><v>${xe(v.e)}</v></c>`;if(typeof v==='number')return `<c r="${k}"><f>${f}</f><v>${v}</v></c>`;if(typeof v==='boolean')return `<c r="${k}" t="b"><f>${f}</f><v>${v?1:0}</v></c>`;return `<c r="${k}" t="str"><f>${f}</f><v>${xe(SC.toStr(v))}</v></c>`}
+    if(typeof v==='number')return `<c r="${k}"><v>${v}</v></c>`;if(typeof v==='boolean')return `<c r="${k}" t="b"><v>${v?1:0}</v></c>`;return `<c r="${k}" t="inlineStr"><is><t xml:space="preserve">${xe(SC.toStr(v))}</t></is></c>`}).join('')}</row>`).join('');
+   const cols=Object.keys(s.w).length?`<cols>${Object.entries(s.w).map(([c,w])=>`<col min="${+c+1}" max="${+c+1}" width="${((w-10)/7.2).toFixed(2)}" customWidth="1"/>`).join('')}</cols>`:'';
+   files.push([`xl/worksheets/sheet${i+1}.xml`,`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${cols}<sheetData>${rows}</sheetData>${s.f?`<autoFilter ref="${SC.key(s.f.r0,s.f.c0)}:${SC.key(s.f.r1,s.f.c1)}"/>`:''}</worksheet>`])});
+  const blob=zipStore(files.map(([n,t])=>[n,enc.encode(t)]));const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(Room.ctx&&Room.ctx.b&&Room.ctx.b.title?Room.ctx.b.title:'таблица').replace(/[\\/:*?"<>|]/g,'_')+'.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+  if(L.some(s=>s.ch&&s.ch.length))toast('Сохранено. Диаграммы в файл не попадают — их легко построить заново в LibreOffice',3500)},
+ // задание из базы → в таблицу
+ async openTask(t){try{let L=null,name='задание';
+   if(t.file&&typeof TaskFiles!=='undefined'){const txt=TaskFiles.make(t.file);name=t.file.name||'данные.txt';L=[{n:('№'+t.num+' данные').slice(0,30),c:this.readText(txt)}]}
+   else{const f=(t.files||[]).find(f=>/\.(xlsx|ods|csv|txt)$/i.test(f.name||f.url));if(!f)return toast('У этого задания нет файла с таблицей');name=f.name||'файл';const r=await fetch(f.url);if(!r.ok)throw new Error('файл не скачался');const buf=await r.arrayBuffer();const ext=(/\.([a-z]+)$/i.exec(f.name||f.url)||[])[1].toLowerCase();
+    L=ext==='xlsx'?await this.readXlsx(buf):ext==='ods'?await this.readOds(buf):[{n:name.replace(/\.[^.]*$/,'').slice(0,30),c:this.readText(new TextDecoder().decode(buf))}]}
+   if(B.view!=='sheet'){B.setMode('sheet');Net.send({op:'view',v:'sheet'})}this.addSheets(L,name)}catch(e){console.warn(e);toast('Не получилось открыть файл задания: '+(e.message||e),3500)}}
+};
+function latinize(s){return s.replace(/[АВСЕНКМОРТХ]/g,ch=>({'А':'A','В':'B','С':'C','Е':'E','Н':'H','К':'K','М':'M','О':'O','Р':'P','Т':'T','Х':'X'})[ch])}
+// zip без сжатия: xlsx открывают и Excel, и LibreOffice
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+function crc32(u){let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+function zipStore(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ for(const [name,data] of files){const nb=enc.encode(name),crc=crc32(data);const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x800,true);h.setUint16(8,0,true);h.setUint32(14,crc,true);h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(h.buffer),nb,data);const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x800,true);c.setUint32(16,crc,true);c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,nb.length,true);c.setUint32(42,off,true);
+  cen.push(new Uint8Array(c.buffer),nb);off+=30+nb.length+data.length}
+ const cs=cen.reduce((a,b)=>a+b.length,0);const e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+
 'use strict';
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const uid=()=>(Math.random().toString(36)+'00000000').slice(2,10)+Date.now().toString(36).slice(-3);
@@ -1093,7 +1792,7 @@ const plural=(n,a,b,c)=>{const m=Math.abs(n)%100,k=m%10;return m>10&&m<20?c:k===
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function dayLabel(date){const n=new Date();if(date===ymd(n))return'Сегодня';if(date===ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)))return'Завтра';
  const[y,m,d]=date.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'})}
-const IC={check:'M5 12.5l4.5 4.5L19 7',xx:'M6 6l12 12M18 6L6 18',list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',redo:'M20 11a8 8 0 10-2.3 5.7M20 5v6h-6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
+const IC={sortup:'M4 6h7M4 12h5M4 18h3M17 20V4m0 0l-3 3m3-3l3 3',sortdn:'M4 6h3M4 12h5M4 18h7M17 4v16m0 0l-3-3m3 3l3-3',filter:'M4 5h16l-6 7.5V18l-4 2v-7.5z',chart:'M4 20V11M10 20V5M16 20v-6M21 20H3',check:'M5 12.5l4.5 4.5L19 7',xx:'M6 6l12 12M18 6L6 18',list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',redo:'M20 11a8 8 0 10-2.3 5.7M20 5v6h-6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
  eraser:'M7 20l-3.5-3.5a2 2 0 010-2.8L13 4.2a2 2 0 012.8 0l4 4a2 2 0 010 2.8L11 20H7zM9 9l6 6M11 20h9',erasepx:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 9a3 3 0 100 6 3 3 0 000-6z',text:'M5 7V5h14v2M12 5v14M9 19h6',
  select:'M5 3l14 8-6 2-2 6z',hand:'M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6.5a1.5 1.5 0 013 0v7.5a6 6 0 01-6 6h-1a6 6 0 01-4.6-2.2L3.8 15a1.5 1.5 0 012.3-2l1.9 2',
  img:'M4 5h16v14H4zM4 16l4.5-4.5 4 4 3-3L20 17M14 9.5a1.2 1.2 0 102.4 0 1.2 1.2 0 00-2.4 0',undo:'M8 8L4 12l4 4M4 12h11a4 4 0 010 8h-3',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
@@ -1222,7 +1921,7 @@ function norm(st){st.settings=st.settings||{};if(!st.settings.tutor)st.settings.
 const saveNow=()=>{clearTimeout(saveT);saveT=0;return DB.set('state',S)};
 const saveS=()=>{clearTimeout(saveT);saveT=setTimeout(saveNow,300)};
 const touch=s=>{saveS();if(s)Cloud.queue(s)};
-const emptyBoard=()=>({pages:[{items:[]}],code:{lang:'py',text:'',stdin:'',env:Kum.envClean()}});
+const emptyBoard=()=>({pages:[{items:[]}],code:{lang:'py',text:'',stdin:'',env:Kum.envClean()},sheet:{sh:[{n:'Лист1',c:{},w:{},f:null,ch:[]}]}});
 const studentLink=s=>location.origin+location.pathname+'#/join/'+s.token;
 const balance=s=>{const paid=s.payments.reduce((a,p)=>a+(+p.count||0),0),done=s.lessons.filter(l=>l.status==='done').length;return{paid,done,left:paid-done}};
 const balChip=s=>{const b=balance(s);return b.left>0?`<span class="chip">оплачено вперёд: ${b.left}</span>`:b.left<0?`<span class="chip neg">не оплачено: ${-b.left}</span>`:''};
@@ -1489,6 +2188,7 @@ function roomHTML(role,title,sub,back){
  const tb=(a,icon,label)=>a==='tasks'?`<button data-a="tasks" title="${label}" aria-label="${label}" class="tbt">${ic('img')}<span>Задания</span></button>`:`<button data-a="${a}" title="${label}" aria-label="${label}">${ic(icon)}</button>`;
  return `<div class="room${V?' ro':''}" id="room">
  <div class="stage" id="stage"><canvas id="cI"></canvas><canvas id="cK"></canvas><canvas id="cO"></canvas><input id="ti" class="ti" hidden aria-label="Текст на доске"></div>
+ <div class="sheetv" id="sheetv" hidden></div>
  <div class="codev" id="codev" hidden>
   <section class="ed"><div class="edbar"><span class="seg" id="lseg"><button data-a="lang" data-v="py" class="act">Python</button><button data-a="lang" data-v="kum">КуМир</button></span>
    <button class="pri" data-a="run" id="runb" title="Запустить (Ctrl+Enter)">${ic('play',1)}Запустить</button><button class="stop" data-a="stop" id="stopb" hidden>${ic('stop',1)}Стоп</button>
@@ -1505,7 +2205,7 @@ function roomHTML(role,title,sub,back){
     <div class="cardh" style="margin-top:12px"><h3>Вывод</h3><span id="rst"></span><button data-a="conclear" class="mini">Очистить</button></div><pre id="out" aria-live="polite"></pre></div>
   </section></div>
  <div class="fl tl">${back?`<a class="btn ghost icb" href="${esc(back)}" title="Назад" aria-label="Назад">${ic('back')}</a>`:''}<span class="ttl">${esc(title)}${sub?`<span>${esc(sub)}</span>`:''}</span>
-  <span class="seg" id="seg"><button data-a="view" data-v="board" class="act">Доска</button><button data-a="view" data-v="code">Код</button></span></div>
+  <span class="seg" id="seg"><button data-a="view" data-v="board" class="act">Доска</button><button data-a="view" data-v="code">Код</button><button data-a="view" data-v="sheet">Таблица</button></span></div>
  <div class="fl tc" id="pgn">${tb('prev','left','Предыдущий лист')}<span id="pgl">Лист 1 из 1</span>${tb('next','right','Следующий лист')}${V?'':tb('addpage','plus','Новый лист')}${T?tb('delpage','minus','Удалить этот лист'):''}</div>
  ${V?'':`<div class="fl tr"><span class="stw"><i class="dot" id="dot"></i><span id="st"></span></span>${tb('look','eye','Показать собеседнику мой вид')}${T?tb('invite','link','Скопировать ссылку ученику'):''}</div>`}
  ${V?'':`<div class="fl dock" id="dock">
@@ -1540,10 +2240,11 @@ const B={board:null,cur:0,tool:'pen',color:'#17141F',size:3,imgs:new Map(),undo:
   b.pages=b.pages.slice(0,200).map(p=>({bg:['grid','axes','none'].includes(p&&p.bg)?p.bg:undefined,items:(p&&Array.isArray(p.items)?p.items:[]).filter(okItem)}));
   const c=b.code&&typeof b.code==='object'?b.code:{};
   b.code={lang:c.lang==='kum'?'kum':'py',text:typeof c.text==='string'?c.text.slice(0,50000):'',stdin:typeof c.stdin==='string'?c.stdin.slice(0,20000):'',env:Kum.envClean(c.env)};
+  b.sheet=Sheet.clean(b.sheet);
   return b},
  start(board,onSave,ro){
-  this.board=this.clean(board);this.cur=0;this.onSave=onSave;this.ro=!!ro;this.tool='pen';this.color='#17141F';this.size=3;this.undo=[];this.sel=null;this.live=null;this.shapeP=null;this.drag=null;this.pid=null;this.dirtyF=false;this.view='board';this.imgs.clear();
-  this.views=[];this.ptrs.clear();this.gest=null;this.glock=false;this.curs.clear();
+  Sheet.on=false;this.board=this.clean(board);this.cur=0;this.onSave=onSave;this.ro=!!ro;this.tool='pen';this.color='#17141F';this.size=3;this.undo=[];this.sel=null;this.live=null;this.shapeP=null;this.drag=null;this.pid=null;this.dirtyF=false;this.view='board';this.imgs.clear();
+  this.views=[];this.ptrs.clear();this.gest=null;this.glock=false;this.curs.clear();Sheet.reset();
   for(const n of['I','K','O'])this['k'+n]=$('#c'+n).getContext('2d');
   const o=$('#cO');o.onpointerdown=e=>this.down(e);o.onpointermove=e=>this.move(e);o.onpointerup=o.onpointercancel=e=>this.up(e);o.onpointerleave=()=>this.leave();
   o.addEventListener('wheel',e=>this.wheel(e),{passive:false});o.oncontextmenu=e=>e.preventDefault();
@@ -1707,8 +2408,10 @@ const B={board:null,cur:0,tool:'pen',color:'#17141F',size:3,imgs:new Map(),undo:
    case'env':b.code.env=Kum.envClean(o.env);Run.envChanged();break;
    case'rob':Run.remoteRob(o.st);return;
    case'con':Run.remoteOut(o.o,o.on);return;
-   case'view':if(o.v==='board'||o.v==='code')this.setMode(o.v);return;
-   case'state':this.board=this.clean(o.board);this.cur=this.board.pages[o.cur]?o.cur:0;this.views=[];this.sel=null;this.live=null;this.imgs.clear();this.undo=[];Code.load();Run.envChanged();this.render();return;
+   case'view':if(o.v==='board'||o.v==='code'||o.v==='sheet')this.setMode(o.v);return;
+   case'sc':case'sf':case'sm':case'sdel':if(!Sheet.applyOp(o,from))return;break;
+   case'ssel':Sheet.applyOp(o,from);return;
+   case'state':this.board=this.clean(o.board);this.cur=this.board.pages[o.cur]?o.cur:0;this.views=[];this.sel=null;this.live=null;this.imgs.clear();this.undo=[];Code.load();Run.envChanged();Sheet.reset();if(this.view==='sheet')Sheet.mount();this.render();return;
    default:return}
   this.dirty()},
  dirty(){this.dirtyF=true;if(!this.onSave)return;clearTimeout(this.st);this.st=setTimeout(()=>this.flushSave(),1200)},
@@ -1738,9 +2441,9 @@ const B={board:null,cur:0,tool:'pen',color:'#17141F',size:3,imgs:new Map(),undo:
   for(const it of items)if(it.t==='i'){const im=this.img(it);if(im.complete&&im.naturalWidth)k.drawImage(im,it.x,it.y,it.w,it.h)}
   const ink=document.createElement('canvas');ink.width=c.width;ink.height=c.height;const ki=ink.getContext('2d');ki.setTransform(s,0,0,s,-X*s,-Y*s);for(const it of items)this.draw(ki,it);
   k.setTransform(1,0,0,1,0,0);k.drawImage(ink,0,0);const a=document.createElement('a');a.download='доска-лист'+(this.cur+1)+'.png';a.href=c.toDataURL('image/png');a.click()},
- setMode(v){this.view=v;const cd=v==='code';$('#codev').hidden=!cd;$('#stage').style.visibility=cd?'hidden':'';for(const id of['dock','zoomc','pgn']){const e=$('#'+id);if(e)e.hidden=cd}
-  $('#room').classList.toggle('code',cd);$('#seg').classList.toggle('r',cd);$$('#seg [data-a=view]').forEach(b=>b.classList.toggle('act',b.dataset.v===v));
-  if(cd){Code.paint();Field.draw()}else this.resize()}
+ setMode(v){if(this.view==='sheet'&&v!=='sheet')Sheet.unmount();this.view=v;const cd=v==='code',sh=v==='sheet',ov=cd||sh;$('#codev').hidden=!cd;const sv=$('#sheetv');if(sv)sv.hidden=!sh;$('#stage').style.visibility=ov?'hidden':'';for(const id of['dock','zoomc','pgn']){const e=$('#'+id);if(e)e.hidden=ov}
+  $('#room').classList.toggle('code',cd);$('#room').classList.toggle('sheet',sh);$('#seg').classList.toggle('r',cd);$('#seg').classList.toggle('r2',sh);$$('#seg [data-a=view]').forEach(b=>b.classList.toggle('act',b.dataset.v===v));
+  if(cd){Code.paint();Field.draw()}else if(sh)Sheet.mount();else this.resize()}
 };
 
 /* ---------- код: редактор с подсветкой ---------- */
@@ -2635,7 +3338,7 @@ const Drawer={ex:null,num:null,
   d.innerHTML=`<div class="cardh"><h3>Задания</h3><button class="mini icb" data-a="tdclose" aria-label="Закрыть">${ic('x')}</button></div>
    <select id="tdex">${Object.entries(EXAMS).map(([k,v])=>`<option value="${k}"${k===this.ex?' selected':''}>${esc(v.t)} (${Bank.count(k)})</option>`).join('')}</select>
    <select id="tdn"><option value="">Все номера</option>${E.nums.map(([n,t])=>`<option value="${esc(n)}"${n===this.num?' selected':''}>${esc(E.topic?t:n+' · '+t)}</option>`).join('')}</select>
-   <div class="tdlist">${list.map(t=>`<div class="tdw"><button class="tdi" data-a="tdadd" data-id="${t.id}" title="Положить на доску">${t.rich||t.html?`<div class="tdrich rich" data-rid="${t.id}">${t.html?richSafe(t.html):`<p class="tdwait">${esc((t.text||'').slice(0,160))}</p>`}</div>`:t.img===false?`<p>${esc((t.text||'').slice(0,160))}</p>`:`<img data-tid="${t.id}" alt="">`}<span>${esc(numLabel(t.exam,t.num))}${t.ans&&t.kind!=='photo'?' · ответ '+esc(t.ans):''}</span></button><button class="mini tdsol" data-a="tdsol" data-id="${t.id}" title="Ответ и решение — видите только вы">${ic('eye')}Решение</button></div>`).join('')||'<p class="empty">Здесь пусто. Загрузите задания на странице «База заданий».</p>'}</div>`;
+   <div class="tdlist">${list.map(t=>`<div class="tdw"><button class="tdi" data-a="tdadd" data-id="${t.id}" title="Положить на доску">${t.rich||t.html?`<div class="tdrich rich" data-rid="${t.id}">${t.html?richSafe(t.html):`<p class="tdwait">${esc((t.text||'').slice(0,160))}</p>`}</div>`:t.img===false?`<p>${esc((t.text||'').slice(0,160))}</p>`:`<img data-tid="${t.id}" alt="">`}<span>${esc(numLabel(t.exam,t.num))}${t.ans&&t.kind!=='photo'?' · ответ '+esc(t.ans):''}</span></button><button class="mini tdsol" data-a="tdsol" data-id="${t.id}" title="Ответ и решение — видите только вы">${ic('eye')}Решение</button>${t.file||t.nfiles?`<button class="mini tdsol tdxl" data-a="tdxl" data-id="${t.id}" title="Открыть файл задания во вкладке «Таблица» — вместе с учеником" aria-label="Открыть файл задания в таблице">${ic('chart')}</button>`:''}</div>`).join('')||'<p class="empty">Здесь пусто. Загрузите задания на странице «База заданий».</p>'}</div>`;
   lazyImgs(d);lazyRich(d);$('#tdex',d).onchange=e=>{this.ex=e.target.value;this.num=null;this.draw()};$('#tdn',d).onchange=e=>{this.num=e.target.value||null;this.draw()}},
  async add(id){const t=Bank.get(id);if(!t)return;if(t.rich&&!t.html){try{await Packs.fill([t])}catch(e){return toast('Не удалось загрузить задание')}}
   if(t.img===false||t.fig||t.html){toast('Кладу задание на доску…');let p;try{p=await taskPicture(t)}catch(e){p=null}
@@ -2661,7 +3364,7 @@ Object.assign(A,{
  asgnew(){if(curS)hwBuild(curS)},
  hwbuild(){if(curS)hwBuild(curS)},
  asgopen(el){const s=curS,a=s&&(s.asgs||[]).find(x=>x.id===el.dataset.id);if(a)asgResults(s,a)},
- tasks(){Drawer.toggle()},tdclose(){$('#tdrawer').hidden=true},tdadd(el){Drawer.add(el.dataset.id)},tdsol(el){const t=Bank.get(el.dataset.id);if(t)tutorSolution(t)}});
+ tasks(){Drawer.toggle()},tdclose(){$('#tdrawer').hidden=true},tdadd(el){Drawer.add(el.dataset.id)},tdsol(el){const t=Bank.get(el.dataset.id);if(t)tutorSolution(t)},async tdxl(el){const t=Bank.get(el.dataset.id);if(!t)return;if(!t.file&&t.pack){try{await Packs.fill([t])}catch(e){}}$('#tdrawer').hidden=true;Sheet.openTask(t)}});
 async function chooseStudent(){if(!S.students.length){toast('Сначала добавьте ученика');return null}const w=document.createElement('div');w.className='modal';
  w.innerHTML=`<div class="mbox"><h2>Кому назначить?</h2><div class="slist">${S.students.map(s=>`<button data-sid="${s.id}">${avatar(s.name)}<span>${esc(s.name)}</span></button>`).join('')}</div><div class="mact"><button data-m="no">Отмена</button></div></div>`;document.body.appendChild(w);
  return new Promise(r=>w.addEventListener('click',e=>{const b=e.target.closest('[data-sid]');if(b){w.remove();r(S.students.find(s=>s.id===b.dataset.sid))}else if(e.target===w||e.target.closest('[data-m=no]')){w.remove();r(null)}}))}
