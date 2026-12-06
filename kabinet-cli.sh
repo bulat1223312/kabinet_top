@@ -13,7 +13,8 @@ case "${1:-}" in
     printf 'сервер:                %s\n' "$(curl -fsS --max-time 5 http://127.0.0.1:8080/api/health || echo 'не отвечает')"
     printf 'сайт из GitHub:        %s\n' "$(git -C $SITE log -1 --format='%h %cd' --date=format:'%d.%m %H:%M' 2>/dev/null)"
     printf 'место на диске:        %s свободно\n' "$(df -h / | awk 'NR==2{print $4}')"
-    echo 'последние копии базы:'; ls -1t "$DATA/backups" 2>/dev/null | head -3 | sed 's/^/  /' ;;
+    echo 'последние копии:'; ls -1t "$DATA/backups" 2>/dev/null | grep -v '^snap-' | head -4 | sed 's/^/  /'
+    [ -f "$DATA/.bad-update" ] && echo "ВНИМАНИЕ: обновление $(cut -c1-7 "$DATA/.bad-update") было с ошибкой и не выложено — сайт работает на прошлой версии (подробно: kabinet logs)" ;;
   passwd)
     read -r -s -p "Новый пароль (от 8 символов): " P1; echo
     read -r -s -p "Ещё раз: " P2; echo

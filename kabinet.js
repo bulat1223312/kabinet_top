@@ -718,7 +718,7 @@ async function skProxy(req, res, url) {
   fs.mkdirSync(SK_DIR, { recursive: true });
   const f = path.join(SK_DIR, crypto.createHash('sha1').update(m[1]).digest('hex') + '.' + ext.toLowerCase());
   const send = buf => { res.writeHead(200, { 'Content-Type': type, 'Content-Length': buf.length, 'Cache-Control': 'public, max-age=2592000, immutable', 'X-Content-Type-Options': 'nosniff', ...(type === 'image/svg+xml' ? { 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'" } : {}), ...(/^image\//.test(type) ? {} : { 'Content-Disposition': 'attachment' }) }); res.end(buf); };
-  try { return send(fs.readFileSync(f)); } catch (e) {}
+  try { const buf = fs.readFileSync(f); fsp.utimes(f, new Date(), new Date()).catch(() => {}); return send(buf); } catch (e) {}
   try {
     if (!skWait.has(f)) skWait.set(f, (async () => {
       const buf = await skFetch((host ? 'https://' + host : (process.env.SK_BASE || 'https://3.shkolkovo.online')) + rel);
@@ -841,6 +841,15 @@ async function api(req, res, url) {
     Q.sAdd.run(sha(id), exp, ip, String(req.headers['user-agent'] || '').slice(0, 200), Date.now());
     return sendJson(res, 200, { token: id, exp });
   }
+  if (p === '/api/student/retoken' && req.method === 'POST') {
+    // новая ссылка ученика: всё, что хранилось под старой, переезжает под новую; старая перестаёт работать
+    const b = await readJson(req, 4096); const old = String(b.old || '');
+    if (!/^[A-Za-z0-9_-]{16,80}$/.test(old)) return fail(res, 400, 'bad token');
+    const nt = crypto.randomBytes(18).toString('base64url');
+    tx(() => { for (const t of ['data', 'owner', 'practice', 'pat', 'patt', 'pgrade']) db.prepare(`update ${t} set token = ? where token = ?`).run(nt, old); });
+    try { const a = path.join(DATA, 'attach', sha(old).slice(0, 24)); if (fs.existsSync(a)) fs.renameSync(a, path.join(DATA, 'attach', sha(nt).slice(0, 24))); } catch (e) { console.error('retoken attach', e.message); }
+    return sendJson(res, 200, { token: nt });
+  }
   if (p === '/api/vault' && req.method === 'GET') {
     return sendJson(res, 200, { now: Date.now(), items: Q.vList.all().map(r => ({ k: r.k, u: r.u, n: r.size, d: r.d ? 1 : 0 })) });
   }
@@ -949,7 +958,7 @@ async function site(req, res, url) {
   if (rel === '/' || rel === '') rel = '/index.html';
   const parts = rel.split('/').filter(Boolean);
   // закрытые места репозитория
-  if (parts.some(x => x.startsWith('.')) || ['server', 'node_modules', 'kabinet.js'].includes(parts[0]) ||
+  if (parts.some(x => x.startsWith('.')) || ['server', 'node_modules', 'kabinet.js', 'shkolkovo.js'].includes(parts[0]) ||
       /\.(sql|ts|sh|md|txt|env|db)$/i.test(rel)) return fail(res, 404, 'not found');
   const cache = /\.(woff2?|mjs|wasm)$/i.test(rel) ? 'public, max-age=604800' : 'no-cache';
   const r = await serveFile(req, res, SITE, path.normalize(parts.join('/')), cache);
@@ -1021,6 +1030,7 @@ const server = http.createServer(async (req, res) => {
     if (p === '/api/packs' || p.startsWith('/api/packs/')) return await packsApi(req, res, url);
     if (p.startsWith('/api/sk/')) return await skProxy(req, res, url);
     if (p.startsWith('/api/shkolkovo/')) return await skjApi(req, res, url);
+    if (p.startsWith('/api/backup/')) return await backupApi(req, res, url);
     if (p.startsWith('/api/')) return await api(req, res, url);
     if (req.method === 'GET' || req.method === 'HEAD') return await site(req, res, url);
     return fail(res, 405, 'method not allowed');
@@ -1173,7 +1183,43 @@ function backupNow() {
   Q.mSet.run('backup', d.toISOString());
   return file;
 }
+/* ---------- полная копия: база + фото решений + готовые базы заданий (zip) ---------- */
+const CRCT = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc32 = b => { if (require('node:zlib').crc32) return require('node:zlib').crc32(b) >>> 0; let c = 0xFFFFFFFF; for (let i = 0; i < b.length; i++) c = CRCT[(c ^ b[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function listFiles(dir, base, out) { let L = []; try { L = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return out; }
+  for (const d of L) { const f = path.join(dir, d.name), n = base + '/' + d.name; if (d.isDirectory()) listFiles(f, n, out); else if (d.isFile() && !/\.tmp$/.test(d.name)) out.push({ name: n, file: f }); } return out; }
+// zip без сжатия, файл за файлом: память не растёт даже при больших архивах
+async function zipTo(write, entries) { const cen = []; let off = 0;
+  for (const e of entries) { let buf; try { buf = e.buf || await fsp.readFile(e.file); } catch (er) { continue; } const nb = Buffer.from(e.name, 'utf8'), crc = crc32(buf);
+    const h = Buffer.alloc(30); h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt16LE(0x800, 6); h.writeUInt32LE(crc, 14); h.writeUInt32LE(buf.length, 18); h.writeUInt32LE(buf.length, 22); h.writeUInt16LE(nb.length, 26);
+    await write(Buffer.concat([h, nb])); await write(buf);
+    const c = Buffer.alloc(46); c.writeUInt32LE(0x02014b50, 0); c.writeUInt16LE(20, 4); c.writeUInt16LE(20, 6); c.writeUInt16LE(0x800, 8); c.writeUInt32LE(crc, 16); c.writeUInt32LE(buf.length, 20); c.writeUInt32LE(buf.length, 24); c.writeUInt16LE(nb.length, 28); c.writeUInt32LE(off, 42);
+    cen.push(c, nb); off += 30 + nb.length + buf.length; }
+  const cd = Buffer.concat(cen), e = Buffer.alloc(22); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(cen.length / 2, 8); e.writeUInt16LE(cen.length / 2, 10); e.writeUInt32LE(cd.length, 12); e.writeUInt32LE(off, 16);
+  await write(cd); await write(e); }
+function fullEntries(dbFile) { return [{ name: 'kabinet.db', file: dbFile }, ...listFiles(path.join(DATA, 'attach'), 'attach', []), ...listFiles(path.join(DATA, 'packs'), 'packs', [])]; }
+// раз в неделю — архив с фото решений и базами заданий (их нет в ежедневной копии базы); хранятся два последних
+let filesBusy = false;
+async function filesBackup() { if (filesBusy) return; filesBusy = true; const d = new Date().toISOString().slice(0, 10), out = path.join(BACKUPS, 'kabinet-files-' + d + '.zip'), tmp = out + '.tmp';
+  try { const fd = await fsp.open(tmp, 'w'); try { await zipTo(b => fd.write(b), [...listFiles(path.join(DATA, 'attach'), 'attach', []), ...listFiles(path.join(DATA, 'packs'), 'packs', [])]); } finally { await fd.close(); }
+    await fsp.rename(tmp, out); Q.mSet.run('fbackup', new Date().toISOString());
+    const all = fs.readdirSync(BACKUPS).filter(f => /^kabinet-files-\d{4}-\d\d-\d\d\.zip$/.test(f)).sort(); for (const f of all.slice(0, Math.max(0, all.length - 2))) fs.unlinkSync(path.join(BACKUPS, f));
+    console.log('files backup:', out); } catch (e) { console.error('files backup failed:', e.message); try { fs.unlinkSync(tmp); } catch (_) {} } finally { filesBusy = false; } }
+const DL = new Map(); // одноразовые ссылки на скачивание полной копии (10 минут)
+async function backupApi(req, res, url) {
+  if (url.pathname === '/api/backup/link' && req.method === 'POST') { if (!session(req)) return fail(res, 401, 'Нужно войти'); const k = crypto.randomBytes(24).toString('base64url'); DL.set(k, Date.now() + 600000); return sendJson(res, 200, { url: '/api/backup/get?k=' + k }); }
+  if (url.pathname === '/api/backup/get') { const k = url.searchParams.get('k') || '', exp = DL.get(k); DL.delete(k); if (!exp || exp < Date.now()) return fail(res, 403, 'Ссылка устарела — нажмите «Скачать полную копию» ещё раз');
+    const tmp = path.join(BACKUPS, 'snap-' + crypto.randomBytes(6).toString('hex') + '.db'); db.exec(`vacuum into '${tmp.replace(/'/g, "''")}'`);
+    res.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Disposition': `attachment; filename="kabinet-full-${new Date().toISOString().slice(0, 10)}.zip"`, 'Cache-Control': 'no-store' });
+    const write = b => new Promise((ok, no) => { if (res.destroyed) return no(new Error('closed')); res.write(b) ? ok() : res.once('drain', ok); });
+    try { await zipTo(write, fullEntries(tmp)); } catch (e) {} finally { try { fs.unlinkSync(tmp); } catch (_) {} } return res.end(); }
+  return fail(res, 404, 'not found'); }
+/* кэш картинок Школково: файлы, которые не открывали 120 дней, удаляются */
+function skPrune() { const dir = path.join(DATA, 'shkolkovo', 'cache'); let L = []; try { L = fs.readdirSync(dir); } catch (e) { return; } const old = Date.now() - 120 * DAY; let n = 0;
+  for (const f of L) { try { const st = fs.statSync(path.join(dir, f)); if (Math.max(st.atimeMs, st.mtimeMs) < old) { fs.unlinkSync(path.join(dir, f)); n++; } } catch (e) {} } if (n) console.log('sk cache: удалено', n); }
 function backupTick() {
+  const fl = (Q.mGet.get('fbackup') || {}).v; if (!fl || Date.now() - Date.parse(fl) > 7 * DAY - 36e5) filesBackup();
+  if (new Date().getHours() === 4) skPrune();
   const last = (Q.mGet.get('backup') || {}).v;
   if (!last || Date.now() - Date.parse(last) > 23 * 36e5) {
     try { console.log('backup:', backupNow()); } catch (e) { console.error('backup failed:', e); }
