@@ -819,65 +819,85 @@ input.locked{background:var(--mint-l);border-color:transparent;color:var(--mint)
 #robbd{position:fixed;inset:0;z-index:139;background:rgba(14,11,26,.45);backdrop-filter:blur(3px)}
 #robp.big [data-a=robbig]{background:var(--vio);color:#fff}
 .envtools .hintx{font-size:12px;color:var(--mut)}
-/* ---------- таблица: вид LibreOffice Calc ---------- */
-.sheetv{border-radius:10px;background:#F0F0F0;--lo-f:"Liberation Sans",Arial,"Helvetica Neue",sans-serif;font-family:var(--lo-f);--lo-hl:#C6DCF5;--lo-bd:#1F6FD0}
-.shmenu{display:flex;gap:0;padding:2px 4px;background:#F5F5F5;border-bottom:1px solid #E2E2E2;overflow:auto}
-.sheetv .shmenu button{height:26px;padding:0 10px;font:13px/1 var(--lo-f);background:none;border:0;border-radius:4px;color:#222;font-weight:400;white-space:nowrap}
-.shmenu button:hover,.shmenu button.open{background:#DCE8F6}
-.shdrop{position:fixed;z-index:260;min-width:230px;background:#fff;border:1px solid #C9C9C9;border-radius:6px;box-shadow:0 10px 28px -10px rgba(0,0,0,.35);padding:4px;font:13px/1 "Liberation Sans",Arial,sans-serif}
-body .shdrop button{display:flex;align-items:center;gap:20px;width:100%;height:28px;padding:0 10px;background:none;border:0;border-radius:4px;color:#1E1E1E;font:inherit;text-align:left}
-.shdrop button span{flex:1}.shdrop kbd{font:12px/1 "Liberation Sans",Arial,sans-serif;color:#7A7A7A;background:none;border:0;padding:0}
-.shdrop button:hover:not(:disabled){background:#DCE8F6}.shdrop button:disabled{color:#AAA}
-.shdrop hr{border:0;border-top:1px solid #E3E3E3;margin:4px 6px}
-.shbar{gap:1px;padding:3px 6px;background:#F5F5F5;border-bottom:1px solid #D9D9D9}
-.sheetv .tb{position:relative;height:28px;min-width:28px;padding:0 5px;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:1px;background:none;border:1px solid transparent;border-radius:4px;color:#2B2B2B;font:14px/1 var(--lo-f);font-weight:400;cursor:pointer;box-shadow:none}
-.sheetv .tb .ic{width:18px;height:18px;stroke-width:1.7}
-.sheetv .tb:hover{background:#E5F1FB;border-color:#BCD5F0}.tb:active,.tb.act{background:#CCE4F7;border-color:#8FB8E3}
-.tb b,.tb i,.tb u{font-size:15px;color:#222}.tb small{font-size:11px}.tb sup{font-size:10px;margin-left:1px}
-.tsep{width:1px;height:20px;background:#D0D0D0;margin:0 4px;flex:none}
-.tcol{flex-direction:column;gap:0;padding:2px 5px 3px}.tcol .ta{font:700 14px/1 var(--lo-f);color:#222;height:15px}.tcol .ic{width:16px;height:16px}
-.tcol>i{display:block;width:18px;height:4px;border-radius:1px;margin-top:1px}.tcol input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0;border:0}
-.sheetv.ro .shbar .tb:not([data-s=save]):not([data-s=copy]){opacity:.45;pointer-events:none}
-.shfx{gap:4px;padding:4px 6px;background:#F5F5F5;border-bottom:1px solid #D0D0D0}
-.shname{width:84px!important;height:26px!important;font:13px/1 var(--lo-f)!important;text-align:left;border-radius:3px!important;padding:0 6px!important;border:1px solid #B9B9B9!important;background:#fff!important}
-.sheetv .fxb{height:26px;min-width:26px;font-size:15px;color:#333}.fxb i{font:italic 15px/1 Georgia,"Times New Roman",serif}.fxb small{font-size:10px;margin-top:6px}
-.shf{height:26px!important;font:13px/1.2 var(--lo-f)!important;border-radius:3px!important;padding:0 6px!important;border:1px solid #B9B9B9!important;background:#fff!important}
-.shf:focus,.shname:focus{border-color:var(--lo-bd)!important;box-shadow:none!important}
-.shwrap{grid-template-columns:44px 1fr;grid-template-rows:21px 1fr;background:#fff}
-.shcorner{background:#EBEBEB;border-right:1px solid #B8B8B8;border-bottom:1px solid #B8B8B8}
-.shcolh{background:#EBEBEB;border-bottom:1px solid #B8B8B8}.shrowh{background:#EBEBEB;border-right:1px solid #B8B8B8}
-#shch span{height:21px;font:12px/1 var(--lo-f);color:#333;border-right:1px solid #C8C8C8}
-#shrh span{width:44px;height:21px;font:12px/1 var(--lo-f);color:#333;border-bottom:1px solid #C8C8C8}
-#shch span.on,#shrh span.on{background:var(--lo-hl);color:#0B3D7A}
-#shch span.full,#shrh span.full{background:#9CC1EC;color:#06306A}
-#shrh span.gap{color:var(--lo-bd);box-shadow:inset 0 2px 0 var(--lo-bd)}
-#shcells .sc{height:21px;line-height:20px;padding:0 3px;font:13px/20px var(--lo-f);color:#000;border-right:1px solid #D4D4D4;box-shadow:inset 0 -1px #D4D4D4}
-#shcells .vl{background:#D4D4D4}
-#shcells .sc.e{color:#C9211E}
-#shcells .sc.fh{background:#fff;font-weight:400;padding-right:22px}#shcells .sc.fh.on{background:#fff}
-#shcells .fbtn{right:2px;top:2px;width:16px;height:16px;border-radius:2px;font-size:8px;background:#F2F2F2;border:1px solid #A9A9A9;color:#333}
-#shcells .fbtn:hover{background:#E5F1FB}#shcells .sc.fh.on .fbtn{background:#fff;color:var(--lo-bd);border-color:var(--lo-bd)}
-.shselb{border:2px solid #000;border-radius:0}
-.shselb.multi{background:rgba(31,111,208,.14);border:1px solid var(--lo-bd)}
-.shfill{right:-4px;bottom:-4px;width:6px;height:6px;background:#000;border:1px solid #fff;border-radius:0}
-.shselb.multi .shfill{background:var(--lo-bd)}
-.shed{border:2px solid #000!important;border-radius:0!important;padding:0 3px!important;font:13px/17px var(--lo-f)!important;box-shadow:none}
-.shfoot{min-height:28px;padding:0 6px;background:#F0F0F0;border-top:1px solid #C8C8C8;gap:8px}
-.shtabs{gap:0;align-items:flex-end;align-self:stretch}
-.sheetv .shtabs button{height:24px;padding:0 14px;font:13px/1 var(--lo-f);border-radius:0 0 4px 4px;color:#333;background:#E1E1E1;border:1px solid #C3C3C3;border-top:0;margin-right:-1px}
-.sheetv .shtabs button.act{background:#fff;color:#000;box-shadow:none;font-weight:700;border-color:#B0B0B0}
-.shtabs .add{background:none;border:0}
-.shstat{font:12px/1 var(--lo-f);color:#444}.shstat b{color:#000;font-weight:400}.shstat i{background:#C8C8C8}
-.shflt{background:#DCE8F6;color:#0B3D7A;border-radius:3px}
-.fxl{display:flex;flex-direction:column;max-height:52vh;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px}
-.fxl button{display:grid;grid-template-columns:110px 1fr;gap:2px 12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 12px;height:auto;font-weight:400}
-.fxl button:hover{background:var(--vio-l)}.fxl b{font-family:var(--lo-f)}.fxl span{color:var(--ink2);font-size:13.5px}.fxl small{grid-column:2;color:var(--mut);font:12px/1.3 ui-monospace,Menlo,monospace}
-@media(max-width:900px){.shbar{flex-wrap:nowrap;overflow-x:auto}.shbar .grow{display:none}.fxl button{grid-template-columns:1fr}.fxl small{grid-column:1}}
-.shin{background-size:100% 21px;background-position:0 20px;background-image:linear-gradient(#D4D4D4 1px,transparent 1px)}
 .phbtns{display:flex;gap:8px;flex-wrap:wrap}
 .mkblank .mkwrap{display:block;text-align:center}.mkblank .mkwrap canvas{width:min(100%,900px);max-height:none;cursor:crosshair}
 .mkp .hseg [data-t].act{background:var(--ink);color:#fff}
 @media(max-width:600px){.mkbar{gap:6px;padding:10px}.mkbar>button,.mkbar .mini{height:34px;padding:0 10px;font-size:13px}}
+
+/* ---------- таблица: вид LibreOffice Calc (Colibre, светлая тема) ---------- */
+.sheetv{border-radius:8px;background:#EFEFEF;--lo-f:"Liberation Sans",Arial,"Helvetica Neue",sans-serif;font-family:var(--lo-f);--lo-hl:#C0D3EA;--lo-sel:rgba(64,128,200,.2);--lo-bd:#3A73B8;color:#1A1A1A;box-shadow:0 0 0 1px #C4C4C4,var(--shf)}
+.shmenu{display:flex;padding:1px 4px;background:#EFEFEF;overflow:auto;scrollbar-width:none}
+#sheetv .shmenu button{height:24px;padding:0 8px;font:13px/1 var(--lo-f);background:none;border:1px solid transparent;border-radius:3px;color:#1A1A1A;font-weight:400;white-space:nowrap;transform:none}
+#sheetv .shmenu button:hover,#sheetv .shmenu button.open{background:#D7E3F2;border-color:#AAC4E4}
+.shdrop{position:fixed;z-index:260;min-width:250px;background:#FBFBFB;border:1px solid #A9A9A9;border-radius:0;box-shadow:2px 3px 8px rgba(0,0,0,.25);padding:3px 0;font:13px/1 "Liberation Sans",Arial,sans-serif}
+body .shdrop button{display:flex;align-items:center;gap:24px;width:100%;height:24px;padding:0 14px 0 30px;background:none;border:0;border-radius:0;color:#1A1A1A;font:inherit;font-weight:400;text-align:left;transform:none}
+.shdrop button span{flex:1}.shdrop kbd{font:12px/1 "Liberation Sans",Arial,sans-serif;color:#5A5A5A;background:none;border:0;padding:0;box-shadow:none}
+body .shdrop button:hover:not(:disabled){background:#CDE0F5}.shdrop button:disabled{color:#A0A0A0;opacity:1}
+.shdrop hr{border:0;border-top:1px solid #D4D4D4;margin:3px 2px}
+.shbar{display:flex;align-items:center;gap:1px;padding:2px 4px;background:#EFEFEF;border:0;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.shbar.shfmt{border-bottom:1px solid #C9C9C9;padding-bottom:3px}
+#sheetv .tb{position:relative;flex:none;height:26px;min-width:26px;padding:0 4px;margin:0;display:inline-flex;align-items:center;justify-content:center;gap:0;background:none;border:1px solid transparent;border-radius:2px;color:#2A2A2A;font:14px/1 var(--lo-f);font-weight:400;cursor:default;box-shadow:none;transform:none;transition:none}
+#sheetv .tb .ic{width:17px;height:17px;stroke-width:1.6}
+#sheetv .tb:hover{background:#DDE8F5;border-color:#A9C3E3}
+#sheetv .tb.act,#sheetv .tb:active{background:#C3D6EE;border-color:#7FA3D3;color:#1A1A1A}
+#sheetv .tb b,#sheetv .tb u{font-size:15px;color:#1A1A1A}.tit{font:italic 600 15px/1 "Liberation Serif","Times New Roman",serif;color:#1A1A1A}
+.tfx{font:italic 15px/1 "Liberation Serif","Times New Roman",serif}#sheetv .tb small{font-size:10px;margin-top:7px}
+.tdec{font-size:11.5px;letter-spacing:-.2px}.tdec sub{font-size:11px;vertical-align:0}.tdec b{font-size:10px!important;vertical-align:4px;margin-left:1px;color:#3A73B8!important}
+.tcf{font:700 14px/1 var(--lo-f);position:relative}.tcf s{position:absolute;left:3px;top:-1px;color:#C9211E;text-decoration:none;font-size:16px}
+.tsep{width:1px;height:20px;background:#C4C4C4;margin:0 4px;flex:none}
+#sheetv .tcol{flex-direction:column;padding:1px 4px 2px}.tcol .ta{font:700 13px/1 var(--lo-f);color:#1A1A1A;height:14px;text-decoration:none}.tcol .ic{width:15px;height:15px}
+.tcol>i{display:block;width:17px;height:4px;margin-top:1px}.tcol input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;padding:0;border:0}
+.tsel{flex:none;height:24px!important;padding:0 18px 0 5px!important;border:1px solid #ABABAB!important;border-radius:2px!important;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h8L4 5z' fill='%23444'/%3E%3C/svg%3E") no-repeat right 5px center!important;-webkit-appearance:none;appearance:none;font:13px/1 var(--lo-f)!important;color:#1A1A1A!important;box-shadow:none!important;margin:0 2px 0 0;min-width:0}
+.tff{width:150px}.tfs{width:52px}.tsel:focus{border-color:var(--lo-bd)!important;outline:0}
+.sheetv.ro .shbar .tb:not([data-s=save]):not([data-s=copy]),.sheetv.ro .tsel{opacity:.4;pointer-events:none}
+.shfx{display:flex;align-items:center;gap:2px;padding:3px 4px;background:#EFEFEF;border-bottom:1px solid #B5B5B5}
+.shnamew{position:relative;flex:none;display:flex}.shnamew i{position:absolute;right:1px;top:1px;bottom:1px;width:16px;display:grid;place-content:center;font-style:normal;font-size:9px;color:#444;pointer-events:none;border-left:1px solid #D6D6D6}
+#sheetv .shname{width:110px!important;height:24px!important;font:13px/1 var(--lo-f)!important;text-align:left;border-radius:2px!important;padding:0 20px 0 4px!important;border:1px solid #ABABAB!important;background:#fff!important;box-shadow:none!important}
+#sheetv .fxb{height:24px;min-width:24px;font-size:15px;color:#2A2A2A}
+#sheetv .shf{flex:1;height:24px!important;font:13px/1.2 var(--lo-f)!important;border-radius:2px!important;padding:0 4px!important;border:1px solid #ABABAB!important;background:#fff!important;box-shadow:none!important;margin-left:2px}
+#sheetv .shf:focus,#sheetv .shname:focus{border-color:var(--lo-bd)!important}
+.shwrap{grid-template-columns:44px 1fr;grid-template-rows:21px 1fr;background:#fff}
+.shcorner{background:#EFEFEF;border-right:1px solid #B5B5B5;border-bottom:1px solid #B5B5B5}
+.shcolh{background:#EFEFEF;border-bottom:1px solid #B5B5B5}.shrowh{background:#EFEFEF;border-right:1px solid #B5B5B5}
+#shch span{height:21px;font:13px/1 var(--lo-f);color:#1A1A1A;border-right:1px solid #CFCFCF;font-weight:400}
+#shrh span{width:44px;height:21px;font:13px/1 var(--lo-f);color:#1A1A1A;border-bottom:1px solid #CFCFCF;font-weight:400}
+#shch span.on,#shrh span.on{background:var(--lo-hl);color:#000}
+#shch span.full,#shrh span.full{background:#9DBBE0;color:#000}
+#shrh span.gap{color:var(--lo-bd);box-shadow:inset 0 2px 0 var(--lo-bd)}
+#shcells .sc{height:21px;line-height:20px;padding:0 2px;font:13.3px/20px var(--lo-f);color:#000;border-right:1px solid #DADADA;box-shadow:inset 0 -1px #DADADA}
+#shcells .vl{background:#DADADA}
+#shcells .sc.e{color:#000;font-weight:400}
+#shcells .sc.fh{background:#fff;font-weight:400;padding-right:20px}#shcells .sc.fh.on{background:#fff}
+#shcells .fbtn{right:1px;top:2px;width:16px;height:16px;border-radius:0;font-size:8px;background:#EFEFEF;border:1px solid #9C9C9C;color:#333;box-shadow:none}
+#shcells .fbtn:hover{background:#DDE8F5}#shcells .sc.fh.on .fbtn{background:#fff;color:#2A5DA8;border-color:#2A5DA8}
+.shselb{border:2px solid #000;border-radius:0}
+.shselb.multi{background:var(--lo-sel);border:1px solid #3A73B8}
+.shfill{right:-4px;bottom:-4px;width:6px;height:6px;background:#000;border:1px solid #fff;border-radius:0}
+.shselb.multi .shfill{background:#3A73B8}
+.shed{border:2px solid #000!important;border-radius:0!important;padding:0 2px!important;font:13.3px/17px var(--lo-f)!important;box-shadow:none}
+.shgrid{scrollbar-width:auto;scrollbar-color:#BDBDBD #F2F2F2}
+.shgrid::-webkit-scrollbar{width:15px;height:15px;background:#F2F2F2}.shgrid::-webkit-scrollbar-thumb{background:#C6C6C6;border:3px solid #F2F2F2;border-radius:8px}.shgrid::-webkit-scrollbar-thumb:hover{background:#A9A9A9}.shgrid::-webkit-scrollbar-corner{background:#F2F2F2}
+.shfoot{display:flex;align-items:flex-start;gap:4px;min-height:26px;padding:0 4px;background:#EFEFEF;border-top:1px solid #B5B5B5}
+.shnav{display:flex;flex:none;padding-top:2px}#sheetv .shnav button{width:20px;height:20px;padding:0;border:1px solid transparent;border-radius:2px;background:none;color:#555;font-size:9px;line-height:1;transform:none}#sheetv .shnav button:hover{background:#DDE8F5;border-color:#A9C3E3}
+.shtabs{display:flex;gap:0;align-items:flex-start;overflow-x:auto;overflow-y:hidden;max-width:none;flex:1;scrollbar-width:none}.shtabs::-webkit-scrollbar{display:none}
+#sheetv .shtabs button{height:23px;padding:0 14px;font:13px/1 var(--lo-f);font-weight:400;border-radius:0 0 3px 3px;color:#1A1A1A;background:#DCDCDC;border:1px solid #ADADAD;border-top:0;margin:0 -1px 0 0;box-shadow:none;transform:none;flex:none}
+#sheetv .shtabs button:hover{background:#E8E8E8}
+#sheetv .shtabs button.act{background:#fff;color:#000;font-weight:700;height:24px;position:relative;top:-1px;border-color:#9A9A9A}
+#sheetv .shtabs .add{background:none;border:0;padding:0 7px;height:22px;margin-left:4px}#sheetv .shtabs .add .ic{width:15px;height:15px}
+.shsb{display:flex;align-items:center;gap:10px;height:22px;padding:0 10px;background:#EFEFEF;border-top:1px solid #CFCFCF;font:12px/1 var(--lo-f);color:#2A2A2A;white-space:nowrap;overflow:hidden}
+.shsb>i{width:1px;height:14px;background:#C4C4C4}
+.shsb .shstat{margin-left:auto;font:12px/1 var(--lo-f);color:#2A2A2A;display:flex;gap:10px}.shstat b{color:#000;font-weight:400}.shstat i{width:1px;height:14px;background:#C4C4C4}
+.shflt{background:none;color:#2A2A2A;padding:0}.shflt b{color:#000}
+.fxl{display:flex;flex-direction:column;max-height:52vh;overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px}
+.fxl button{display:grid;grid-template-columns:110px 1fr;gap:2px 12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:9px 12px;height:auto;font-weight:400}
+.fxl button:hover{background:var(--vio-l)}.fxl b{font-family:var(--lo-f)}.fxl span{color:var(--ink2);font-size:13.5px}.fxl small{grid-column:2;color:var(--mut);font:12px/1.3 ui-monospace,Menlo,monospace}
+@media(max-width:900px){.fxl button{grid-template-columns:1fr}.fxl small{grid-column:1}.shsb>span:not(.shstat),.shsb>i{display:none}.tff{width:110px}}
+.sheetv .shin{background-image:linear-gradient(#DADADA 1px,transparent 1px);background-size:100% 21px;background-position:0 20px}
+.patt .btn.mini,.patt button.mini{height:36px;padding:0 13px;font-size:13.5px;border-radius:11px;gap:7px}.patt .btn.mini .ic,.patt button.mini .ic{width:17px;height:17px}
+.phbtns .btn{height:42px}
+.pcnums{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
+.pcnums button.on{background:var(--vio-l);color:var(--vio-d);box-shadow:inset 0 0 0 1.5px var(--vio)}
+.rich table{border-collapse:collapse;margin:10px 0;max-width:100%;display:block;overflow-x:auto;width:max-content}.rich td,.rich th{border:1px solid #CFCBDD;padding:5px 10px}
 </style>
 </head>
 <body>
@@ -1497,6 +1517,7 @@ const SheetCalc=(()=>{
 
 /* ---------- таблица на доске: как LibreOffice Calc, но вдвоём в реальном времени ---------- */
 const SC=SheetCalc;
+const SH_FONTS=['Liberation Sans','Liberation Serif','Liberation Mono','Arial','Times New Roman','Courier New','Calibri'];
 const SH_MENU={'Файл':[['open','Открыть файл…'],['save','Скачать как .xlsx']],
  'Правка':[['undo','Отменить','Ctrl+Z'],['redo','Вернуть','Ctrl+Y'],'-',['cut','Вырезать','Ctrl+X'],['copy','Копировать','Ctrl+C'],['paste','Вставить','Ctrl+V'],['clear','Удалить содержимое','Del'],'-',['selall','Выделить всё','Ctrl+A']],
  'Вставка':[['insrow','Строки выше','Ctrl++'],['insrowb','Строки ниже'],['inscol','Столбцы слева'],['inscolr','Столбцы справа'],'-',['addsheet','Лист'],['chart','Диаграмма…'],['fxdlg','Функция…']],
@@ -1528,7 +1549,7 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
    const fm={};if(s.fm&&typeof s.fm==='object'){let k=0;for(const [kk,v] of Object.entries(s.fm)){const p=SC.parseKey(kk);if(!p||p.r>=SC.MAXR||p.c>=SC.MAXC||!v||typeof v!=='object')continue;const f=Sheet.fmtClean(v);if(f){fm[kk]=f;if(++k>200000)break}}}
    o.sh.push({n,c,w,f,ch,fm})}
   if(!o.sh.length)o.sh.push({n:'Лист1',c:{},w:{},f:null,ch:[],fm:{}});return o},
- fmtClean(v){const f={};if(v.b)f.b=1;if(v.i)f.i=1;if(v.u)f.u=1;if(v.bd)f.bd=1;if(v.p)f.p=1;for(const k of ['c','bg'])if(typeof v[k]==='string'&&/^#[0-9a-f]{6}$/i.test(v[k]))f[k]=v[k];if(['l','c','r'].includes(v.al))f.al=v.al;if(Number.isInteger(v.d)&&v.d>=0&&v.d<=10)f.d=v.d;return Object.keys(f).length?f:null},
+ fmtClean(v){const f={};if(v.b)f.b=1;if(v.i)f.i=1;if(v.u)f.u=1;if(v.bd)f.bd=1;if(v.p)f.p=1;for(const k of ['c','bg'])if(typeof v[k]==='string'&&/^#[0-9a-f]{6}$/i.test(v[k]))f[k]=v[k];if(['l','c','r'].includes(v.al))f.al=v.al;if(Number.isInteger(v.d)&&v.d>=0&&v.d<=10)f.d=v.d;if(SH_FONTS.includes(v.ff)&&v.ff!==SH_FONTS[0])f.ff=v.ff;if([8,9,11,12,14,16,18].includes(v.fs))f.fs=v.fs;return Object.keys(f).length?f:null},
  /* ---------- состояние и операции ---------- */
  S(){return this.st.sh[this.a]||this.st.sh[0]},
  get st(){return B.board&&B.board.sheet||{sh:[]}},
@@ -1558,7 +1579,7 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
   for(const g of T.ch||[]){const w=SC.restruct('='+g.rg,()=>true,axis,at,n).slice(1);if(!/#/.test(w))g.rg=w}},
  fmt(r,c,s=this.a){const sh=this.st.sh[s];return sh&&sh.fm&&sh.fm[SC.key(r,c)]||null},
  fmtVal(v,f){if(typeof v==='number'&&f&&(f.p||f.d!=null)){let x=f.p?v*100:v;const d=f.d!=null?f.d:(f.p?0:null);let t=d!=null?x.toFixed(d):SC.fmtNum(x);t=t.replace('.',',');if(d!=null)t=t.replace(/\B(?=(\d{3})+(?!\d))/g,m=>m).replace(/^(-?\d+)/,m=>m);return t+(f.p?'%':'')}return SC.display(v)},
- cellStyle(f){if(!f)return '';let st='';if(f.b)st+='font-weight:700;';if(f.i)st+='font-style:italic;';if(f.u)st+='text-decoration:underline;';if(f.c)st+='color:'+f.c+';';if(f.bg)st+='background:'+f.bg+';';if(f.al)st+='text-align:'+{l:'left',c:'center',r:'right'}[f.al]+';';if(f.bd)st+='box-shadow:inset 0 0 0 1px #17141F;';return st},
+ cellStyle(f){if(!f)return '';let st='';if(f.b)st+='font-weight:700;';if(f.i)st+='font-style:italic;';if(f.u)st+='text-decoration:underline;';if(f.c)st+='color:'+f.c+';';if(f.bg)st+='background:'+f.bg+';';if(f.al)st+='text-align:'+{l:'left',c:'center',r:'right'}[f.al]+';';if(f.bd)st+='box-shadow:inset 0 0 0 1px #000;';if(f.ff)st+=`font-family:"${f.ff}",${/Mono|Courier/.test(f.ff)?'monospace':/Serif|Times/.test(f.ff)?'serif':'sans-serif'};`;if(f.fs)st+=`font-size:${(f.fs*4/3).toFixed(1)}px;`;return st},
  setFmt(fn,s=this.a){if(this.ro)return;const g=this.selRangeExact(),sh=this.st.sh[s];if((g.r1-g.r0+1)*(g.c1-g.c0+1)>200000)return toast('Слишком большое выделение');const set={},before={};
   for(let r=g.r0;r<=g.r1;r++)for(let c=g.c0;c<=g.c1;c++){const k=SC.key(r,c),cur=sh.fm&&sh.fm[k]||null;before[k]=cur;const nf=fn(cur?{...cur}:{});set[k]=nf&&this.fmtClean(nf)||null}
   this.undo.push({s,fm:1,before,after:set});this.redo=[];this.doOp({op:'sfm',s,set})},
@@ -1594,21 +1615,30 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
  /* ---------- разметка ---------- */
  html(){const B_=(s,icn,t,k)=>`<button class="tb" data-s="${s}" title="${t}${k?' ('+k+')':''}" aria-label="${t}">${icn}</button>`,sep='<span class="tsep"></span>';
   return `<div class="shmenu">${Object.keys(SH_MENU).map(m=>`<button data-menu="${m}">${m}</button>`).join('')}</div>
- <div class="shbar">${B_('undo',ic('undo'),'Отменить','Ctrl+Z')}${B_('redo',ic('redo'),'Вернуть','Ctrl+Y')}${sep}${B_('cut',ic('cut'),'Вырезать','Ctrl+X')}${B_('copy',ic('copy'),'Копировать','Ctrl+C')}${B_('paste',ic('paste'),'Вставить','Ctrl+V')}${sep}
-  ${B_('bold','<b>Ж</b>','Полужирный','Ctrl+B')}${B_('ital','<i style="font-family:serif;font-size:16px">К</i>','Курсив','Ctrl+I')}${B_('und','<u>Ч</u>','Подчёркнутый','Ctrl+U')}
-  <label class="tb tcol" title="Цвет шрифта"><span class="ta">А</span><i id="shcolbar" style="background:#E3344C"></i><input type="color" id="shcol" value="#e3344c" aria-label="Цвет шрифта"></label>
-  <label class="tb tcol" title="Цвет фона">${ic('bucket')}<i id="shbgbar" style="background:#FFE680"></i><input type="color" id="shbg" value="#ffe680" aria-label="Цвет фона"></label>${sep}
+ <div class="shbar shstd"><label class="tb" title="Открыть файл xlsx, ods, csv" aria-label="Открыть">${ic('upl')}<input type="file" id="shfile" accept=".xlsx,.ods,.csv,.txt,.tsv" hidden></label>${B_('save',ic('down'),'Скачать .xlsx','Ctrl+S')}${sep}
+  ${B_('cut',ic('cut'),'Вырезать','Ctrl+X')}${B_('copy',ic('copy'),'Копировать','Ctrl+C')}${B_('paste',ic('paste'),'Вставить','Ctrl+V')}${B_('clearfmt','<span class="tcf">A<s>⁄</s></span>','Очистить форматирование')}${sep}
+  ${B_('undo',ic('undo'),'Отменить','Ctrl+Z')}${B_('redo',ic('redo'),'Вернуть','Ctrl+Y')}${sep}
+  ${B_('insrow',ic('insrow'),'Вставить строки выше')}${B_('inscol',ic('inscol'),'Вставить столбцы слева')}${B_('delrow',ic('delrow'),'Удалить строки')}${B_('delcol',ic('delcol'),'Удалить столбцы')}${sep}
+  ${B_('sortup',ic('sortup'),'Сортировать по возрастанию')}${B_('sortdn',ic('sortdn'),'Сортировать по убыванию')}<button class="tb" id="shfb" data-s="filter" title="Автофильтр (Ctrl+Shift+L)" aria-label="Автофильтр">${ic('filter')}</button>${sep}
+  ${B_('chart',ic('chart'),'Вставить диаграмму')}${B_('fxdlg','<i class="tfx">f</i><small>x</small>','Мастер функций','Ctrl+F2')}</div>
+ <div class="shbar shfmt"><select class="tsel tff" id="shff" title="Шрифт" aria-label="Шрифт">${SH_FONTS.map(f=>`<option style="font-family:${f}">${f}</option>`).join('')}</select><select class="tsel tfs" id="shfs" title="Размер шрифта" aria-label="Размер шрифта">${[8,9,10,11,12,14,16,18].map(n=>`<option${n===10?' selected':''}>${n}</option>`).join('')}</select>${sep}
+  ${B_('bold','<b>Ж</b>','Полужирный','Ctrl+B')}${B_('ital','<i class="tit">К</i>','Курсив','Ctrl+I')}${B_('und','<u>Ч</u>','Подчёркнутый','Ctrl+U')}${sep}
+  <label class="tb tcol" title="Цвет шрифта"><span class="ta">A</span><i id="shcolbar" style="background:#C9211E"></i><input type="color" id="shcol" value="#c9211e" aria-label="Цвет шрифта"></label>
+  <label class="tb tcol" title="Цвет фона ячейки">${ic('bucket')}<i id="shbgbar" style="background:#FFFF00"></i><input type="color" id="shbg" value="#ffff00" aria-label="Цвет фона"></label>${sep}
   ${B_('al-l',ic('alignl'),'По левому краю')}${B_('al-c',ic('alignc'),'По центру')}${B_('al-r',ic('alignr'),'По правому краю')}${sep}
-  ${B_('pct','%','Процентный формат','Ctrl+Shift+5')}${B_('dec+','<small>0,0</small><sup>+</sup>','Добавить знак после запятой')}${B_('dec-','<small>0,0</small><sup>−</sup>','Убрать знак после запятой')}${B_('border',ic('border'),'Обрамление')}${sep}
-  ${B_('sortup',ic('sortup'),'Сортировать по возрастанию')}${B_('sortdn',ic('sortdn'),'Сортировать по убыванию')}<button class="tb" id="shfb" data-s="filter" title="Автофильтр" aria-label="Автофильтр">${ic('filter')}</button>${B_('chart',ic('chart'),'Диаграмма')}${sep}
-  ${B_('insrow',ic('insrow'),'Вставить строки выше')}${B_('inscol',ic('inscol'),'Вставить столбцы слева')}${B_('delrow',ic('delrow'),'Удалить строки')}${B_('delcol',ic('delcol'),'Удалить столбцы')}
-  <span class="grow"></span><label class="tb" title="Открыть xlsx, ods, csv или txt">${ic('upl')}<input type="file" id="shfile" accept=".xlsx,.ods,.csv,.txt,.tsv" hidden></label>${B_('save',ic('down'),'Скачать .xlsx')}</div>
- <div class="shfx"><input class="shname" id="shname" aria-label="Ячейка" spellcheck="false"><button class="tb fxb" data-s="fxdlg" title="Мастер функций" aria-label="Мастер функций"><i>f</i><small>x</small></button><button class="tb fxb" data-s="autosum" title="Сумма" aria-label="Сумма">Σ</button><button class="tb fxb" data-s="eq" title="Функция" aria-label="Начать формулу">=</button><input class="shf" id="shf" aria-label="Содержимое ячейки или формула" spellcheck="false" autocomplete="off"></div>
+  ${B_('pct','%','Процентный формат','Ctrl+Shift+5')}${B_('dec+','<span class="tdec">0<sub>,</sub>0<b>+</b></span>','Добавить знак после запятой')}${B_('dec-','<span class="tdec">0<sub>,</sub>0<b>−</b></span>','Убрать знак после запятой')}${sep}${B_('border',ic('border'),'Обрамление')}</div>
+ <div class="shfx"><span class="shnamew"><input class="shname" id="shname" aria-label="Поле имени" spellcheck="false"><i>▾</i></span><span class="tsep"></span><button class="tb fxb" data-s="fxdlg" title="Мастер функций" aria-label="Мастер функций"><i class="tfx">f</i><small>x</small></button><button class="tb fxb" data-s="autosum" title="Выбрать функцию: сумма" aria-label="Сумма">Σ</button><button class="tb fxb" data-s="eq" title="Формула" aria-label="Начать формулу">=</button><input class="shf" id="shf" aria-label="Строка ввода" spellcheck="false" autocomplete="off"></div>
  <div class="shwrap" id="shwrap"><div class="shcorner"></div><div class="shcolh"><div id="shch"></div></div><div class="shrowh"><div id="shrh"></div></div>
   <div class="shgrid" id="shgrid"><div class="shin" id="shin"><div id="shcells"></div><div class="shselb" id="shselb"><i class="shfill" id="shfill" title="Потяните, чтобы заполнить; двойной щелчок — до конца данных"></i></div><div id="shpeers"></div><div id="shcharts"></div>
    <input class="shed" id="shed" hidden spellcheck="false" autocomplete="off" aria-label="Правка ячейки"></div></div>
   <textarea class="shkb" id="shkb" aria-label="Таблица" spellcheck="false" autocomplete="off"></textarea><div class="shhint" id="shhint" hidden></div></div>
- <div class="shfoot"><div class="shtabs" id="shtabs"></div><span class="shstat" id="shstat"></span></div>`},
+ <div class="shfoot"><span class="shnav"><button data-s="tabfirst" title="Первый лист" aria-label="Первый лист">⏮</button><button data-s="tabprev" title="Предыдущий лист" aria-label="Предыдущий лист">◀</button><button data-s="tabnext" title="Следующий лист" aria-label="Следующий лист">▶</button><button data-s="tablast" title="Последний лист" aria-label="Последний лист">⏭</button></span><div class="shtabs" id="shtabs"></div></div>
+ <div class="shsb"><span id="shsbs">Лист 1 из 1</span><i></i><span>По умолчанию</span><i></i><span>Русский</span><span class="shstat" id="shstat"></span></div>`},
+ syncBar(){const g=this.selRangeExact?this.selRangeExact():null;if(!g||!$('#shff'))return;const f=this.fmt(g.r0,g.c0)||{};
+  for(const [k,a] of [['b','bold'],['i','ital'],['u','und'],['p','pct'],['bd','border']]){const b=$(`.shbar [data-s="${a}"]`);if(b)b.classList.toggle('act',!!f[k])}
+  for(const a of ['l','c','r']){const b=$(`.shbar [data-s="al-${a}"]`);if(b)b.classList.toggle('act',f.al===a)}
+  const ff=$('#shff'),fs=$('#shfs');if(document.activeElement!==ff)ff.value=f.ff||SH_FONTS[0];if(document.activeElement!==fs)fs.value=String(f.fs||10);
+  const sb=$('#shsbs');if(sb)sb.textContent=`Лист ${this.a+1} из ${this.st.sh.length}`},
  mount(){const box=$('#sheetv');if(!box)return;if(!box.dataset.ok){box.innerHTML=this.html();box.dataset.ok=1;this.bind()}this.on=true;this.load();this.ro=B.ro;box.classList.toggle('ro',this.ro);this.tabs();this.render();this.charts();setTimeout(()=>{if(this.on)this.focus()},50)},
  unmount(){this.on=false;this.endEdit(true)},
  focus(){const k=$('#shkb');if(k&&!this.ed&&document.activeElement!==$('#shf'))k.focus({preventScroll:true})},
@@ -1644,7 +1674,7 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
   if(r0!==r1||c0!==c1){const G=this.selRangeExact();let sum=0,n=0,cnt=0;const h=this.hidden(this.a);const lim=false;const uR=this.used().R;if(!lim||G)for(let r=G.r0;r<=Math.min(G.r1,uR);r++){if(h.has(r))continue;for(let c=G.c0;c<=G.c1;c++){const v=this.val(r,c);if(v!=null&&v!=='')cnt++;if(typeof v==='number'){sum+=v;n++}}}
    parts.push(`Количество: <b>${cnt}</b>`);if(n)parts.push(`Сумма: <b>${esc(SC.fmtNum(sum))}</b>`,`Среднее: <b>${esc(SC.fmtNum(sum/n))}</b>`)}
   const f=this.S().f;if(f&&Object.keys(f.k).length){const h=this.hidden(this.a).size,tot=f.r1-f.r0;parts.unshift(`<span class="shflt">Фильтр: показано <b>${tot-h}</b> из ${tot} строк</span>`)}
-  el.innerHTML=parts.join('<i></i>')},
+  el.innerHTML=parts.join('<i></i>');this.syncBar()},
  tabs(){const t=$('#shtabs');if(!t)return;t.innerHTML=this.st.sh.map((s,i)=>`<button class="${i===this.a?'act':''}" data-tab="${i}" title="Двойной щелчок — переименовать">${esc(s.n)}</button>`).join('')+(this.ro?'':`<button class="add" data-s="addsheet" title="Новый лист" aria-label="Новый лист">${ic('plus')}</button>${this.st.sh.length>1?`<button class="add" data-s="delsheet" title="Удалить этот лист" aria-label="Удалить лист">${ic('trash')}</button>`:''}`)},
  /* ---------- выделение и правка ---------- */
  cellAt(e){const g=$('#shgrid'),b=$('#shin').getBoundingClientRect();const x=e.clientX-b.left,y=e.clientY-b.top;const X=this.colX();let c=0;while(c<X.length-2&&X[c+1]<=x)c++;const R=this.rows();const i=clamp(Math.floor(y/this.RH),0,R.length-1);return {r:R[i],c}},
@@ -1758,6 +1788,7 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
    if(d.fc!=null){e.stopPropagation();this.filterPop(+d.fc,b);return}
    if(d.menu){e.stopPropagation();this.menu(d.menu,b);return}
    if(d.s){this.closeMenus();this.act(d.s)}});
+  $('#shff').onchange=e=>{const v=e.target.value;this.setFmt(f=>{f.ff=v;return f});this.focus()};$('#shfs').onchange=e=>{const v=+e.target.value;this.setFmt(f=>{f.fs=v===10?undefined:v;return f});this.focus()};
   $('#shcol').oninput=e=>{$('#shcolbar').style.background=e.target.value;this.setFmt(f=>{f.c=e.target.value;return f})};
   $('#shbg').oninput=e=>{$('#shbgbar').style.background=e.target.value;this.setFmt(f=>{f.bg=e.target.value;return f})};
   $('#shwrap').addEventListener('contextmenu',e=>{if(e.target.closest('.shchart'))return;e.preventDefault();const onH=e.target.closest('.shcolh,.shrowh');if(!onH){const p=this.cellAt(e);const g=this.selRangeExact();if(p.r<g.r0||p.r>g.r1||p.c<g.c0||p.c>g.c1)this.select(p.r,p.c)}this.ctx(e.clientX,e.clientY)});
@@ -1766,6 +1797,7 @@ const Sheet={a:0,sel:{r:0,c:0,r2:0,c2:0},ed:null,calc:null,undo:[],redo:[],peers
   $('#shfile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)this.openFile(f)};
   g.addEventListener('dragover',e=>e.preventDefault());g.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)this.openFile(f)})},
  act(s){const ro=this.ro;if(s==='undo')return this.undoDo(true);if(s==='redo')return this.undoDo(false);if(s==='save')return this.save();if(s==='copy')return this.copy(null);if(s==='selall'){const u=this.used();this.sel={r:0,c:0,r2:Math.max(0,u.R-1),c2:Math.max(0,u.C-1)};return this.render()}
+  if(/^tab(first|prev|next|last)$/.test(s)){const n=this.st.sh.length,i={tabfirst:0,tabprev:Math.max(0,this.a-1),tabnext:Math.min(n-1,this.a+1),tablast:n-1}[s];const t=$(`[data-tab="${i}"]`);if(t&&i!==this.a)t.click();if(t)t.scrollIntoView({block:'nearest',inline:'nearest'});return}
   if(ro)return toast('Это просмотр: менять таблицу нельзя');
   const A={cut:()=>this.copy(null,true),paste:async()=>{try{const t=await navigator.clipboard.readText();this.paste(t)}catch(_){toast('Нажмите Ctrl+V — браузер не дал прочитать буфер')}},clear:()=>this.clearSel(),
    bold:()=>this.toggleFmt('b'),ital:()=>this.toggleFmt('i'),und:()=>this.toggleFmt('u'),border:()=>this.toggleFmt('bd'),pct:()=>this.toggleFmt('p'),
@@ -1995,7 +2027,7 @@ const plural=(n,a,b,c)=>{const m=Math.abs(n)%100,k=m%10;return m>10&&m<20?c:k===
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function dayLabel(date){const n=new Date();if(date===ymd(n))return'Сегодня';if(date===ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)))return'Завтра';
  const[y,m,d]=date.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'})}
-const IC={plus:'M12 5v14M5 12h14',cut:'M6 4l12 13M18 4L6 17M7 20a2 2 0 100-4 2 2 0 000 4zM17 20a2 2 0 100-4 2 2 0 000 4z',paste:'M9 4h6v3H9zM7 5H5v15h14V5h-2M9 12h6M9 16h4',bucket:'M5 11l7-7 7 7-7 7zM19 15c1 1.5 1.5 2.5 1.5 3a1.5 1.5 0 01-3 0c0-.5.5-1.5 1.5-3z',alignl:'M4 6h16M4 10h10M4 14h16M4 18h10',alignc:'M4 6h16M7 10h10M4 14h16M7 18h10',alignr:'M4 6h16M10 10h10M4 14h16M10 18h10',border:'M4 4h16v16H4zM4 12h16M12 4v16',insrow:'M4 14h16v6H4zM12 3v8M8 7h8',inscol:'M4 4h6v16H4zM17 8v8M13 12h8',delrow:'M4 14h16v6H4zM8 7h8',delcol:'M4 4h6v16H4zM13 12h8',expand:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',collapse:'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',sortup:'M4 6h7M4 12h5M4 18h3M17 20V4m0 0l-3 3m3-3l3 3',sortdn:'M4 6h3M4 12h5M4 18h7M17 4v16m0 0l-3-3m3 3l3-3',filter:'M4 5h16l-6 7.5V18l-4 2v-7.5z',chart:'M4 20V11M10 20V5M16 20v-6M21 20H3',check:'M5 12.5l4.5 4.5L19 7',xx:'M6 6l12 12M18 6L6 18',list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',redo:'M20 11a8 8 0 10-2.3 5.7M20 5v6h-6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
+const IC={clip:'M20 11.5l-8.3 8.3a5 5 0 01-7.1-7.1l8.6-8.6a3.3 3.3 0 014.7 4.7l-8.6 8.6a1.7 1.7 0 01-2.4-2.4l7.9-7.9',plus:'M12 5v14M5 12h14',cut:'M6 4l12 13M18 4L6 17M7 20a2 2 0 100-4 2 2 0 000 4zM17 20a2 2 0 100-4 2 2 0 000 4z',paste:'M9 4h6v3H9zM7 5H5v15h14V5h-2M9 12h6M9 16h4',bucket:'M5 11l7-7 7 7-7 7zM19 15c1 1.5 1.5 2.5 1.5 3a1.5 1.5 0 01-3 0c0-.5.5-1.5 1.5-3z',alignl:'M4 6h16M4 10h10M4 14h16M4 18h10',alignc:'M4 6h16M7 10h10M4 14h16M7 18h10',alignr:'M4 6h16M10 10h10M4 14h16M10 18h10',border:'M4 4h16v16H4zM4 12h16M12 4v16',insrow:'M4 14h16v6H4zM12 3v8M8 7h8',inscol:'M4 4h6v16H4zM17 8v8M13 12h8',delrow:'M4 14h16v6H4zM8 7h8',delcol:'M4 4h6v16H4zM13 12h8',expand:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',collapse:'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',sortup:'M4 6h7M4 12h5M4 18h3M17 20V4m0 0l-3 3m3-3l3 3',sortdn:'M4 6h3M4 12h5M4 18h7M17 4v16m0 0l-3-3m3 3l3-3',filter:'M4 5h16l-6 7.5V18l-4 2v-7.5z',chart:'M4 20V11M10 20V5M16 20v-6M21 20H3',check:'M5 12.5l4.5 4.5L19 7',xx:'M6 6l12 12M18 6L6 18',list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',redo:'M20 11a8 8 0 10-2.3 5.7M20 5v6h-6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
  eraser:'M7 20l-3.5-3.5a2 2 0 010-2.8L13 4.2a2 2 0 012.8 0l4 4a2 2 0 010 2.8L11 20H7zM9 9l6 6M11 20h9',erasepx:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 9a3 3 0 100 6 3 3 0 000-6z',text:'M5 7V5h14v2M12 5v14M9 19h6',
  select:'M5 3l14 8-6 2-2 6z',hand:'M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6.5a1.5 1.5 0 013 0v7.5a6 6 0 01-6 6h-1a6 6 0 01-4.6-2.2L3.8 15a1.5 1.5 0 012.3-2l1.9 2',
  img:'M4 5h16v14H4zM4 16l4.5-4.5 4 4 3-3L20 17M14 9.5a1.2 1.2 0 102.4 0 1.2 1.2 0 00-2.4 0',undo:'M8 8L4 12l4 4M4 12h11a4 4 0 010 8h-3',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
@@ -3364,7 +3396,13 @@ function richSafe(html){if(richCache.has(html))return richCache.get(html);const 
   for(const a of [...c.attributes]){const k=a.name,v=a.value;const ok=(k==='class'&&/^[\w -]{0,80}$/.test(v))||((k==='colspan'||k==='rowspan')&&/^\d{1,2}$/.test(v))||k==='alt'||(k==='src'&&c.tagName==='IMG'&&/^(\/api\/sk\/[^"'\s]+|data:image\/(png|jpeg|gif|webp|svg\+xml);base64,[\w+\/=]+)$/.test(v))||(k==='style'&&/^text-align:(left|right|center)$/.test(v));if(!ok)c.removeAttribute(k)}
   if(c.tagName==='IMG'){if(!c.getAttribute('src')){c.replaceWith(c.getAttribute('alt')||'');continue}c.setAttribute('loading','lazy')}
   clean(c)}};
- clean(d.body.firstChild);const out=d.body.firstChild.innerHTML;if(richCache.size>300)richCache.delete(richCache.keys().next().value);richCache.set(html,out);return out}
+ clean(d.body.firstChild);
+ // таблицы Школково из Word: пустые строки-прокладки и пустые столбцы убираем
+ const empty=c=>!c.textContent.replace(/[\s\u00a0\u200b]/g,'')&&!c.querySelector('img');
+ for(const tb of d.body.firstChild.querySelectorAll('table')){for(const tr of [...tb.querySelectorAll('tr')])if(!tr.querySelector('[rowspan]')&&[...tr.children].every(empty))tr.remove();
+  if(!tb.querySelector('[colspan],[rowspan]')){const R=[...tb.querySelectorAll('tr')];const n=Math.max(0,...R.map(r=>r.children.length));for(let i=n-1;i>=0;i--){const col=R.map(r=>r.children[i]).filter(Boolean);if(col.length&&col.every(empty))col.forEach(c=>c.remove())}}
+  if(!tb.querySelector('td,th'))tb.remove()}
+ const out=d.body.firstChild.innerHTML;if(richCache.size>300)richCache.delete(richCache.keys().next().value);richCache.set(html,out);return out}
 function filesHTML(t){return (t.files||[]).filter(f=>f&&/^\/api\/sk\//.test(f.url||'')).map(f=>`<a class="btn mini" href="${esc(f.url)}" download="${esc(f.name||'')}">${ic('down')}Скачать ${esc(f.name||'файл')}</a>`).join(' ')}
 function taskBody(t,img){if(t.html)return `<div class="ttext rich">${richSafe(t.html)}</div>${t.files&&t.files.length?`<p class="tfiles">${filesHTML(t)}</p>`:''}`;return (t.text?`<p class="ttext">${esc(t.text)}</p>`:'')+(img||'')}
 /* строка «Ответ»: формулой, если есть; если ответ из формулы потерял вид, а есть решение — не показываем (ответ есть в конце решения) */
@@ -3864,7 +3902,7 @@ function prAttItems(id){const L0=PR.att[id];if(!L0)return '<span class="hint" st
 function prFbHTML(id){const fb=(PR.cat&&PR.cat.fb||{})[id],M=(PR.att[id]||[]).filter(f=>f.by==='t');if(!fb&&!M.length)return '';
  return `<div class="trfb"><p class="rlab">${ic('check')}Проверено репетитором${fb&&fb.pts!=null?` · <b>${prPts(fb.pts)}</b>`:fb&&fb.ok!=null?` · <b>${fb.ok?'верно':'есть ошибки'}</b>`:''}</p>${fb&&fb.com?`<p class="hwbig" style="margin-top:6px">${esc(fb.com)}</p>`:''}${M.length?`<div class="phs">${M.map(f=>`<a href="${prAttUrl(f)}" target="_blank" rel="noopener"><img src="${prAttUrl(f)}" alt="Проверенное решение" loading="lazy"></a>`).join('')}</div>`:''}</div>`}
 function prAttHTML(id){if(!PR.att[id])prAttLoad(id);return `<div data-prfb="${esc(id)}">${prFbHTML(id)}</div><div class="patt"><div class="pfl" data-pfl="${esc(id)}">${prAttItems(id)}</div>
- <label class="btn mini">${ic('cam')}Прикрепить решение<input type="file" accept="image/*,.pdf,.doc,.docx,.xlsx,.txt,.py" multiple hidden data-pup="${esc(id)}"></label><button class="btn mini" data-a="prdraw" data-id="${esc(id)}">${ic('pen')}Решить на листке</button><small class="hint" style="margin:0">Фото или файл увидит репетитор</small></div>`}
+ <label class="btn mini">${ic('clip')}Прикрепить фото или файл<input type="file" accept="image/*,.pdf,.doc,.docx,.xlsx,.txt,.py" multiple hidden data-pup="${esc(id)}"></label><button class="btn mini" data-a="prdraw" data-id="${esc(id)}">${ic('pen')}Решить на листке</button><small class="hint" style="margin:0">Фото или файл увидит репетитор</small></div>`}
 async function prAttLoad(id){try{PR.att[id]=await prApi(`/api/practice/attach?t=${encodeURIComponent(PR.token)}&id=${encodeURIComponent(id)}`)}catch(e){PR.att[id]=[]}prAttDraw(id)}
 function prAttDraw(id){const el=$(`[data-pfl="${CSS.escape(id)}"]`);if(el)el.innerHTML=prAttItems(id);const f=$(`[data-prfb="${CSS.escape(id)}"]`);if(f)f.innerHTML=prFbHTML(id)}
 const PR_TYPES={pdf:'application/pdf',txt:'text/plain',py:'text/x-python',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',doc:'application/msword'};
