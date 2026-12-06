@@ -443,19 +443,24 @@ async function practiceAttach(req, res, url, D) {
 /* для репетитора: журнал попыток ученика, проверка ДЗ и решений из тренажёра, что ждёт проверки */
 const PX = { subs: db.prepare("select item, body from data where token = ? and substr(item, 1, 4) = 'sub:'"),
   attNew: db.prepare("select id, max(at) at from patt where token = ? and by = '' group by id"),
-  acts: db.prepare("select at, ok from pat where token = ? and at > ? order by rid desc limit 4000") };
+  acts: db.prepare("select at, ok from pat where token = ? and at > ? order by rid desc limit 4000"),
+  // дни, когда ученик решал (номер дня по часам смотрящего: сдвиг tz в мс), — для серии дней
+  days: db.prepare("select distinct cast((at - ?) / 86400000 as integer) d from pat where token = ? and at > ? and src not like 'tm%' and src != 'tg' order by d") };
+const tzOf = q => { const v = parseInt(q.get('tz'), 10); return Number.isFinite(v) && Math.abs(v) <= 900 ? v * 60000 : 0; };
+const daysOf = (tk, tz, now) => PX.days.all(tz, tk, now - 400 * DAY).map(r => r.d);
 const jget = (t, item) => { try { const r = Q.get.get(t, item); return r ? JSON.parse(r.body) : null; } catch (e) { return null; } };
 function practiceTutor(req, res, p, q, body, token, D) {
   const now = Date.now();
   if (p === '/api/practice/inbox') {
-    const out = {};
+    const out = {}, tz = tzOf(q);
     for (const tk of D.tokens) {
       const hw = [];
       for (const r of PX.subs.all(tk)) { let sb; try { sb = JSON.parse(r.body); } catch (e) { continue; } if (!sb || sb.by === 't') continue;
         const aid = r.item.slice(4); if (!Q.get.get(tk, 'asg:' + aid)) continue; const g = jget(tk, 'grade:' + aid) || {};
         if (Date.parse(sb.at) > (g.seen || 0)) hw.push(aid); }
       let tr = 0; for (const a of PX.attNew.all(tk)) { const g = PG.get.get(tk, a.id); if (!g || a.at > g.at) tr++; }
-      if (hw.length || tr) out[tk] = { hw, tr };
+      const days = daysOf(tk, tz, now);
+      if (hw.length || tr || days.length) out[tk] = { hw, tr, days };
     }
     return sendJson(res, 200, out);
   }
@@ -566,7 +571,8 @@ async function practice(req, res, url) {
     const fb = {}; for (const g of PG.all.all(token)) if (g.pts != null || g.ok != null || g.com) fb[g.id] = { pts: g.pts, ok: g.ok, com: g.com || '', at: g.at };
     // для мотивации ученика: когда и как решал за последние 60 дней (серия дней, неделя)
     const acts = []; if (token) for (const r of PX.acts.all(token, now - 60 * DAY)) acts.push([r.at, r.ok]);
-    return sendJson(res, 200, { fb, src, acts, exams: ex, variants: variantsOf(D).filter(v => v.real && !v.hidden).map(v => ({ exam: v.exam, name: v.name, n: v.pack ? v.nums : v.n })), progress: prog, review });
+    const days = token ? daysOf(token, tzOf(q), now) : [];
+    return sendJson(res, 200, { fb, src, acts, days, exams: ex, variants: variantsOf(D).filter(v => v.real && !v.hidden).map(v => ({ exam: v.exam, name: v.name, n: v.pack ? v.nums : v.n })), progress: prog, review });
   }
   if (p === '/api/practice/list') {
     const ex = q.get('ex'), num = q.get('num');

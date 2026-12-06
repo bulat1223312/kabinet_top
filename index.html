@@ -916,6 +916,46 @@ body .shdrop button:hover:not(:disabled){background:#CDE0F5}.shdrop button:disab
 .updbar .icb{background:transparent;border:0;color:#fff;width:32px;height:32px;padding:0}.updbar .icb:hover{background:rgba(255,255,255,.12)}
 .iosl{padding-left:22px;line-height:1.55;margin:10px 0}.iosl li{margin:6px 0}
 @media(max-width:560px){.appoff{flex-wrap:wrap}.appoff .grow{flex:1 1 60%}.appoff [data-app=go],.appoff [data-app=ios]{flex:1 1 auto;order:3}}
+/* серия дней */
+.skchip{display:inline-flex;align-items:baseline;gap:4px;height:26px;padding:0 10px;border-radius:99px;background:#FFF0E0;color:#B4500A;font:700 13px/26px var(--f);white-space:nowrap;vertical-align:middle}
+.skchip small{font-weight:600;font-size:12px;opacity:.85}
+.skchip.cold{background:var(--sf2);color:var(--mut);filter:grayscale(.6)}
+.skchip.big{height:40px;padding:0 16px;font-size:18px;line-height:40px;margin-left:auto;box-shadow:inset 0 0 0 1.5px #FFD6AE}.skchip.big small{font-size:13px}
+.skchip.big.cold{box-shadow:inset 0 0 0 1.5px var(--line)}
+.mswk .frz i{background:#E3F1FF;box-shadow:inset 0 0 0 1.5px #A9D2FA;color:#2F7BD0;font-style:normal;font-size:13px}
+.mstiles span.hot{background:#FFF0E0;color:#B4500A}.mstiles span.hot b{color:#B4500A}.mstiles span small{font-size:11.5px;opacity:.8;margin-top:2px}
+.skwin{text-align:center;max-width:400px}.skwin h2{margin-top:6px}.skwin .mact{justify-content:center}
+.skfire{font-size:64px;line-height:1;animation:skpop .7s var(--ease) both}
+@keyframes skpop{0%{transform:scale(.3) rotate(-12deg);opacity:0}60%{transform:scale(1.15) rotate(4deg);opacity:1}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.skfire{animation:none}}
+[data-inb]{display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center}
+/* перенос занятия */
+.mvq{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.mvq button{height:34px;padding:0 13px;font-size:13.5px;border-radius:99px}
+.mvf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mvf label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--ink2)}
+.lacts .mini .ic{width:15px;height:15px}
+/* доходы */
+.money .shead{gap:14px}.mnav{display:flex;align-items:center;gap:6px;margin-left:auto}.mnav b{font:700 17px/1 var(--f);min-width:150px;text-align:center}
+.mnav .icb{width:40px;height:40px;padding:0;justify-content:center}
+.mcur{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:600}.mcur select{height:40px;width:auto;padding:0 12px}
+.mwarn{display:flex;gap:10px;align-items:flex-start;background:var(--amber-l);color:var(--amber);border-radius:16px;padding:12px 14px;font-size:14px;margin:0 0 16px;line-height:1.45}.mwarn .ic{flex:none;margin-top:1px}
+.mtiles{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:12px;margin-bottom:18px}
+.mt{background:var(--sf);border-radius:20px;padding:16px 18px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:4px;min-width:0}
+.mt small{font-size:13px;color:var(--mut);font-weight:600}.mt b{font:800 26px/1.15 var(--fd);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mt span{font-size:12.5px;color:var(--mut);line-height:1.35}
+.mt.main{background:var(--ink);color:#fff}.mt.main small,.mt.main span{color:rgba(255,255,255,.65)}.mt.main b{font-size:32px;color:#fff}
+.mt.bad b{color:var(--red)}
+.mchart{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;height:190px;align-items:end;margin-top:14px}
+.mcol{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;text-decoration:none;color:var(--mut);border-radius:12px;padding:6px 0}
+.mcol:hover{background:var(--sf2)}.mcol.cur{color:var(--ink)}.mcol.cur small{font-weight:700}
+.mcol .bars{flex:1;display:flex;align-items:flex-end;gap:4px;width:100%;justify-content:center}
+.mcol .bars i{width:min(22px,32%);border-radius:6px 6px 2px 2px;min-height:2px;transition:height .5s var(--ease)}
+.mcol b{font:700 13px/1 var(--f);color:var(--ink)}.mcol small{font-size:12px}
+.bars .g,.mleg .g{background:var(--vio)}.bars .e,.mleg .e{background:var(--mint-b)}.mcol:not(.cur) .bars i{opacity:.55}
+.mleg{display:flex;gap:16px;font-size:12.5px;color:var(--mut);margin:10px 0 0}.mleg span{display:inline-flex;align-items:center;gap:6px}.mleg i{width:10px;height:10px;border-radius:3px}
+.mtab{overflow-x:auto;margin-top:10px}.mtab table{width:100%;border-collapse:collapse;font-size:14px}
+.mtab th{text-align:left;font-size:12px;color:var(--mut);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.mtab td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}.mtab td a{font-weight:700;color:var(--ink);text-decoration:none}.mtab td a:hover{color:var(--vio)}
+.mtab tfoot td{font-weight:800;border-bottom:0}
+@media(max-width:900px){.mtiles{grid-template-columns:1fr 1fr}.mt.main{grid-column:1/-1}.mnav{margin-left:0;order:3;width:100%;justify-content:space-between}.mcur{order:2;margin-left:auto}}
 </style>
 </head>
 <body>
@@ -2169,7 +2209,7 @@ let S={settings:{tutor:'Булат Булатов',subjects:'Математик�
 let saveT,curS=null,curB=null,rid=0;
 function norm(st){st.settings=st.settings||{};if(!st.settings.tutor)st.settings.tutor='Репетитор';if(typeof st.settings.subjects!=='string')st.settings.subjects='';
  st.students=(st.students||[]).filter(s=>s&&s.id&&s.token);
- for(const s of st.students){for(const f of['name','goal','contact','notes','hw'])if(typeof s[f]!=='string')s[f]='';for(const f of['boards','lessons','payments','asgs'])if(!Array.isArray(s[f]))s[f]=[]}
+ for(const s of st.students){for(const f of['name','goal','contact','notes','hw','price'])if(typeof s[f]!=='string')s[f]=s[f]==null?'':String(s[f]);for(const f of['boards','lessons','payments','asgs'])if(!Array.isArray(s[f]))s[f]=[]}
  return st}
 const saveNow=()=>{clearTimeout(saveT);saveT=0;return DB.set('state',S)};
 const saveS=()=>{clearTimeout(saveT);saveT=setTimeout(saveNow,300)};
@@ -2225,6 +2265,7 @@ async function route(){
  if(Vault.on&&!Vault.tok)return viewLogin();
  if(!Vault.on&&!Lock.check())return viewLock();
  if(h[0]==='settings')return viewSettings();
+ if(h[0]==='money')return viewMoney(h[1]);
  if(h[0]==='bank')return viewBank();
  const s=S.students.find(x=>x.id===h[1]);
  if(h[0]==='s'&&s&&h[2]==='stats')return viewStats(s);
@@ -2265,9 +2306,10 @@ function lessonRow(s,l,home){const at=lessonAt(l),over=l.status==='plan'&&+at<Da
  const d=`data-s="${s.id}" data-id="${l.id}"`,wd=at.toLocaleDateString('ru-RU',{weekday:'short'}),mo=at.toLocaleDateString('ru-RU',{month:'short'}).replace('.','');
  // отмечать имеет смысл сегодняшние и прошедшие занятия; будущие на главной — просто строка расписания
  const canMark=l.status==='plan'&&(isToday||over||!home);
- const acts=l.status==='plan'?(canMark?`<button class="mini" data-a="lsset" data-v="done" ${d}>Проведено</button><button class="mini" data-a="lsset" data-v="skip" ${d}>Не состоялось</button>`:''):`<button class="mini" data-a="lsset" data-v="plan" ${d}>Вернуть</button>`;
+ const mv=`<button class="mini" data-a="lsmove" ${d} title="Перенести на другой день или время">${ic('clock')}Перенести</button>`;
+ const acts=l.status==='plan'?(canMark?`<button class="mini" data-a="lsset" data-v="done" ${d}>Проведено</button><button class="mini" data-a="lsset" data-v="skip" ${d}>Не состоялось</button>`:'')+mv:`<button class="mini" data-a="lsset" data-v="plan" ${d}>Вернуть</button>`;
  return `<li class="lrow${isToday&&l.status==='plan'?' today':''}${l.status!=='plan'?' past':''}"><span class="cal"><b>${at.getDate()}</b><small>${esc(wd)}, ${esc(mo)}</small></span>
-  <span class="lmain"><b>${esc(l.time||'—')}</b>${home?` <a class="who" href="#/s/${s.id}">${esc(s.name)}</a>`:` <span class="ldl">${esc(dayLabel(l.date))}</span>`}${stt}${home&&s.goal?`<small>${esc(s.goal)}</small>`:''}</span>
+  <span class="lmain"><b>${esc(l.time||'—')}</b>${home?` <a class="who" href="#/s/${s.id}">${esc(s.name)}</a>`:` <span class="ldl">${esc(dayLabel(l.date))}</span>`}${stt}${l.from&&l.status==='plan'?`<span class="chip soft" title="Занятие перенесли">перенесено с ${esc(movedFrom(l.from))}</span>`:''}${home&&s.goal?`<small>${esc(s.goal)}</small>`:''}</span>
   <span class="lacts${home?' below':''}">${acts}${home?'':`<button class="mini icb" data-a="lsdel" ${d} title="Удалить занятие" aria-label="Удалить занятие">${ic('x')}</button>`}</span></li>`}
 function nextOf(s){const n=s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>Date.now()-75*6e4).sort((a,b)=>lessonAt(a)-lessonAt(b))[0];
  return n?`<span class="nextl">${ic('clock')}${esc(dayLabel(n.date))}, ${esc(n.time||'')}</span>`:'<span class="nextl none">занятий не запланировано</span>'}
@@ -2283,7 +2325,7 @@ function viewHome(){
   <div class="row2"><span class="cd${cd.now?' now':''}" data-at="${next.at}">${esc(cd.t)}</span><span class="grow"></span><button class="pri" data-a="startlesson" data-s="${next.s.id}">${ic('play',1)}Начать урок</button></div></div>`}
  else nx=`<div class="next rise"><span class="lbl">Следующее занятие</span><span class="who">Пока пусто</span><span class="when">${S.students.length?'Запланируйте занятия в карточке ученика.':'Добавьте первого ученика, чтобы начать.'}</span>
   <div class="row2"><span class="grow"></span><button class="pri" data-a="addst">${ic('plus')}Ученик</button></div></div>`;
- app.innerHTML=navHTML(`<a class="btn ghost" href="#/bank" aria-label="База заданий">${ic('img')}<span class="nl">База заданий</span></a><a class="btn ghost" href="#/settings" aria-label="Настройки">${ic('gear')}<span class="nl">Настройки</span></a><button class="ghost" data-a="export" title="Сохранить копию всех данных в файл" aria-label="Скачать копию">${ic('save')}<span class="nl">Копия</span></button>
+ app.innerHTML=navHTML(`<a class="btn ghost" href="#/bank" aria-label="База заданий">${ic('img')}<span class="nl">База заданий</span></a><a class="btn ghost" href="#/money" aria-label="Доходы">${ic('chart')}<span class="nl">Доходы</span></a><a class="btn ghost" href="#/settings" aria-label="Настройки">${ic('gear')}<span class="nl">Настройки</span></a><button class="ghost" data-a="export" title="Сохранить копию всех данных в файл" aria-label="Скачать копию">${ic('save')}<span class="nl">Копия</span></button>
   <label class="btn ghost" style="margin:0;font-size:14px" title="Загрузить копию из файла" aria-label="Загрузить копию">${ic('upl')}<span class="nl">Загрузить</span><input type="file" id="imp" accept=".json" hidden></label>`)+`
  <main class="wrap">
  <section class="hero"><div class="rise"><p class="date">${esc(dateLine[0].toUpperCase()+dateLine.slice(1))}</p><h1>${nt?'Сегодня '+nt+' '+plural(nt,'занятие','занятия','занятий'):'Сегодня занятий нет'}</h1><p class="sub">${esc(S.settings.tutor)}${S.settings.subjects?', '+esc(S.settings.subjects.toLowerCase()):''}</p></div>${nx}</section>
@@ -2309,6 +2351,7 @@ function viewStudent(s){
   <label>Имя<input data-f="name" value="${esc(s.name)}"></label>
   <label>Цель<input data-f="goal" value="${esc(s.goal)}" placeholder="ОГЭ информатика, олимпиады, оценки…"></label>
   <label>Контакт<input data-f="contact" value="${esc(s.contact)}" placeholder="Telegram, телефон"></label>
+  <label>Цена одного занятия, ${esc(cur())}<input data-f="price" value="${esc(s.price)}" inputmode="decimal" placeholder="например, 2000"></label>
   <label>Заметки (видите только вы)<textarea data-f="notes">${esc(s.notes)}</textarea></label>
   <label>Домашнее задание (видит ученик)<textarea data-f="hw">${esc(s.hw)}</textarea></label>
   <h3 style="margin-top:22px">Ссылка ученика</h3>
@@ -2337,6 +2380,47 @@ function viewStudent(s){
  </section></div></div></main>`;
  asgStatus(s);
  if(Vault.on){prTutorPanel(s);inboxRefresh()}
+}
+/* ---------- доходы ---------- */
+const cur=()=>S.settings.cur||'₽';
+const priceOf=s=>{const v=parseFloat(String(s.price||'').replace(/\s/g,'').replace(',','.'));return isFinite(v)&&v>0?v:0};
+const money=v=>Math.round(v).toLocaleString('ru-RU')+' '+cur();
+function movedFrom(dt){const[d,t]=String(dt).split(' ');const x=new Date(d+'T00:00:00');if(isNaN(x))return dt;return x.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','')+(t?', '+t:'')}
+function viewMoney(mk){
+ const now=new Date();let Y=now.getFullYear(),M=now.getMonth();if(/^\d{4}-\d\d$/.test(mk||'')){Y=+mk.slice(0,4);M=+mk.slice(5)-1}
+ const key=(y,m)=>y+'-'+pad(m+1),K=key(Y,M),prev=new Date(Y,M-1,1),next=new Date(Y,M+1,1);
+ const inM=(date,k)=>String(date||'').slice(0,7)===k;
+ const paySum=(s,p)=>p.sum!==''&&p.sum!=null&&isFinite(+p.sum)?+p.sum:priceOf(s)*(+p.count||0);
+ const est=S.students.some(s=>s.payments.some(p=>(p.sum===''||p.sum==null)&&priceOf(s)));
+ const td=today();
+ const rows=S.students.map(s=>{const pr=priceOf(s),L=s.lessons.filter(l=>inM(l.date,K));const done=L.filter(l=>l.status==='done').length,skip=L.filter(l=>l.status==='skip').length;
+  const plan=L.filter(l=>l.status==='plan'&&l.date>=td).length,miss=L.filter(l=>l.status==='plan'&&l.date<td).length;
+  const got=s.payments.filter(p=>inM(p.date,K)).reduce((a,p)=>a+paySum(s,p),0),bal=balance(s);
+  return {s,pr,done,skip,plan,miss,got,earned:done*pr,expect:plan*pr,bal,debt:bal.left<0?-bal.left*pr:0}}).filter(r=>r.done||r.skip||r.plan||r.miss||r.got||r.bal.left<0);
+ const T=rows.reduce((a,r)=>{for(const k of['done','skip','plan','miss','got','earned','expect','debt'])a[k]+=r[k];return a},{done:0,skip:0,plan:0,miss:0,got:0,earned:0,expect:0,debt:0});
+ const debtors=rows.filter(r=>r.bal.left<0).length,noPrice=S.students.filter(s=>!priceOf(s)&&s.lessons.length).length;
+ // последние 6 месяцев: получено и заработано
+ const H=[...Array(6)].map((_,i)=>{const d=new Date(Y,M-5+i,1),k=key(d.getFullYear(),d.getMonth());let got=0,earned=0;
+  for(const s of S.students){got+=s.payments.filter(p=>inM(p.date,k)).reduce((a,p)=>a+paySum(s,p),0);earned+=s.lessons.filter(l=>l.status==='done'&&inM(l.date,k)).length*priceOf(s)}
+  return {k,lbl:d.toLocaleDateString('ru-RU',{month:'short'}).replace('.',''),got,earned,cur:k===K}});
+ const mx=Math.max(1,...H.map(h=>Math.max(h.got,h.earned)));
+ const mName=new Date(Y,M,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');
+ app.innerHTML=navHTML(`<a class="btn ghost" href="#/">${ic('back')}<span class="nl">Главная</span></a>`)+`<main class="wrap money">
+ <div class="shead rise"><div><h1>Доходы</h1></div><div class="mnav"><a class="btn ghost icb" href="#/money/${key(prev.getFullYear(),prev.getMonth())}" aria-label="Предыдущий месяц">${ic('back')}</a><b>${esc(mName[0].toUpperCase()+mName.slice(1))}</b><a class="btn ghost icb" href="#/money/${key(next.getFullYear(),next.getMonth())}" aria-label="Следующий месяц">${ic('right')}</a></div>
+  <label class="mcur">Валюта<select data-g="cur" id="mcur">${['₽','₸','$','€','сум','₴','Br'].map(c=>`<option${c===cur()?' selected':''}>${c}</option>`).join('')}</select></label></div>
+ ${noPrice?`<p class="mwarn rise">${ic('pen')}У ${noPrice} ${plural(noPrice,'ученика','учеников','учеников')} не указана цена занятия — без неё заработок не посчитать. Цена задаётся в карточке ученика, в блоке «Об ученике».</p>`:''}
+ <section class="mtiles rise">
+  <div class="mt main"><small>Получено в этом месяце</small><b>${money(T.got)}</b><span>${est?'часть оплат без суммы посчитана по цене занятия':'по отмеченным оплатам'}</span></div>
+  <div class="mt"><small>Заработано за проведённые</small><b>${money(T.earned)}</b><span>${T.done} ${plural(T.done,'занятие','занятия','занятий')} проведено${T.skip?`, ${T.skip} не состоялось`:''}</span></div>
+  <div class="mt"><small>Ещё ожидается</small><b>${money(T.expect)}</b><span>${T.plan} ${plural(T.plan,'занятие','занятия','занятий')} до конца месяца${T.miss?` · ${T.miss} не отмечено`:''}</span></div>
+  <div class="mt${T.debt?' bad':''}"><small>Долги учеников</small><b>${money(T.debt)}</b><span>${debtors?`${debtors} ${plural(debtors,'ученик','ученика','учеников')} занимается в долг`:'никто не должен'}</span></div>
+ </section>
+ <section class="panel rise"><h3>По месяцам</h3><div class="mchart">${H.map(h=>`<a class="mcol${h.cur?' cur':''}" href="#/money/${h.k}" title="${esc(h.lbl)}: получено ${money(h.got)}, заработано ${money(h.earned)}"><span class="bars"><i class="g" style="height:${Math.round(h.got/mx*100)}%"></i><i class="e" style="height:${Math.round(h.earned/mx*100)}%"></i></span><b>${h.got?Math.round(h.got/1000)+'k':'—'}</b><small>${esc(h.lbl)}</small></a>`).join('')}</div>
+  <p class="mleg"><span><i class="g"></i>получено</span><span><i class="e"></i>заработано за проведённые</span></p></section>
+ <section class="panel rise"><h3>Ученики за ${esc(new Date(Y,M,1).toLocaleDateString('ru-RU',{month:'long'}))}</h3>
+  ${rows.length?`<div class="mtab"><table><thead><tr><th>Ученик</th><th>Цена</th><th>Проведено</th><th>Заработано</th><th>Оплатил</th><th>Баланс</th></tr></thead><tbody>${rows.sort((a,b)=>b.earned+b.got-a.earned-a.got).map(r=>`<tr><td><a href="#/s/${r.s.id}">${esc(r.s.name)}</a></td><td>${r.pr?money(r.pr):'<span class="hint">не указана</span>'}</td><td>${r.done}${r.skip?` <small class="hint">+${r.skip} отмена</small>`:''}${r.plan?` <small class="hint">+${r.plan} впереди</small>`:''}</td><td>${money(r.earned)}</td><td>${r.got?money(r.got):'—'}</td><td>${r.bal.left<0?`<span class="chip neg">долг ${-r.bal.left} ${plural(-r.bal.left,'занятие','занятия','занятий')}${r.debt?' · '+money(r.debt):''}</span>`:`<span class="chip ok">осталось ${r.bal.left}</span>`}</td></tr>`).join('')}</tbody><tfoot><tr><td>Итого</td><td></td><td>${T.done}</td><td>${money(T.earned)}</td><td>${money(T.got)}</td><td>${T.debt?money(T.debt)+' долг':''}</td></tr></tfoot></table></div>`:'<p class="empty">В этом месяце занятий и оплат нет.</p>'}
+ </section></main>`;
+ $('#mcur').onchange=()=>viewMoney(K);
 }
 function viewSettings(){
  document.title='Настройки';const p=S.settings.pass;
@@ -3067,9 +3151,21 @@ const A={
   const[y,m,dd]=d.split('-').map(Number);for(let i=0;i<w;i++)s.lessons.push({id:uid()+i,date:ymd(new Date(y,m-1,dd+7*i)),time:/^\d\d:\d\d$/.test(t)?t:'',status:'plan'});touch(s);rerender()},
  lsset(el){const s=stOf(el),l=s&&s.lessons.find(x=>x.id===el.dataset.id);if(!l||!['plan','done','skip'].includes(el.dataset.v))return;l.status=el.dataset.v;touch(s);
   const li=el.closest('li');if(!curS&&li){li.classList.add('gone');const my=rid;setTimeout(()=>{if(my===rid)rerender()},230)}else rerender()},
+ async lsmove(el){const s=stOf(el),l=s&&s.lessons.find(x=>x.id===el.dataset.id);if(!l)return;
+  const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox"><h2>Перенести занятие</h2><p class="hint" style="margin-top:0">${esc(s.name)} · сейчас ${esc(movedFrom(l.date+' '+(l.time||'')))}</p>
+   <div class="mvq">${[[1,'Завтра'],[2,'Через день'],[7,'Через неделю']].map(([n,t])=>`<button data-plus="${n}">${t}</button>`).join('')}</div>
+   <div class="form mvf"><label>Дата<input type="date" id="mvd" value="${esc(l.date)}"></label><label>Время<input type="time" id="mvt" value="${esc(l.time||'')}"></label></div>
+   <div class="mact"><button data-m="no">Отмена</button><button class="pri" data-m="ok">${ic('check')}Перенести</button></div></div>`;
+  document.body.appendChild(w);$('#mvd',w).focus();
+  w.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===w||(b&&b.dataset.m==='no'))return w.remove();if(!b)return;
+   if(b.dataset.plus){const[y,m,dd]=l.date.split('-').map(Number);$('#mvd',w).value=ymd(new Date(y,m-1,dd+ +b.dataset.plus));return}
+   if(b.dataset.m!=='ok')return;const nd=$('#mvd',w).value,nt=$('#mvt',w).value;if(!/^\d{4}-\d\d-\d\d$/.test(nd))return toast('Укажите дату');
+   if(nd===l.date&&(nt||'')===(l.time||'')){w.remove();return}
+   const was=l.date+' '+(l.time||'');l.from=l.from||was;if(l.from===nd+' '+(nt||''))delete l.from;l.date=nd;l.time=/^\d\d:\d\d$/.test(nt)?nt:'';touch(s);w.remove();rerender();
+   toast('Перенесено на '+movedFrom(nd+' '+l.time)+(Cloud.on||Vault.on?'. Ученик увидит новое время в кабинете':''),3500)})},
  lsdel(el){const s=stOf(el);if(!s)return;s.lessons=s.lessons.filter(x=>x.id!==el.dataset.id);touch(s);rerender()},
  payadd(){const s=curS,d=$('#pd').value,c=parseInt($('#pc').value,10),sum=$('#ps').value.trim();if(!s)return;if(!/^\d{4}-\d\d-\d\d$/.test(d))return toast('Укажите дату оплаты');if(!(c>0&&c<=200))return toast('Укажите, сколько занятий оплачено');
-  s.payments.push({id:uid(),date:d,count:c,sum:sum&&isFinite(+sum)?+sum:''});touch(s);rerender()},
+  const pr=priceOf(s);s.payments.push({id:uid(),date:d,count:c,sum:sum&&isFinite(+sum)?+sum:pr?pr*c:''});touch(s);rerender()},
  async paydel(el){const s=curS;if(!s||!await sure('Удалить эту оплату?','','Удалить',true))return;s.payments=s.payments.filter(x=>x.id!==el.dataset.id);touch(s);if(curS===s)rerender()},
  passset(){const v=$('#np').value;if(v.length<4)return toast('Пароль должен быть не короче 4 символов');const salt=uid();S.settings.pass={salt,hash:passHash(v,salt)};Lock.open();saveNow();toast('Пароль сохранён');viewSettings()},
  async passdel(){if(!await sure('Убрать пароль с кабинета?','Кабинет будет открываться сразу.','Убрать',true))return;delete S.settings.pass;saveNow();viewSettings()},
@@ -3771,9 +3867,9 @@ function prStats(cat,ex){const by={};for(const [id,p] of Object.entries(cat.prog
 const EX_ORDER=['oge_inf','ege_inf','oge_math','ege_prof','ent_inf','other'];
 
 async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.student=true;document.title='Тренажёр';
- if(PR.cat&&PR.cat.token===token&&!mode&&Date.now()-(PR.cat.t||0)>3000){try{const c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){}if(my!==rid)return}
+ if(PR.cat&&PR.cat.token===token&&!mode&&Date.now()-(PR.cat.t||0)>3000){try{const c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}&tz=${new Date().getTimezoneOffset()}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){}if(my!==rid)return}
  if(!PR.cat||PR.cat.token!==token){app.innerHTML='<div class="joinbox"><span class="spin"></span>Загружаем тренажёр…</div>';
-  try{PR.cat=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}`);PR.cat.token=token;PR.cat.t=Date.now()}catch(e){if(my!==rid)return;app.innerHTML=`<div class="joinbox"><p>${esc(e.message||'Тренажёр недоступен')}</p><a class="back" href="#/join/${esc(token)}" style="margin-top:14px">${ic('back')}Назад</a></div>`;return}}
+  try{PR.cat=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}&tz=${new Date().getTimezoneOffset()}`);PR.cat.token=token;PR.cat.t=Date.now()}catch(e){if(my!==rid)return;app.innerHTML=`<div class="joinbox"><p>${esc(e.message||'Тренажёр недоступен')}</p><a class="back" href="#/join/${esc(token)}" style="margin-top:14px">${ic('back')}Назад</a></div>`;return}}
  if(my!==rid)return;
  const cat=PR.cat,exams=EX_ORDER.filter(k=>cat.exams[k]);
  if(!exams.length){app.innerHTML=`<div class="joinbox"><p>Репетитор пока не добавил задания в тренажёр.</p><a class="back" href="#/join/${esc(token)}" style="margin-top:14px">${ic('back')}Назад</a></div>`;return}
@@ -3793,7 +3889,7 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
  const examCfg=`nums=${nums.join(',')}&per=1&pick=new&tm=${PR_EXAM_MIN[ex]||0}&t=Пробный экзамен`;
  const lvl=(s,c)=>!s.tried?'new':s.ok/c>=.8?'top':s.ok/c>=.3||s.ok>=10?'mid':'low';
  app.innerHTML=navHTML(`<a class="btn ghost" href="#/join/${esc(token)}">${ic('back')}<span class="nl">Кабинет</span></a>`)+`<main class="wrap">
- <div class="shead rise"><div><h1>Тренажёр</h1></div></div>
+ <div class="shead rise"><div><h1>Тренажёр</h1></div>${skChip(cat.days,true)}</div>
  ${exams.length>1?`<div class="extabs rise">${exams.map(k=>`<a class="${k===ex?'act':''}" href="#/practice/${esc(token)}/${k}">${esc((EXAMS[k]||{t:k}).t)}</a>`).join('')}</div>`:`<p class="hint rise" style="margin:-6px 0 18px;font-size:15px">${esc(E.t)}</p>`}
  <section class="prtop rise"><div class="ring" style="--p:${pc}"><b>${ok&&pc<1?'<1':pc}%</b><small>решено</small></div>
   <div class="prtxt"><h2>${ok?`Решено верно ${ok} из ${tot}`:'Начнём!'}</h2><p>${tried?`Точность ${acc}%. ${wrongN?`Ошибок, которые стоит разобрать: ${wrongN}.`:'Ошибок нет — так держать.'}`:'Выберите номер ниже или нажмите «Продолжить» — тренажёр сам подберёт, с чего начать.'}</p></div>
@@ -3972,7 +4068,7 @@ Object.assign(A,{
  prsub(el){PR.sub=el.dataset.v;const prog=PR.cat.progress||{};const l=(PR.all||[]).filter(t=>!PR.sub||t.sub===PR.sub);PR.list=l.filter(t=>!(prog[t.id]&&prog[t.id][0])).concat(l.filter(t=>prog[t.id]&&prog[t.id][0]));PR.i=0;prDraw()},
  prprev(){if(PR.i>0){PR.i--;prDraw()}},prnext(){if(PR.i<PR.list.length-1){PR.i++;prDraw()}},
  async prcheck(){const t=PR.list[PR.i];if(!t||PR.res[t.id])return;const v=($('[data-pa]')||{}).value||'';if(!v.trim())return toast('Впишите ответ');
-  const r=await prSend([{id:t.id,answer:v.trim()}]);if(!r||!r[t.id])return;PR.res[t.id]={...r[t.id],given:v.trim()};prRemember(t.id,r[t.id].ok);const okk=!!r[t.id].ok;PR.streak=okk?(PR.streak||0)+1:0;prDraw();prFlash(t.id,okk);
+  const r=await prSend([{id:t.id,answer:v.trim()}]);if(!r||!r[t.id])return;skTick();PR.res[t.id]={...r[t.id],given:v.trim()};prRemember(t.id,r[t.id].ok);const okk=!!r[t.id].ok;PR.streak=okk?(PR.streak||0)+1:0;prDraw();prFlash(t.id,okk);
   toast(okk?(PR.streak>=3?'Верно! Уже '+PR.streak+' подряд':'Верно!'):r[t.id].pts===1?'Частично: 1 балл из 2 — одно число верное':'Неверно. Посмотрите разбор ниже')},
  async prshow(){const t=PR.list[PR.i];if(!t)return;const r=await prSend([{id:t.id,reveal:true}]);if(!r||!r[t.id])return;PR.res[t.id]={...r[t.id],shown:true};prDraw()},
  async prself(el){const t=PR.list.find(x=>x.id===el.dataset.id);if(!t)return;const pts=+el.dataset.v||0,max=+el.dataset.max||1,v=pts>=max;await prSend([{id:t.id,reveal:true,self:v,pts}]);PR.res[t.id]={...PR.res[t.id],self:v,ok:v,pts};prRemember(t.id,v);prFlash(t.id,v);
@@ -4130,22 +4226,22 @@ async function packImport(files){files=[].concat(files);let tasks=[];
 
 /* что ждёт проверки: значки на главной и у ученика */
 let INBOX={},inboxT=0;
-async function inboxRefresh(){if(!Vault.on||!Vault.tok)return;clearTimeout(inboxT);inboxT=setTimeout(async()=>{try{PR.student=false;INBOX=await prApi('/api/practice/inbox')||{}}catch(e){return}inboxDraw()},150)}
-function inboxDraw(){for(const el of $$('[data-inb]')){const x=INBOX[el.dataset.inb],n=x?x.hw.length+x.tr:0;el.innerHTML=n?`<span class="chip warn pop" title="Ждёт проверки">${ic('check')}${n} на проверку</span>`:''}
+async function inboxRefresh(){if(!Vault.on||!Vault.tok)return;clearTimeout(inboxT);inboxT=setTimeout(async()=>{try{PR.student=false;INBOX=await prApi('/api/practice/inbox?tz='+new Date().getTimezoneOffset())||{}}catch(e){return}inboxDraw()},150)}
+function inboxDraw(){for(const el of $$('[data-inb]')){const x=INBOX[el.dataset.inb],n=x?x.hw.length+x.tr:0;el.innerHTML=(n?`<span class="chip warn pop" title="Ждёт проверки">${ic('check')}${n} на проверку</span>`:'')+(x&&x.days?skChip(x.days):'')}
  const box=$('#inbox');if(box){const rows=S.students.map(s=>({s,x:INBOX[s.token]})).filter(r=>r.x);box.hidden=!rows.length;
   if(rows.length)box.innerHTML=`<h3>На проверку</h3><ul class="list" style="margin-top:6px">${rows.map(({s,x})=>`<li><a class="grow" href="#/s/${s.id}"><b>${esc(s.name)}</b><br><small class="hint">${[x.hw.length?`${x.hw.length} ${plural(x.hw.length,'домашка сдана','домашки сданы','домашек сдано')}`:'',x.tr?`${x.tr} ${plural(x.tr,'решение','решения','решений')} из тренажёра`:''].filter(Boolean).join(' · ')}</small></a><a class="btn mini" href="#/s/${s.id}">Открыть</a></li>`).join('')}</ul>`}
  if(curS){const x=INBOX[curS.token]||{hw:[]};for(const b of $$('.list [data-a=asgopen].grow')){const li=b.closest('li'),on=x.hw.includes(b.dataset.id);let c=li.querySelector('.inbchip');if(on&&!c){c=document.createElement('span');c.className='chip warn inbchip';c.textContent='новое';b.after(c)}else if(!on&&c)c.remove()}}}
 
 /* ---------- кабинет ученика: мои успехи, серия дней, работа над ошибками ---------- */
 async function myStats(token,my){const box=$('#mystat');if(!box)return;let c;
- try{PR.student=true;c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){return}
+ try{PR.student=true;c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}&tz=${new Date().getTimezoneOffset()}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){return}
  if(my!==rid||!box.isConnected)return;
  const P=Object.entries(c.progress||{}),okN=P.filter(([,p])=>p[0]).length;const acts=c.acts||[];
  if(!P.length&&!acts.length){box.hidden=false;box.innerHTML=`<div class="msfirst"><span class="mi">${ic('play',1)}</span><div><b>Начни с тренажёра</b><span>Реши первые задания — здесь появятся твои успехи, серия дней и работа над ошибками.</span></div><a class="btn pri" href="#/practice/${esc(token)}">Решать</a></div>`;return}
  const dk=t=>{const d=new Date(t);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};const days=new Set(acts.map(a=>dk(a[0])));
- const today=new Date();today.setHours(0,0,0,0);let streak=0;for(let i=days.has(dk(+today))?0:1;;i++){if(days.has(dk(+today-i*864e5)))streak++;else break}
+ const today=new Date();today.setHours(0,0,0,0);const SK=streakOf(c.days||[]),streak=SK.n,frz=new Set(SK.frozen);
  const wk0=+today-((today.getDay()+6)%7)*864e5,week=acts.filter(a=>a[0]>=wk0),weekOk=week.filter(a=>a[1]).length,todayN=acts.filter(a=>a[0]>=+today).length;
- const wd=['пн','вт','ср','чт','пт','сб','вс'].map((n,i)=>{const t=wk0+i*864e5;return {n,on:days.has(dk(t)),now:t===+today,fut:t>+today}});
+ const wd=['пн','вт','ср','чт','пт','сб','вс'].map((n,i)=>{const t=wk0+i*864e5;return {n,on:days.has(dk(t)),frz:frz.has(dayNo(t+432e5)),now:t===+today,fut:t>+today}});
  const MS=[10,25,50,100,150,200,300,500,750,1000,1500,2000],next=MS.find(m=>m>okN);
  const motiv=todayN&&streak>1?`Серия ${streak} ${plural(streak,'день','дня','дней')} подряд — так держать!`:streak>1?`Серия ${streak} ${plural(streak,'день','дня','дней')} подряд. Реши хотя бы одно задание сегодня, чтобы не прервать её.`:todayN?`Сегодня уже ${todayN} ${plural(todayN,'ответ','ответа','ответов')} — отличное начало!`:`Реши хоть одно задание сегодня — начнёшь серию дней.`;
  // работа над ошибками: задания, где ошибся и пока не решил верно, плюс те, что пора повторить
@@ -4158,9 +4254,27 @@ async function myStats(token,my){const box=$('#mystat');if(!box)return;let c;
  const first=P.length?Math.round(P.filter(([,p])=>p[0]&&p[2]===1).length/P.length*100):0;
  box.hidden=false;box.innerHTML=`<div class="mscard"><div class="msmain"><div class="ring" style="--p:${next?Math.round(okN/next*100):100}"><b>${okN}</b><small>${next?'из '+next:'решено'}</small></div>
    <div><h3>Решено верно: ${okN} ${plural(okN,'задание','задания','заданий')}</h3><p>${next?`Ещё ${next-okN} до отметки ${next}.`:'Ты прошёл все отметки — мощно!'} ${esc(motiv)}</p>
-   <div class="mswk">${wd.map(d=>`<span class="${d.on?'on':''}${d.now?' now':''}${d.fut?' fut':''}" title="${d.n}"><i>${d.on?ic('check'):''}</i>${d.n}</span>`).join('')}</div></div></div>
-  <div class="mstiles"><span class="${streak>1?'hot':''}"><b>${streak}</b>${plural(streak,'день','дня','дней')} подряд</span><span><b>${weekOk}</b>верно за неделю</span><span><b>${first}%</b>с первой попытки</span></div></div>
+   <div class="mswk">${wd.map(d=>`<span class="${d.on?'on':''}${d.frz?' frz':''}${d.now?' now':''}${d.fut?' fut':''}" title="${d.frz?'Пропуск прощён — серия не прервалась':d.n}"><i>${d.on?ic('check'):d.frz?'❄':''}</i>${d.n}</span>`).join('')}</div></div></div>
+  <div class="mstiles"><span class="${streak>1?'hot':''}"><b>${streak>1?'🔥 ':''}${streak}</b>${plural(streak,'день','дня','дней')} подряд${SK.best>streak?`<small>рекорд ${SK.best}</small>`:streak>2?'<small>это рекорд!</small>':''}</span><span><b>${weekOk}</b>верно за неделю</span><span><b>${first}%</b>с первой попытки</span></div></div>
   <div class="msfix"><h3>${ic('redo')}Работа над ошибками</h3>${errN||fix?`<ul class="list">${fix}</ul>`:`<p class="mszero">${ic('check')}Ошибок нет — все решённые задания засчитаны. Так держать!</p>`}</div>`}
+
+/* ---------- серия дней: решал хотя бы одно задание — день засчитан; один пропуск в неделю прощается ---------- */
+const dayNo=t=>Math.floor((t-new Date(t).getTimezoneOffset()*6e4)/864e5);
+const SK_MS=[3,7,14,30,50,100,150,200,300,365,500];
+function streakOf(days,today){const S=new Set(days||[]);today=today==null?dayNo(Date.now()):today;const wk=d=>Math.floor((d+3)/7);
+ const run=(end,grace)=>{let n=0;const used=new Set(),frozen=[];let d=end;if(grace&&!S.has(d))d--;
+  for(;;d--){if(S.has(d)){n++;continue}if(n+frozen.length<400&&!used.has(wk(d))&&S.has(d-1)&&(n>0||grace)){used.add(wk(d));frozen.push(d);continue}break}
+  return {n,frozen}};
+ const cur=run(today,true);let best=cur.n;for(const d of S)if(!S.has(d+1)){const r=run(d,false);if(r.n>best)best=r.n}
+ return {n:cur.n,frozen:cur.n?cur.frozen:[],today:S.has(today),best}}
+function skChip(days,big){const s=streakOf(days);if(s.n<2)return '';
+ return `<span class="skchip${big?' big':''}${s.today?'':' cold'}" title="${s.today?'Сегодня уже решал':'Реши хотя бы одно задание сегодня, чтобы серия не прервалась'}${s.best>s.n?' · рекорд '+s.best:''}">🔥 ${s.n}<small>${plural(s.n,'день','дня','дней')}</small></span>`}
+const SK_TXT={3:'Три дня подряд — привычка начинает складываться.',7:'Целая неделя — так держать!',14:'Две недели подряд — это уже система.',30:'Месяц каждый день. Серьёзно!',50:'50 дней подряд — мало кто так может.',100:'Сто дней подряд. Легенда.'};
+function skTick(){const c=PR.cat;if(!c||!Array.isArray(c.days))return;const t=dayNo(Date.now());if(c.days.includes(t))return;c.days.push(t);
+ const s=streakOf(c.days);const ch=$('.shead .skchip');if(ch)ch.outerHTML=skChip(c.days,true);else{const h=$('.shead');if(h&&s.n>=2)h.insertAdjacentHTML('beforeend',skChip(c.days,true))}
+ if(s.n<2)return;if(!SK_MS.includes(s.n)){setTimeout(()=>toast(`🔥 Серия: ${s.n} ${plural(s.n,'день','дня','дней')} подряд!`,2600),900);return}
+ setTimeout(()=>{confetti();const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox skwin"><div class="skfire" aria-hidden="true">🔥</div><h2>${s.n} ${plural(s.n,'день','дня','дней')} подряд!</h2><p>${esc(SK_TXT[s.n]||'Серия продолжается — так держать!')}</p>${s.best>s.n?`<p class="hint">Рекорд — ${s.best}. Осталось ${s.best-s.n+1}, чтобы побить.</p>`:''}<div class="mact"><button class="pri" data-m="ok">Продолжаю</button></div></div>`;
+  document.body.appendChild(w);w.onclick=e=>{if(e.target===w||e.target.closest('[data-m]'))w.remove()}},700)}
 </script>
 </body>
 </html>
