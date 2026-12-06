@@ -898,6 +898,7 @@ body .shdrop button:hover:not(:disabled){background:#CDE0F5}.shdrop button:disab
 .pcnums{grid-template-columns:repeat(auto-fill,minmax(46px,1fr))}
 .pcnums button.on{background:var(--vio-l);color:var(--vio-d);box-shadow:inset 0 0 0 1.5px var(--vio)}
 .rich table{border-collapse:collapse;margin:10px 0;max-width:100%;display:block;overflow-x:auto;width:max-content}.rich td,.rich th{border:1px solid #CFCBDD;padding:5px 10px}
+.phbtns{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.phbtns>.btn,.phbtns>button{margin:0;height:44px;padding:0 16px;border-radius:12px;font-size:14.5px;gap:8px;vertical-align:middle;align-self:center}
 </style>
 </head>
 <body>
@@ -3572,7 +3573,7 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
   ${a.tasks.map((t,i)=>{const r=res[t.id];return `<section class="panel hwt rise" data-id="${t.id}"><div class="rhead"><b>${i+1}.</b><span class="chip">${esc(numLabel(t.exam,t.num))}</span>
    ${t.kind==='photo'?(gr.pts[t.id]!=null?`<span class="chip ok">оценка: ${esc(gr.pts[t.id])}</span>`:sub?'<span class="chip">на проверке</span>':''):lock(t)?`<span class="chip ok">${ic('check')}верно${mk[t.id]===true&&!(sub&&sub.first&&sub.first[t.id])?' · отметил репетитор':''}</span>`:mk[t.id]===false||r===false?'<span class="chip neg">неверно — исправьте</span>':''}${att[t.id]>1?`<small class="hint" style="margin:0">попыток: ${att[t.id]}</small>`:''}</div>
    ${taskBody(t,t.img?`<img class="tbig" data-timg="${t.id}" alt="Условие задания">`:'')}${t.file?`<p><button class="mini" data-hwfile="${t.id}">${ic('down')}Скачать файл ${esc(t.file.name||'')}</button></p>`:''}
-   ${t.kind==='photo'?`<div class="phs" id="ph-${t.id}"></div><div class="phbtns"><label class="btn">${ic('cam')}Добавить фото решения<input type="file" accept="image/*" multiple hidden data-ph="${t.id}"></label><button class="btn" data-phdraw="${t.id}">${ic('pen')}Решить на листке</button></div>`
+   ${t.kind==='photo'?`<div class="phs" id="ph-${t.id}"></div><div class="phbtns"><label class="btn">${ic('clip')}Добавить фото решения<input type="file" accept="image/*" multiple hidden data-ph="${t.id}"></label><button class="btn" data-phdraw="${t.id}">${ic('pen')}Решить на листке</button></div>`
     :lock(t)?`<div class="form"><input class="locked" value="${esc(prev[t.id]??'')}" readonly aria-label="Ваш ответ (верно)"></div>`:`<div class="form"><input data-ans="${t.id}" value="${esc(draft[t.id]??(r===false?'':prev[t.id])??'')}" placeholder="${r===false&&prev[t.id]?'Было: '+esc(prev[t.id])+' — впишите новый ответ':'Ваш ответ'}" autocomplete="off">${right[t.id]&&r===false?`<span>правильный ответ: <b>${esc(right[t.id])}</b></span>`:''}</div>`}
    ${(gr.chk||{})[t.id]?`<div class="chkbox"><p class="rlab">Проверено репетитором</p><div class="phs" id="chk-${t.id}"></div></div>`:''}${gr.com[t.id]?`<p class="hwbig">${esc(gr.com[t.id])}</p>`:''}
    ${canSol(t)?`<div class="hwsol" data-solbox="${t.id}"><button class="mini" data-hwsol="${t.id}">${ic('eye')}Посмотреть решение</button></div>`:sub&&t.kind!=='photo'?'<p class="hint" style="margin:10px 0 0">Решение откроется, когда исправите ответ.</p>':sub?'<p class="hint" style="margin:10px 0 0">Решение откроется после проверки репетитором.</p>':''}</section>`}).join('')}

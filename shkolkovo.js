@@ -135,6 +135,11 @@ function extract(pp) {
       if (Array.isArray(o)) { for (const x of o) walk(x, d + 1, seen); return; }
       const nm = NAMEK.map(k => o[k]).find(v => typeof v === 'string' && v);
       for (const [k, v] of Object.entries(o)) { if (typeof v === 'string') { if (/^(https?:|\/)/.test(v) && FILE_EXT.test(v.split('?')[0]) && !/TexSession|Html/i.test(k) && !/\.(png|jpe?g|gif)$/i.test(v.split('?')[0])) addF(v, nm); } else if (k !== 'Html') walk(v, d + 1, seen); } };
+    // QuestionFiles / SolutionFiles / Files — это номера файлов; сами файлы лежат в dependencies.QuestionFiles[номер]
+    // ({ OriginalFilename, LocationOriginalSrc: "/st/…/task14.xlsx" })
+    for (const key of ['QuestionFiles', 'Files', 'LaboratoryFileId']) { const ids = [].concat(q[key] || []); for (const id of ids) { if (id == null || typeof id === 'object') continue;
+      for (const [dk, m] of Object.entries(dep)) { if (!/File/i.test(dk) || !m || typeof m !== 'object') continue; const f = Array.isArray(m) ? m.find(x => x && x.Id === id) : (m[id] || m[String(id)]);
+        if (f && typeof f === 'object') { const src = f.LocationOriginalSrc || f.Src || f.Url || f.Location || Object.values(f).find(v => typeof v === 'string' && /^(https?:|\/)/.test(v) && FILE_EXT.test(v.split('?')[0])); if (src) addF(src, f.OriginalFilename || f.Name); } } } }
     walk(Object.fromEntries(Object.entries(q).filter(([k]) => !/TexSession/i.test(k))), 0, new Set());
     for (const [k, m] of Object.entries(dep)) { if (/TexSession/i.test(k) || !m || typeof m !== 'object') continue; const hit = m[q.Id] || m[String(q.Id)]; if (hit) walk(hit, 0, new Set());
       else if (!Array.isArray(m)) for (const v of Object.values(m)) if (v && typeof v === 'object' && (v.QuestionId === q.Id || v.QuestionID === q.Id)) walk(v, 0, new Set()); }
@@ -160,8 +165,8 @@ async function crawl(exam) {
   let done = 0;
   for (const th of themes) {
     const f = path.join(RAW, exam + '-' + th.id + '.json');
-    if (fs.existsSync(f)) { let keep = true; if (/_inf$/.test(exam)) { try { keep = JSON.parse(fs.readFileSync(f, 'utf8')).v === 2; } catch (e) { keep = false; } } if (keep) { done++; continue; } }
-    const first = await page('/catalog/' + th.id); if (!first) { fs.writeFileSync(f, JSON.stringify({ v: 2, theme: th, qs: [] })); continue; }
+    if (fs.existsSync(f)) { let keep = true; if (/_inf$/.test(exam)) { try { keep = JSON.parse(fs.readFileSync(f, 'utf8')).v === 3; } catch (e) { keep = false; } } if (keep) { done++; continue; } }
+    const first = await page('/catalog/' + th.id); if (!first) { fs.writeFileSync(f, JSON.stringify({ v: 3, theme: th, qs: [] })); continue; }
     let qs = extract(first); const pg = first.pagination || {}; const pages = Math.min(+pg.TotalPages || 1, 400);
     for (let n = 2; n <= pages; n++) {
       if (!PP) { // какой параметр отвечает за номер страницы — определяем один раз
@@ -171,7 +176,7 @@ async function crawl(exam) {
       if (PP === '-') break;
       const t = await page(`/catalog/${th.id}?${PP}=${n}`); if (!t) break; qs = qs.concat(extract(t));
     }
-    fs.writeFileSync(f + '.tmp', JSON.stringify({ v: 2, theme: th, qs })); fs.renameSync(f + '.tmp', f);
+    fs.writeFileSync(f + '.tmp', JSON.stringify({ v: 3, theme: th, qs })); fs.renameSync(f + '.tmp', f);
     done++; log(`${exam} ${done}/${themes.length}  №${th.num} ${th.name} — ${qs.length} задач`);
   }
   return themes;
