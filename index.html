@@ -4228,7 +4228,7 @@ async function packImport(files){files=[].concat(files);let tasks=[];
 let INBOX={},inboxT=0;
 async function inboxRefresh(){if(!Vault.on||!Vault.tok)return;clearTimeout(inboxT);inboxT=setTimeout(async()=>{try{PR.student=false;INBOX=await prApi('/api/practice/inbox?tz='+new Date().getTimezoneOffset())||{}}catch(e){return}inboxDraw()},150)}
 function inboxDraw(){for(const el of $$('[data-inb]')){const x=INBOX[el.dataset.inb],n=x?x.hw.length+x.tr:0;el.innerHTML=(n?`<span class="chip warn pop" title="Ждёт проверки">${ic('check')}${n} на проверку</span>`:'')+(x&&x.days?skChip(x.days):'')}
- const box=$('#inbox');if(box){const rows=S.students.map(s=>({s,x:INBOX[s.token]})).filter(r=>r.x);box.hidden=!rows.length;
+ const box=$('#inbox');if(box){const rows=S.students.map(s=>({s,x:INBOX[s.token]})).filter(r=>r.x&&(r.x.hw.length||r.x.tr));box.hidden=!rows.length;
   if(rows.length)box.innerHTML=`<h3>На проверку</h3><ul class="list" style="margin-top:6px">${rows.map(({s,x})=>`<li><a class="grow" href="#/s/${s.id}"><b>${esc(s.name)}</b><br><small class="hint">${[x.hw.length?`${x.hw.length} ${plural(x.hw.length,'домашка сдана','домашки сданы','домашек сдано')}`:'',x.tr?`${x.tr} ${plural(x.tr,'решение','решения','решений')} из тренажёра`:''].filter(Boolean).join(' · ')}</small></a><a class="btn mini" href="#/s/${s.id}">Открыть</a></li>`).join('')}</ul>`}
  if(curS){const x=INBOX[curS.token]||{hw:[]};for(const b of $$('.list [data-a=asgopen].grow')){const li=b.closest('li'),on=x.hw.includes(b.dataset.id);let c=li.querySelector('.inbchip');if(on&&!c){c=document.createElement('span');c.className='chip warn inbchip';c.textContent='новое';b.after(c)}else if(!on&&c)c.remove()}}}
 
