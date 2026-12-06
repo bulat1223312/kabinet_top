@@ -6,6 +6,12 @@
 <meta name="theme-color" content="#F3F2F8">
 <title>Кабинет репетитора</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2317141F'/%3E%3Ccircle cx='27' cy='27' r='11' fill='%236B4EFF'/%3E%3Crect x='11' y='11' width='10' height='10' rx='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="manifest" href="manifest.webmanifest?h=%23%2F">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Кабинет">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preload" href="inter-400.woff" as="font" type="font/woff" crossorigin>
 <style>
 @font-face{font-family:Inter;src:url(inter-400.woff) format('woff');font-weight:400;font-display:swap}
@@ -899,6 +905,17 @@ body .shdrop button:hover:not(:disabled){background:#CDE0F5}.shdrop button:disab
 .pcnums button.on{background:var(--vio-l);color:var(--vio-d);box-shadow:inset 0 0 0 1.5px var(--vio)}
 .rich table{border-collapse:collapse;margin:10px 0;max-width:100%;display:block;overflow-x:auto;width:max-content}.rich td,.rich th{border:1px solid #CFCBDD;padding:5px 10px}
 .phbtns{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.phbtns>.btn,.phbtns>button{margin:0;height:44px;padding:0 16px;border-radius:12px;font-size:14.5px;gap:8px;vertical-align:middle;align-self:center}
+/* кабинет как приложение */
+#appoffer{margin:0 0 18px}
+.appoff{display:flex;align-items:center;gap:14px;background:var(--sf);border-radius:20px;padding:12px 12px 12px 14px;box-shadow:var(--sh)}
+.appoff img{width:44px;height:44px;border-radius:11px;flex:none}
+.appoff b{display:block;font-size:15px}.appoff small{display:block;color:var(--mut);font-size:13px;margin-top:2px;line-height:1.35}
+.appoff .icb{width:36px;height:36px;padding:0;flex:none}
+.updbar{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:300;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:16px;padding:8px 8px 8px 14px;box-shadow:0 18px 40px -14px rgba(0,0,0,.5);font-size:14px;animation:fade .25s both;max-width:calc(100vw - 24px)}
+.updbar span{display:inline-flex;align-items:center;gap:8px}.updbar .ic{width:17px;height:17px}
+.updbar .icb{background:transparent;border:0;color:#fff;width:32px;height:32px;padding:0}.updbar .icb:hover{background:rgba(255,255,255,.12)}
+.iosl{padding-left:22px;line-height:1.55;margin:10px 0}.iosl li{margin:6px 0}
+@media(max-width:560px){.appoff{flex-wrap:wrap}.appoff .grow{flex:1 1 60%}.appoff [data-app=go],.appoff [data-app=ios]{flex:1 1 auto;order:3}}
 </style>
 </head>
 <body>
@@ -2199,7 +2216,7 @@ async function route(){
  app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');
  const h=location.hash.replace(/^#\/?/,'').split('/');
  // ученик по своей ссылке: логотип ведёт в его кабинет, а не на вход репетитора
- HOMEH=['join','hw','practice','view','lesson'].includes(h[0])&&h[1]?'#/join/'+h[1]:'#/';
+ HOMEH=['join','hw','practice','view','lesson'].includes(h[0])&&h[1]?'#/join/'+h[1]:'#/';PWA.manifest(HOMEH);
  if(h[0]==='join'&&h[1])return viewJoin(h[1]);
  if(h[0]==='lesson'&&h[1])return viewLesson(h[1]);
  if(h[0]==='view'&&h[1]&&h[2])return viewView(h[1],h[2]);
@@ -2216,6 +2233,28 @@ async function route(){
  viewHome();
 }
 window.addEventListener('hashchange',route);
+/* ---------- кабинет как приложение: кэш (sw.js) и «на главный экран» ---------- */
+const PWA={ev:null,
+ init(){const ok='serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+  if(ok){navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.t==='upd')this.updated()})}
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();this.ev=e;this.offer()});
+  addEventListener('appinstalled',()=>{this.ev=null;this.offer();toast('Кабинет добавлен на главный экран')})},
+ standalone(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true},
+ ios(){return /iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)},
+ manifest(h){let l=document.querySelector('link[rel=manifest]');if(!l){l=document.createElement('link');l.rel='manifest';document.head.appendChild(l)}const u='manifest.webmanifest?h='+encodeURIComponent(h||'#/');if(l.getAttribute('href')!==u)l.setAttribute('href',u)},
+ updated(){if($('#updbar'))return;const b=document.createElement('div');b.id='updbar';b.className='updbar';b.setAttribute('role','status');
+  b.innerHTML=`<span>${ic('redo')}Вышла новая версия кабинета</span><button class="pri mini" data-u="go">Обновить</button><button class="icb mini" data-u="x" aria-label="Позже">${ic('x')}</button>`;
+  b.onclick=e=>{const t=e.target.closest('[data-u]');if(!t)return;if(t.dataset.u==='go')location.reload();else b.remove()};document.body.appendChild(b)},
+ off(){try{return localStorage.getItem('kab-app-off')==='1'}catch(e){return false}},
+ offer(){const el=$('#appoffer');if(!el)return;const show=!this.standalone()&&!this.off()&&(this.ev||this.ios());
+  if(!show){el.innerHTML='';el.hidden=true;return}el.hidden=false;
+  el.innerHTML=`<div class="appoff rise"><img src="apple-touch-icon.png" alt="" width="44" height="44"><span class="grow"><b>Кабинет на главном экране телефона</b><small>Открывается одним касанием, как приложение, и грузится сразу.</small></span>${this.ev?`<button class="pri" data-app="go">Добавить</button>`:`<button data-app="ios">Как добавить</button>`}<button class="icb" data-app="x" aria-label="Не показывать">${ic('x')}</button></div>`;
+  el.onclick=async e=>{const b=e.target.closest('[data-app]');if(!b)return;const a=b.dataset.app;
+   if(a==='x'){try{localStorage.setItem('kab-app-off','1')}catch(_){}el.innerHTML='';el.hidden=true}
+   else if(a==='go'&&this.ev){const ev=this.ev;this.ev=null;ev.prompt();try{await ev.userChoice}catch(_){}this.offer()}
+   else if(a==='ios'){const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox"><h2>Добавить на экран «Домой»</h2><ol class="iosl"><li>Откройте эту страницу в <b>Safari</b>.</li><li>Нажмите кнопку <b>«Поделиться»</b> — квадрат со стрелкой вверх внизу экрана.</li><li>Выберите <b>«На экран „Домой“»</b> и нажмите <b>«Добавить»</b>.</li></ol><p class="hint">Значок «Кабинет» появится рядом с другими приложениями и будет открывать сразу ваш кабинет.</p><div class="mact"><button class="pri" data-m="ok">Понятно</button></div></div>`;document.body.appendChild(w);w.onclick=e=>{if(e.target===w||e.target.closest('[data-m]'))w.remove()}}}}
+};
+PWA.init();
 function rerender(){app.classList.remove('enter');if(Room.on)return;if(/\/stats$/.test(location.hash))return;const y=window.scrollY;if(curS)viewStudent(curS);else viewHome();window.scrollTo(0,y)}
 
 /* ---------- кабинет репетитора ---------- */
@@ -2373,6 +2412,7 @@ async function viewJoin(token){
   <div class="next rise"><span class="lbl">Следующее занятие</span>${nx?`<span class="who">${esc(dayLabel(ymd(nx)))}, ${esc(nx.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}))}</span><span class="when">${esc(nx.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}))}</span>
    <div class="row2"><span class="cd${cd.now?' now':''}" data-at="${+nx}">${esc(cd.t)}</span><span class="grow"></span><button class="pri" data-jb>${ic('play',1)}Войти на урок</button></div>`
    :`<span class="who">Пока не назначено</span><span class="when">Репетитор добавит занятие, и оно появится здесь.</span><div class="row2"><span class="grow"></span><button class="pri" data-jb>${ic('play',1)}Войти на урок</button></div>`}</div></section>
+ <div id="appoffer" hidden></div>
  <section class="mystat rise" id="mystat" hidden></section>
  <section class="cols">
  <div class="col">
@@ -2386,7 +2426,7 @@ async function viewJoin(token){
  ${window.KABINET_SERVER?`<a class="promo rise" href="#/practice/${esc(token)}"><span class="pic" aria-hidden="true"><i></i><i></i><i></i></span><b>Тренажёр</b><span>Задания ОГЭ и ЕГЭ по номерам, свои варианты, варианты прошлых лет и прогресс.</span><span class="go">Открыть тренажёр ${ic('right')}</span></a>`:''}
  <section class="panel rise"><h3>Доски с уроков</h3><ul class="list boards" style="margin-top:6px">${bs.map(b=>`<li><a href="#/view/${esc(token)}/${esc(b.id)}"><b>${esc(b.title)}</b><small>${fmtDate(b.updated)}</small></a></li>`).join('')||'<li class="empty">Досок пока нет. Они появятся после первого урока.</li>'}</ul></section>
  </div></section></main>`;
- for(const b of $$('[data-jb]'))b.onclick=()=>$('#jb').click();
+ for(const b of $$('[data-jb]'))b.onclick=()=>$('#jb').click();PWA.offer();
  if(window.KABINET_SERVER)myStats(token,my);
  for(const el of $$('[data-hwst]'))Promise.all(['sub:','grade:'].map(pf=>Cloud.rpc('kab_get',{p_token:token,p_item:pf+el.dataset.hwst}).catch(()=>null))).then(([sub,gr])=>{if(!el.isConnected)return;
   if(!sub){el.textContent='не сдано';el.className='chip warn';return}

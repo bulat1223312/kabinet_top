@@ -946,11 +946,24 @@ async function serveFile(req, res, root, rel, cache) {
   fs.createReadStream(full).on('error', () => res.destroy()).pipe(res);
   return true;
 }
+// манифест «приложения»: у ученика значок открывает сразу его кабинет (#/join/<ссылка>), у репетитора — главную
+function sendManifest(res, url) {
+  let h = url.searchParams.get('h') || '#/'; if (!/^#\/(join\/[A-Za-z0-9_-]{4,120})?$/.test(h)) h = '#/';
+  const st = h !== '#/';
+  const m = { name: st ? 'Кабинет ученика' : 'Кабинет репетитора', short_name: 'Кабинет', lang: 'ru', dir: 'ltr',
+    id: st ? '/?s=' + crypto.createHash('sha256').update(h).digest('hex').slice(0, 12) : '/', start_url: '/' + (st ? h : ''), scope: '/',
+    display: 'standalone', orientation: 'any', background_color: '#F3F2F8', theme_color: '#F3F2F8',
+    icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/icon-maskable.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }] };
+  res.writeHead(200, { 'Content-Type': 'application/manifest+json; charset=utf-8', 'Cache-Control': 'no-cache', ...CORS });
+  res.end(JSON.stringify(m));
+}
 async function site(req, res, url) {
   let rel;
   try { rel = decodeURIComponent(url.pathname); } catch (e) { return fail(res, 400, 'bad path'); }
   if (rel.includes('\0')) return fail(res, 400, 'bad path');
   if (rel === '/config.js') return send(res, 200, configJs(), 'text/javascript; charset=utf-8');
+  if (rel === '/manifest.webmanifest') return sendManifest(res, url);
   if (rel.startsWith('/py/')) {
     const r = await serveFile(req, res, PY_DIR, path.normalize(rel.slice(4)), 'public, max-age=2592000, immutable');
     return r === null ? fail(res, 404, 'not found') : r;
