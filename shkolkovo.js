@@ -20,6 +20,10 @@ fs.mkdirSync(RAW, { recursive: true }); fs.mkdirSync(PACK_DIR, { recursive: true
 // Свой HTTP-клиент на модулях https/http: встроенный fetch (undici) в Node 22 иногда падает
 // внутренней ошибкой assert(!this.paused) на длинных страницах и роняет весь процесс.
 const zlib = require('zlib');
+// внешние хранилища, откуда Школково берёт картинки и файлы (через наш сервер)
+const SK_HOSTS = /(^|\.)(shkolkovo\.(online|net|ru)|storage\.yandexcloud\.net|s3\.[a-z0-9-]+\.[a-z.]+)$/;
+const FILE_EXT = /\.(xlsx|xls|ods|csv|txt|docx|doc|odt|zip|rar|7z|py|pas|cpp|pdf|png|jpe?g|gif)$/i;
+const niceName = n => String(n || '').replace(/__[a-z0-9]{4,8}(\.[a-z0-9]{1,5})$/i, '$1');
 function rawGet(url, hops = 0) {
   return new Promise((resolve, reject) => {
     const U = new URL(url); const mod = U.protocol === 'http:' ? require('http') : require('https');
@@ -70,11 +74,16 @@ function imgUrl(src, sess) {
   if (!src) return null; src = src.trim();
   if (/^data:image\/(png|jpeg|gif|svg\+xml|webp);base64,/i.test(src)) return src.length < 200000 ? src : null;
   let p = null;
-  try { const u = new URL(src, BASE + '/api/latex-service/v1/GetSession/' + sess + '/'); if (/(^|\.)shkolkovo\.(online|net)$/.test(u.hostname) || u.origin === new URL(BASE).origin) p = u.pathname; } catch (e) {}
+  try { const u = new URL(src, BASE + '/api/latex-service/v1/GetSession/' + sess + '/');
+    if (/(^|\.)shkolkovo\.(online|net|ru)$/.test(u.hostname) || u.origin === new URL(BASE).origin) p = u.pathname;
+    else if (/^https?:$/.test(u.protocol) && SK_HOSTS.test(u.hostname)) p = '/x/' + u.hostname + u.pathname; } catch (e) {}
   return p ? '/api/sk' + p : null;
 }
-function clean(html, sess) {
+function clean(html, sess, files) {
   if (!html) return '';
+  // ссылки на файлы задания (xlsx, txt, …) из текста — в список файлов
+  if (files) String(html).replace(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi, (m, a, txt) => { const h = attr(a, 'href'); if (!h) return m; let u = null; try { const U = new URL(h, BASE + '/'); if (FILE_EXT.test(U.pathname) && !/\.(png|jpe?g|gif)$/i.test(U.pathname)) u = imgUrl(U.href, sess); } catch (e) {}
+    if (u && !files.some(f => f.url === u)) files.push({ name: niceName(decodeURIComponent((plain(txt) || u.split('/').pop()).trim())).slice(0, 120), url: u }); return m; });
   let s = String(html).replace(/<!--[\s\S]*?-->/g, '').replace(DROP, '');
   s = s.replace(/<\/?([a-zA-Z][a-zA-Z0-9]*)\b([^>]*)>/g, (m, tag, a) => {
     tag = tag.toLowerCase(); const close = m[1] === '/';
@@ -118,16 +127,19 @@ function extract(pp) {
     let ans = ''; const A = q.Answer;
     if (A && typeof A === 'object') ans = String(A.text || '').trim() || (A.TexSessionId ? plain(tex(A.TexSessionId)) : '');
     else if (typeof A === 'string') ans = A.trim();
+    // файлы к заданию («Вложения к задаче»): ищем ссылки на файлы где угодно в объекте задачи и в связанных с ней данных
     const files = [];
-    for (const f of [].concat(q.QuestionFiles || [], q.Files || [])) {
-      if (!f || typeof f !== 'object') continue;
-      const name = f.OriginalFilename || f.Name || f.FileName || f.Filename || f.Title || '';
-      let src = f.LocationOriginalSrc || f.Src || f.Url || f.Link || f.Path || f.Location || '';
-      if (!src && f.File && typeof f.File === 'object') src = f.File.LocationOriginalSrc || f.File.Src || f.File.Url || '';
-      const u = src ? imgUrl(src, qs) : null; if (u) files.push({ name: String(name || src.split('/').pop()).slice(0, 120), url: u });
-    }
+    const addF = (src, name) => { if (typeof src !== 'string' || !FILE_EXT.test(src.split('?')[0])) return; const u = imgUrl(src, qs); if (!u || files.some(f => f.url === u)) return; files.push({ name: niceName(String(name || decodeURIComponent(src.split('?')[0].split('/').pop()))).slice(0, 120), url: u }); };
+    const NAMEK = ['OriginalFilename', 'OriginalFileName', 'OriginalName', 'FileName', 'Filename', 'Name', 'Title', 'name', 'title', 'fileName'];
+    const walk = (o, d, seen) => { if (!o || typeof o !== 'object' || d > 6 || seen.has(o)) return; seen.add(o);
+      if (Array.isArray(o)) { for (const x of o) walk(x, d + 1, seen); return; }
+      const nm = NAMEK.map(k => o[k]).find(v => typeof v === 'string' && v);
+      for (const [k, v] of Object.entries(o)) { if (typeof v === 'string') { if (/^(https?:|\/)/.test(v) && FILE_EXT.test(v.split('?')[0]) && !/TexSession|Html/i.test(k) && !/\.(png|jpe?g|gif)$/i.test(v.split('?')[0])) addF(v, nm); } else if (k !== 'Html') walk(v, d + 1, seen); } };
+    walk(Object.fromEntries(Object.entries(q).filter(([k]) => !/TexSession/i.test(k))), 0, new Set());
+    for (const [k, m] of Object.entries(dep)) { if (/TexSession/i.test(k) || !m || typeof m !== 'object') continue; const hit = m[q.Id] || m[String(q.Id)]; if (hit) walk(hit, 0, new Set());
+      else if (!Array.isArray(m)) for (const v of Object.values(m)) if (v && typeof v === 'object' && (v.QuestionId === q.Id || v.QuestionID === q.Id)) walk(v, 0, new Set()); }
     const ansh = A && typeof A === 'object' && A.TexSessionId && tex(A.TexSessionId) ? clean(tex(A.TexSessionId), A.TexSessionId) : '';
-    out.push({ qid: q.Id, name: String(q.Name || '').trim(), qs, html: clean(qh, qs), sol: ss ? clean(tex(ss), ss) : '', ans: ans.slice(0, 200), ansh,
+    out.push({ qid: q.Id, name: String(q.Name || '').trim(), qs, html: clean(qh, qs, files), sol: ss ? clean(tex(ss), ss) : '', ans: ans.slice(0, 200), ansh,
       proof: !!q.AnswerIsProof || q.AnswerTypeId === 2 || q.AnswerTypeId === '2', files, diff: q.DifficultyId || 0 });
   }
   return out;
@@ -148,8 +160,8 @@ async function crawl(exam) {
   let done = 0;
   for (const th of themes) {
     const f = path.join(RAW, exam + '-' + th.id + '.json');
-    if (fs.existsSync(f)) { done++; continue; }
-    const first = await page('/catalog/' + th.id); if (!first) { fs.writeFileSync(f, '[]'); continue; }
+    if (fs.existsSync(f)) { let keep = true; if (/_inf$/.test(exam)) { try { keep = JSON.parse(fs.readFileSync(f, 'utf8')).v === 2; } catch (e) { keep = false; } } if (keep) { done++; continue; } }
+    const first = await page('/catalog/' + th.id); if (!first) { fs.writeFileSync(f, JSON.stringify({ v: 2, theme: th, qs: [] })); continue; }
     let qs = extract(first); const pg = first.pagination || {}; const pages = Math.min(+pg.TotalPages || 1, 400);
     for (let n = 2; n <= pages; n++) {
       if (!PP) { // какой параметр отвечает за номер страницы — определяем один раз
@@ -159,7 +171,7 @@ async function crawl(exam) {
       if (PP === '-') break;
       const t = await page(`/catalog/${th.id}?${PP}=${n}`); if (!t) break; qs = qs.concat(extract(t));
     }
-    fs.writeFileSync(f + '.tmp', JSON.stringify({ theme: th, qs })); fs.renameSync(f + '.tmp', f);
+    fs.writeFileSync(f + '.tmp', JSON.stringify({ v: 2, theme: th, qs })); fs.renameSync(f + '.tmp', f);
     done++; log(`${exam} ${done}/${themes.length}  №${th.num} ${th.name} — ${qs.length} задач`);
   }
   return themes;
@@ -192,7 +204,7 @@ function build(exam, themes) {
   return tasks.length;
 }
 
-module.exports = { clean, plain, extract };
+module.exports = { clean, plain, extract, imgUrl };
 if (require.main === module) (async () => {
   const args = process.argv.slice(2);
   if (args[0] === 'probe') {

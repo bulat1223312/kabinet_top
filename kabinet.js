@@ -685,8 +685,10 @@ async function packsApi(req, res, url) {
 /* ---------------- картинки и файлы заданий Школково ---------------- */
 // Формулы и рисунки из базы Школково подгружаются через наш сервер и кэшируются на диске.
 const SK_DIR = path.join(DATA, 'shkolkovo', 'cache');
-const SK_PATH = /^\/api\/sk(\/(?:api\/latex-service\/v1\/GetSession\/\d{1,12}\/[\w.\-]{1,120}|st\/[^?#]{1,300}|public\/[^?#]{1,300}|upload[s]?\/[^?#]{1,300}|files?\/[^?#]{1,300}))$/;
-const SK_TYPES = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', txt: 'text/plain; charset=utf-8', csv: 'text/csv; charset=utf-8', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', ods: 'application/vnd.oasis.opendocument.spreadsheet', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword', zip: 'application/zip', pdf: 'application/pdf', py: 'text/plain; charset=utf-8' };
+// любые файлы с сайтов Школково и хранилищ, откуда он берёт картинки; только безопасные типы файлов
+const SK_PATH = /^\/api\/sk(\/(?:x\/([a-z0-9.-]{3,80})\/)?[\w.\-%~()+,@!$/]{1,400})$/i;
+const SK_HOSTS = /(^|\.)(shkolkovo\.(online|net|ru)|storage\.yandexcloud\.net|s3\.[a-z0-9-]+\.[a-z.]+)$/;
+const SK_TYPES = { svg: 'image/svg+xml', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', txt: 'text/plain; charset=utf-8', csv: 'text/csv; charset=utf-8', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', xls: 'application/vnd.ms-excel', ods: 'application/vnd.oasis.opendocument.spreadsheet', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', doc: 'application/msword', zip: 'application/zip', pdf: 'application/pdf', py: 'text/plain; charset=utf-8', odt: 'application/vnd.oasis.opendocument.text', rar: 'application/vnd.rar', '7z': 'application/x-7z-compressed', pas: 'text/plain; charset=utf-8', cpp: 'text/plain; charset=utf-8', tsv: 'text/plain; charset=utf-8' };
 const skWait = new Map();
 // постоянные соединения к Школково: картинки формул грузятся параллельно и без повторных рукопожатий.
 // (встроенный fetch в Node 22 иногда падает внутренней ошибкой — здесь обычный модуль https)
@@ -708,7 +710,9 @@ function skFetch(url, hops = 0) {
 }
 async function skProxy(req, res, url) {
   if (!allow('sk:' + clientIp(req), 60, 600)) return fail(res, 429, 'slow down');
-  const m = SK_PATH.exec(url.pathname); if (!m || m[1].includes('..')) return fail(res, 404, 'not found');
+  const m = SK_PATH.exec(url.pathname); if (!m || m[1].includes('..') || m[1].includes('//')) return fail(res, 404, 'not found');
+  const host = m[2] ? m[2].toLowerCase() : null; if (host && !SK_HOSTS.test(host)) return fail(res, 404, 'not found');
+  const rel = host ? m[1].slice(3 + host.length) : m[1];
   const ext = (/\.([a-z0-9]{1,5})$/i.exec(m[1]) || [])[1]; const type = SK_TYPES[(ext || '').toLowerCase()];
   if (!type) return fail(res, 404, 'not found');
   fs.mkdirSync(SK_DIR, { recursive: true });
@@ -717,7 +721,7 @@ async function skProxy(req, res, url) {
   try { return send(fs.readFileSync(f)); } catch (e) {}
   try {
     if (!skWait.has(f)) skWait.set(f, (async () => {
-      const buf = await skFetch((process.env.SK_BASE || 'https://3.shkolkovo.online') + m[1]);
+      const buf = await skFetch((host ? 'https://' + host : (process.env.SK_BASE || 'https://3.shkolkovo.online')) + rel);
       fs.writeFileSync(f + '.tmp', buf); fs.renameSync(f + '.tmp', f); return buf;
     })().finally(() => setTimeout(() => skWait.delete(f), 1000)));
     return send(await skWait.get(f));

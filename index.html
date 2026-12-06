@@ -3137,7 +3137,7 @@ const richCache=new Map();
 function richSafe(html){if(richCache.has(html))return richCache.get(html);const d=new DOMParser().parseFromString('<div>'+String(html||'')+'</div>','text/html');
  const clean=n=>{for(const c of [...n.childNodes]){if(c.nodeType===3)continue;if(c.nodeType!==1){c.remove();continue}
   if(!RICH_TAGS.has(c.tagName)){if(/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|SVG|MATH|TEMPLATE|LINK|META|FORM|INPUT|BUTTON|TEXTAREA|SELECT|VIDEO|AUDIO|NOSCRIPT)$/.test(c.tagName)){c.remove();continue}clean(c);c.replaceWith(...c.childNodes);continue}
-  for(const a of [...c.attributes]){const k=a.name,v=a.value;const ok=(k==='class'&&/^[\w -]{0,80}$/.test(v))||((k==='colspan'||k==='rowspan')&&/^\d{1,2}$/.test(v))||k==='alt'||(k==='src'&&c.tagName==='IMG'&&/^(\/api\/sk\/[^"'\s]+|data:image\/(png|jpeg|gif|webp);base64,[\w+\/=]+)$/.test(v))||(k==='style'&&/^text-align:(left|right|center)$/.test(v));if(!ok)c.removeAttribute(k)}
+  for(const a of [...c.attributes]){const k=a.name,v=a.value;const ok=(k==='class'&&/^[\w -]{0,80}$/.test(v))||((k==='colspan'||k==='rowspan')&&/^\d{1,2}$/.test(v))||k==='alt'||(k==='src'&&c.tagName==='IMG'&&/^(\/api\/sk\/[^"'\s]+|data:image\/(png|jpeg|gif|webp|svg\+xml);base64,[\w+\/=]+)$/.test(v))||(k==='style'&&/^text-align:(left|right|center)$/.test(v));if(!ok)c.removeAttribute(k)}
   if(c.tagName==='IMG'){if(!c.getAttribute('src')){c.replaceWith(c.getAttribute('alt')||'');continue}c.setAttribute('loading','lazy')}
   clean(c)}};
  clean(d.body.firstChild);const out=d.body.firstChild.innerHTML;if(richCache.size>300)richCache.delete(richCache.keys().next().value);richCache.set(html,out);return out}
