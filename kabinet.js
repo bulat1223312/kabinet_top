@@ -387,7 +387,7 @@ function variantsOf(D) {
 // откуда задание: реальный экзамен (основная волна, досрок, резерв, демоверсия ФИПИ), пробник / СтатГрад или тренировочное
 const SRC_STAT = /статград|пробн|тренировочн/i, SRC_REAL = /досрок|основн|резерв|демо|егкр|апробац|волн|фипи|(егэ|огэ)\s*[-–—]?\s*20\d\d|20\d\d\s*(год|г\.)/i;
 function srcKind(t) { const s = String(t.var || '') + ' ' + String(t.src || '').replace(/^Своя база$/, ''); if (SRC_STAT.test(s)) return 'stat'; if (SRC_REAL.test(s)) return 'real'; return 'train'; }
-const pub = t => ({ id: t.id, exam: t.exam, num: t.num, kind: t.kind || 'short', text: t.img === false || t.fig || (t.pack && !t.img) ? (t.text || '') : '', img: t.pack ? !!t.img : t.img !== false, fig: !!t.fig, file: t.file || null, src: t.src || '', sub: t.sub || '', ...(t.html ? { html: t.html } : {}), ...(t.files ? { files: t.files } : {}) });
+const pub = t => ({ id: t.id, exam: t.exam, num: t.num, kind: t.kind || 'short', text: t.img === false || t.fig || (t.pack && !t.img) ? (t.text || '') : '', img: t.pack ? !!t.img : t.img !== false, fig: !!t.fig, file: t.file || null, src: t.src || '', sub: t.sub || '', ...(t.grp ? { grp: t.grp } : {}), ...(t.html ? { html: t.html } : {}), ...(t.files ? { files: t.files } : {}) });
 const numKey = n => { const m = /^(\d+)(?:\.(\d+))?/.exec(n || ''); return m ? +m[1] * 100 + (+m[2] || 0) : 1e6; };
 /* решения из тренажёра: ученик прикладывает фото или файл к заданию, репетитор видит их у себя */
 db.exec(`create table if not exists patt (rid integer primary key autoincrement, token text not null, id text not null, name text not null, file text not null, type text not null, size integer not null, at integer not null);
@@ -597,6 +597,21 @@ async function practice(req, res, url) {
       if (from === 'mix') for (const n of Object.keys(by)) { const r = by[n].filter(t => srcKind(t) === 'real'); if (r.length) by[n] = r; }
       const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = crypto.randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
       list = [];
+      if (q.get('fmt') === 'ent') {
+        // пробный ЕНТ как настоящий: 25 заданий с одним ответом, 5 по одному контексту, 5 на соответствие, 5 с несколькими ответами
+        const all = Object.values(by).flat(), fresh = a => shuffle(a.filter(t => !done.has(t.id))).concat(shuffle(a.filter(t => done.has(t.id))));
+        const isMulti = t => t.sub === 'Несколько ответов', isMatch = t => t.sub === 'Соответствие';
+        const singles = all.filter(t => !t.grp && !isMulti(t) && !isMatch(t) && t.kind !== 'photo' && /^[A-F]$/.test(String(t.ans || '')));
+        // равномерно по темам: по кругу берём из каждой темы следующее новое задание
+        const byNum = new Map(); for (const t of fresh(singles)) { if (!byNum.has(t.num)) byNum.set(t.num, []); byNum.get(t.num).push(t); }
+        const order = shuffle([...byNum.keys()]); let k = 0;
+        while (list.length < 25 && order.some(n => byNum.get(n).length)) { const n = order[k++ % order.length]; const L = byNum.get(n); if (L.length) list.push(L.shift()); }
+        const groups = new Map(); for (const t of all) if (t.grp) { if (!groups.has(t.grp)) groups.set(t.grp, []); groups.get(t.grp).push(t); }
+        const G = shuffle([...groups.values()].filter(g => g.length >= 4)).sort((x, y) => x.filter(t => done.has(t.id)).length / x.length - y.filter(t => done.has(t.id)).length / y.length);
+        if (G.length) list.push(...G[0].sort((x, y) => String(x.id) < String(y.id) ? -1 : 1).slice(0, 5));
+        list.push(...fresh(all.filter(isMatch)).slice(0, 5), ...fresh(all.filter(isMulti)).slice(0, 5));
+        return sendJson(res, 200, list.map(pub));
+      }
       for (const a of Object.values(by)) {
         let pool;
         if (pick === 'review') pool = shuffle(a.filter(t => due.has(t.id)));

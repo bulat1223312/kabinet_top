@@ -956,6 +956,9 @@ body .shdrop button:hover:not(:disabled){background:#CDE0F5}.shdrop button:disab
 .mtab td{padding:11px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}.mtab td a{font-weight:700;color:var(--ink);text-decoration:none}.mtab td a:hover{color:var(--vio)}
 .mtab tfoot td{font-weight:800;border-bottom:0}
 @media(max-width:900px){.mtiles{grid-template-columns:1fr 1fr}.mt.main{grid-column:1/-1}.mnav{margin-left:0;order:3;width:100%;justify-content:space-between}.mcur{order:2;margin-left:auto}}
+.enthead{display:flex;gap:12px;align-items:baseline;margin:22px 4px 10px;color:var(--ink2)}.enthead b{font:800 15px/1 var(--fd);color:var(--vio);white-space:nowrap}.enthead span{font-size:14px}
+.entsum .entgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.entgrid div{background:var(--sf2);border-radius:14px;padding:12px 14px}.entgrid small{display:block;color:var(--mut);font-size:12.5px;font-weight:600}.entgrid b{font:800 24px/1.2 var(--fd)}.entgrid i{font-style:normal;color:var(--mut);font-size:15px;font-weight:600}
+@media(max-width:700px){.entsum .entgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -3887,6 +3890,7 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
  const nextN=nums.map(n=>{const s=st[n]||{ok:0,tried:0};return{n,left:counts[n]-s.ok,rate:s.tried?s.ok/s.tried:.5,share:s.ok/counts[n]}}).filter(x=>x.left>0).sort((a,b)=>(a.share-b.share)||(a.rate-b.rate)||numSort(a.n,b.n))[0];
  const url=(m,a)=>`#/practice/${esc(token)}/${ex}/${m}${a!=null?'/'+encodeURIComponent(a):''}`;
  const examCfg=`nums=${nums.join(',')}&per=1&pick=new&tm=${PR_EXAM_MIN[ex]||0}&t=Пробный экзамен`;
+ const ENT=ex==='ent_inf',entCfg=`fmt=ent&pick=new&tm=${PR_EXAM_MIN[ex]}&t=Пробный ЕНТ`;
  const lvl=(s,c)=>!s.tried?'new':s.ok/c>=.8?'top':s.ok/c>=.3||s.ok>=10?'mid':'low';
  app.innerHTML=navHTML(`<a class="btn ghost" href="#/join/${esc(token)}">${ic('back')}<span class="nl">Кабинет</span></a>`)+`<main class="wrap">
  <div class="shead rise"><div><h1>Тренажёр</h1></div>${skChip(cat.days,true)}</div>
@@ -3900,7 +3904,7 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
   if(rv.due)return `<section class="prrev rise"><span class="mi">${ic('redo')}</span><div><b>Пора повторить: ${rv.due} ${plural(rv.due,'задание','задания','заданий')}</b><span>Задачи, в которых вы ошиблись пару дней назад. Решите их снова, чтобы закрепить.</span></div><a class="btn pri" href="${url('c',`nums=${nums.join(',')}&per=10&pick=review&tm=0&t=Повторение`)}">Повторить</a></section>`;
   const d=Math.max(1,Math.ceil((rv.next-Date.now())/864e5));return `<p class="prrevsoon rise">${ic('redo')}Следующее повторение — ${d===1?'завтра':'через '+d+' '+plural(d,'день','дня','дней')}: ${rv.wait} ${plural(rv.wait,'задание','задания','заданий')} с ошибками ${rv.wait%10===1&&rv.wait%100!==11?'вернётся само':'вернутся сами'}.</p>`})()}
  <section class="prmodes rise">
-  <a class="prmode exam" href="${url('c',examCfg)}" data-a="prexam"><span class="mi">${ic('clock')}</span><b>Пробный экзамен</b><span>По одному заданию на каждый номер${PR_EXAM_MIN[ex]?`, таймер ${prDur(PR_EXAM_MIN[ex])}`:''}. Ответы проверяются в конце.</span></a>
+  ${ENT?`<a class="prmode exam" href="${url('c',entCfg)}"><span class="mi">${ic('clock')}</span><b>Пробный ЕНТ</b><span>40 заданий как на настоящем тесте: 25 с одним ответом, 5 по тексту, 5 на соответствие и 5 с несколькими ответами. 80 минут, до 50 баллов.</span></a>`:`<a class="prmode exam" href="${url('c',examCfg)}" data-a="prexam"><span class="mi">${ic('clock')}</span><b>Пробный экзамен</b><span>По одному заданию на каждый номер${PR_EXAM_MIN[ex]?`, таймер ${prDur(PR_EXAM_MIN[ex])}`:''}. Ответы проверяются в конце.</span></a>`}
   <button class="prmode" data-a="prbuild"><span class="mi">${ic('plus')}</span><b>Собрать свой вариант</b><span>Выберите номера, сколько заданий на каждый и нужен ли таймер.</span></button>
   ${wrongN?`<a class="prmode fix" href="${url('c',`nums=${nums.join(',')}&per=5&pick=wrong&tm=0&t=Работа над ошибками`)}"><span class="mi">${ic('pen')}</span><b>Работа над ошибками</b><span>${wrongN} ${plural(wrongN,'задание','задания','заданий')}, где ответ был неверным. Попробуйте ещё раз.</span></a>`
    :`<div class="prmode off"><span class="mi">${ic('pen')}</span><b>Работа над ошибками</b><span>Здесь соберутся задания, в которых вы ошиблись.</span></div>`}
@@ -3911,7 +3915,7 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
   <div class="bar"><i style="width:${p}%"></i></div><small>${s.ok} из ${counts[n]}${s.tried?` · точность ${Math.round(s.ok/s.tried*100)}%`:''}</small></a>`}).join('')}</div></main>`;
 }
 /* время экзамена, минуты (для пробного экзамена) */
-const PR_EXAM_MIN={ege_inf:235,ege_prof:235,oge_inf:150,oge_math:235};
+const PR_EXAM_MIN={ege_inf:235,ege_prof:235,oge_inf:150,oge_math:235,ent_inf:80};
 const prDur=m=>m>=60?`${Math.floor(m/60)} ч${m%60?' '+(m%60)+' мин':''}`:`${m} мин`;
 /* конструктор варианта */
 function prBuild(){const ex=PR.ex,cat=PR.cat,counts=cat.exams[ex]||{},nums=Object.keys(counts).sort(numSort),E=EXAMS[ex]||{};
@@ -3965,7 +3969,8 @@ async function prSolve(ex,mode,arg){const my=rid,tok=PR.token;PR.mode=mode;PR.re
   :mode==='c'?await prApi(`/api/practice/variant?t=${encodeURIComponent(tok)}&ex=${ex}&${prCfgQ(arg)}`)
   :await prApi(`/api/practice/variant?t=${encodeURIComponent(tok)}&ex=${ex}${arg?'&name='+encodeURIComponent(arg):''}`)}catch(e){toast(e.message);location.hash=`#/practice/${tok}/${ex}`;return}
  if(my!==rid)return;
- if(mode==='c'){const c=new URLSearchParams(arg);PR.deadline=+c.get('tm')?Date.now()+(+c.get('tm'))*60000:0;PR.cname=c.get('t')||'Свой вариант';
+ PR.ent=false;if(mode==='c'){const c=new URLSearchParams(arg);PR.ent=c.get('fmt')==='ent';PR.deadline=+c.get('tm')?Date.now()+(+c.get('tm'))*60000:0;PR.cname=c.get('t')||'Свой вариант';
+  if(PR.ent){let first=null;for(const [i,t] of PR.list.entries()){if(!t.grp){first=null;continue}const k=t.text.lastIndexOf('\n\n',t.text.search(/\n[A-F]\) /));if(first&&first.grp===t.grp&&k>0)t.text=`(текст — в задании ${first.i+1})`+t.text.slice(k);else if(!first||first.grp!==t.grp)first={grp:t.grp,i}}}
   if(!PR.list.length){toast(c.get('pick')==='wrong'?'Заданий с ошибками нет — отлично!':'По выбранным номерам заданий нет');location.hash=`#/practice/${tok}/${ex}`;return}}else PR.deadline=0;
  if(my!==rid)return;
  const prog=PR.cat.progress||{};
@@ -3981,14 +3986,15 @@ function prDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex;co
    <div class="prnav${PR.anim?' rise':''}"><button data-a="prprev"${PR.i?'':' disabled'}>${ic('left')}Назад</button>${t&&t.kind!=='photo'&&!PR.res[t.id]?`<button class="pri" data-a="prcheck">Проверить</button><button data-a="prshow">Показать ответ</button>`:t&&t.kind==='photo'&&!PR.res[t.id]?`<button class="pri" data-a="prshow">Показать ответ</button>`:''}<span class="grow"></span><button data-a="prnext"${PR.i<PR.list.length-1?'':' disabled'}>Дальше${ic('right')}</button></div></main>`;
   const inp=$('[data-pa]');if(inp&&!inp.disabled){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')A.prcheck()}}return}
  const fin=PR.fin;const short=PR.list.filter(t=>t.kind!=='photo');const score=short.filter(t=>PR.res[t.id]&&PR.res[t.id].ok).length;
- app.innerHTML=navHTML(back)+`<main class="wrap hw"><div class="shead${PR.anim?' rise':''}"><div><h1>${esc(PR.title)}</h1><p class="hint" style="margin:8px 0 0;font-size:15px">Заданий: ${PR.list.length}</p></div>${!fin&&PR.deadline?`<div class="prtimer" id="prtimer">${ic('clock')}<b>${prLeft()}</b></div>`:''}${fin&&short.length?`<div class="prscore"><b id="prscore" data-v="${score}" style="--p:${Math.round(score/short.length*100)}">${score}</b><span>из ${short.length}<br>верно</span></div>`:''}</div>
-  ${PR.list.map((t,i)=>prTaskHTML(t,i,true)).join('')}
+ app.innerHTML=navHTML(back)+`<main class="wrap hw"><div class="shead${PR.anim?' rise':''}"><div><h1>${esc(PR.title)}</h1><p class="hint" style="margin:8px 0 0;font-size:15px">Заданий: ${PR.list.length}</p></div>${!fin&&PR.deadline?`<div class="prtimer" id="prtimer">${ic('clock')}<b>${prLeft()}</b></div>`:''}${fin&&short.length?(PR.ent?(()=>{const P=entTotal();return `<div class="prscore"><b id="prscore" data-v="${P.pts}" style="--p:${Math.round(P.pts/P.max*100)}">${P.pts}</b><span>из ${P.max}<br>баллов</span></div>`})():`<div class="prscore"><b id="prscore" data-v="${score}" style="--p:${Math.round(score/short.length*100)}">${score}</b><span>из ${short.length}<br>верно</span></div>`):''}</div>
+  ${fin&&PR.ent?entSummary():''}
+  ${PR.list.map((t,i)=>(PR.ent?entHead(t,i):'')+prTaskHTML(t,i,true)).join('')}
   <div class="prnav${PR.anim?' rise':''}">${fin?`<a class="btn pri" href="#/practice/${esc(tok)}/${ex}">Готово</a>`:`<button class="pri" data-a="prfinish" style="height:48px;padding:0 24px">${ic('play',1)}Завершить и проверить</button><span class="hint" style="margin:0">Ответы проверятся все сразу, как на экзамене.</span>`}</div></main>`;
  if(!fin&&PR.deadline){const my=rid;clearInterval(PR.tick);PR.tick=setInterval(()=>{const el=$('#prtimer');if(my!==rid||!el)return clearInterval(PR.tick);
   const left=PR.deadline-Date.now();el.querySelector('b').textContent=prLeft();el.classList.toggle('warn',left<5*60000);
   if(left<=0){clearInterval(PR.tick);toast('Время вышло — проверяем ответы',4000);A.prfinish()}},1000)}}
 function prLeft(){const l=Math.max(0,PR.deadline-Date.now()),h=Math.floor(l/36e5),m=Math.floor(l/6e4)%60,sec=Math.floor(l/1e3)%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(sec).padStart(2,'0')}
-function prCfgQ(cfg){const c=new URLSearchParams(cfg),o=new URLSearchParams();for(const k of ['nums','per','pick','from'])if(c.get(k))o.set(k,c.get(k));return o.toString()}
+function prCfgQ(cfg){const c=new URLSearchParams(cfg),o=new URLSearchParams();for(const k of ['nums','per','pick','from','fmt'])if(c.get(k))o.set(k,c.get(k));return o.toString()}
 async function prTutorAtt(s){if(!$('#prattpanel')||!Vault.on)return;let L=[];
  try{PR.student=false;L=await prApi(`/api/practice/attach?t=${encodeURIComponent(s.token)}`)}catch(e){return}
  // страница могла перерисоваться, пока шёл запрос — берём панель заново
@@ -4275,6 +4281,25 @@ function skTick(){const c=PR.cat;if(!c||!Array.isArray(c.days))return;const t=da
  if(s.n<2)return;if(!SK_MS.includes(s.n)){setTimeout(()=>toast(`🔥 Серия: ${s.n} ${plural(s.n,'день','дня','дней')} подряд!`,2600),900);return}
  setTimeout(()=>{confetti();const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox skwin"><div class="skfire" aria-hidden="true">🔥</div><h2>${s.n} ${plural(s.n,'день','дня','дней')} подряд!</h2><p>${esc(SK_TXT[s.n]||'Серия продолжается — так держать!')}</p>${s.best>s.n?`<p class="hint">Рекорд — ${s.best}. Осталось ${s.best-s.n+1}, чтобы побить.</p>`:''}<div class="mact"><button class="pri" data-m="ok">Продолжаю</button></div></div>`;
   document.body.appendChild(w);w.onclick=e=>{if(e.target===w||e.target.closest('[data-m]'))w.remove()}},700)}
+
+/* ---------- пробный ЕНТ: разделы и баллы как у НЦТ ----------
+   1–25 и 26–30 (по тексту): 1 балл. 31–35 соответствие и 36–40 «один или несколько ответов»: до 2 баллов, частично — 1. */
+const entKind=t=>t.sub==='Соответствие'?'match':t.sub==='Несколько ответов'?'multi':t.grp?'ctx':'one';
+const ENT_HEAD={one:'Задания с выбором одного правильного ответа из четырёх.',ctx:'Задания на основе текста: прочитайте текст и выберите один правильный ответ.',match:'Задания на установление соответствия: для A и B выберите по одному варианту.',multi:'Задания с выбором одного или нескольких правильных ответов.'};
+function entHead(t,i){const k=entKind(t),p=i?entKind(PR.list[i-1]):'';if(k===p)return '';const n=PR.list.filter(x=>entKind(x)===k).length;
+ return `<div class="enthead${PR.anim?' rise':''}"><b>${i+1}–${i+n}</b><span>${ENT_HEAD[k]}${k==='match'||k==='multi'?' До 2 баллов за задание.':' 1 балл за задание.'}</span></div>`}
+function entPts(t){const r=PR.res[t.id];if(!r)return 0;const k=entKind(t),g=String(r.given||'').toUpperCase().replace(/[^A-Z0-9]/g,''),a=String(r.ans||t.ans||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+ if(k==='one'||k==='ctx')return r.ok?1:0;
+ if(k==='match'){let p=0;for(let i=0;i<a.length;i++)if(g[i]===a[i])p++;return Math.min(2,p)}
+ const G=new Set(g.replace(/[^A-F]/g,'')),A=new Set(a.replace(/[^A-F]/g,''));let c=0,w=0;for(const x of G)A.has(x)?c++:w++;const K=A.size;
+ if(w>=2)return 0;if(c===K&&w===0)return 2;
+ if(K===1)return c===1&&w===1?1:0;
+ if(K===2)return c>=1?1:0;
+ return (c===2)||(c===3&&w===1)?1:0}
+function entTotal(){let pts=0,max=0;for(const t of PR.list){const k=entKind(t);max+=k==='match'||k==='multi'?2:1;pts+=entPts(t)}return {pts,max}}
+function entSummary(){const P=entTotal(),by={one:[0,0],ctx:[0,0],match:[0,0],multi:[0,0]};for(const t of PR.list){const k=entKind(t);by[k][0]+=entPts(t);by[k][1]+=k==='match'||k==='multi'?2:1}
+ return `<section class="panel entsum rise"><h3>Результат пробного ЕНТ</h3><div class="entgrid">${[['one','Один ответ'],['ctx','По тексту'],['match','Соответствие'],['multi','Несколько ответов']].filter(([k])=>by[k][1]).map(([k,n])=>`<div><small>${n}</small><b>${by[k][0]}<i> / ${by[k][1]}</i></b></div>`).join('')}</div>
+ <p class="hint" style="margin:10px 0 0">${P.pts<5?'Порог по профильному предмету — 5 баллов: пока он не пройден.':`Порог по профильному предмету (5 баллов) пройден.`} Баллы считаются как у НЦТ: за соответствие и «несколько ответов» дают 1 балл, если ошибка одна.</p></section>`}
 </script>
 </body>
 </html>
