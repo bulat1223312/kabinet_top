@@ -315,6 +315,35 @@ function longAnswer(t) {
   if (t.kind === 'photo') return true;
   return /[π∈ℤℝ√∞∪∩≤≥]|(^|\s)[аб]\)|\bk\b/.test(String(t.ans || ''));
 }
+// починка готовых баз после загрузки (не трогает файлы на диске):
+// · задания 20/21 ЕГЭ «Для игры, описанной в задании 19…» получают условие игры из своего задания 19;
+// · задания, которым нужен файл, а файла нет, и задания с потерянными числами — убираются из выдачи;
+// · «ответ», который не набрать (многострочный, словами) в математике — развёрнутый.
+const PACK_BAD = new Set(['sk-6084', 'sk-6092']);
+const FILE_NUMS = new Set(['3', '9', '10', '14', '17', '18', '22', '24', '26', '27']);
+const FILE_RX = /(откройте|в файле|файл[еа]?\s|файлов|прилагаем|электронн\w+ таблиц)/i;
+function packFix(cur) {
+  const skn = t => /^sk-\d+$/.test(t.id) ? +t.id.slice(3) : NaN;
+  const g19 = cur.tasks.filter(t => t.num === '19' && /игр/i.test(t.text || '') && !isNaN(skn(t))).sort((a, b) => skn(a) - skn(b));
+  const drop = new Set(); let fixed = 0;
+  for (const t of cur.tasks) {
+    if (PACK_BAD.has(t.id)) { drop.add(t.id); continue; }
+    if (/_inf$/.test(cur.exam) && FILE_NUMS.has(t.num) && !(t.files && t.files.length) && !t.file && FILE_RX.test(t.text || '')) { drop.add(t.id); continue; }
+    if (/_(math|prof|base)$/.test(cur.exam) && t.kind === 'short' && /\n|[а-яё]{4,}\s+[а-яё]/i.test(String(t.ans || ''))) t.kind = 'photo';
+    if ((t.num === '20' || t.num === '21') && /описанн\w* в задани\w* 19|для игры, описанной/i.test(t.text || '')) {
+      const x = skn(t); let q = null;
+      for (const c of g19) { const d = x - skn(c); if (d > 0 && d <= 2) q = c; }
+      if (!q || !q.html) { drop.add(t.id); continue; }
+      const base = t.html0 || t.html || '';
+      t.html0 = base;
+      t.html = '<div class="ctx19"><b>Условие игры (из задания 19)</b>' + q.html + '</div>' + base;
+      t.text = ((q.text || '') + '\n\n' + (t.text || '')).slice(0, 6000);
+      fixed++;
+    }
+  }
+  if (drop.size) { cur.tasks = cur.tasks.filter(t => !drop.has(t.id)); }
+  if (drop.size || fixed) console.log('pack fix', cur.exam, 'убрано', drop.size, 'дополнено', fixed);
+}
 function packsLoad() {
   PK.byExam = new Map(); PK.byId = new Map();
   const files = fs.readdirSync(PACK_DIR).filter(f => /^[a-z_]+(\.[a-z0-9_]+)?\.json$/.test(f)).sort();
@@ -326,6 +355,7 @@ function packsLoad() {
       for (const t of tasks) PK.byId.set(t.id, t);
     } catch (e) { console.error('pack', f, e.message); }
   }
+  for (const cur of PK.byExam.values()) packFix(cur);
   try { PK.mt = fs.statSync(PACK_DIR).mtimeMs; } catch (e) {}
   PK.v++;
 }
