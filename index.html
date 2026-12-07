@@ -1211,6 +1211,29 @@ a[href],button,label.btn,[data-a]{cursor:pointer}
 .skfire .ic{width:72px;height:72px;stroke:#F08A00;stroke-width:1.6}
 .skchip .ic{width:16px;height:16px;stroke:#E07A00}
 .skchip .ic{align-self:center}
+
+/* полировка по better-ui / better-layout / better-motion */
+html{scroll-padding-top:84px}
+.panel,.card,.snext,.exmap,.mscard,.msfix,.msfirst{border:1px solid transparent;box-shadow:0 0 0 1px rgba(23,20,31,.06),0 1px 2px rgba(23,20,31,.04),0 10px 28px -18px rgba(23,20,31,.22)}
+.addcard{box-shadow:none}
+.home .next:hover,.snext:hover,.skcard:hover,.card:hover,.promo:hover{transform:none}
+@media(hover:hover){
+ .card:hover,.snext:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(23,20,31,.06),0 2px 4px rgba(23,20,31,.04),0 18px 40px -12px rgba(60,40,140,.22)}
+ .home .next:hover{transform:translateY(-3px);box-shadow:0 22px 44px -16px rgba(23,20,31,.55)}
+ .skcard:hover,.promo:hover{transform:translateY(-3px)}
+}
+.addcard:hover{transform:none}
+.nav .tab{height:44px}
+.mr{padding:11px 10px}
+@media(pointer:coarse){.trow button.mini,.lrow button.mini{height:40px;padding:0 14px}}
+.av,.me,.stile,.nav .icb,.trow .tt{flex-shrink:0}
+.home .hhead .hbtns button.dark{background:var(--sf);color:var(--ink);border:1px solid var(--line)}
+.home .hhead .hbtns button.dark:hover{border-color:#CFC9DF;background:#FCFBFF}
+.snext button.dark{background:var(--vio);border-color:var(--vio);box-shadow:0 10px 24px -12px rgba(107,78,255,.9)}
+.snext button.dark:hover{background:var(--vio-d);border-color:var(--vio-d)}
+.nav .navr #jb{background:var(--sf);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.nav .navr #jb:hover{border-color:#CFC9DF;background:#FCFBFF}
+.rise{animation-duration:.4s}
 </style>
 </head>
 <body>
@@ -4535,7 +4558,7 @@ function homeCards(c,token){
  const done=rows.filter(r=>r.lv==='a').length,inp=rows.filter(r=>r.lv==='m').length,topic=EXAMS[ex].topic;
  const href=n=>`#/practice/${esc(token)}/${ex}/n/${encodeURIComponent(n)}`;
  mp.hidden=false;mp.innerHTML=`<div class="phead"><div><h3>Мой прогресс · ${esc(EXAMS[ex].t)}</h3><p class="hint">Освоено ${done} из ${rows.length}${inp?`, в работе ${inp}`:''} · нажми, чтобы потренировать</p></div><span class="mpc">${Math.round(done/rows.length*100)}%</span></div>
-  ${topic?`<ul class="mrows">${rows.map(r=>`<li><a class="mr ${r.lv}" href="${href(r.n)}"><span class="mn">${esc(numTitle(ex,r.n)||r.n)}</span><span class="mb"><i style="width:${r.pc||0}%"></i></span><span class="mv">${r.pc==null?'—':r.pc+'%'}</span></a></li>`).join('')}</ul>`
+  ${topic?`<ul class="mrows">${rows.map(r=>`<li><a class="mr ${r.lv}" href="${href(r.n)}" title="${esc(numTitle(ex,r.n)||r.n)}"><span class="mn">${esc(numTitle(ex,r.n)||r.n)}</span><span class="mb"><i style="width:${r.pc||0}%"></i></span><span class="mv">${r.pc==null?'—':r.pc+'%'}</span></a></li>`).join('')}</ul>`
   :`<div class="mcells">${rows.map(r=>`<a class="mc ${r.lv}" href="${href(r.n)}" title="${esc(numTitle(ex,r.n)||'')}${r.pc==null?'':' · '+r.pc+'% верно'}"><b>${esc(r.n)}</b><small>${r.pc==null?'—':r.pc+'%'}</small></a>`).join('')}</div>`}`}
 async function myStats(token,my){const box=$('#mystat');if(!box)return;let c;
  try{PR.student=true;c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}&tz=${new Date().getTimezoneOffset()}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){return}
