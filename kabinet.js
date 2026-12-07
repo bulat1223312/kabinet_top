@@ -637,8 +637,11 @@ async function practice(req, res, url) {
         const order = shuffle([...byNum.keys()]); let k = 0;
         while (list.length < 25 && order.some(n => byNum.get(n).length)) { const n = order[k++ % order.length]; const L = byNum.get(n); if (L.length) list.push(L.shift()); }
         const groups = new Map(); for (const t of all) if (t.grp) { if (!groups.has(t.grp)) groups.set(t.grp, []); groups.get(t.grp).push(t); }
-        const G = shuffle([...groups.values()].filter(g => g.length >= 4)).sort((x, y) => x.filter(t => done.has(t.id)).length / x.length - y.filter(t => done.has(t.id)).length / y.length);
+        const G5 = [...groups.values()].filter(g => g.length >= 5);
+        const G = shuffle(G5.length ? G5 : [...groups.values()].filter(g => g.length >= 4)).sort((x, y) => x.filter(t => done.has(t.id)).length / x.length - y.filter(t => done.has(t.id)).length / y.length);
         if (G.length) list.push(...G[0].sort((x, y) => String(x.id) < String(y.id) ? -1 : 1).slice(0, 5));
+        // текст короче пяти вопросов — добираем до 40 заданием с одним ответом
+        { const n = 30 - list.length; if (n > 0) { const rest = Object.values(Object.fromEntries([...byNum].map(([k, v]) => [k, v]))).flat(); list.splice(25, 0, ...rest.slice(0, n)); } }
         list.push(...fresh(all.filter(isMatch)).slice(0, 5), ...fresh(all.filter(isMulti)).slice(0, 5));
         return sendJson(res, 200, list.map(pub));
       }
