@@ -1241,9 +1241,6 @@ html{scroll-padding-top:84px}
 @keyframes mcin{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
 .mcells.wide .mc{height:76px;padding:0 10px}
 .mcells.wide .mc b{font:700 13px/1.25 var(--f)}
-@media(hover:hover){.mc:hover{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(60,40,140,.35)}.mc.a:hover{box-shadow:0 12px 24px -10px rgba(107,78,255,.7)}}
-.mc{transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s}
-.mc:active{transform:scale(.96)}
 /* серия: полоски дней заполняются по очереди, сегодняшняя дышит */
 .skw i{transform-origin:left;animation:grow .5s cubic-bezier(.2,.7,.2,1) both}
 .skw i:nth-child(2){animation-delay:.06s}.skw i:nth-child(3){animation-delay:.12s}.skw i:nth-child(4){animation-delay:.18s}.skw i:nth-child(5){animation-delay:.24s}.skw i:nth-child(6){animation-delay:.3s}.skw i:nth-child(7){animation-delay:.36s}
@@ -4587,7 +4584,7 @@ function homeCards(c,token){
  const done=rows.filter(r=>r.lv==='a').length,inp=rows.filter(r=>r.lv==='m').length,topic=EXAMS[ex].topic;
  const href=n=>`#/practice/${esc(token)}/${ex}/n/${encodeURIComponent(n)}`;
  mp.hidden=false;mp.innerHTML=`<div class="phead"><div><h3>Мой прогресс · ${esc(EXAMS[ex].t)}</h3><p class="hint">Освоено ${done} из ${rows.length}${inp?`, в работе ${inp}`:''} · нажми, чтобы потренировать</p></div><span class="mpc" data-cu>${Math.round(done/rows.length*100)}%</span></div>
-  <div class="mcells${topic?' wide':''}">${rows.map((r,i)=>`<a class="mc ${r.lv}" style="--i:${i}" href="${href(r.n)}" title="${esc(numTitle(ex,r.n)||r.n)}${r.pc==null?' — ещё не решал':' — '+r.pc+'% верно'}"><b>${esc(topic?(numTitle(ex,r.n)||r.n):r.n)}</b><small data-cu="${r.pc==null?'':r.pc}">${r.pc==null?'—':r.pc+'%'}</small></a>`).join('')}</div>`;
+  <div class="mcells">${rows.map((r,i)=>`<a class="mc ${r.lv}" style="--i:${i}" href="${href(r.n)}" title="${esc(numTitle(ex,r.n)||'')}${r.pc==null?'':' · '+r.pc+'% верно'}"><b>${esc(topic?String(i+1):r.n)}</b><small data-cu="${r.pc==null?'':r.pc}">${r.pc==null?'—':r.pc+'%'}</small></a>`).join('')}</div>`;
  animNums(mp)}
 async function myStats(token,my){const box=$('#mystat');if(!box)return;let c;
  try{PR.student=true;c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}&tz=${new Date().getTimezoneOffset()}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){return}
