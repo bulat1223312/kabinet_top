@@ -1279,67 +1279,6 @@ html{scroll-padding-top:84px}
 .skw .skd{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600;color:rgba(255,255,255,.7);text-align:center}
 .skw .skd i{display:block;height:10px;border-radius:99px}
 .skw .skd:nth-child(2) i{animation-delay:.06s}.skw .skd:nth-child(3) i{animation-delay:.12s}.skw .skd:nth-child(4) i{animation-delay:.18s}.skw .skd:nth-child(5) i{animation-delay:.24s}.skw .skd:nth-child(6) i{animation-delay:.3s}.skw .skd:nth-child(7) i{animation-delay:.36s}
-
-/* ===== шапка v2: плавающая панель, сегменты-вкладки с переезжающей подложкой ===== */
-.navw{position:sticky;top:0;z-index:30;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:12px 16px 0;margin-bottom:8px;pointer-events:none}
-.nav{pointer-events:auto;max-width:1240px;height:64px;box-sizing:border-box;padding:0 10px 0 12px;gap:14px;border-radius:20px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border:1px solid transparent;box-shadow:0 0 0 1px rgba(23,20,31,.06),0 1px 2px rgba(23,20,31,.04),0 12px 32px -20px rgba(23,20,31,.35)}
-.logo{gap:10px}.logo img{width:40px;height:40px;border-radius:11px}
-.logo .lt b{font-size:16px}
-.nav .tabs{position:relative;isolation:isolate;flex:0 1 auto;margin-left:6px;padding:4px;gap:2px;border-radius:14px;background:var(--sf2);box-shadow:inset 0 0 0 1px rgba(23,20,31,.04)}
-.nav .tabs .ink{position:absolute;z-index:-1;left:0;top:4px;bottom:4px;border-radius:10px;background:var(--ink);box-shadow:0 6px 14px -6px rgba(23,20,31,.55);transition:transform .38s cubic-bezier(.3,1.2,.4,1),width .38s cubic-bezier(.3,1.2,.4,1),opacity .2s}
-.nav .tab{height:40px;padding:0 14px;border-radius:10px;font-weight:600;color:var(--ink2);background:none;transition:color .2s}
-.nav .tab.on{background:var(--ink);color:#fff}
-.nav .tabs:has(.ink) .tab.on{background:none}
-@media(hover:hover){.nav .tab:not(.on):hover{color:var(--ink);background:rgba(23,20,31,.05)}}
-.nav .tab .ic{width:16px;height:16px;opacity:.7}.nav .tab.on .ic{opacity:1}
-.nav .navr{gap:8px}
-.nav .me{width:40px;height:40px;font-size:14px;background:linear-gradient(135deg,var(--vio),#8F7BFF);color:#fff;box-shadow:0 6px 14px -8px rgba(107,78,255,.9)}
-details.more{position:relative}
-details.more>summary{list-style:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;color:var(--ink2);transition:background .15s}
-details.more>summary::-webkit-details-marker{display:none}
-@media(hover:hover){details.more>summary:hover{background:rgba(23,20,31,.06)}}
-details.more[open]>summary{background:rgba(23,20,31,.08)}
-details.more .menu{position:absolute;right:0;top:calc(100% + 8px);min-width:230px;padding:6px;border-radius:16px;background:var(--sf);box-shadow:0 0 0 1px rgba(23,20,31,.06),0 18px 40px -12px rgba(23,20,31,.35);display:flex;flex-direction:column;gap:2px;animation:menuin .18s cubic-bezier(.2,.7,.2,1) both;transform-origin:top right;z-index:40}
-@keyframes menuin{from{opacity:0;transform:scale(.96) translateY(-4px)}}
-details.more .menu button,details.more .menu label{justify-content:flex-start;width:100%;height:42px;border:0;background:none;font-weight:500;color:var(--ink);margin:0;padding:0 12px;border-radius:10px;cursor:pointer}
-@media(hover:hover){details.more .menu button:hover,details.more .menu label:hover{background:var(--sf2)}}
-.wrap{padding-top:10px}
-@media(max-width:820px){.nav .tab{padding:0 12px}}
-@media(max-width:640px){.navw{padding:8px 8px 0}.nav{height:58px;border-radius:18px;padding:0 8px;gap:8px}.nav .tabs{margin-left:0}.nav .tab{height:38px;padding:0 11px}.logo img{width:36px;height:36px}}
-@media(prefers-reduced-motion:reduce){.nav .tabs .ink{transition:none}details.more .menu{animation:none}}
-.nav details.more>summary.icb{border:0;background:none;box-shadow:none}
-@media(hover:hover){.nav details.more>summary.icb:hover{background:rgba(23,20,31,.06)}}
-.nav details.more[open]>summary.icb{background:rgba(23,20,31,.08)}
-.navw .nav{max-width:1192px}
-@media(max-width:1240px){.navw .nav{max-width:none;margin:0 8px}}
-@media(max-width:640px){.navw .nav{margin:0}.navw:has(+.shome) .logo .lt{display:flex}.navw:has(+.shome) .navr .me{display:grid}}
-/* ===== шапка v3: чистая — текстовые разделы, активный фиолетовый с подчёркиванием ===== */
-.navw{padding:0;pointer-events:auto;background:rgba(243,242,248,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-bottom:12px}
-.navw .nav{max-width:1240px;margin:0 auto;height:68px;padding:0 24px;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;border:0;gap:28px}
-.nav .tabs{background:none;box-shadow:none;padding:0;margin-left:8px;gap:26px;height:100%;align-items:stretch;border-radius:0}
-.nav .tab,.nav .tab.on,.nav .tabs:has(.ink) .tab.on{height:auto;padding:0;border-radius:0;background:none;color:var(--ink2);font-weight:500;font-size:15px}
-.nav .tab .ic{display:none}
-.nav .tab.on{color:var(--vio-d);font-weight:600}
-@media(hover:hover){.nav .tab:not(.on):hover{background:none;color:var(--ink)}}
-.nav .tabs .ink{top:auto;bottom:-1px;height:2px;border-radius:2px;background:var(--vio);box-shadow:none}
-.nav .me{width:38px;height:38px}
-@media(max-width:820px){.navw .nav{gap:16px}.nav .tabs{gap:18px}}
-@media(max-width:640px){
- .navw .nav{height:58px;padding:0 14px;gap:10px}
- .nav .tabs{gap:4px;margin-left:auto}
- .nav .tab,.nav .tab.on,.nav .tabs:has(.ink) .tab.on{width:40px;justify-content:center}
- .nav .tab .ic{display:block;width:20px;height:20px}
- .nav .tab span{display:none}
- .nav .navr{margin-left:0}
-}
-.navw .nav .tabs .tab.on{color:var(--vio-d);font-weight:600}
-@media(max-width:640px){.navw:has(+.shome) .nav .navr{margin-left:auto}.navw .nav .tabs .tab.on .ic{color:var(--vio)}}
-
-/* шапка как до редизайна, везде */
-.nav{max-width:1240px;height:auto;padding:18px 24px;gap:10px;border:0;background:none;box-shadow:none;border-radius:0}
-.nav>.logo{margin-right:auto;font-weight:600}
-.wrap{padding-top:6px}
-@media(max-width:640px){.nav:has(>[data-a=export]) .logo{font-size:0;gap:0}.nav:has(>[data-a=export]){gap:6px}.nav:has(>[data-a=export]) .btn,.nav:has(>[data-a=export])>button{width:40px;height:40px;padding:0}}
 </style>
 </head>
 <body>
@@ -2469,7 +2408,7 @@ const plural=(n,a,b,c)=>{const m=Math.abs(n)%100,k=m%10;return m>10&&m<20?c:k===
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function dayLabel(date){const n=new Date();if(date===ymd(n))return'Сегодня';if(date===ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)))return'Завтра';
  const[y,m,d]=date.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'})}
-const IC={dots:'M5 12h.01M12 12h.01M19 12h.01',flame:'M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-3 2-4 2-7 2 1 3 3 3 5',snow:'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9',home:'M3 11l9-7 9 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1z',hwk:'M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM9 8h6M9 12h6M9 16h3',target:'M12 3a9 9 0 110 18 9 9 0 010-18zM12 8a4 4 0 110 8 4 4 0 010-8z',video:'M4 6h10a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zM16 10l6-3v10l-6-3',folder:'M4 5h6l2 2h8a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z',cal:'M6 4h12a3 3 0 013 3v11a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3zM3 9h18M8 2v4M16 2v4',clip:'M20 11.5l-8.3 8.3a5 5 0 01-7.1-7.1l8.6-8.6a3.3 3.3 0 014.7 4.7l-8.6 8.6a1.7 1.7 0 01-2.4-2.4l7.9-7.9',plus:'M12 5v14M5 12h14',cut:'M6 4l12 13M18 4L6 17M7 20a2 2 0 100-4 2 2 0 000 4zM17 20a2 2 0 100-4 2 2 0 000 4z',paste:'M9 4h6v3H9zM7 5H5v15h14V5h-2M9 12h6M9 16h4',bucket:'M5 11l7-7 7 7-7 7zM19 15c1 1.5 1.5 2.5 1.5 3a1.5 1.5 0 01-3 0c0-.5.5-1.5 1.5-3z',alignl:'M4 6h16M4 10h10M4 14h16M4 18h10',alignc:'M4 6h16M7 10h10M4 14h16M7 18h10',alignr:'M4 6h16M10 10h10M4 14h16M10 18h10',border:'M4 4h16v16H4zM4 12h16M12 4v16',insrow:'M4 14h16v6H4zM12 3v8M8 7h8',inscol:'M4 4h6v16H4zM17 8v8M13 12h8',delrow:'M4 14h16v6H4zM8 7h8',delcol:'M4 4h6v16H4zM13 12h8',expand:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',collapse:'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',sortup:'M4 6h7M4 12h5M4 18h3M17 20V4m0 0l-3 3m3-3l3 3',sortdn:'M4 6h3M4 12h5M4 18h7M17 4v16m0 0l-3-3m3 3l3-3',filter:'M4 5h16l-6 7.5V18l-4 2v-7.5z',chart:'M4 20V11M10 20V5M16 20v-6M21 20H3',check:'M5 12.5l4.5 4.5L19 7',xx:'M6 6l12 12M18 6L6 18',list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',redo:'M20 11a8 8 0 10-2.3 5.7M20 5v6h-6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
+const IC={flame:'M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-3 2-4 2-7 2 1 3 3 3 5',snow:'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9',home:'M3 11l9-7 9 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1z',hwk:'M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM9 8h6M9 12h6M9 16h3',target:'M12 3a9 9 0 110 18 9 9 0 010-18zM12 8a4 4 0 110 8 4 4 0 010-8z',video:'M4 6h10a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zM16 10l6-3v10l-6-3',folder:'M4 5h6l2 2h8a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z',cal:'M6 4h12a3 3 0 013 3v11a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3zM3 9h18M8 2v4M16 2v4',clip:'M20 11.5l-8.3 8.3a5 5 0 01-7.1-7.1l8.6-8.6a3.3 3.3 0 014.7 4.7l-8.6 8.6a1.7 1.7 0 01-2.4-2.4l7.9-7.9',plus:'M12 5v14M5 12h14',cut:'M6 4l12 13M18 4L6 17M7 20a2 2 0 100-4 2 2 0 000 4zM17 20a2 2 0 100-4 2 2 0 000 4z',paste:'M9 4h6v3H9zM7 5H5v15h14V5h-2M9 12h6M9 16h4',bucket:'M5 11l7-7 7 7-7 7zM19 15c1 1.5 1.5 2.5 1.5 3a1.5 1.5 0 01-3 0c0-.5.5-1.5 1.5-3z',alignl:'M4 6h16M4 10h10M4 14h16M4 18h10',alignc:'M4 6h16M7 10h10M4 14h16M7 18h10',alignr:'M4 6h16M10 10h10M4 14h16M10 18h10',border:'M4 4h16v16H4zM4 12h16M12 4v16',insrow:'M4 14h16v6H4zM12 3v8M8 7h8',inscol:'M4 4h6v16H4zM17 8v8M13 12h8',delrow:'M4 14h16v6H4zM8 7h8',delcol:'M4 4h6v16H4zM13 12h8',expand:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',collapse:'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',sortup:'M4 6h7M4 12h5M4 18h3M17 20V4m0 0l-3 3m3-3l3 3',sortdn:'M4 6h3M4 12h5M4 18h7M17 4v16m0 0l-3-3m3 3l3-3',filter:'M4 5h16l-6 7.5V18l-4 2v-7.5z',chart:'M4 20V11M10 20V5M16 20v-6M21 20H3',check:'M5 12.5l4.5 4.5L19 7',xx:'M6 6l12 12M18 6L6 18',list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',redo:'M20 11a8 8 0 10-2.3 5.7M20 5v6h-6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
  eraser:'M7 20l-3.5-3.5a2 2 0 010-2.8L13 4.2a2 2 0 012.8 0l4 4a2 2 0 010 2.8L11 20H7zM9 9l6 6M11 20h9',erasepx:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 9a3 3 0 100 6 3 3 0 000-6z',text:'M5 7V5h14v2M12 5v14M9 19h6',
  select:'M5 3l14 8-6 2-2 6z',hand:'M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6.5a1.5 1.5 0 013 0v7.5a6 6 0 01-6 6h-1a6 6 0 01-4.6-2.2L3.8 15a1.5 1.5 0 012.3-2l1.9 2',
  img:'M4 5h16v14H4zM4 16l4.5-4.5 4 4 3-3L20 17M14 9.5a1.2 1.2 0 102.4 0 1.2 1.2 0 00-2.4 0',undo:'M8 8L4 12l4 4M4 12h11a4 4 0 010 8h-3',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
@@ -2680,22 +2619,14 @@ const PWA={ev:null,
    else if(a==='ios'){const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox"><h2>Добавить на экран «Домой»</h2><ol class="iosl"><li>Откройте эту страницу в <b>Safari</b>.</li><li>Нажмите кнопку <b>«Поделиться»</b> — квадрат со стрелкой вверх внизу экрана.</li><li>Выберите <b>«На экран „Домой“»</b> и нажмите <b>«Добавить»</b>.</li></ol><p class="hint">Значок «Кабинет» появится рядом с другими приложениями и будет открывать сразу ваш кабинет.</p><div class="mact"><button class="pri" data-m="ok">Понятно</button></div></div>`;document.body.appendChild(w);w.onclick=e=>{if(e.target===w||e.target.closest('[data-m]'))w.remove()}}}}
 };
 PWA.init();
-document.addEventListener('click',e=>{for(const d of document.querySelectorAll('details.more[open]'))if(!d.contains(e.target))d.open=false});
-// плавающая подложка под активной вкладкой: переезжает с прошлой вкладки на новую
-const TabInk={last:null,place(){const nav=document.querySelector('.nav .tabs');if(!nav)return;const on=nav.querySelector('.tab.on');let ink=nav.querySelector('.ink');if(!ink){ink=document.createElement('i');ink.className='ink';nav.prepend(ink)}
- if(!on){ink.style.opacity=0;return}const r={x:on.offsetLeft,w:on.offsetWidth};const from=this.last;ink.style.opacity=1;
- if(from&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&(from.x!==r.x||from.w!==r.w)){ink.style.transition='none';ink.style.transform=`translateX(${from.x}px)`;ink.style.width=from.w+'px';ink.offsetWidth;ink.style.transition=''}
- ink.style.transform=`translateX(${r.x}px)`;ink.style.width=r.w+'px';this.last=r}};
-new MutationObserver(()=>requestAnimationFrame(()=>TabInk.place())).observe(document.getElementById('app'),{childList:true});
-addEventListener('resize',()=>TabInk.place());
 function rerender(){app.classList.remove('enter');if(Room.on)return;if(/\/stats$/.test(location.hash))return;const y=window.scrollY;if(curS)viewStudent(curS);else viewHome();window.scrollTo(0,y)}
 
 /* ---------- кабинет репетитора ---------- */
 let HOMEH='#/';
-const navHTML=right=>`<header class="nav"><a class="logo" href="${HOMEH}"><i></i>Кабинет</a>${right||''}</header>`;
+const navHTML=(right,o)=>{o=o||{};return `<div class="navw"><header class="nav"><a class="logo" href="${HOMEH}"><img src="icon-192.png" alt="" width="40" height="40"><span class="lt"><b>${esc(o.t||'Кабинет')}</b>${o.sub?`<small>${esc(o.sub)}</small>`:''}</span></a>${right||''}</header></div>`};
 // верхнее меню репетитора: вкладки разделов, активная — тёмная пилюля
 const TTABS=[['#/','Главная','home'],['#/bank','База заданий','img'],['#/money','Доходы','chart'],['#/settings','Настройки','gear']];
-const tutorNav=act=>act==='#/money'?navHTML(`<a class="btn ghost" href="#/">${ic('back')}<span class="nl">Главная</span></a>`):act==='#/bank'?navHTML(`<a class="btn ghost" href="#/">${ic('back')}Кабинет</a>`):navHTML();
+const tutorNav=(act,extra)=>navHTML(`<nav class="tabs" aria-label="Разделы">${TTABS.map(([h,t,i])=>`<a class="tab${h===act?' on':''}" href="${h}"${h===act?' aria-current="page"':''}>${ic(i)}<span>${t}</span></a>`).join('')}</nav><span class="navr">${extra||''}</span>`);
 const initials=n=>esc(String(n||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?');
 const greet=()=>{const h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'};
 function lessonRow(s,l,home){const at=lessonAt(l),over=l.status==='plan'&&+at<Date.now(),isToday=l.date===today();
@@ -2741,8 +2672,7 @@ function viewHome(){setTimeout(()=>homeSeen=true,1500);
   return `<li class="trow${past?' past':''}${cur?' cur':''}"><span class="tt">${esc(l.time||'—')}</span><span class="grow"><a class="who" href="#/s/${s.id}">${esc(s.name)}</a><small>${esc(s.goal||'')}</small></span>${st}${l.status==='plan'&&(over||cur)?`<span class="tacts"><button class="mini" data-a="lsset" data-v="done" ${d}>Проведено</button><button class="mini" data-a="lsset" data-v="skip" ${d}>Не было</button></span>`:''}</li>`};
  const todayP=`<article class="panel tday rise" style="animation-delay:.12s"><div class="phead"><h3>Сегодня</h3><span class="hint">${tl.length?tl.length+' '+plural(tl.length,'занятие','занятия','занятий'):''}</span></div><ul class="tlist">${tl.map(tRow).join('')||'<li class="empty">Сегодня занятий нет — можно отдохнуть или собрать домашки.</li>'}</ul></article>`;
  const upl=up.filter(x=>x.l.date!==td).slice(0,10);
- app.innerHTML=navHTML(`<a class="btn ghost" href="#/bank" aria-label="База заданий">${ic('img')}<span class="nl">База заданий</span></a><a class="btn ghost" href="#/money" aria-label="Доходы">${ic('chart')}<span class="nl">Доходы</span></a><a class="btn ghost" href="#/settings" aria-label="Настройки">${ic('gear')}<span class="nl">Настройки</span></a><button class="ghost" data-a="export" title="Сохранить копию всех данных в файл" aria-label="Скачать копию">${ic('save')}<span class="nl">Копия</span></button>
-  <label class="btn ghost" style="margin:0;font-size:14px" title="Загрузить копию из файла" aria-label="Загрузить копию">${ic('upl')}<span class="nl">Загрузить</span><input type="file" id="imp" accept=".json" hidden></label>`)+`
+ app.innerHTML=tutorNav('#/',`<button class="ghost icb" data-a="export" title="Скачать копию всех данных в файл" aria-label="Скачать копию">${ic('save')}</button><label class="btn ghost icb" title="Загрузить копию из файла" aria-label="Загрузить копию">${ic('upl')}<input type="file" id="imp" accept=".json" hidden></label><span class="me" title="${esc(S.settings.tutor)}">${initials(S.settings.tutor)}</span>`)+`
  <main class="wrap home">
  <section class="hhead rise"><div><p class="date">${esc(dateLine[0].toUpperCase()+dateLine.slice(1))}</p><h1>${esc(greet())}${S.settings.tutor?', '+esc(String(S.settings.tutor).split(/\s+/)[0]):''}</h1><p class="sub">${(()=>{const all=tl.filter(x=>x.l.status!=='skip').length;return all?`Сегодня ${all} ${plural(all,'занятие','занятия','занятий')}${nt&&nt<all?`, впереди ${nt}`:''}`:'Сегодня занятий нет'})()}</p></div>
   <div class="hbtns"><button class="dark" data-a="addst">${ic('plus')}Добавить ученика</button></div></section>
@@ -2760,7 +2690,7 @@ function viewStudent(s){
  curS=s;document.title=s.name;
  const ls=s.lessons.slice().sort((a,b)=>{const pa=a.status==='plan',pb=b.status==='plan';if(pa!==pb)return pa?-1:1;return pa?lessonAt(a)-lessonAt(b):lessonAt(b)-lessonAt(a)});
  const lastTime=(s.lessons[s.lessons.length-1]||{}).time||'17:00',bal=balance(s);
- app.innerHTML=navHTML()+`<main class="wrap"><a class="back" href="#/">${ic('back')}Все ученики</a>
+ app.innerHTML=tutorNav('#/')+`<main class="wrap"><a class="back" href="#/">${ic('back')}Все ученики</a>
  <div class="shead rise">${avatar(s.name,true)}<div><h1>${esc(s.name)}</h1>${s.goal?`<p class="hint" style="margin:6px 0 0;font-size:15px">${esc(s.goal)}</p>`:''}</div>
   <div class="acts"><button data-a="copy">${ic('link')}Ссылка ученику</button><button class="pri" data-a="startlesson" data-s="${s.id}">${ic('play',1)}Начать урок</button></div></div>
  <div class="two">
@@ -2841,7 +2771,7 @@ function viewMoney(mk){
 }
 function viewSettings(){
  document.title='Настройки';const p=S.settings.pass;
- app.innerHTML=navHTML()+`<main class="wrap"><a class="back" href="#/">${ic('back')}Кабинет</a><div class="shead rise"><h1>Настройки</h1></div>
+ app.innerHTML=tutorNav('#/settings')+`<main class="wrap"><div class="shead rise"><h1>Настройки</h1></div>
  <div class="two">
  <section class="panel rise"><h3>О вас</h3>
   <label>Имя<input data-g="tutor" value="${esc(S.settings.tutor)}"></label>
@@ -2909,7 +2839,7 @@ async function viewJoin(token){
  const asgs=Array.isArray(info.asgs)?info.asgs:[];
  const cd=nx?countdown(+nx):null;
  const tm=d=>d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
- app.innerHTML=navHTML(`<button class="pri" id="jb">${ic('play',1)}Войти на урок</button>`)+`<main class="wrap shome">
+ app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab on" href="#/join/${esc(token)}" aria-current="page">${ic('home')}<span>Главная</span></a>${window.KABINET_SERVER?`<a class="tab" href="#/practice/${esc(token)}">${ic('target')}<span>Тренажёр</span></a>`:''}</nav><span class="navr"><button class="pri" id="jb">${ic('video')}<span class="nl">Войти в урок</span></button><span class="me">${initials(info.name)}</span></span>`)+`<main class="wrap shome">
  <section class="hhead rise"><div><p class="date">${esc(new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))}</p><h1>${first?'Привет, '+esc(first):'Кабинет ученика'}</h1><p class="sub">Репетитор: ${esc(info.tutor)}</p></div></section>
  <section class="hrow">
   <article class="next rise">${nx?`<div class="nxtop"><span class="nxpill"><i class="dot"></i>Следующее занятие · <span class="cd${cd.now?' now':''}" data-at="${+nx}">${esc(cd.t)}</span></span><span class="nxtime">${esc(tm(nx))}</span></div>
@@ -4314,7 +4244,7 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
  const examCfg=`nums=${nums.join(',')}&per=1&pick=new&tm=${PR_EXAM_MIN[ex]||0}&t=Пробный экзамен`;
  const ENT=ex==='ent_inf',entCfg=`fmt=ent&pick=new&tm=${PR_EXAM_MIN[ex]}&t=Пробный ЕНТ`;
  const lvl=(s,c)=>!s.tried?'new':s.ok/c>=.8?'top':s.ok/c>=.3||s.ok>=10?'mid':'low';
- app.innerHTML=navHTML(`<a class="btn ghost" href="#/join/${esc(token)}">${ic('back')}<span class="nl">Кабинет</span></a>`)+`<main class="wrap">
+ app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab" href="#/join/${esc(token)}">${ic('home')}<span>Главная</span></a><a class="tab on" href="#/practice/${esc(token)}" aria-current="page">${ic('target')}<span>Тренажёр</span></a></nav>`)+`<main class="wrap">
  <div class="shead rise"><div><h1>Тренажёр</h1></div>${skChip(cat.days,true)}</div>
  ${exams.length>1?`<div class="extabs rise">${exams.map(k=>`<a class="${k===ex?'act':''}" href="#/practice/${esc(token)}/${k}">${esc((EXAMS[k]||{t:k}).t)}</a>`).join('')}</div>`:`<p class="hint rise" style="margin:-6px 0 18px;font-size:15px">${esc(E.t)}</p>`}
  <section class="prtop rise"><div class="ring" style="--p:${pc}"><b>${ok&&pc<1?'<1':pc}%</b><small>решено</small></div>
