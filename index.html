@@ -1234,6 +1234,30 @@ html{scroll-padding-top:84px}
 .nav .navr #jb{background:var(--sf);color:var(--ink);border:1px solid var(--line);box-shadow:none}
 .nav .navr #jb:hover{border-color:#CFC9DF;background:#FCFBFF}
 .rise{animation-duration:.4s}
+
+/* ===== анимации ===== */
+/* карта заданий: клетки появляются волной, у освоенных — блик, у начатых — полоска прогресса */
+.mc{position:relative;overflow:hidden;isolation:isolate;animation:mcin .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0) * 35ms + 120ms)}
+@keyframes mcin{from{opacity:0;transform:translateY(8px) scale(.92)}to{opacity:1;transform:none}}
+.mcells.wide .mc{height:76px;padding:0 10px}
+.mcells.wide .mc b{font:700 13px/1.25 var(--f)}
+@media(hover:hover){.mc:hover{transform:translateY(-3px);box-shadow:0 12px 24px -12px rgba(60,40,140,.35)}.mc.a:hover{box-shadow:0 12px 24px -10px rgba(107,78,255,.7)}}
+.mc{transition:transform .18s cubic-bezier(.2,.7,.2,1),box-shadow .18s}
+.mc:active{transform:scale(.96)}
+/* серия: полоски дней заполняются по очереди, сегодняшняя дышит */
+.skw i{transform-origin:left;animation:grow .5s cubic-bezier(.2,.7,.2,1) both}
+.skw i:nth-child(2){animation-delay:.06s}.skw i:nth-child(3){animation-delay:.12s}.skw i:nth-child(4){animation-delay:.18s}.skw i:nth-child(5){animation-delay:.24s}.skw i:nth-child(6){animation-delay:.3s}.skw i:nth-child(7){animation-delay:.36s}
+.skcard:not(.cold) .skh .ic{animation:flick 2.4s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes flick{0%,100%{transform:none}30%{transform:scale(1.08,1.14) rotate(-4deg)}60%{transform:scale(.97,1.04) rotate(3deg)}}
+/* главная репетитора: столбики недели растут, мятная плитка плавает */
+.wbars i{transform-origin:bottom;animation:barup .6s cubic-bezier(.2,.7,.2,1) both}
+.wbars div{--d:calc(var(--i,0) * 50ms + 200ms)}.wbars i{animation-delay:var(--d)}
+@keyframes barup{from{transform:scaleY(0)}to{transform:none}}
+.home .next::after{animation:floaty 7s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:rotate(18deg) translateY(0)}50%{transform:rotate(26deg) translateY(-8px)}}
+.home .next::before{animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.mc,.mc.a::after,.mcf::before,.skw i,.skh .ic,.wbars i,.home .next::after,.home .next::before{animation:none!important}.mc.a::after{display:none}}
 </style>
 </head>
 <body>
@@ -2597,7 +2621,8 @@ function lessonRow(s,l,home){const at=lessonAt(l),over=l.status==='plan'&&+at<Da
 function nextOf(s){const n=s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>Date.now()-75*6e4).sort((a,b)=>lessonAt(a)-lessonAt(b))[0];
  return n?`<span class="nextl">${ic('clock')}${esc(dayLabel(n.date))}, ${esc(n.time||'')}</span>`:'<span class="nextl none">занятий не запланировано</span>'}
 function countdown(at){const m=Math.round((at-Date.now())/6e4);if(m<=0)return{t:'идёт сейчас',now:true};if(m<60)return{t:'через '+m+' мин'};const h=Math.floor(m/60),r=m%60;if(h<24)return{t:'через '+h+' ч'+(r?' '+r+' мин':'')};const d=Math.round(h/24);return{t:'через '+d+' '+plural(d,'день','дня','дней')}}
-function viewHome(){
+let homeSeen=false;
+function viewHome(){setTimeout(()=>homeSeen=true,1500);
  document.title='Кабинет — '+S.settings.tutor;
  const lim=Date.now()+14*864e5,up=[],td=today();let nt=0;
  S.students.forEach(s=>s.lessons.forEach(l=>{if(l.status==='plan'){if(l.date===td)nt++;const at=+lessonAt(l);if(at<=lim)up.push({s,l,at})}}));up.sort((a,b)=>a.at-b.at);
@@ -2617,8 +2642,8 @@ function viewHome(){
  const debt=S.students.reduce((a,s)=>a+Math.max(0,-balance(s).left),0);
  const wfmt=d=>new Date(d+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','');
  const week=`<article class="panel week rise" style="animation-delay:.08s"><div class="phead"><h3>Эта неделя</h3><span class="hint">${esc(wfmt(wdays[0]))} – ${esc(wfmt(wdays[6]))}</span></div>
-  <div class="wstats"><div><b>${wl.length}</b><span>${plural(wl.length,'занятие','занятия','занятий')}</span></div><div class="ok"><b>${wDone}</b><span>проведено</span></div><div class="${debt?'neg':'mut'}"><b>${debt}</b><span>не оплачено</span></div></div>
-  <div class="wbars">${perDay.map((n,i)=>`<div class="${wdays[i]===td?'now':''}" title="${n} ${plural(n,'занятие','занятия','занятий')}"><i style="height:${n?Math.max(10,Math.round(n/mx*100)):4}%"></i><span>${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]}</span></div>`).join('')}</div></article>`;
+  <div class="wstats${homeSeen?'':' fresh'}"><div><b data-cu>${wl.length}</b><span>${plural(wl.length,'занятие','занятия','занятий')}</span></div><div class="ok"><b data-cu>${wDone}</b><span>проведено</span></div><div class="${debt?'neg':'mut'}"><b data-cu>${debt}</b><span>не оплачено</span></div></div>
+  <div class="wbars">${perDay.map((n,i)=>`<div class="${wdays[i]===td?'now':''}" style="--i:${i}" title="${n} ${plural(n,'занятие','занятия','занятий')}"><i style="height:${n?Math.max(10,Math.round(n/mx*100)):4}%"></i><span>${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][i]}</span></div>`).join('')}</div></article>`;
  // сегодня: все занятия дня по времени
  const tl=[];S.students.forEach(s=>s.lessons.forEach(l=>{if(l.date===td)tl.push({s,l,at:+lessonAt(l)})}));tl.sort((a,b)=>a.at-b.at);
  const tRow=({s,l,at})=>{const past=l.status!=='plan',cur=next&&next.l===l,over=l.status==='plan'&&at<Date.now(),b=balance(s),d=`data-s="${s.id}" data-id="${l.id}"`;
@@ -2637,7 +2662,7 @@ function viewHome(){
   <div class="card addcard" data-a="addst" role="button" tabindex="0">${ic('plus')}Добавить ученика</div></div></section>
  ${upl.length?`<section class="panel rise upc" style="animation-delay:.24s"><div class="phead"><h3>Ближайшие занятия</h3><span class="hint">на две недели</span></div><ul class="list">${upl.map(x=>lessonRow(x.s,x.l,true)).join('')}</ul></section>`:''}
  ${Vault.on?'':`<p class="hint" style="margin-top:34px;max-width:70ch">Все данные хранятся в этом браузере. Время от времени нажимайте «Копия», чтобы не потерять их при очистке браузера или смене компьютера.</p>`}</main>`;
- $('#imp').onchange=importAll;inboxRefresh();
+ $('#imp').onchange=importAll;inboxRefresh();if(app.querySelector('.wstats.fresh'))animNums($('.wstats'));
  {const my=rid,cdEl=$('.next .cd[data-at]');if(cdEl){const tk=setInterval(()=>{if(my!==rid||!cdEl.isConnected)return clearInterval(tk);const c=countdown(+cdEl.dataset.at);if(cdEl.textContent!==c.t){cdEl.textContent=c.t;cdEl.classList.toggle('now',!!c.now);cdEl.classList.remove('tick');void cdEl.offsetWidth;cdEl.classList.add('tick')}},15000)}}
 }
 function viewStudent(s){
@@ -4546,20 +4571,24 @@ function inboxDraw(){for(const el of $$('[data-inb]')){const x=INBOX[el.dataset.
 
 /* ---------- кабинет ученика: мои успехи, серия дней, работа над ошибками ---------- */
 // кабинет ученика: карточка серии дней и карта заданий экзамена
+// плавный счёт чисел от нуля (суффикс % сохраняется); при reduced-motion — сразу итог
+function animNums(root){if(!root||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ for(const el of root.querySelectorAll('[data-cu]')){const m=/^(\d+)(.*)$/.exec(el.textContent.trim());if(!m)continue;const to=+m[1],suf=m[2],t0=performance.now(),d=Math.min(1000,450+to*6);
+  const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1&&el.isConnected)requestAnimationFrame(f)};el.textContent='0'+suf;requestAnimationFrame(f)}}
 function homeCards(c,token){
  const sk=$('#skcard');if(sk){const SK=streakOf(c.days||[]),n=SK.n;const t0=new Date();t0.setHours(0,0,0,0);const wk0=+t0-((t0.getDay()+6)%7)*864e5;const ds=new Set((c.days||[]).map(Number));
-  sk.querySelector('.skn').innerHTML=`<b>${n}</b><span>${plural(n,'день','дня','дней')} подряд</span>${SK.best>n?`<small>рекорд — ${SK.best}</small>`:''}`;
+  sk.querySelector('.skn').innerHTML=`<b data-cu>${n}</b><span>${plural(n,'день','дня','дней')} подряд</span>${SK.best>n?`<small>рекорд — ${SK.best}</small>`:''}`;
   sk.querySelector('.skw').innerHTML=[...Array(7)].map((_,i)=>{const t=wk0+i*864e5,on=ds.has(dayNo(t+432e5));return `<i class="${on?'on':''}${t===+t0?' now':''}" title="${['пн','вт','ср','чт','пт','сб','вс'][i]}"></i>`}).join('');
-  sk.classList.toggle('cold',!n)}
+  sk.classList.toggle('cold',!n);animNums(sk)}
  const mp=$('#exmap');if(!mp)return;const P=Object.values(c.progress||{});const cnt={};for(const p of P)cnt[p[4]]=(cnt[p[4]]||0)+1;
  const ex=Object.keys(cnt).filter(k=>EXAMS[k]&&c.exams[k]).sort((a,b)=>cnt[b]-cnt[a])[0];if(!ex){mp.hidden=true;return}
  const nums=Object.keys(c.exams[ex]).sort(numSort),st={};for(const p of P)if(p[4]===ex){const e=st[p[5]]=st[p[5]]||{ok:0,t:0};e.t++;if(p[0])e.ok++}
  const rows=nums.map(n=>{const e=st[n],pc=e?Math.round(e.ok/e.t*100):null;return{n,e,pc,lv:pc==null?'t':pc>=80?'a':'m'}});
  const done=rows.filter(r=>r.lv==='a').length,inp=rows.filter(r=>r.lv==='m').length,topic=EXAMS[ex].topic;
  const href=n=>`#/practice/${esc(token)}/${ex}/n/${encodeURIComponent(n)}`;
- mp.hidden=false;mp.innerHTML=`<div class="phead"><div><h3>Мой прогресс · ${esc(EXAMS[ex].t)}</h3><p class="hint">Освоено ${done} из ${rows.length}${inp?`, в работе ${inp}`:''} · нажми, чтобы потренировать</p></div><span class="mpc">${Math.round(done/rows.length*100)}%</span></div>
-  ${topic?`<ul class="mrows">${rows.map(r=>`<li><a class="mr ${r.lv}" href="${href(r.n)}" title="${esc(numTitle(ex,r.n)||r.n)}"><span class="mn">${esc(numTitle(ex,r.n)||r.n)}</span><span class="mb"><i style="width:${r.pc||0}%"></i></span><span class="mv">${r.pc==null?'—':r.pc+'%'}</span></a></li>`).join('')}</ul>`
-  :`<div class="mcells">${rows.map(r=>`<a class="mc ${r.lv}" href="${href(r.n)}" title="${esc(numTitle(ex,r.n)||'')}${r.pc==null?'':' · '+r.pc+'% верно'}"><b>${esc(r.n)}</b><small>${r.pc==null?'—':r.pc+'%'}</small></a>`).join('')}</div>`}`}
+ mp.hidden=false;mp.innerHTML=`<div class="phead"><div><h3>Мой прогресс · ${esc(EXAMS[ex].t)}</h3><p class="hint">Освоено ${done} из ${rows.length}${inp?`, в работе ${inp}`:''} · нажми, чтобы потренировать</p></div><span class="mpc" data-cu>${Math.round(done/rows.length*100)}%</span></div>
+  <div class="mcells${topic?' wide':''}">${rows.map((r,i)=>`<a class="mc ${r.lv}" style="--i:${i}" href="${href(r.n)}" title="${esc(numTitle(ex,r.n)||r.n)}${r.pc==null?' — ещё не решал':' — '+r.pc+'% верно'}"><b>${esc(topic?(numTitle(ex,r.n)||r.n):r.n)}</b><small data-cu="${r.pc==null?'':r.pc}">${r.pc==null?'—':r.pc+'%'}</small></a>`).join('')}</div>`;
+ animNums(mp)}
 async function myStats(token,my){const box=$('#mystat');if(!box)return;let c;
  try{PR.student=true;c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}&tz=${new Date().getTimezoneOffset()}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){return}
  if(my!==rid||!box.isConnected)return;
