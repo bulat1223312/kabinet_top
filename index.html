@@ -1007,9 +1007,9 @@ button.mini{height:32px}
 .hrow{display:flex;flex-wrap:wrap;gap:20px;margin-bottom:20px}
 .hrow2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:20px;margin-bottom:20px;align-items:start}
 /* фиолетовая карточка «Следующее занятие» с клеткой */
-.home .next{flex:2 1 560px;min-width:0;min-height:300px;border-radius:28px;padding:32px;gap:24px;justify-content:space-between;background-color:var(--vio);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;transition:transform .2s ease,box-shadow .2s ease}
-.home .next:hover{transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(60,40,140,.35)}
-.home .next::before,.home .next::after{display:none}
+:is(.home,.shome) .next{flex:2 1 560px;min-width:0;min-height:300px;border-radius:28px;padding:32px;gap:24px;justify-content:space-between;background-color:var(--vio);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:28px 28px;transition:transform .2s ease,box-shadow .2s ease}
+:is(.home,.shome) .next:hover{transform:translateY(-3px);box-shadow:0 18px 40px -12px rgba(60,40,140,.35)}
+:is(.home,.shome) .next::before,:is(.home,.shome) .next::after{display:none}
 .nxtop{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
 .nxpill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.16);font-size:13px;font-weight:600}
 .nxpill .dot{width:8px;height:8px;border-radius:99px;background:#fff;animation:wpulse 2s infinite}
@@ -1108,7 +1108,7 @@ button.mini{height:32px}
 @media(max-width:640px){
  .nav{padding:10px 16px;gap:8px}.nav .tabs{margin-left:4px}
  .hhead{margin:12px 0 16px}.hhead h1{font-size:28px}
- .home .next{padding:22px;min-height:0;gap:16px;background-size:24px 24px;border-radius:26px}
+ :is(.home,.shome) .next{padding:22px;min-height:0;gap:16px;background-size:24px 24px;border-radius:26px}
  .nxtime{font-size:30px}.nxwho{font-size:24px}
  .nxacts .nxmain{flex:1 1 100%}
  .snext{padding:20px;gap:16px}.stile{width:88px;height:88px;border-radius:20px}.stile b{font-size:26px}
@@ -1122,7 +1122,7 @@ button.mini{height:32px}
  .bnav .on{color:#fff;font-weight:600}
  .nav .navr .pri .nl{display:none}.nav .navr .pri{width:44px;padding:0}
 }
-@media(prefers-reduced-motion:reduce){.rise,.nxpill .dot{animation:none}.home .next:hover,.snext:hover,.skcard:hover,.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.rise,.nxpill .dot{animation:none}:is(.home,.shome) .next:hover,.snext:hover,.skcard:hover,.card:hover{transform:none}}
 .nav label.icb{display:inline-flex;margin:0;cursor:pointer}
 .upc .lrow .lacts.below{grid-column:auto;justify-content:flex-end;margin:0}
 @media(max-width:640px){.navw:has(+.shome) .tabs{display:none}.upc .lrow .lacts.below{grid-column:2/-1;justify-content:flex-start}}
@@ -1135,11 +1135,11 @@ button.mini{height:32px}
 }
 
 /* родные узоры: тёмная карточка с фиолетовым кругом и мятной плиткой */
-.home .next{background-color:var(--ink);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);isolation:isolate}
-.home .next::before,.home .next::after{display:block}
-.home .next::before{width:300px;height:300px;right:-90px;top:-120px}
-.home .next::after{width:110px;height:110px;border-radius:28px;right:56px;bottom:-46px}
-.home .next:hover{box-shadow:0 22px 44px -16px rgba(23,20,31,.55)}
+:is(.home,.shome) .next{background-color:var(--ink);background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);isolation:isolate}
+:is(.home,.shome) .next::before,:is(.home,.shome) .next::after{display:block}
+:is(.home,.shome) .next::before{width:300px;height:300px;right:-90px;top:-120px}
+:is(.home,.shome) .next::after{width:110px;height:110px;border-radius:28px;right:56px;bottom:-46px}
+:is(.home,.shome) .next:hover{box-shadow:0 22px 44px -16px rgba(23,20,31,.55)}
 .nxpill{background:rgba(255,255,255,.12)}
 .nxpill .dot{background:var(--mint-b);animation:livep 2s infinite}
 .nxgoal{color:#DCD6F0;opacity:1}.nxinfo{color:#DCD6F0;opacity:1}
@@ -1178,7 +1178,7 @@ button.mini{height:32px}
 .trow .tacts{padding-left:78px}
 .week .wstats b{letter-spacing:-.02em}
 .skn small{display:block;margin-top:6px;font-size:13px;font-weight:600;opacity:.75}
-.home .next::before{width:240px;height:240px;right:-70px;top:-100px}
+:is(.home,.shome) .next::before{width:240px;height:240px;right:-70px;top:-100px}
 .skcard::after{display:none}
 .skcard::before{width:180px;height:180px;right:-50px;top:-70px;background:rgba(255,255,255,.2)}
 .skh .ic{position:relative}
@@ -1199,7 +1199,7 @@ button.mini{height:32px}
 .mcells{grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
 .mc{height:64px;border-radius:14px}.mc b{font-size:20px}
 .mc.m{background:var(--vio-l);color:var(--vio-d)}
-@media(max-width:640px){.home .next::after{display:none}.wstats span{font-size:12px}.wstats b{font-size:24px}.wstats div{padding:12px}}
+@media(max-width:640px){:is(.home,.shome) .next::after{display:none}.wstats span{font-size:12px}.wstats b{font-size:24px}.wstats div{padding:12px}}
 .mr{grid-template-columns:minmax(0,1fr) 56px 40px;gap:10px}
 .mscard,.msfix,.msfirst{box-shadow:none;border:1px solid var(--line);border-radius:24px}
 
@@ -1216,10 +1216,10 @@ a[href],button,label.btn,[data-a]{cursor:pointer}
 html{scroll-padding-top:84px}
 .panel,.card,.snext,.exmap,.mscard,.msfix,.msfirst{border:1px solid transparent;box-shadow:0 0 0 1px rgba(23,20,31,.06),0 1px 2px rgba(23,20,31,.04),0 10px 28px -18px rgba(23,20,31,.22)}
 .addcard{box-shadow:none}
-.home .next:hover,.snext:hover,.skcard:hover,.card:hover,.promo:hover{transform:none}
+:is(.home,.shome) .next:hover,.snext:hover,.skcard:hover,.card:hover,.promo:hover{transform:none}
 @media(hover:hover){
  .card:hover,.snext:hover{transform:translateY(-3px);box-shadow:0 0 0 1px rgba(23,20,31,.06),0 2px 4px rgba(23,20,31,.04),0 18px 40px -12px rgba(60,40,140,.22)}
- .home .next:hover{transform:translateY(-3px);box-shadow:0 22px 44px -16px rgba(23,20,31,.55)}
+ :is(.home,.shome) .next:hover{transform:translateY(-3px);box-shadow:0 22px 44px -16px rgba(23,20,31,.55)}
  .skcard:hover,.promo:hover{transform:translateY(-3px)}
 }
 .addcard:hover{transform:none}
@@ -1250,11 +1250,35 @@ html{scroll-padding-top:84px}
 .wbars i{transform-origin:bottom;animation:barup .6s cubic-bezier(.2,.7,.2,1) both}
 .wbars div{--d:calc(var(--i,0) * 50ms + 200ms)}.wbars i{animation-delay:var(--d)}
 @keyframes barup{from{transform:scaleY(0)}to{transform:none}}
-.home .next::after{animation:floaty 7s ease-in-out infinite}
+:is(.home,.shome) .next::after{animation:floaty 7s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:rotate(18deg) translateY(0)}50%{transform:rotate(26deg) translateY(-8px)}}
-.home .next::before{animation:breathe 9s ease-in-out infinite}
+:is(.home,.shome) .next::before{animation:breathe 9s ease-in-out infinite}
 @keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-@media(prefers-reduced-motion:reduce){.mc,.mc.a::after,.mcf::before,.skw i,.skh .ic,.wbars i,.home .next::after,.home .next::before{animation:none!important}.mc.a::after{display:none}}
+@media(prefers-reduced-motion:reduce){.mc,.mc.a::after,.mcf::before,.skw i,.skh .ic,.wbars i,:is(.home,.shome) .next::after,:is(.home,.shome) .next::before{animation:none!important}.mc.a::after{display:none}}
+
+/* кабинет ученика: карточка занятия в фирменном стиле (как у репетитора) */
+.shome .next{flex:2 1 560px;min-height:260px}
+.shome .next .nxacts .nxmain{min-width:200px}
+/* серия занятий — фирменная: фиолетовая с клеткой, светлым кругом и мятной плиткой */
+.skcard,.skcard.cold{background-color:var(--vio);background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:24px 24px;color:#fff;border:0;box-shadow:0 18px 40px -22px rgba(107,78,255,.9);border-radius:28px;padding:28px}
+.skcard::before,.skcard.cold::before{content:"";position:absolute;z-index:-1;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.14);right:-60px;top:-80px;display:block;animation:breathe 9s ease-in-out infinite}
+.skcard::after,.skcard.cold::after{content:"";display:block;position:absolute;z-index:-1;width:46px;height:46px;border-radius:14px;background:var(--mint-b);opacity:1;right:-14px;top:70px;transform:rotate(18deg);animation:floaty 7s ease-in-out infinite}
+.skh,.skcard.cold .skh{color:rgba(255,255,255,.88)}
+.skh .ic,.skcard.cold .skh .ic{stroke:#fff;position:relative;z-index:1}
+.skn b,.skcard.cold .skn b{color:#fff}
+.skn span,.skcard.cold .skn span{color:rgba(255,255,255,.85);opacity:1}
+.skn small{color:rgba(255,255,255,.75);opacity:1}
+.skw i,.skcard.cold .skw i{background:rgba(255,255,255,.22)}
+.skw i.on{background:#fff;box-shadow:0 0 12px rgba(255,255,255,.6)}
+.skw i.now,.skcard.cold .skw i.now{outline:2px solid #fff;outline-offset:2px}
+@media(hover:hover){.skcard:hover,.skcard.cold:hover{transform:translateY(-3px);box-shadow:0 22px 44px -18px rgba(107,78,255,1)}}
+@media(max-width:640px){.skcard,.skcard.cold{padding:22px;border-radius:26px}}
+@media(prefers-reduced-motion:reduce){.skcard::before,.skcard::after{animation:none!important}}
+.skcard,.skcard.cold{justify-content:flex-start;gap:14px}.skcard .skw{margin-top:auto}
+.skn small{display:block;margin-top:10px;font-size:14px;font-weight:500;line-height:1.4;max-width:30ch}
+.skw .skd{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600;color:rgba(255,255,255,.7);text-align:center}
+.skw .skd i{display:block;height:10px;border-radius:99px}
+.skw .skd:nth-child(2) i{animation-delay:.06s}.skw .skd:nth-child(3) i{animation-delay:.12s}.skw .skd:nth-child(4) i{animation-delay:.18s}.skw .skd:nth-child(5) i{animation-delay:.24s}.skw .skd:nth-child(6) i{animation-delay:.3s}.skw .skd:nth-child(7) i{animation-delay:.36s}
 </style>
 </head>
 <body>
@@ -2602,7 +2626,7 @@ let HOMEH='#/';
 const navHTML=(right,o)=>{o=o||{};return `<div class="navw"><header class="nav"><a class="logo" href="${HOMEH}"><img src="icon-192.png" alt="" width="40" height="40"><span class="lt"><b>${esc(o.t||'Кабинет')}</b>${o.sub?`<small>${esc(o.sub)}</small>`:''}</span></a>${right||''}</header></div>`};
 // верхнее меню репетитора: вкладки разделов, активная — тёмная пилюля
 const TTABS=[['#/','Главная','home'],['#/bank','База заданий','img'],['#/money','Доходы','chart'],['#/settings','Настройки','gear']];
-const tutorNav=(act,extra)=>navHTML(`<nav class="tabs" aria-label="Разделы">${TTABS.map(([h,t,i])=>`<a class="tab${h===act?' on':''}" href="${h}"${h===act?' aria-current="page"':''}>${ic(i)}<span>${t}</span></a>`).join('')}</nav><span class="navr">${extra||''}</span>`,{sub:String(S.settings.subjects||'').toLowerCase()});
+const tutorNav=(act,extra)=>navHTML(`<nav class="tabs" aria-label="Разделы">${TTABS.map(([h,t,i])=>`<a class="tab${h===act?' on':''}" href="${h}"${h===act?' aria-current="page"':''}>${ic(i)}<span>${t}</span></a>`).join('')}</nav><span class="navr">${extra||''}</span>`);
 const initials=n=>esc(String(n||'').trim().split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase()||'?');
 const greet=()=>{const h=new Date().getHours();return h<5?'Доброй ночи':h<12?'Доброе утро':h<18?'Добрый день':'Добрый вечер'};
 function lessonRow(s,l,home){const at=lessonAt(l),over=l.status==='plan'&&+at<Date.now(),isToday=l.date===today();
@@ -2815,13 +2839,13 @@ async function viewJoin(token){
  const asgs=Array.isArray(info.asgs)?info.asgs:[];
  const cd=nx?countdown(+nx):null;
  const tm=d=>d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
- app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab on" href="#/join/${esc(token)}" aria-current="page">${ic('home')}<span>Главная</span></a>${window.KABINET_SERVER?`<a class="tab" href="#/practice/${esc(token)}">${ic('target')}<span>Тренажёр</span></a>`:''}</nav><span class="navr"><button class="pri" id="jb">${ic('video')}<span class="nl">Войти в урок</span></button><span class="me">${initials(info.name)}</span></span>`,{t:'Мой кабинет'})+`<main class="wrap shome">
- <section class="hhead rise"><div><p class="date">${esc(new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))}</p><h1>${first?'Привет, '+esc(first):'Кабинет ученика'}</h1><p class="sub">Репетитор: ${esc(info.tutor)}${info.subjects?', '+esc(String(info.subjects).toLowerCase()):''}</p></div></section>
+ app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab on" href="#/join/${esc(token)}" aria-current="page">${ic('home')}<span>Главная</span></a>${window.KABINET_SERVER?`<a class="tab" href="#/practice/${esc(token)}">${ic('target')}<span>Тренажёр</span></a>`:''}</nav><span class="navr"><button class="pri" id="jb">${ic('video')}<span class="nl">Войти в урок</span></button><span class="me">${initials(info.name)}</span></span>`)+`<main class="wrap shome">
+ <section class="hhead rise"><div><p class="date">${esc(new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))}</p><h1>${first?'Привет, '+esc(first):'Кабинет ученика'}</h1><p class="sub">Репетитор: ${esc(info.tutor)}</p></div></section>
  <section class="hrow">
-  <article class="snext rise">${nx?`<div class="stile"><span>${esc(+nx-Date.now()<864e5&&ymd(nx)===today()?'сегодня':dayLabel(ymd(nx)))}</span><b>${esc(tm(nx))}</b></div>
-   <div class="sbody"><span class="slbl">Следующее занятие · <span class="cd${cd.now?' now':''}" data-at="${+nx}">${esc(cd.t)}</span></span><h2>${esc(nx.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))}</h2><p>Подготовь тетрадь и домашку — ссылка на урок здесь.</p></div>`
-   :`<div class="stile off"><span>урок</span><b>—</b></div><div class="sbody"><span class="slbl">Следующее занятие</span><h2>Пока не назначено</h2><p>Репетитор добавит занятие, и оно появится здесь.</p></div>`}
-   <button class="dark" data-jb>${ic('video')}Войти в урок</button></article>
+  <article class="next rise">${nx?`<div class="nxtop"><span class="nxpill"><i class="dot"></i>Следующее занятие · <span class="cd${cd.now?' now':''}" data-at="${+nx}">${esc(cd.t)}</span></span><span class="nxtime">${esc(tm(nx))}</span></div>
+   <div>${ymd(nx)===today()?'<p class="nxgoal">Сегодня</p>':''}<h2 class="nxwho">${esc(nx.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))}</h2><p class="nxinfo">Подготовь тетрадь и домашку. Ссылка на урок — здесь.</p></div>`
+   :`<div class="nxtop"><span class="nxpill">Следующее занятие</span></div><div><h2 class="nxwho">Пока не назначено</h2><p class="nxinfo">Репетитор добавит занятие, и оно появится здесь.</p></div>`}
+   <div class="nxacts"><button class="nxmain" data-jb>${ic('video')}Войти в урок</button></div></article>
   <article class="skcard rise" id="skcard" style="animation-delay:.08s"><div class="skh"><span>Серия занятий</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/></svg></div><div class="skn"><b>0</b><span>дней подряд</span></div><div class="skw">${'<i></i>'.repeat(7)}</div></article>
  </section>
  <div id="appoffer" hidden></div>
@@ -4220,7 +4244,7 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
  const examCfg=`nums=${nums.join(',')}&per=1&pick=new&tm=${PR_EXAM_MIN[ex]||0}&t=Пробный экзамен`;
  const ENT=ex==='ent_inf',entCfg=`fmt=ent&pick=new&tm=${PR_EXAM_MIN[ex]}&t=Пробный ЕНТ`;
  const lvl=(s,c)=>!s.tried?'new':s.ok/c>=.8?'top':s.ok/c>=.3||s.ok>=10?'mid':'low';
- app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab" href="#/join/${esc(token)}">${ic('home')}<span>Главная</span></a><a class="tab on" href="#/practice/${esc(token)}" aria-current="page">${ic('target')}<span>Тренажёр</span></a></nav>`,{t:'Мой кабинет'})+`<main class="wrap">
+ app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab" href="#/join/${esc(token)}">${ic('home')}<span>Главная</span></a><a class="tab on" href="#/practice/${esc(token)}" aria-current="page">${ic('target')}<span>Тренажёр</span></a></nav>`)+`<main class="wrap">
  <div class="shead rise"><div><h1>Тренажёр</h1></div>${skChip(cat.days,true)}</div>
  ${exams.length>1?`<div class="extabs rise">${exams.map(k=>`<a class="${k===ex?'act':''}" href="#/practice/${esc(token)}/${k}">${esc((EXAMS[k]||{t:k}).t)}</a>`).join('')}</div>`:`<p class="hint rise" style="margin:-6px 0 18px;font-size:15px">${esc(E.t)}</p>`}
  <section class="prtop rise"><div class="ring" style="--p:${pc}"><b>${ok&&pc<1?'<1':pc}%</b><small>решено</small></div>
@@ -4574,8 +4598,8 @@ function animNums(root){if(!root||matchMedia('(prefers-reduced-motion: reduce)')
   const f=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e)+suf;if(k<1&&el.isConnected)requestAnimationFrame(f)};el.textContent='0'+suf;requestAnimationFrame(f)}}
 function homeCards(c,token){
  const sk=$('#skcard');if(sk){const SK=streakOf(c.days||[]),n=SK.n;const t0=new Date();t0.setHours(0,0,0,0);const wk0=+t0-((t0.getDay()+6)%7)*864e5;const ds=new Set((c.days||[]).map(Number));
-  sk.querySelector('.skn').innerHTML=`<b data-cu>${n}</b><span>${plural(n,'день','дня','дней')} подряд</span>${SK.best>n?`<small>рекорд — ${SK.best}</small>`:''}`;
-  sk.querySelector('.skw').innerHTML=[...Array(7)].map((_,i)=>{const t=wk0+i*864e5,on=ds.has(dayNo(t+432e5));return `<i class="${on?'on':''}${t===+t0?' now':''}" title="${['пн','вт','ср','чт','пт','сб','вс'][i]}"></i>`}).join('');
+  const todayOn=ds.has(dayNo(+t0+432e5));sk.querySelector('.skn').innerHTML=`<b data-cu>${n}</b><span>${plural(n,'день','дня','дней')} подряд</span><small>${todayOn?'Сегодня уже занимался — серия продлена.':n?'Реши хоть одно задание сегодня, чтобы не прервать серию.':'Реши одно задание — и серия начнётся.'}${SK.best>n?` Рекорд — ${SK.best}.`:''}</small>`;
+  sk.querySelector('.skw').innerHTML=[...Array(7)].map((_,i)=>{const t=wk0+i*864e5,on=ds.has(dayNo(t+432e5));return `<span class="skd"><i class="${on?'on':''}${t===+t0?' now':''}"></i>${['пн','вт','ср','чт','пт','сб','вс'][i]}</span>`}).join('');
   sk.classList.toggle('cold',!n);animNums(sk)}
  const mp=$('#exmap');if(!mp)return;const P=Object.values(c.progress||{});const cnt={};for(const p of P)cnt[p[4]]=(cnt[p[4]]||0)+1;
  const ex=Object.keys(cnt).filter(k=>EXAMS[k]&&c.exams[k]).sort((a,b)=>cnt[b]-cnt[a])[0];if(!ex){mp.hidden=true;return}
