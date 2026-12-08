@@ -184,8 +184,15 @@ async function crawl(exam) {
 
 /* ---------- сборка набора ---------- */
 const VAR = /(досрок|демо|основн|резерв|пробн|статград|егкр|апробац|волна|ЕГЭ|ОГЭ|вариант)/i;
+// откуда задача: у Школково это видно только по разделу («Задачи №N из ЕГЭ прошлых лет», «…из Демоверсий» и т. п.),
+// а одна и та же задача лежит и в тематическом разделе — поэтому происхождение собираем отдельно и не теряем при склейке
+const ORIGINS = [[/прошлых лет|досрочн|основн\w* волн|резервн/i, e => (/^oge/.test(e) ? 'ОГЭ' : 'ЕГЭ') + ' прошлых лет'], [/демоверси/i, () => 'Демоверсия ФИПИ'], [/банк\w* ФИПИ|ФИПИ/i, () => 'Банк ФИПИ'], [/СтатГрад/i, () => 'СтатГрад'], [/ЕГКР/i, () => 'ЕГКР']];
+function originOf(exam, name) { for (const [re, f] of ORIGINS) if (re.test(name || '')) return f(exam); return ''; }
 function build(exam, themes) {
-  const seen = new Map();
+  const seen = new Map(), origin = new Map();
+  for (const th of themes) { const o = originOf(exam, th.name); if (!o) continue;
+    let d; try { d = JSON.parse(fs.readFileSync(path.join(RAW, exam + '-' + th.id + '.json'), 'utf8')); } catch (e) { continue; }
+    for (const q of (d && d.qs) || []) { const cur = origin.get(q.qid); if (!cur || ORIGINS.findIndex(([re]) => re.test(o)) < ORIGINS.findIndex(([re]) => re.test(cur))) origin.set(q.qid, o); } }
   for (const th of themes) {
     let d; try { d = JSON.parse(fs.readFileSync(path.join(RAW, exam + '-' + th.id + '.json'), 'utf8')); } catch (e) { continue; }
     if (!d || !Array.isArray(d.qs)) continue;
@@ -194,7 +201,7 @@ function build(exam, themes) {
       if (seen.has(q.qid)) continue;
       const kind = q.proof || !q.ans || /[π∈ℤℝ√∞∪∩≤≥]|(^|\s)[аб]\)/.test(q.ans) ? 'photo' : 'short';
       const t = { id: 'sk-' + q.qid, exam, num: String(th.num), kind, text: plain(q.html).slice(0, 3000), html: q.html, ans: kind === 'photo' ? q.ans : q.ans,
-        src: 'Школково' + (q.name ? ' · ' + q.name : ''), sub: sub ? sub[0].toUpperCase() + sub.slice(1) : '', img: false };
+        src: 'Школково' + (origin.has(q.qid) ? ' · ' + origin.get(q.qid) + (q.name && VAR.test(q.name) && !/^Задача\s*\d+/i.test(q.name) ? ' · ' + q.name : '') : q.name ? ' · ' + q.name : ''), sub: sub ? sub[0].toUpperCase() + sub.slice(1) : '', img: false };
       if (q.sol) t.solh = q.sol;
       if (q.ansh) t.ansh = q.ansh;
       if (q.files && q.files.length) t.files = q.files;
@@ -205,7 +212,7 @@ function build(exam, themes) {
   const tasks = [...seen.values()];
   const f = path.join(PACK_DIR, exam + '.shkolkovo.json');
   fs.writeFileSync(f + '.tmp', JSON.stringify({ v: 1, name: 'Школково', made: new Date().toISOString().slice(0, 10), tasks })); fs.renameSync(f + '.tmp', f);
-  log(`${exam}: в базу записано ${tasks.length} задач → ${f}`);
+  log(`${exam}: в базу записано ${tasks.length} задач (из реальных экзаменов и банка ФИПИ: ${tasks.filter(t => /прошлых лет|Демоверсия|ФИПИ/.test(t.src)).length}) → ${f}`);
   return tasks.length;
 }
 
