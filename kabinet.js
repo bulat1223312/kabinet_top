@@ -484,13 +484,17 @@ function practiceTutor(req, res, p, q, body, token, D) {
   if (p === '/api/practice/inbox') {
     const out = {}, tz = tzOf(q);
     for (const tk of D.tokens) {
-      const hw = [];
+      const hw = [], auto = [];
       for (const r of PX.subs.all(tk)) { let sb; try { sb = JSON.parse(r.body); } catch (e) { continue; } if (!sb || sb.by === 't') continue;
-        const aid = r.item.slice(4); if (!Q.get.get(tk, 'asg:' + aid)) continue; const g = jget(tk, 'grade:' + aid) || {};
-        if (Date.parse(sb.at) > (g.seen || 0)) hw.push(aid); }
+        const aid = r.item.slice(4); const a = jget(tk, 'asg:' + aid); if (!a) continue; const g = jget(tk, 'grade:' + aid) || {};
+        if (!(Date.parse(sb.at) > (g.seen || 0))) continue;
+        // домашка только из заданий с автопроверкой (первая часть) — проверять нечего, репетитору достаточно знать результат
+        const tasks = Array.isArray(a.tasks) ? a.tasks : [];
+        if (tasks.length && tasks.every(t => t.kind !== 'photo')) auto.push({ id: aid, title: String(a.title || 'Домашка').slice(0, 120), score: +sb.score || 0, total: +sb.total || tasks.length, tries: +sb.tries || 1, at: Date.parse(sb.at) || 0 });
+        else hw.push(aid); }
       let tr = 0; for (const a of PX.attNew.all(tk)) { const g = PG.get.get(tk, a.id); if (!g || a.at > g.at) tr++; }
       const days = daysOf(tk, tz, now);
-      if (hw.length || tr || days.length) out[tk] = { hw, tr, days };
+      if (hw.length || auto.length || tr || days.length) out[tk] = { hw, auto, tr, days };
     }
     return sendJson(res, 200, out);
   }

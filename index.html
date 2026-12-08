@@ -1279,6 +1279,8 @@ html{scroll-padding-top:84px}
 .skw .skd{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600;color:rgba(255,255,255,.7);text-align:center}
 .skw .skd i{display:block;height:10px;border-radius:99px}
 .skw .skd:nth-child(2) i{animation-delay:.06s}.skw .skd:nth-child(3) i{animation-delay:.12s}.skw .skd:nth-child(4) i{animation-delay:.18s}.skw .skd:nth-child(5) i{animation-delay:.24s}.skw .skd:nth-child(6) i{animation-delay:.3s}.skw .skd:nth-child(7) i{animation-delay:.36s}
+.autolist li{align-items:center}.autolist .chip{flex-shrink:0}.autolist .icb{width:36px;height:36px;padding:0;flex-shrink:0}
+#inbox .phead{margin-bottom:4px}
 </style>
 </head>
 <body>
@@ -4585,10 +4587,18 @@ async function packImport(files){files=[].concat(files);let tasks=[];
 /* что ждёт проверки: значки на главной и у ученика */
 let INBOX={},inboxT=0;
 async function inboxRefresh(){if(!Vault.on||!Vault.tok)return;clearTimeout(inboxT);inboxT=setTimeout(async()=>{try{PR.student=false;INBOX=await prApi('/api/practice/inbox?tz='+new Date().getTimezoneOffset())||{}}catch(e){return}inboxDraw()},150)}
-function inboxDraw(){for(const el of $$('[data-inb]')){const x=INBOX[el.dataset.inb],n=x?x.hw.length+x.tr:0;el.innerHTML=(n?`<span class="chip warn pop" title="Ждёт проверки">${ic('check')}${n} на проверку</span>`:'')+(x&&x.days?skChip(x.days):'')}
- const box=$('#inbox');if(box){const rows=S.students.map(s=>({s,x:INBOX[s.token]})).filter(r=>r.x&&(r.x.hw.length||r.x.tr));box.hidden=!rows.length;
-  if(rows.length)box.innerHTML=`<h3>На проверку</h3><ul class="list" style="margin-top:6px">${rows.map(({s,x})=>`<li><a class="grow" href="#/s/${s.id}"><b>${esc(s.name)}</b><br><small class="hint">${[x.hw.length?`${x.hw.length} ${plural(x.hw.length,'домашка сдана','домашки сданы','домашек сдано')}`:'',x.tr?`${x.tr} ${plural(x.tr,'решение','решения','решений')} из тренажёра`:''].filter(Boolean).join(' · ')}</small></a><a class="btn mini" href="#/s/${s.id}">Открыть</a></li>`).join('')}</ul>`}
- if(curS){const x=INBOX[curS.token]||{hw:[]};for(const b of $$('.list [data-a=asgopen].grow')){const li=b.closest('li'),on=x.hw.includes(b.dataset.id);let c=li.querySelector('.inbchip');if(on&&!c){c=document.createElement('span');c.className='chip warn inbchip';c.textContent='новое';b.after(c)}else if(!on&&c)c.remove()}}}
+function inboxDraw(){const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return m<60?(m<2?'только что':m+' мин назад'):m<1440?Math.round(m/60)+' ч назад':new Date(t).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})};
+ const res=x=>`<span class="chip ${x.score>=x.total?'ok':x.score>=x.total*.6?'warn':'neg'}">${x.score} из ${x.total}</span>`;
+ for(const el of $$('[data-inb]')){const x=INBOX[el.dataset.inb],n=x?x.hw.length+x.tr:0,au=(x&&x.auto)||[];
+  el.innerHTML=(n?`<span class="chip warn pop" title="Ждёт проверки">${ic('check')}${n} на проверку</span>`:'')+(au.length?`<span class="chip ${au[0].score>=au[0].total?'ok':au[0].score>=au[0].total*.6?'warn':'neg'} pop" title="Сдал домашку (автопроверка)">ДЗ ${au[0].score}/${au[0].total}</span>`:'')+(x&&x.days?skChip(x.days):'')}
+ const box=$('#inbox');if(box){const rows=S.students.map(s=>({s,x:INBOX[s.token]})).filter(r=>r.x&&(r.x.hw.length||r.x.tr)),auto=[];
+  for(const s of S.students){const x=INBOX[s.token];for(const a of (x&&x.auto)||[])auto.push({s,a})}auto.sort((p,q)=>q.a.at-p.a.at);
+  box.hidden=!rows.length&&!auto.length;
+  box.innerHTML=(auto.length?`<div class="phead"><h3>Сделали домашку</h3><span class="hint">автопроверка</span></div><ul class="list autolist">${auto.map(({s,a})=>`<li><span class="grow"><a href="#/s/${s.id}"><b>${esc(s.name)}</b></a> · ${esc(a.title)}<br><small class="hint">${ago(a.at)}${a.tries>1?` · отправок: ${a.tries}`:''}</small></span>${res(a)}<button class="mini ghost icb" data-a="autook" data-t="${esc(s.token)}" data-id="${esc(a.id)}" title="Понятно, убрать из списка" aria-label="Убрать из списка">${ic('x')}</button></li>`).join('')}</ul>`:'')
+   +(rows.length?`<h3${auto.length?' style="margin-top:18px"':''}>На проверку</h3><ul class="list" style="margin-top:6px">${rows.map(({s,x})=>`<li><a class="grow" href="#/s/${s.id}"><b>${esc(s.name)}</b><br><small class="hint">${[x.hw.length?`${x.hw.length} ${plural(x.hw.length,'домашка сдана','домашки сданы','домашек сдано')}`:'',x.tr?`${x.tr} ${plural(x.tr,'решение','решения','решений')} из тренажёра`:''].filter(Boolean).join(' · ')}</small></a><a class="btn mini" href="#/s/${s.id}">Открыть</a></li>`).join('')}</ul>`:'')}
+ if(curS){const x=INBOX[curS.token]||{hw:[]},au=x.auto||[];for(const b of $$('.list [data-a=asgopen].grow')){const li=b.closest('li'),on=x.hw.includes(b.dataset.id),ao=au.find(z=>z.id===b.dataset.id);let c=li.querySelector('.inbchip');
+  if((on||ao)&&!c){c=document.createElement('span');b.after(c)}if(c){if(ao){c.className='chip inbchip '+(ao.score>=ao.total?'ok':'warn');c.textContent=`сдал · ${ao.score} из ${ao.total}`}else if(on){c.className='chip warn inbchip';c.textContent='новое'}else c.remove()}}}}
+Object.assign(A,{async autook(el){el.disabled=true;try{PR.student=false;await prApi('/api/practice/hwgrade',{t:el.dataset.t,asg:el.dataset.id})}catch(e){el.disabled=false;return toast('Не получилось: '+e.message)}const li=el.closest('li');if(li){li.style.transition='opacity .2s,transform .2s';li.style.opacity=0;li.style.transform='translateX(8px)'}setTimeout(inboxRefresh,200)}});
 
 /* ---------- кабинет ученика: мои успехи, серия дней, работа над ошибками ---------- */
 // кабинет ученика: карточка серии дней и карта заданий экзамена
