@@ -322,7 +322,7 @@ function longAnswer(t) {
 const PACK_BAD = new Set(['sk-6084', 'sk-6092']);
 const FILE_NUMS = new Set(['3', '9', '10', '14', '17', '18', '22', '24', '26', '27']);
 const FILE_RX = /(откройте|в файле|файл[еа]?\s|файлов|прилагаем|электронн\w+ таблиц)/i;
-function packFix(cur) {
+function packFix(cur, byId) {
   const skn = t => /^sk-\d+$/.test(t.id) ? +t.id.slice(3) : NaN;
   const g19 = cur.tasks.filter(t => t.num === '19' && /игр/i.test(t.text || '') && !isNaN(skn(t))).sort((a, b) => skn(a) - skn(b));
   const drop = new Set(); let fixed = 0;
@@ -344,22 +344,39 @@ function packFix(cur) {
   if (drop.size) { cur.tasks = cur.tasks.filter(t => !drop.has(t.id)); }
   if (drop.size || fixed) console.log('pack fix', cur.exam, 'убрано', drop.size, 'дополнено', fixed);
 }
+// Базы заданий большие (десятки мегабайт). Раньше при любом изменении все файлы перечитывались разом и синхронно —
+// сервер на это время «замирал», а на слабом сервере мог и упасть по памяти. Теперь: читается только изменившийся файл,
+// файлы читаются без блокировки, между ними сервер успевает отвечать, а до конца загрузки работает прежняя версия базы.
+const PKF = new Map(); // файл → { mt, size, tasks, name, made }
+const tick = () => new Promise(r => setImmediate(r));
 function packsLoad() {
-  PK.byExam = new Map(); PK.byId = new Map();
-  const files = fs.readdirSync(PACK_DIR).filter(f => /^[a-z_]+(\.[a-z0-9_]+)?\.json$/.test(f)).sort();
-  for (const f of files) {
-    try { const d = JSON.parse(fs.readFileSync(path.join(PACK_DIR, f), 'utf8')); const ex = f.split('.')[0], tag = f.split('.').length > 2 ? f.split('.')[1] : '';
-      const tasks = (d.tasks || []).filter(t => t && t.id && t.exam === ex && !PK.byId.has(t.id)).map(t => ({ ...t, pack: true, kind: longAnswer(t) ? 'photo' : t.kind }));
-      const cur = PK.byExam.get(ex) || { exam: ex, name: d.name || 'Готовая база', made: d.made || '', tasks: [], parts: [] };
-      cur.tasks = cur.tasks.concat(tasks); cur.parts.push({ tag, name: d.name || 'Готовая база', n: tasks.length, made: d.made || '' }); PK.byExam.set(ex, cur);
-      for (const t of tasks) PK.byId.set(t.id, t);
-    } catch (e) { console.error('pack', f, e.message); }
-  }
-  for (const cur of PK.byExam.values()) packFix(cur);
-  try { PK.mt = fs.statSync(PACK_DIR).mtimeMs; } catch (e) {}
-  PK.v++;
+  if (PK.loading) { PK.again = true; return PK.loading; }
+  PK.loading = (async () => {
+    let mt = 0; try { mt = fs.statSync(PACK_DIR).mtimeMs; } catch (e) {}
+    let files = []; try { files = (await fsp.readdir(PACK_DIR)).filter(f => /^[a-z_]+(\.[a-z0-9_]+)?\.json$/.test(f)).sort(); } catch (e) {}
+    for (const f of [...PKF.keys()]) if (!files.includes(f)) PKF.delete(f);
+    for (const f of files) {
+      try {
+        const st = await fsp.stat(path.join(PACK_DIR, f)); const c = PKF.get(f);
+        if (c && c.mt === st.mtimeMs && c.size === st.size) continue;
+        const raw = await fsp.readFile(path.join(PACK_DIR, f), 'utf8'); await tick();
+        const d = JSON.parse(raw); const ex = f.split('.')[0]; await tick();
+        const tasks = (d.tasks || []).filter(t => t && t.id && t.exam === ex).map(t => ({ ...t, pack: true, kind: longAnswer(t) ? 'photo' : t.kind }));
+        PKF.set(f, { mt: st.mtimeMs, size: st.size, tasks, name: d.name || 'Готовая база', made: d.made || '' }); await tick();
+      } catch (e) { console.error('pack', f, e.message); }
+    }
+    const byExam = new Map(), byId = new Map();
+    for (const f of files) { const c = PKF.get(f); if (!c) continue; const ex = f.split('.')[0], tag = f.split('.').length > 2 ? f.split('.')[1] : '';
+      const tasks = c.tasks.filter(t => !byId.has(t.id));
+      const cur = byExam.get(ex) || { exam: ex, name: c.name, made: c.made, tasks: [], parts: [] };
+      cur.tasks = cur.tasks.concat(tasks); cur.parts.push({ tag, name: c.name, n: tasks.length, made: c.made }); byExam.set(ex, cur);
+      for (const t of tasks) byId.set(t.id, t); }
+    for (const cur of byExam.values()) { packFix(cur, byId); await tick(); }
+    PK.byExam = byExam; PK.byId = byId; PK.mt = mt; PK.v++;
+  })().finally(() => { PK.loading = null; if (PK.again) { PK.again = false; packsLoad(); } });
+  return PK.loading;
 }
-function packsFresh() { try { if (fs.statSync(PACK_DIR).mtimeMs !== PK.mt) packsLoad(); } catch (e) {} }
+function packsFresh() { try { if (fs.statSync(PACK_DIR).mtimeMs !== PK.mt && !PK.loading) packsLoad(); } catch (e) {} }
 packsLoad();
 // в списке для «Базы заданий» — только лёгкая карточка: без разметки и решений, текст укорочен.
 // Полное задание отдаётся отдельно (/api/packs/full), когда его открывают или выдают.
@@ -725,9 +742,9 @@ async function packsApi(req, res, url) {
     const tasks = (Array.isArray(d) ? d : d.tasks || []).filter(t => t && t.id && t.exam === ex);
     if (!tasks.length) return fail(res, 400, 'В файле нет заданий этого экзамена');
     const tmp = path.join(PACK_DIR, ex + '.json.tmp');
-    fs.writeFileSync(tmp, JSON.stringify({ v: 2, exam: ex, name: d.name || 'Готовая база', made: d.made || '', tasks }));
-    fs.renameSync(tmp, path.join(PACK_DIR, ex + '.json'));
-    packsLoad();
+    await fsp.writeFile(tmp, JSON.stringify({ v: 2, exam: ex, name: d.name || 'Готовая база', made: d.made || '', tasks }));
+    await fsp.rename(tmp, path.join(PACK_DIR, ex + '.json'));
+    await packsLoad();
     return sendJson(res, 200, { ok: true, n: tasks.length });
   }
   if (url.pathname === '/api/packs' && req.method === 'DELETE') {
@@ -735,7 +752,7 @@ async function packsApi(req, res, url) {
     const tag = url.searchParams.get('tag') || '';
     if (tag && !/^[a-z0-9_]{1,20}$/.test(tag)) return fail(res, 400, 'bad tag');
     try { fs.unlinkSync(path.join(PACK_DIR, ex + (tag ? '.' + tag : '') + '.json')); } catch (e) {}
-    packsLoad(); return sendJson(res, 200, { ok: true });
+    await packsLoad(); return sendJson(res, 200, { ok: true });
   }
   return fail(res, 404, 'not found');
 }
