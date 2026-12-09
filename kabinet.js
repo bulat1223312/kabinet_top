@@ -783,6 +783,31 @@ function skFetch(url, hops = 0) {
     rq.on('timeout', () => rq.destroy(new Error('timeout'))); rq.on('error', reject);
   });
 }
+function skStreamFile(req, res, f, type, host, rel, key) {
+  const name = decodeURIComponent((key.split('/').pop() || 'file').replace(/__[a-z0-9]{4,6}(\.[a-z0-9]+)$/i, '$1'));
+  const head = len => ({ 'Content-Type': type, ...(len ? { 'Content-Length': len } : {}), 'Cache-Control': 'public, max-age=2592000, immutable', 'X-Content-Type-Options': 'nosniff',
+    'Content-Disposition': "attachment; filename*=UTF-8''" + encodeURIComponent(name) });
+  // уже скачан — отдаём с диска
+  try { const st = fs.statSync(f); if (st.size > 0) { fsp.utimes(f, new Date(), new Date()).catch(() => {}); res.writeHead(200, head(st.size)); fs.createReadStream(f).pipe(res); return; } } catch (e) {}
+  const go = (url, hops) => {
+    const U = new URL(url); const mod = U.protocol === 'http:' ? require('http') : require('https');
+    const rq = mod.get(U, { agent: skAgents[U.protocol], headers: { 'User-Agent': 'Mozilla/5.0 (kabinet tutor)' }, timeout: 60000 }, r => {
+      if (r.statusCode >= 300 && r.statusCode < 400 && r.headers.location && hops < 3) { r.resume(); return go(new URL(r.headers.location, U).href, hops + 1); }
+      if (r.statusCode !== 200) { r.resume(); if (!res.headersSent) fail(res, 502, 'Не удалось получить файл'); return; }
+      const len = +r.headers['content-length'] || 0;
+      res.writeHead(200, head(len));
+      const tmp = f + '.' + process.pid + '.' + Date.now() + '.part'; const out = fs.createWriteStream(tmp); let n = 0, bad = false, gone = false;
+      out.on('error', () => { bad = true; });
+      r.on('data', c => { n += c.length; if (!bad) out.write(c); if (!gone && !res.write(c)) { r.pause(); res.once('drain', () => r.resume()); } });
+      r.on('end', () => { if (!gone) res.end(); out.end(() => { if (!bad && (!len || n === len)) fs.rename(tmp, f, () => {}); else fs.unlink(tmp, () => {}); }); });
+      r.on('error', () => { res.destroy(); out.destroy(); fs.unlink(tmp, () => {}); });
+      res.on('close', () => { if (!res.writableEnded) { gone = true; r.resume(); } }); // отменили скачивание — докачаем в кэш сами
+    });
+    rq.on('timeout', () => rq.destroy(new Error('timeout')));
+    rq.on('error', () => { if (!res.headersSent) fail(res, 502, 'Не удалось получить файл'); else res.destroy(); });
+  };
+  go((host ? 'https://' + host : (process.env.SK_BASE || 'https://3.shkolkovo.online')) + rel, 0);
+}
 async function skProxy(req, res, url) {
   if (!allow('sk:' + clientIp(req), 60, 600)) return fail(res, 429, 'slow down');
   const m = SK_PATH.exec(url.pathname); if (!m || m[1].includes('..') || m[1].includes('//')) return fail(res, 404, 'not found');
@@ -793,6 +818,9 @@ async function skProxy(req, res, url) {
   fs.mkdirSync(SK_DIR, { recursive: true });
   const f = path.join(SK_DIR, crypto.createHash('sha1').update(m[1]).digest('hex') + '.' + ext.toLowerCase());
   const send = buf => { res.writeHead(200, { 'Content-Type': type, 'Content-Length': buf.length, 'Cache-Control': 'public, max-age=2592000, immutable', 'X-Content-Type-Options': 'nosniff', ...(type === 'image/svg+xml' ? { 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'" } : {}), ...(/^image\//.test(type) ? {} : { 'Content-Disposition': 'attachment' }) }); res.end(buf); };
+  // файлы к заданиям (архивы, таблицы, документы) бывают по десятки мегабайт: отдаём потоком, не держа в памяти,
+  // и параллельно сохраняем в кэш. Картинки формул маленькие — для них прежний путь.
+  if (!/^image\//.test(type)) return skStreamFile(req, res, f, type, host, rel, m[1]);
   try { const buf = fs.readFileSync(f); fsp.utimes(f, new Date(), new Date()).catch(() => {}); return send(buf); } catch (e) {}
   try {
     if (!skWait.has(f)) skWait.set(f, (async () => {
