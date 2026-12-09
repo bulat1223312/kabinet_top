@@ -780,6 +780,7 @@ function skFetch(url, hops = 0) {
       b.on('data', c => { n += c.length; if (n > 30e6) { rq.destroy(new Error('too big')); return; } parts.push(c); });
       b.on('end', () => resolve(Buffer.concat(parts))); b.on('error', reject); r.on('error', reject);
     });
+    const dl = setTimeout(() => rq.destroy(new Error('slow')), 45000); rq.on('close', () => clearTimeout(dl));
     rq.on('timeout', () => rq.destroy(new Error('timeout'))); rq.on('error', reject);
   });
 }
@@ -791,7 +792,9 @@ function skStreamFile(req, res, f, type, host, rel, key) {
   try { const st = fs.statSync(f); if (st.size > 0) { fsp.utimes(f, new Date(), new Date()).catch(() => {}); res.writeHead(200, head(st.size)); fs.createReadStream(f).pipe(res); return; } } catch (e) {}
   const go = (url, hops) => {
     const U = new URL(url); const mod = U.protocol === 'http:' ? require('http') : require('https');
-    const rq = mod.get(U, { agent: skAgents[U.protocol], headers: { 'User-Agent': 'Mozilla/5.0 (kabinet tutor)' }, timeout: 60000 }, r => {
+    // свой коннект (не общий пул картинок) и жёсткий срок ожидания ответа: Школково иногда отвечает по 20+ секунд
+    const rq = mod.get(U, { agent: false, headers: { 'User-Agent': 'Mozilla/5.0 (kabinet tutor)' }, timeout: 60000 }, r => {
+      clearTimeout(dl);
       if (r.statusCode >= 300 && r.statusCode < 400 && r.headers.location && hops < 3) { r.resume(); return go(new URL(r.headers.location, U).href, hops + 1); }
       if (r.statusCode !== 200) { r.resume(); if (!res.headersSent) fail(res, 502, 'Не удалось получить файл'); return; }
       const len = +r.headers['content-length'] || 0;
@@ -803,8 +806,9 @@ function skStreamFile(req, res, f, type, host, rel, key) {
       r.on('error', () => { res.destroy(); out.destroy(); fs.unlink(tmp, () => {}); });
       res.on('close', () => { if (!res.writableEnded) { gone = true; r.resume(); } }); // отменили скачивание — докачаем в кэш сами
     });
+    const dl = setTimeout(() => rq.destroy(new Error('slow')), 50000);
     rq.on('timeout', () => rq.destroy(new Error('timeout')));
-    rq.on('error', () => { if (!res.headersSent) fail(res, 502, 'Не удалось получить файл'); else res.destroy(); });
+    rq.on('error', () => { clearTimeout(dl); if (!res.headersSent) fail(res, 504, 'Школково долго не отдаёт файл — попробуйте ещё раз через минуту'); else res.destroy(); });
   };
   go((host ? 'https://' + host : (process.env.SK_BASE || 'https://3.shkolkovo.online')) + rel, 0);
 }
