@@ -487,6 +487,63 @@ async function practiceAttach(req, res, url, D) {
     return { ...g, exam: t.exam || '', num: t.num || '', text: String(t.text || '').slice(0, 300), sub: t.sub || '', pts: pr.pts ?? null, ok: pr.ok ?? null,
       tg: tg && (tg.pts != null || tg.ok != null || tg.com) ? { pts: tg.pts, ok: tg.ok, com: tg.com || '', at: tg.at } : null, fresh: !tg || g.at > tg.at }; }).slice(0, 80));
 }
+/* ---------------- материалы для учеников: файлы и ссылки от репетитора ---------------- */
+// to = токен ученика или '*' (всем ученикам). Файлы лежат в DATA/materials, в базе — описание.
+db.exec(`create table if not exists mat (rid integer primary key autoincrement, dest text not null, title text not null, note text not null default '',
+  url text not null default '', name text not null default '', file text not null default '', type text not null default '', size integer not null default 0, at integer not null);
+create index if not exists mat_d on mat (dest);`);
+const MT = { add: db.prepare('insert into mat (dest, title, note, url, name, file, type, size, at) values (?, ?, ?, ?, ?, ?, ?, ?, ?)'),
+  forTok: db.prepare("select rid, dest, title, note, url, name, type, size, at from mat where dest = ? or dest = '*' order by rid desc limit 500"),
+  all: db.prepare('select rid, dest, title, note, url, name, type, size, at from mat order by rid desc limit 2000'),
+  get: db.prepare('select * from mat where rid = ?'), del: db.prepare('delete from mat where rid = ?') };
+const MAT_DIR = path.join(DATA, 'materials');
+const MAT_EXT = { pdf: 'application/pdf', doc: 'application/msword', docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xls: 'application/vnd.ms-excel', xlsx: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', ppt: 'application/vnd.ms-powerpoint',
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation', odt: 'application/vnd.oasis.opendocument.text', ods: 'application/vnd.oasis.opendocument.spreadsheet',
+  odp: 'application/vnd.oasis.opendocument.presentation', txt: 'text/plain; charset=utf-8', csv: 'text/csv; charset=utf-8', py: 'text/plain; charset=utf-8', cpp: 'text/plain; charset=utf-8', pas: 'text/plain; charset=utf-8',
+  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp', zip: 'application/zip', rar: 'application/vnd.rar', '7z': 'application/x-7z-compressed',
+  mp3: 'audio/mpeg', mp4: 'video/mp4', djvu: 'image/vnd.djvu', epub: 'application/epub+zip', kum: 'text/plain; charset=utf-8', ggb: 'application/octet-stream' };
+const MAT_MAX = 200e6;
+const matPub = r => ({ id: r.rid, all: r.dest === '*', to: r.dest === '*' ? '' : r.dest, title: r.title, note: r.note, url: r.url, name: r.name, type: r.type, size: r.size, at: r.at, file: !!r.size });
+async function materials(req, res, url) {
+  const q = url.searchParams, tutor = !!session(req), D = practiceData();
+  if (url.pathname === '/api/mat/file') {
+    const r = MT.get.get(+q.get('id') || 0); if (!r || !r.file) return fail(res, 404, 'not found');
+    if (!tutor && (D.off || !D.tokens.has(String(q.get('t') || '')) || (r.dest !== '*' && r.dest !== String(q.get('t'))))) return fail(res, 403, 'forbidden');
+    const f = path.join(MAT_DIR, r.file); let st; try { st = fs.statSync(f); } catch (e) { return fail(res, 404, 'not found'); }
+    const inline = /^(image\/(png|jpeg|gif|webp)|application\/pdf|video\/mp4|audio\/mpeg)$/.test(r.type) && q.get('dl') !== '1';
+    res.writeHead(200, { 'Content-Type': r.type, 'Content-Length': st.size, 'Cache-Control': 'private, max-age=86400', 'X-Content-Type-Options': 'nosniff',
+      'Content-Security-Policy': "default-src 'none'; img-src 'self'; media-src 'self'; style-src 'unsafe-inline'; sandbox",
+      'Content-Disposition': (inline ? 'inline' : 'attachment') + `; filename*=UTF-8''${encodeURIComponent(r.name)}` });
+    return fs.createReadStream(f).pipe(res);
+  }
+  if (req.method === 'GET') {
+    if (tutor && !q.get('t')) return sendJson(res, 200, MT.all.all().map(matPub));
+    const t = String(q.get('t') || ''); if (!tutor && (D.off || !D.tokens.has(t))) return fail(res, 403, 'forbidden');
+    return sendJson(res, 200, MT.forTok.all(t).map(matPub));
+  }
+  if (!tutor) return fail(res, 401, 'Нужно войти');
+  if (req.method === 'DELETE') { const r = MT.get.get(+q.get('id') || 0); if (r) { MT.del.run(r.rid); if (r.file) fs.unlink(path.join(MAT_DIR, r.file), () => {}); } return sendJson(res, 200, { ok: true }); }
+  if (req.method !== 'POST') return fail(res, 405, 'method');
+  const dest = String(q.get('to') || ''); if (dest !== '*' && !D.tokens.has(dest)) return fail(res, 400, 'Нет такого ученика');
+  const title = String(q.get('title') || '').trim().slice(0, 200), note = String(q.get('note') || '').trim().slice(0, 2000);
+  // ссылка: тело пустое, адрес в параметре
+  const link = String(q.get('url') || '').trim();
+  if (link) { let u; try { u = new URL(link); } catch (e) { return fail(res, 400, 'Неверная ссылка'); } if (!/^https?:$/.test(u.protocol)) return fail(res, 400, 'Нужна ссылка http(s)://');
+    req.resume(); const r = MT.add.run(dest, title || u.hostname, note, u.href, '', '', '', 0, Date.now()); return sendJson(res, 200, matPub(MT.get.get(Number(r.lastInsertRowid)))); }
+  // файл: тело — сам файл (без base64), пишем потоком прямо на диск
+  const name = String(q.get('name') || 'файл').replace(/[\\/\r\n"]/g, '_').slice(0, 160); const ext = (/\.([a-z0-9]{1,5})$/i.exec(name) || [])[1];
+  const type = ext && MAT_EXT[ext.toLowerCase()]; if (!type) { req.resume(); return fail(res, 400, 'Такой тип файла нельзя: можно PDF, Word, Excel, PowerPoint, картинки, архивы, текст, видео mp4'); }
+  const len = +req.headers['content-length'] || 0; if (len > MAT_MAX) { req.resume(); return fail(res, 413, 'Файл больше 200 МБ'); }
+  fs.mkdirSync(MAT_DIR, { recursive: true });
+  const file = crypto.randomBytes(12).toString('hex') + '.' + ext.toLowerCase(), f = path.join(MAT_DIR, file);
+  const size = await new Promise((resolve, reject) => { const out = fs.createWriteStream(f); let n = 0, bad = false;
+    req.on('data', c => { n += c.length; if (n > MAT_MAX && !bad) { bad = true; req.unpipe(out); out.destroy(); fs.unlink(f, () => {}); reject(new HttpErr(413, 'Файл больше 200 МБ')); } });
+    out.on('error', e => { if (!bad) { bad = true; reject(e); } }); out.on('finish', () => { if (!bad) resolve(n); }); req.pipe(out); });
+  if (!size) { fs.unlink(f, () => {}); return fail(res, 400, 'Пустой файл'); }
+  const r = MT.add.run(dest, title || name.replace(/\.[^.]+$/, ''), note, '', name, file, type, size, Date.now());
+  return sendJson(res, 200, matPub(MT.get.get(Number(r.lastInsertRowid))));
+}
 /* для репетитора: журнал попыток ученика, проверка ДЗ и решений из тренажёра, что ждёт проверки */
 const PX = { subs: db.prepare("select item, body from data where token = ? and substr(item, 1, 4) = 'sub:'"),
   attNew: db.prepare("select id, max(at) at from patt where token = ? and by = '' group by id"),
@@ -953,7 +1010,7 @@ async function api(req, res, url) {
     const b = await readJson(req, 4096); const old = String(b.old || '');
     if (!/^[A-Za-z0-9_-]{16,80}$/.test(old)) return fail(res, 400, 'bad token');
     const nt = crypto.randomBytes(18).toString('base64url');
-    tx(() => { for (const t of ['data', 'owner', 'practice', 'pat', 'patt', 'pgrade']) db.prepare(`update ${t} set token = ? where token = ?`).run(nt, old); });
+    tx(() => { for (const t of ['data', 'owner', 'practice', 'pat', 'patt', 'pgrade']) db.prepare(`update ${t} set token = ? where token = ?`).run(nt, old); db.prepare('update mat set dest = ? where dest = ?').run(nt, old); });
     try { const a = path.join(DATA, 'attach', sha(old).slice(0, 24)); if (fs.existsSync(a)) fs.renameSync(a, path.join(DATA, 'attach', sha(nt).slice(0, 24))); } catch (e) { console.error('retoken attach', e.message); }
     return sendJson(res, 200, { token: nt });
   }
@@ -1145,6 +1202,7 @@ const server = http.createServer(async (req, res) => {
       return send(res, 200, RPC[fn](a));
     }
     if (p === '/functions/v1/turn') return await turn(req, res);
+    if (p === '/api/mat' || p === '/api/mat/file') { if (!allow('mat:' + clientIp(req), 60, 300)) return fail(res, 429, 'slow down'); return await materials(req, res, url); }
     if (p.startsWith('/api/practice/')) return await practice(req, res, url);
     if (p.startsWith('/api/fipi/')) return await fipi(req, res, url);
     if (p === '/api/packs' || p.startsWith('/api/packs/')) return await packsApi(req, res, url);
@@ -1317,11 +1375,11 @@ async function zipTo(write, entries) { const cen = []; let off = 0;
     cen.push(c, nb); off += 30 + nb.length + buf.length; }
   const cd = Buffer.concat(cen), e = Buffer.alloc(22); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(cen.length / 2, 8); e.writeUInt16LE(cen.length / 2, 10); e.writeUInt32LE(cd.length, 12); e.writeUInt32LE(off, 16);
   await write(cd); await write(e); }
-function fullEntries(dbFile) { return [{ name: 'kabinet.db', file: dbFile }, ...listFiles(path.join(DATA, 'attach'), 'attach', []), ...listFiles(path.join(DATA, 'packs'), 'packs', [])]; }
+function fullEntries(dbFile) { return [{ name: 'kabinet.db', file: dbFile }, ...listFiles(path.join(DATA, 'attach'), 'attach', []), ...listFiles(path.join(DATA, 'materials'), 'materials', []), ...listFiles(path.join(DATA, 'packs'), 'packs', [])]; }
 // раз в неделю — архив с фото решений и базами заданий (их нет в ежедневной копии базы); хранятся два последних
 let filesBusy = false;
 async function filesBackup() { if (filesBusy) return; filesBusy = true; const d = new Date().toISOString().slice(0, 10), out = path.join(BACKUPS, 'kabinet-files-' + d + '.zip'), tmp = out + '.tmp';
-  try { const fd = await fsp.open(tmp, 'w'); try { await zipTo(b => fd.write(b), [...listFiles(path.join(DATA, 'attach'), 'attach', []), ...listFiles(path.join(DATA, 'packs'), 'packs', [])]); } finally { await fd.close(); }
+  try { const fd = await fsp.open(tmp, 'w'); try { await zipTo(b => fd.write(b), [...listFiles(path.join(DATA, 'attach'), 'attach', []), ...listFiles(path.join(DATA, 'materials'), 'materials', []), ...listFiles(path.join(DATA, 'packs'), 'packs', [])]); } finally { await fd.close(); }
     await fsp.rename(tmp, out); Q.mSet.run('fbackup', new Date().toISOString());
     const all = fs.readdirSync(BACKUPS).filter(f => /^kabinet-files-\d{4}-\d\d-\d\d\.zip$/.test(f)).sort(); for (const f of all.slice(0, Math.max(0, all.length - 2))) fs.unlinkSync(path.join(BACKUPS, f));
     console.log('files backup:', out); } catch (e) { console.error('files backup failed:', e.message); try { fs.unlinkSync(tmp); } catch (_) {} } finally { filesBusy = false; } }

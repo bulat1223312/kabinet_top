@@ -1281,6 +1281,35 @@ html{scroll-padding-top:84px}
 .skw .skd:nth-child(2) i{animation-delay:.06s}.skw .skd:nth-child(3) i{animation-delay:.12s}.skw .skd:nth-child(4) i{animation-delay:.18s}.skw .skd:nth-child(5) i{animation-delay:.24s}.skw .skd:nth-child(6) i{animation-delay:.3s}.skw .skd:nth-child(7) i{animation-delay:.36s}
 .autolist li{align-items:center}.autolist .chip{flex-shrink:0}.autolist .icb{width:36px;height:36px;padding:0;flex-shrink:0}
 #inbox .phead{margin-bottom:4px}
+
+/* материалы */
+.mats .mrow{display:flex;align-items:center;gap:12px}
+.mats .mrow .grow{min-width:0}
+.mats .mrow b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mats .mrow small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtk{flex-shrink:0;width:52px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.02em;background:var(--vio-l);color:var(--vio-d)}
+.mt-pdf{background:var(--red-l);color:#B11E34}.mt-xls{background:var(--mint-l);color:#0B6E50}.mt-ppt,.mt-zip{background:var(--amber-l);color:#7A4E00}
+.mt-link{background:#E3F0FF;color:#1D5FBF}.mt-img,.mt-media{background:var(--sf2);color:var(--ink2)}
+.matbox{max-width:560px}
+.mseg{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--sf2);margin:4px 0 14px}
+.mseg button{height:36px;border:0;background:none;border-radius:9px;padding:0 14px;font-weight:600;color:var(--ink2)}
+.mseg button.on{background:var(--sf);color:var(--ink);box-shadow:0 1px 3px rgba(23,20,31,.12)}
+.mdrop{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px 16px;border:2px dashed #D6D1E4;border-radius:18px;cursor:pointer;transition:border-color .15s,background .15s;margin-bottom:12px}
+.mdrop:hover,.mdrop.over{border-color:var(--vio);background:var(--vio-l)}
+.mdrop .mdi .ic{width:28px;height:28px;color:var(--vio)}
+.mdrop .hint{font-size:13px}
+.mfl{list-style:none;margin:8px 0 0;padding:0;width:100%;text-align:left}
+.mfl li{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:10px;background:var(--sf)}
+.mfl li+li{margin-top:4px}
+.matbox .mfld{display:block;margin:12px 0 0;font-weight:600;font-size:14px;color:var(--ink)}
+.matbox .mfld input{display:block;width:100%;margin-top:6px}.matbox .mfld .hint{font-weight:400}.matbox .mdrop{margin-top:0}.matbox .chk{display:flex}
+.matbox .chk{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-weight:500}
+.modal.busy .mbox{cursor:progress}
+.matbox .chk{display:flex;align-items:center;gap:10px;margin:14px 0 4px;font-size:14px;font-weight:500;color:var(--ink)}
+.matbox .chk input{width:20px;height:20px;margin:0;padding:0;flex:none;accent-color:var(--vio)}
+.sbot .smat{grid-column:1/-1;order:-1}
+.smat .mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:0 24px}
+.smat .mats>li{border-top:0!important;padding:10px 0}
 </style>
 </head>
 <body>
@@ -2712,6 +2741,8 @@ function viewStudent(s){
  <section class="panel rise"><div class="row"><h3>Доски и материалы</h3><button class="pri mini" data-a="addboard">${ic('plus')}Новая доска</button></div>
   <ul class="list boards">${s.boards.map(b=>`<li><a href="#/b/${s.id}/${b.id}"><b>${esc(b.title)}</b><small>${fmtDate(b.updated)}</small></a><button class="mini icb" data-a="renboard" data-id="${b.id}" title="Переименовать" aria-label="Переименовать">${ic('pen')}</button><button class="mini icb" data-a="delboard" data-id="${b.id}" title="Удалить доску" aria-label="Удалить доску">${ic('x')}</button></li>`).join('')||'<li class="empty">Досок пока нет. Нажмите «Начать урок» или создайте доску.</li>'}</ul>
  </section>
+ ${Cloud.on?`<section class="panel rise" id="matsec"><div class="row"><h3>Материалы</h3><span class="grow"></span><button class="pri mini" data-a="matadd" data-t="${esc(s.token||'')}">${ic('plus')}Добавить</button></div>
+  <ul class="list mats" id="matlist"><li class="empty">Загружаю…</li></ul><p class="hint" style="margin-bottom:0">Файлы и ссылки, которые ученик видит у себя в кабинете. Можно сразу всем ученикам.</p></section>`:''}
  <section class="panel rise"><div class="row"><h3>Домашние задания</h3><span class="grow"></span><button class="pri mini" data-a="hwbuild">${ic('plus')}Задать ДЗ</button></div>
   ${Cloud.on?`<ul class="list">${(s.asgs||[]).map(a=>`<li><a class="grow" href="javascript:void 0" data-a="asgopen" data-id="${a.id}"><b>${esc(a.title)}</b><br><small class="hint">${a.n} ${plural(a.n,'задание','задания','заданий')} · ${fmtDate(a.at)}</small></a><span data-asg="${a.id}"></span><button class="mini" data-a="asgopen" data-id="${a.id}">Ответы</button></li>`).join('')||'<li class="empty">Заданий пока нет. Выберите задачи из базы — ученик решит их в своём кабинете, ответы проверятся сами.</li>'}</ul>`
    :'<p class="hint">Чтобы ученик решал задания у себя и ответы проверялись сами, подключите облако Supabase (см. инструкцию).</p>'}
@@ -2729,6 +2760,7 @@ function viewStudent(s){
  </section></div></div></main>`;
  asgStatus(s);
  if(Vault.on){prTutorPanel(s);inboxRefresh()}
+ if(Cloud.on)Mat.tutor(s);
 }
 /* ---------- доходы ---------- */
 const cur=()=>S.settings.cur||'₽';
@@ -2863,12 +2895,13 @@ async function viewJoin(token){
  <section class="hrow2 sbot">
  ${window.KABINET_SERVER?`<a class="promo rise" href="#/practice/${esc(token)}"><span class="pic" aria-hidden="true"><i></i><i></i><i></i></span><b>Тренажёр</b><span>Задания ОГЭ, ЕГЭ и ЕНТ по номерам, свои варианты, варианты прошлых лет и прогресс.</span><span class="go">Открыть тренажёр ${ic('right')}</span></a>`:''}
 
+ <section class="panel rise smat" id="matsec" hidden><div class="phead"><h3>Материалы</h3><span class="hint">от репетитора</span></div><ul class="list mats" id="matlist"></ul></section>
  <section class="panel rise" id="bdsec"><div class="phead"><h3>Доски с уроков</h3></div><ul class="list boards">${bs.map(b=>`<li><a href="#/view/${esc(token)}/${esc(b.id)}"><b>${esc(b.title)}</b><small>${fmtDate(b.updated)}</small></a></li>`).join('')||'<li class="empty">Досок пока нет. Они появятся после первого урока.</li>'}</ul></section>
  </section></main>
- <nav class="bnav" aria-label="Быстрые переходы"><a class="on" href="#/join/${esc(token)}">${ic('home')}Главная</a><button data-go="hwsec">${ic('hwk')}Домашка</button>${window.KABINET_SERVER?`<a href="#/practice/${esc(token)}">${ic('target')}Тренажёр</a>`:''}<button data-go="bdsec">${ic('folder')}Доски</button></nav>`;
+ <nav class="bnav" aria-label="Быстрые переходы"><a class="on" href="#/join/${esc(token)}">${ic('home')}Главная</a><button data-go="hwsec">${ic('hwk')}Домашка</button>${window.KABINET_SERVER?`<a href="#/practice/${esc(token)}">${ic('target')}Тренажёр</a>`:''}<button data-go="matsec">${ic('folder')}Материалы</button><button data-go="bdsec">${ic('pen')}Доски</button></nav>`;
  for(const b of $$('.bnav [data-go]'))b.onclick=()=>{const el=$('#'+b.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};
  for(const b of $$('[data-jb]'))b.onclick=()=>$('#jb').click();PWA.offer();
- if(window.KABINET_SERVER)myStats(token,my);
+ if(window.KABINET_SERVER){myStats(token,my);Mat.student(token)}
  for(const el of $$('[data-hwst]'))Promise.all(['sub:','grade:'].map(pf=>Cloud.rpc('kab_get',{p_token:token,p_item:pf+el.dataset.hwst}).catch(()=>null))).then(([sub,gr])=>{if(!el.isConnected)return;
   if(!sub){el.textContent='не сдано';el.className='chip warn';return}
   gr=gr||{};const fix=sub.total&&sub.score<sub.total&&!gr.done;
@@ -4682,6 +4715,58 @@ function entTotal(){let pts=0,max=0;for(const t of PR.list){const k=entKind(t);m
 function entSummary(){const P=entTotal(),by={one:[0,0],ctx:[0,0],match:[0,0],multi:[0,0]};for(const t of PR.list){const k=entKind(t);by[k][0]+=entPts(t);by[k][1]+=k==='match'||k==='multi'?2:1}
  return `<section class="panel entsum rise"><h3>Результат пробного ЕНТ</h3><div class="entgrid">${[['one','Один ответ'],['ctx','По тексту'],['match','Соответствие'],['multi','Несколько ответов']].filter(([k])=>by[k][1]).map(([k,n])=>`<div><small>${n}</small><b>${by[k][0]}<i> / ${by[k][1]}</i></b></div>`).join('')}</div>
  <p class="hint" style="margin:10px 0 0">${P.pts<5?'Порог по профильному предмету — 5 баллов: пока он не пройден.':`Порог по профильному предмету (5 баллов) пройден.`} Баллы считаются как у НЦТ: за соответствие и «несколько ответов» дают 1 балл, если ошибка одна.</p></section>`}
+
+/* ---------- материалы для учеников: файлы и ссылки от репетитора ---------- */
+const Mat={
+ api(path,opt){return Packs.req(path,opt)},
+ size(n){return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+' МБ':n>=1e3?Math.round(n/1e3)+' КБ':n+' Б'},
+ kind(m){if(m.url)return'link';const t=m.type||'';return /^image\//.test(t)?'img':/pdf/.test(t)?'pdf':/video|audio/.test(t)?'media':/zip|rar|7z/.test(t)?'zip':/sheet|excel|csv/.test(t)?'xls':/presentation|powerpoint/.test(t)?'ppt':'doc'},
+ badge(m){const k=Mat.kind(m),L={link:'ссылка',img:'фото',pdf:'PDF',media:'видео',zip:'архив',xls:'таблица',ppt:'слайды',doc:(/\.([a-z0-9]+)$/i.exec(m.name||'')||[,'файл'])[1].toUpperCase()};return `<span class="mtk mt-${k}">${esc(L[k])}</span>`},
+ href(m,t){return m.url||`${location.origin}/api/mat/file?id=${m.id}${t?'&t='+encodeURIComponent(t):''}`},
+ row(m,t,tutor){const when=new Date(m.at).toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+  return `<li class="mrow">${Mat.badge(m)}<a class="grow" href="${esc(Mat.href(m,t))}" target="_blank" rel="noopener"><b>${esc(m.title)}</b><small class="hint">${m.note?esc(m.note)+' · ':''}${m.url?esc(new URL(m.url).hostname):esc(Mat.size(m.size))} · ${when}${tutor&&m.all?' · <span class="chip soft">всем</span>':''}</small></a>${tutor?`<button class="mini icb" data-a="matdel" data-id="${m.id}" title="Убрать" aria-label="Убрать материал">${ic('x')}</button>`:`<a class="btn mini" href="${esc(Mat.href(m,t))}${m.url?'':'&dl=1'}" ${m.url?'target="_blank" rel="noopener"':'download'}>${ic(m.url?'right':'down')}${m.url?'Открыть':'Скачать'}</a>`}</li>`},
+ async tutor(s){const ul=$('#matlist');if(!ul)return;let L;try{L=await (await Mat.api('/api/mat?t='+encodeURIComponent(s.token||''))).json()}catch(e){ul.innerHTML=`<li class="empty">Не удалось загрузить: ${esc(e.message)}</li>`;return}
+  if(curS!==s||!ul.isConnected)return;ul.innerHTML=L.map(m=>Mat.row(m,s.token,true)).join('')||'<li class="empty">Пока пусто. Добавьте конспект, задачник или полезную ссылку.</li>'},
+ // окно добавления: файлы (можно несколько, перетаскиванием) или ссылка; кому — этому ученику или всем
+ add(token){return new Promise(done=>{const w=document.createElement('div');w.className='modal';
+  w.innerHTML=`<div class="mbox wide matbox" role="dialog" aria-modal="true"><h2>Новый материал</h2>
+   <div class="mseg" role="tablist"><button class="on" data-mm="file" role="tab">${ic('clip')}Файлы</button><button data-mm="link" role="tab">${ic('right')}Ссылка</button></div>
+   <label class="mdrop" data-pane="file"><input type="file" multiple hidden id="matf"><span class="mdi">${ic('upl')}</span><b>Перетащите файлы сюда</b><span class="hint">или нажмите, чтобы выбрать · PDF, Word, Excel, презентации, картинки, архивы, видео · до 200 МБ</span><ul class="mfl" id="matfl"></ul></label>
+   <div data-pane="link" hidden><label class="mfld">Ссылка<input id="matu" type="url" placeholder="https://…" inputmode="url"></label></div>
+   <label class="mfld">Название <span class="hint">необязательно</span><input id="matt" maxlength="200" placeholder="Например: Конспект по системам счисления"></label>
+   <label class="mfld">Пояснение <span class="hint">необязательно</span><input id="matn" maxlength="2000" placeholder="Что сделать с материалом"></label>
+   <label class="chk"><input type="checkbox" id="matall"> Показать всем ученикам</label>
+   <div class="mact"><button data-m="no">Отмена</button><button class="pri" data-m="ok">Добавить</button></div></div>`;
+  document.body.appendChild(w);let mode='file',files=[];const fl=$('#matfl',w),ok=$('[data-m=ok]',w);
+  const drawF=()=>{fl.innerHTML=files.map((f,i)=>`<li><span class="grow">${esc(f.name)}</span><small class="hint">${Mat.size(f.size)}</small><button class="mini icb" data-rm="${i}" aria-label="Убрать файл">${ic('x')}</button></li>`).join('');w.querySelector('.mdrop').classList.toggle('has',!!files.length)};
+  const close=v=>{document.removeEventListener('keydown',key,true);w.classList.add('out');setTimeout(()=>w.remove(),140);done(v)};
+  const key=e=>{if(e.key==='Escape'&&!w.classList.contains('busy')){e.preventDefault();close(false)}};document.addEventListener('keydown',key,true);
+  w.addEventListener('click',e=>{const b=e.target.closest('button');if(e.target===w&&!w.classList.contains('busy'))return close(false);if(!b)return;
+   if(b.dataset.mm){e.preventDefault();mode=b.dataset.mm;for(const x of $$('[data-mm]',w))x.classList.toggle('on',x===b);for(const p of $$('[data-pane]',w))p.hidden=p.dataset.pane!==mode;if(mode==='link')$('#matu',w).focus()}
+   else if(b.dataset.rm!=null){e.preventDefault();files.splice(+b.dataset.rm,1);drawF()}
+   else if(b.dataset.m==='no')close(false);else if(b.dataset.m==='ok')go()});
+  $('#matf',w).onchange=e=>{files=files.concat([...e.target.files]);e.target.value='';drawF()};
+  const dz=w.querySelector('.mdrop');dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});dz.addEventListener('dragleave',()=>dz.classList.remove('over'));
+  dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('over');files=files.concat([...e.dataTransfer.files]);drawF()});
+  const up=(f,q)=>new Promise((res,rej)=>{const x=new XMLHttpRequest();x.open('POST',location.origin+'/api/mat?'+q);x.setRequestHeader('Authorization','Bearer '+Vault.tok);
+   x.upload.onprogress=e=>{if(e.lengthComputable)ok.textContent=`Загружаю ${Math.round(e.loaded/e.total*100)}%`};
+   x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch(e){}x.status===200?res(j):rej(new Error(j.message||('Ошибка '+x.status)))};x.onerror=()=>rej(new Error('нет связи с сервером'));x.send(f)});
+  async function go(){const to=$('#matall',w).checked?'*':token,title=$('#matt',w).value.trim(),note=$('#matn',w).value.trim();
+   const base=`to=${encodeURIComponent(to)}&note=${encodeURIComponent(note)}`;
+   if(mode==='link'){const u=$('#matu',w).value.trim();if(!/^https?:\/\/\S+\.\S+/.test(u))return toast('Вставьте ссылку, начиная с https://');
+    w.classList.add('busy');ok.disabled=true;try{await up(null,base+`&title=${encodeURIComponent(title)}&url=${encodeURIComponent(u)}`)}catch(e){w.classList.remove('busy');ok.disabled=false;return toast('Не получилось: '+e.message)}return close(true)}
+   if(!files.length)return toast('Выберите хотя бы один файл');
+   w.classList.add('busy');ok.disabled=true;let n=0;
+   for(const f of files){try{await up(f,base+`&name=${encodeURIComponent(f.name)}&title=${encodeURIComponent(files.length>1?'':title)}`);n++}catch(e){toast(f.name+': '+e.message)}}
+   if(n){toast(n===1?'Материал добавлен':`Добавлено файлов: ${n}`);close(true)}else{w.classList.remove('busy');ok.disabled=false;ok.textContent='Добавить'}}
+  setTimeout(()=>dz.focus&&dz.focus(),50)})},
+ // кабинет ученика
+ async student(token){const box=$('#matsec');if(!box)return;let L;try{const r=await fetch(location.origin+'/api/mat?t='+encodeURIComponent(token));if(!r.ok)throw 0;L=await r.json()}catch(e){box.hidden=true;return}
+  if(!box.isConnected)return;box.hidden=!L.length;$('#matlist',box).innerHTML=L.map(m=>Mat.row(m,token,false)).join('')}
+};
+Object.assign(A,{async matadd(el){const s=curS;if(!s)return;if(await Mat.add(s.token||el.dataset.t))Mat.tutor(s)},
+ async matdel(el){if(!await sure('Убрать материал?','Ученик больше не увидит его в кабинете. Файл удалится с сервера.','Убрать',true))return;
+  try{await Mat.api('/api/mat?id='+el.dataset.id,{method:'DELETE'})}catch(e){return toast('Не получилось: '+e.message)}const li=el.closest('li');if(li)li.remove();if(curS)Mat.tutor(curS)}});
 </script>
 </body>
 </html>
