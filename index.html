@@ -3861,7 +3861,7 @@ async function stHist(s,force){const c=HIST[s.id];if(c&&!force&&Date.now()-c.t<2
 function histChip(o){if(!o)return '';if(o.ok)return o.first===1?'<span class="chip ok">решал верно</span>':`<span class="chip warn">верно${o.first?' с '+o.first+'-й попытки':''}</span>`;return `<span class="chip neg">ошибался${o.wrong>1?' ×'+o.wrong:''}</span>`}
 
 /* ---------- домашка: по номерам — случайно или выбрать задания самому ---------- */
-async function hwBuild(st,pre){await Bank.load();await Packs.loadList();
+async function hwBuild(st,pre,cb){await Bank.load();await Packs.loadList();
  const exams=Object.keys(EXAMS).filter(k=>Bank.count(k)>0);if(!exams.length)return toast('В базе пока нет заданий');
  let H={st:{}};try{H=await stHist(st)}catch(e){}
  const done=id=>H.st[id]&&H.st[id].ok;
@@ -3913,7 +3913,7 @@ async function hwBuild(st,pre){await Bank.load();await Packs.loadList();
   else if(d.hx){C.rows.delete(d.hx);if(C.open===d.hx)C.open=null}
   else if(d.m==='go'){const ids=[];for(const [n,r] of [...C.rows].sort((a,b)=>numSort(a[0],b[0]))){if(r.mode==='pick'){ids.push(...all(n,'').filter(t=>r.pick.has(t.id)).map(t=>t.id));continue}
     const a=pool(n,r).slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}ids.push(...a.slice(0,r.n).map(t=>t.id))}
-   w.remove();assignTo(st,[...new Set(ids)]);return}
+   w.remove();if(cb)return cb([...new Set(ids)]);assignTo(st,[...new Set(ids)]);return}
   draw()})}
 
 /* ---------- свои варианты: список и удаление ---------- */
@@ -4059,6 +4059,21 @@ function markPhoto(src,o={}){return new Promise(done=>{const blank=!!o.blank;con
 function drawSolution(title){return markPhoto(null,{blank:true,title:title||'Решение на листке',okText:'Прикрепить',cols:[['#1F3A93','Синяя'],['#17141F','Чёрная'],['#E3344C','Красная'],['#13A06F','Зелёная']]})}
 
 /* ---------- проверка ДЗ репетитором ---------- */
+// изменить состав уже выданного ДЗ: убрать задания или добавить новые. Ответы ученика на остальные задания сохраняются.
+async function asgEdit(s,a,pub,key,{add=[],remove=[]}){const k=Cloud.wkey();key=key||{ans:{},kind:{}};
+ try{let tasks=pub.tasks.filter(t=>!remove.includes(t.id));
+  if(add.length){await Bank.load();const nw=add.map(id=>Bank.get(id)).filter(Boolean);await Packs.fill(nw);
+   for(const t of nw){const img=t.img===false?null:await taskImg(t.id);if(img)await Cloud.rpc('kab_put',{p_token:s.token,p_key:k,p_item:'timg:'+t.id,p_data:img})}
+   tasks=tasks.concat(nw.map(t=>({id:t.id,exam:t.exam,num:t.num,kind:t.kind,text:t.html?'':t.img===false||t.fig?t.text:'',img:t.img!==false,...(t.file?{file:t.file}:{}),...(t.html?{html:t.html}:{}),...(t.files?{files:t.files}:{})})));
+   for(const t of nw){key.ans[t.id]=t.ans||'';(key.kind=key.kind||{})[t.id]=t.kind}}
+  tasks.sort((x,y)=>x.exam.localeCompare(y.exam)||numSort(x.num,y.num));
+  for(const id of remove){delete key.ans[id];if(key.kind)delete key.kind[id]}
+  pub.tasks=tasks;
+  await Cloud.rpc('kab_put',{p_token:s.token,p_key:k,p_item:'asg:'+a.id,p_data:pub});
+  await Cloud.rpc('kab_put',{p_token:s.token,p_key:k,p_item:'key:'+a.id,p_data:key});
+  a.n=tasks.length;touch(s);await Cloud.pushInfo(s);
+  toast(add.length?`Добавлено: ${add.length}. Ученик увидит новые задания в этом ДЗ`:'Задание убрано из ДЗ');if(curS===s&&$('[data-a=asgopen]'))viewStudent(s);return true}
+ catch(e){console.warn(e);toast('Не получилось изменить ДЗ: '+(e.message||'облако не отвечает'),5000);return false}}
 async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox wide tall"><h2>${esc(a.title)}</h2><p><span class="spin"></span>Загружаем ответы…</p></div>`;document.body.appendChild(w);
  let pub,key,sub,gr;try{[pub,key,sub,gr]=await Promise.all(['asg:','key:','sub:','grade:'].map(p=>Cloud.rpc('kab_get_own',{p_token:s.token,p_key:k,p_item:p+a.id})))}catch(e){w.querySelector('p').textContent='Облако не отвечает';return}
  if(!pub){w.querySelector('p').textContent='Задание не найдено в облаке';return}
@@ -4078,7 +4093,7 @@ async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('di
   return r===true?'<span class="chip ok">верно</span>':r===false?'<span class="chip neg">неверно</span>':'<span class="chip">не сдано</span>'};
  const tries=t=>{const n=sub&&sub.att&&sub.att[t.id],f=sub&&sub.first&&sub.first[t.id];return n?`<small class="hint" style="margin:0">попыток: ${n}${f?`, верно с ${f}-й`:''}</small>`:''};
  const draw=()=>{const box=w.firstChild,top=box.scrollTop;const hist=(sub&&sub.hist)||[];
-  box.innerHTML=`<div class="row"><h2 style="margin:0">${esc(a.title)}</h2><span class="grow"></span><button class="mini icb" data-m="no" aria-label="Закрыть">${ic('x')}</button></div>
+  box.innerHTML=`<div class="row"><h2 style="margin:0">${esc(a.title)}</h2><span class="grow"></span><button class="mini" data-ed="add" title="Добавить задания в это ДЗ">${ic('plus')}Добавить задания</button><button class="mini" data-ed="tog" title="Убрать задания из ДЗ">${G.edit?ic('check')+'Готово':ic('trash')+'Убрать задания'}</button><button class="mini icb" data-m="no" aria-label="Закрыть">${ic('x')}</button></div>
   <p>${sub&&sub.by!=='t'?`Сдано ${new Date(sub.at).toLocaleString('ru-RU')}, отправок: ${sub.tries}. Автопроверка: <b>${sub.score} из ${sub.total}</b>.`:'Ученик ещё не сдавал это задание.'}${G.done?' <span class="chip ok">отмечено выполненным</span>':''}</p>
   ${hist.length>1?`<p class="hint" style="margin-top:-4px">По отправкам: ${hist.map((h,i)=>`${i+1}) ${h.score} из ${h.total}`).join(' · ')}</p>`:''}
   ${(()=>{const sh=data.filter(x=>x.t.kind!=='photo');if(!sh.length)return '';const bad=sh.filter(x=>{const m=G.mark[x.t.id],r=sub&&sub.res?sub.res[x.t.id]:undefined;return m===false||(m===undefined&&r!==true)}).length;
@@ -4089,9 +4104,9 @@ async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('di
     const chain=H.length?H.map(h=>`<span class="att ${h[1]?'ok':'no'}" title="${esc(new Date(h[0]).toLocaleString('ru-RU'))}">${esc(h[2]||'—')}</span>`).join('<i aria-hidden="true">→</i>'):`<span class="att ${r===true?'ok':r===false?'no':''}">${esc(given||'—')}</span>`;
     return `<div class="rrow rshort${op?' open':''}${good?'':' bad'}"><div class="rline" data-tg="${t.id}" role="button" tabindex="0" aria-expanded="${op}"><span class="chip">${esc(numLabel(t.exam,t.num))}</span>
      <span class="rans2"><span class="lbl">ответы</span>${chain}</span><span class="rans2 rr"><span class="lbl">правильный</span><b>${esc(right||'—')}</b></span>${status(t)}<span class="grow"></span>
-     <span class="hseg" role="group" aria-label="Ваша отметка"><button class="${m===true?'act ok':''}" data-mk="${t.id}" data-v="1" title="Засчитать">${ic('check')}</button><button class="${m===false?'act no':''}" data-mk="${t.id}" data-v="0" title="Не засчитать">${ic('xx')}</button>${m!==undefined?`<button data-mk="${t.id}" data-v="" title="Вернуть автопроверку">авто</button>`:''}</span><span class="chev">${ic('down')}</span></div>
+     <span class="hseg" role="group" aria-label="Ваша отметка"><button class="${m===true?'act ok':''}" data-mk="${t.id}" data-v="1" title="Засчитать">${ic('check')}</button><button class="${m===false?'act no':''}" data-mk="${t.id}" data-v="0" title="Не засчитать">${ic('xx')}</button>${m!==undefined?`<button data-mk="${t.id}" data-v="" title="Вернуть автопроверку">авто</button>`:''}</span>${G.edit?`<button class="mini dng" data-rmt="${t.id}" title="Убрать из ДЗ">${ic('trash')}</button>`:`<span class="chev">${ic('down')}</span>`}</div>
      ${op?`<div class="rbody">${taskBody(t,img?`<img class="tbig" src="${img}" alt="">`:'')}<div class="form"><button class="mini" data-rsol="${t.id}">${ic('eye')}Решение</button><input data-cm="${t.id}" placeholder="Комментарий ученику" value="${esc(G.com[t.id]||'')}"></div></div>`:G.com[t.id]?`<p class="hint rcm">Комментарий: ${esc(G.com[t.id])}</p>`:''}</div>`}
-   return `<div class="rrow"><div class="rhead"><span class="chip">${esc(numLabel(t.exam,t.num))}</span>${status(t)}${tries(t)}<span class="grow"></span>
+   return `<div class="rrow"><div class="rhead"><span class="chip">${esc(numLabel(t.exam,t.num))}</span>${status(t)}${tries(t)}<span class="grow"></span>${G.edit?`<button class="mini dng" data-rmt="${t.id}" title="Убрать из ДЗ">${ic('trash')}Убрать</button>`:''}
     ${t.kind!=='photo'?`<span class="hseg" role="group" aria-label="Ваша отметка"><button class="${m===true?'act ok':''}" data-mk="${t.id}" data-v="1">${ic('check')}Верно</button><button class="${m===false?'act no':''}" data-mk="${t.id}" data-v="0">${ic('xx')}Неверно</button>${m!==undefined?`<button data-mk="${t.id}" data-v="">авто</button>`:''}</span>`
      :`<span class="ptsin"><span>баллы</span>${c?[...Array(c.max+1).keys()].map(v=>`<button class="${G.pts[t.id]===v?'act':''}" data-pv="${t.id}" data-v="${v}">${v}</button>`).join('')+`<small>из ${c.max}</small>`:`<input type="number" min="0" max="10" data-pt="${t.id}" value="${esc(G.pts[t.id]??'')}" style="width:70px">`}</span>`}</div>
     ${t.kind!=='photo'?`<p class="rans">ответ ученика: <b>${esc((sub&&sub.answers&&sub.answers[t.id])||'—')}</b> · правильный: <b>${esc(key&&key.ans[t.id]||'—')}</b></p>`:''}
@@ -4113,6 +4128,11 @@ async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('di
  w.addEventListener('click',async e=>{const tg=!e.target.closest('button')&&e.target.closest('[data-tg]');if(tg){const id=tg.dataset.tg;G.open.has(id)?G.open.delete(id):G.open.add(id);return draw()}const b=e.target.closest('button');if(e.target===w||b&&b.dataset.m==='no')return w.remove();if(!b)return;const d=b.dataset;
   if(d.rsol){await Bank.load();const r=data.find(x=>x.t.id===d.rsol);tutorSolution(Bank.get(d.rsol)||r.t);return}
   if(d.flt){G.flt=d.flt;return draw()}
+  if(d.ed==='tog'){G.edit=!G.edit;return draw()}
+  if(d.ed==='add'){hwBuild(s,undefined,async ids=>{ids=ids.filter(id=>!pub.tasks.some(t=>t.id===id));if(!ids.length)return toast('Эти задания уже есть в ДЗ');if(await asgEdit(s,a,pub,key,{add:ids})){w.remove();asgResults(s,a)}});return}
+  if(d.rmt){const t=pub.tasks.find(x=>x.id===d.rmt);if(pub.tasks.length<2)return toast('В ДЗ должно остаться хотя бы одно задание — лучше удалите всё ДЗ');
+   if(!await sure('Убрать задание из ДЗ?',`${numLabel(t.exam,t.num)} исчезнет у ученика. Его ответ на это задание больше не будет учитываться.`,'Убрать',true))return;
+   if(await asgEdit(s,a,pub,key,{remove:[d.rmt]})){const i=data.findIndex(x=>x.t.id===d.rmt);if(i>=0)data.splice(i,1);draw()}return}
   if(d.mk){if(d.v==='')delete G.mark[d.mk];else G.mark[d.mk]=d.v==='1';return draw()}
   if(d.pv){G.pts[d.pv]=G.pts[d.pv]===+d.v?undefined:+d.v;if(G.pts[d.pv]===undefined)delete G.pts[d.pv];return draw()}
   if(d.mph){const r=data.find(x=>x.t.id===d.mph);const m=await markPhoto(r.ph[+d.i]);if(m){(G.chk[d.mph]=G.chk[d.mph]||[]).push(m);G.chkDirty.add(d.mph);draw()}return}
