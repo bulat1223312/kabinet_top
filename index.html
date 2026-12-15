@@ -1310,6 +1310,28 @@ html{scroll-padding-top:84px}
 .sbot .smat{grid-column:1/-1;order:-1}
 .smat .mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:0 24px}
 .smat .mats>li{border-top:0!important;padding:10px 0}
+
+/* проверка ДЗ: первая часть компактно — ответы, попытки, правильный */
+.rflt{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.rflt button{height:34px;padding:0 12px;border-radius:99px;font-size:13px;font-weight:600}
+.rflt button.act{background:var(--ink);color:#fff;border-color:var(--ink)}
+.rrow.rshort{padding:0;overflow:hidden}
+.rshort .rline{display:flex;align-items:center;gap:14px;padding:10px 14px;cursor:pointer;flex-wrap:wrap;transition:background .15s}
+@media(hover:hover){.rshort .rline:hover{background:rgba(23,20,31,.03)}}
+.rshort.bad{box-shadow:inset 3px 0 0 #E3344C}
+.rans2{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px}
+.rans2 .lbl{font-size:11px;font-weight:600;color:var(--mut);text-transform:none}
+.rans2 i{font-style:normal;color:var(--mut);font-size:12px}
+.att{display:inline-block;min-width:28px;padding:3px 8px;border-radius:8px;background:var(--sf2);font-weight:700;font-size:14px;text-align:center;font-variant-numeric:tabular-nums}
+.att.ok{background:var(--mint-l);color:#0B6E50}.att.no{background:var(--red-l);color:#B11E34;text-decoration:line-through;text-decoration-thickness:1px}
+.att.no:last-of-type{text-decoration:none}
+.rans2.rr b{font-size:14px;padding:3px 8px;border-radius:8px;background:var(--sf2)}
+.rshort .hseg button{width:36px;padding:0;justify-content:center}
+.rshort .hseg button[data-v=""]{width:auto;padding:0 10px}
+.rshort .chev .ic{width:18px;height:18px;color:var(--mut);transition:transform .2s}
+.rshort.open .chev .ic{transform:rotate(180deg)}
+.rshort .rbody{padding:4px 14px 14px;border-top:1px solid var(--line)}
+.rshort .rcm{margin:-4px 14px 10px}
 </style>
 </head>
 <body>
@@ -4043,10 +4065,13 @@ async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('di
  gr=gr||{};const G={pts:{...(gr.pts||{})},com:{...(gr.com||{})},mark:{...(gr.mark||{})},done:!!gr.done,chk:{},chkDirty:new Set()};
  const srv=Vault.on&&Vault.tok;const hg=b=>{PR.student=false;return prApi('/api/practice/hwgrade',{t:s.token,asg:a.id,...b})};
  if(srv&&sub)hg({}).then(()=>{inboxRefresh()}).catch(()=>{});
+ const histP=srv?(PR.student=false,prApi(`/api/practice/history?t=${encodeURIComponent(s.token)}`).catch(()=>null)):Promise.resolve(null);
  const data=await Promise.all(pub.tasks.map(async t=>{const img=t.img?await Cloud.rpc('kab_get',{p_token:s.token,p_item:'timg:'+t.id}).catch(()=>null):null;
   const ph=t.kind==='photo'?(await Promise.all([0,1,2,3].map(i=>Cloud.rpc('kab_get',{p_token:s.token,p_item:`ph:${a.id}:${t.id}:${i}`}).catch(()=>null)))).filter(Boolean):[];
   const nchk=(gr.chk||{})[t.id]||0;G.chk[t.id]=nchk?(await Promise.all([...Array(nchk).keys()].map(i=>Cloud.rpc('kab_get',{p_token:s.token,p_item:`chk:${a.id}:${t.id}:${i}`}).catch(()=>null)))).filter(Boolean):[];
   return {t,img,ph}}));
+ const HA={};{const h=await histP;if(h&&h.att)for(const [id,arr] of Object.entries(h.att)){const L=arr.filter(r=>r[3]==='hw:'+a.id&&r[2]!=null);if(L.length)HA[id]=L.sort((x,y)=>x[0]-y[0])}}
+ G.open=new Set();G.flt='all';
  const status=(t)=>{const r=sub&&sub.res?sub.res[t.id]:undefined,m=G.mark[t.id];
   if(t.kind==='photo')return G.pts[t.id]!=null?`<span class="chip ${G.pts[t.id]>0?'ok':'neg'}">${prPts(G.pts[t.id])}</span>`:sub?'<span class="chip warn">ждёт проверки</span>':'<span class="chip">не сдано</span>';
   if(m!==undefined)return `<span class="chip ${m?'ok':'neg'}">${m?'верно':'неверно'} · ваша отметка</span>`;
@@ -4056,7 +4081,16 @@ async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('di
   box.innerHTML=`<div class="row"><h2 style="margin:0">${esc(a.title)}</h2><span class="grow"></span><button class="mini icb" data-m="no" aria-label="Закрыть">${ic('x')}</button></div>
   <p>${sub&&sub.by!=='t'?`Сдано ${new Date(sub.at).toLocaleString('ru-RU')}, отправок: ${sub.tries}. Автопроверка: <b>${sub.score} из ${sub.total}</b>.`:'Ученик ещё не сдавал это задание.'}${G.done?' <span class="chip ok">отмечено выполненным</span>':''}</p>
   ${hist.length>1?`<p class="hint" style="margin-top:-4px">По отправкам: ${hist.map((h,i)=>`${i+1}) ${h.score} из ${h.total}`).join(' · ')}</p>`:''}
+  ${(()=>{const sh=data.filter(x=>x.t.kind!=='photo');if(!sh.length)return '';const bad=sh.filter(x=>{const m=G.mark[x.t.id],r=sub&&sub.res?sub.res[x.t.id]:undefined;return m===false||(m===undefined&&r!==true)}).length;
+   return `<div class="rflt" role="group" aria-label="Фильтр"><span class="hint">Первая часть, ${sh.length} ${plural(sh.length,'задание','задания','заданий')}:</span><button class="${G.flt==='all'?'act':''}" data-flt="all">Все</button><button class="${G.flt==='bad'?'act':''}" data-flt="bad">С ошибкой · ${bad}</button><button class="${G.flt==='ok'?'act':''}" data-flt="ok">Верные · ${sh.length-bad}</button><span class="grow"></span><span class="hint">Нажмите на строку, чтобы открыть условие</span></div>`})()}
   ${data.map(({t,img,ph})=>{const c=t.kind==='photo'?prCrit(t):null,m=G.mark[t.id];
+   if(t.kind!=='photo'){const r=sub&&sub.res?sub.res[t.id]:undefined,good=m!==undefined?m:r===true;if(G.flt==='bad'&&good||G.flt==='ok'&&!good)return '';
+    const H=HA[t.id]||[],given=(sub&&sub.answers&&sub.answers[t.id])||'',right=key&&key.ans[t.id];const op=G.open.has(t.id);
+    const chain=H.length?H.map(h=>`<span class="att ${h[1]?'ok':'no'}" title="${esc(new Date(h[0]).toLocaleString('ru-RU'))}">${esc(h[2]||'—')}</span>`).join('<i aria-hidden="true">→</i>'):`<span class="att ${r===true?'ok':r===false?'no':''}">${esc(given||'—')}</span>`;
+    return `<div class="rrow rshort${op?' open':''}${good?'':' bad'}"><div class="rline" data-tg="${t.id}" role="button" tabindex="0" aria-expanded="${op}"><span class="chip">${esc(numLabel(t.exam,t.num))}</span>
+     <span class="rans2"><span class="lbl">ответы</span>${chain}</span><span class="rans2 rr"><span class="lbl">правильный</span><b>${esc(right||'—')}</b></span>${status(t)}<span class="grow"></span>
+     <span class="hseg" role="group" aria-label="Ваша отметка"><button class="${m===true?'act ok':''}" data-mk="${t.id}" data-v="1" title="Засчитать">${ic('check')}</button><button class="${m===false?'act no':''}" data-mk="${t.id}" data-v="0" title="Не засчитать">${ic('xx')}</button>${m!==undefined?`<button data-mk="${t.id}" data-v="" title="Вернуть автопроверку">авто</button>`:''}</span><span class="chev">${ic('down')}</span></div>
+     ${op?`<div class="rbody">${taskBody(t,img?`<img class="tbig" src="${img}" alt="">`:'')}<div class="form"><button class="mini" data-rsol="${t.id}">${ic('eye')}Решение</button><input data-cm="${t.id}" placeholder="Комментарий ученику" value="${esc(G.com[t.id]||'')}"></div></div>`:G.com[t.id]?`<p class="hint rcm">Комментарий: ${esc(G.com[t.id])}</p>`:''}</div>`}
    return `<div class="rrow"><div class="rhead"><span class="chip">${esc(numLabel(t.exam,t.num))}</span>${status(t)}${tries(t)}<span class="grow"></span>
     ${t.kind!=='photo'?`<span class="hseg" role="group" aria-label="Ваша отметка"><button class="${m===true?'act ok':''}" data-mk="${t.id}" data-v="1">${ic('check')}Верно</button><button class="${m===false?'act no':''}" data-mk="${t.id}" data-v="0">${ic('xx')}Неверно</button>${m!==undefined?`<button data-mk="${t.id}" data-v="">авто</button>`:''}</span>`
      :`<span class="ptsin"><span>баллы</span>${c?[...Array(c.max+1).keys()].map(v=>`<button class="${G.pts[t.id]===v?'act':''}" data-pv="${t.id}" data-v="${v}">${v}</button>`).join('')+`<small>из ${c.max}</small>`:`<input type="number" min="0" max="10" data-pt="${t.id}" value="${esc(G.pts[t.id]??'')}" style="width:70px">`}</span>`}</div>
@@ -4075,8 +4109,10 @@ async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('di
   else{for(const id of G.chkDirty){await Cloud.del(s,`chk:${a.id}:${id}:*`);for(const [i,d] of (G.chk[id]||[]).entries())await Cloud.rpc('kab_put',{p_token:s.token,p_key:k,p_item:`chk:${a.id}:${id}:${i}`,p_data:d})}
    const chk={...(gr.chk||{})};for(const id of G.chkDirty)chk[id]=(G.chk[id]||[]).length;await Cloud.rpc('kab_put',{p_token:s.token,p_key:k,p_item:'grade:'+a.id,p_data:{pts:G.pts,com:G.com,mark:G.mark,done:G.done,chk,at:Date.now(),seen:Date.now()}})}
   G.chkDirty.clear();delete HIST[s.id]};
- w.addEventListener('click',async e=>{const b=e.target.closest('button');if(e.target===w||b&&b.dataset.m==='no')return w.remove();if(!b)return;const d=b.dataset;
+ w.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('[data-tg]');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();r.click()}});
+ w.addEventListener('click',async e=>{const tg=!e.target.closest('button')&&e.target.closest('[data-tg]');if(tg){const id=tg.dataset.tg;G.open.has(id)?G.open.delete(id):G.open.add(id);return draw()}const b=e.target.closest('button');if(e.target===w||b&&b.dataset.m==='no')return w.remove();if(!b)return;const d=b.dataset;
   if(d.rsol){await Bank.load();const r=data.find(x=>x.t.id===d.rsol);tutorSolution(Bank.get(d.rsol)||r.t);return}
+  if(d.flt){G.flt=d.flt;return draw()}
   if(d.mk){if(d.v==='')delete G.mark[d.mk];else G.mark[d.mk]=d.v==='1';return draw()}
   if(d.pv){G.pts[d.pv]=G.pts[d.pv]===+d.v?undefined:+d.v;if(G.pts[d.pv]===undefined)delete G.pts[d.pv];return draw()}
   if(d.mph){const r=data.find(x=>x.t.id===d.mph);const m=await markPhoto(r.ph[+d.i]);if(m){(G.chk[d.mph]=G.chk[d.mph]||[]).push(m);G.chkDirty.add(d.mph);draw()}return}
