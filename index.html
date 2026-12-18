@@ -2640,7 +2640,7 @@ const Cloud={on:!!(CFG.url&&CFG.key),t:{},last:null,
  async rpc(fn,args){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
   try{const r=await fetch(String(CFG.url).replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl.signal,headers:{apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
    if(!r.ok)throw new Error('cloud '+r.status);const t=await r.text();return t?JSON.parse(t):null}finally{clearTimeout(tm)}},
- info(s){const now=Date.now();return{v:1,name:s.name,tutor:S.settings.tutor,subjects:S.settings.subjects,hw:s.hw,
+ info(s){const now=Date.now();return{v:2,name:s.name,tutor:S.settings.tutor,subjects:S.settings.subjects,hw:s.hw,
   boards:s.boards.map(b=>({id:b.id,title:b.title,updated:b.updated})),
   lessons:s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>now-36e5).map(l=>lessonAt(l).toISOString()).sort().slice(0,6),asgs:(s.asgs||[]).slice(0,30).map(a=>({id:a.id,title:a.title,at:a.at,n:a.n})),
   sched:s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>now-75*6e4).map(l=>lessonAt(l).toISOString()).sort().slice(0,40),
@@ -2724,7 +2724,7 @@ function nextOf(s){const n=s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>D
  return n?`<span class="nextl">${ic('clock')}${esc(dayLabel(n.date))}, ${esc(n.time||'')}</span>`:'<span class="nextl none">занятий не запланировано</span>'}
 function countdown(at){const m=Math.round((at-Date.now())/6e4);if(m<=0)return{t:'идёт сейчас',now:true};if(m<60)return{t:'через '+m+' мин'};const h=Math.floor(m/60),r=m%60;if(h<24)return{t:'через '+h+' ч'+(r?' '+r+' мин':'')};const d=Math.round(h/24);return{t:'через '+d+' '+plural(d,'день','дня','дней')}}
 let homeSeen=false;
-function viewHome(){setTimeout(()=>homeSeen=true,1500);
+function viewHome(){setTimeout(()=>homeSeen=true,1500);if(Cloud.on&&!Cloud.mig){Cloud.mig=1;S.students.forEach((st,i)=>setTimeout(()=>Cloud.pushInfo(st).catch(()=>{}),800+i*400))}
  document.title='Кабинет — '+S.settings.tutor;
  const lim=Date.now()+14*864e5,up=[],td=today();let nt=0;
  S.students.forEach(s=>s.lessons.forEach(l=>{if(l.status==='plan'){if(l.date===td)nt++;const at=+lessonAt(l);if(at<=lim)up.push({s,l,at})}}));up.sort((a,b)=>a.at-b.at);
