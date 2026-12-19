@@ -1462,7 +1462,7 @@ p.ttext{white-space:pre-wrap}
 .mkhp{position:relative;width:96px;height:96px}.mkhp svg{width:100%;height:100%;transform:rotate(-90deg)}.mkhp circle{fill:none;stroke-width:3.4}.mkhp .bg{stroke:rgba(255,255,255,.14)}.mkhp .fg{stroke:#8DF0C8;stroke-linecap:round;transition:stroke-dasharray .8s var(--ease)}
 .mkhp b{position:absolute;inset:0;display:grid;place-items:center;font:800 28px var(--fd)}.mkhp b small{font-size:14px;opacity:.6;font-weight:600}.mkhp b{grid-auto-flow:column;place-content:center;align-items:baseline}
 .mkhsum ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.mkhsum li{display:flex;justify-content:space-between;gap:10px;font-size:14px}.mkhsum li span{opacity:.7}.mkhsum li b small{font-weight:500;opacity:.7;font-size:12px}.mkhsum li.w b{color:#FFD37A}
-.mkhsum .btn.pri{background:#fff;color:#241B4D;justify-content:center}
+.mkhsum .btn.pri{background:#fff;color:#241B4D;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mkhl{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 @media(max-width:760px){.mkhl .mkcard:nth-child(n+4){display:none}.mkhsum li{font-size:13px}.mkhsum li b{white-space:nowrap}.mkhh .btn{order:2}.mkhrow{grid-template-columns:1fr}.mkhsum{display:grid;grid-template-columns:96px 1fr;align-items:center}.mkhsum .btn{grid-column:1/-1}.mkhome{padding:16px;border-radius:24px}.mktr{height:120px}}
 
@@ -1495,6 +1495,10 @@ p.ttext{white-space:pre-wrap}
 .mkhp .fg{stroke-linecap:butt}
 .mkshow{display:flex;margin:14px auto 0;height:44px;padding:0 20px;border-radius:14px;gap:8px;background:var(--sf);box-shadow:0 0 0 1px var(--line);font-weight:600}
 .mkshow .ic{width:16px;height:16px;transition:transform .2s}.mkshow.open .ic{transform:rotate(180deg)}.mkshow:hover{box-shadow:0 0 0 1.5px var(--vio)}
+
+.mkexs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.mkexs button{height:32px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;background:var(--sf2);color:var(--ink2);box-shadow:none}
+.mkexs button.act{background:var(--ink,#17141F);color:#fff}
 </style>
 </head>
 <body>
@@ -4716,7 +4720,7 @@ function mkSectionHTML(ex,url){const L=((MK.data||{}).mocks||[]).filter(m=>m.exa
   ${G.length>1?`<div class="mkgrps" role="tablist">${G.map(e=>`<button role="tab" aria-selected="${e===cur}" class="${e===cur?'act':''}" data-a="mkgrp" data-ex="${ex}" data-g="${esc(e.g)}">${esc(e.g)}<i>${doneN(e)?doneN(e)+'/':''}${e.L.length}</i></button>`).join('')}</div>`:''}
   <div class="mkgrid">${cur.L.slice(0,MK.all&&MK.all[ex+cur.g]?999:6).map(m=>mkCardHTML(ex,m,url('m',m.key))).join('')}</div>
   ${cur.L.length>6?`<button class="mkshow${MK.all&&MK.all[ex+cur.g]?' open':''}" data-a="mkall" data-ex="${ex}" data-g="${esc(cur.g)}">${MK.all&&MK.all[ex+cur.g]?'Свернуть':`Показать ещё ${cur.L.length-6} ${plural(cur.L.length-6,'вариант','варианта','вариантов')}`}${ic('chv')}</button>`:''}</section>`}
-Object.assign(A,{mkall(el){MK.all=MK.all||{};const k=el.dataset.ex+el.dataset.g,open=!MK.all[k];MK.all[k]=open;const sl=$('#mkslot');if(sl&&MK.url)sl.innerHTML=mkSectionHTML(el.dataset.ex,MK.url);if(!open){const s2=$('#mksec');if(s2)s2.scrollIntoView({behavior:prCalm()?'auto':'smooth',block:'start'})}},mkgrp(el){MK.grp=MK.grp||{};MK.grp[el.dataset.ex]=el.dataset.g;const sl=$('#mkslot');if(sl&&MK.url)sl.innerHTML=mkSectionHTML(el.dataset.ex,MK.url)}});
+Object.assign(A,{mkhex(el){const H=MK.home;if(!H)return;try{localStorage.setItem('mkex:'+H.token,el.dataset.ex)}catch(e){}mkHome(H.token,H.c,H.my)},mkall(el){MK.all=MK.all||{};const k=el.dataset.ex+el.dataset.g,open=!MK.all[k];MK.all[k]=open;const sl=$('#mkslot');if(sl&&MK.url)sl.innerHTML=mkSectionHTML(el.dataset.ex,MK.url);if(!open){const s2=$('#mksec');if(s2)s2.scrollIntoView({behavior:prCalm()?'auto':'smooth',block:'start'})}},mkgrp(el){MK.grp=MK.grp||{};MK.grp[el.dataset.ex]=el.dataset.g;const sl=$('#mkslot');if(sl&&MK.url)sl.innerHTML=mkSectionHTML(el.dataset.ex,MK.url)}});
 function mkDraftKey(){return `mk:${PR.token}:${PR.ex}:${MK.key}`}
 function mkDraftSave(){try{const a={};for(const i of $$('[data-pa]'))if(i.value)a[i.dataset.pa]=i.value;localStorage.setItem(mkDraftKey(),JSON.stringify({a,dl:PR.deadline,st:MK.start,aid:MK.aid}))}catch(e){}}
 function mkDraftGet(){try{return JSON.parse(localStorage.getItem(mkDraftKey())||'null')}catch(e){return null}}
@@ -5122,16 +5126,21 @@ function homeCards(c,token){
 async function mkHome(token,c,my){const box=$('#mkhome');if(!box)return;PR.token=token;PR.student=true;await mkLoad(true);if(my!==rid||!box.isConnected)return;
  const D=MK.data||{},ce=Object.keys(c.exams||{}),allow=new Set(ce.length?ce:(D.mocks||[]).map(m=>m.exam)),M=(D.mocks||[]).filter(m=>allow.has(m.exam));if(!M.length){box.hidden=true;return}
  const R=(D.results||[]).filter(r=>allow.has(r.ex)),done=new Set(R.map(r=>r.ex+'|'+r.key));
- const ex=(R[0]&&R[0].ex)||[...new Set(M.map(m=>m.exam))].sort((a,b)=>M.filter(m=>m.exam===b).length-M.filter(m=>m.exam===a).length)[0];
+ // предмет: тот, что ученик выбрал сам; иначе тот, что он решает в тренажёре; иначе последний пробник
+ const EX=[...new Set(M.map(m=>m.exam))],cnt={};for(const p of Object.values(c.progress||{}))if(EX.includes(p[4]))cnt[p[4]]=(cnt[p[4]]||0)+1;
+ let pick0=null;try{pick0=localStorage.getItem('mkex:'+token)}catch(e){}
+ const trained=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
+ const ex=EX.includes(pick0)?pick0:trained||(R[0]&&R[0].ex)||EX.sort((a,b)=>M.filter(m=>m.exam===b).length-M.filter(m=>m.exam===a).length)[0];
+ MK.home={token,c,my};
  const L=M.filter(m=>m.exam===ex),RE=R.filter(r=>r.ex===ex).sort((a,b)=>b.at-a.at),val=r=>r.grade!=null?r.grade:r.score!=null?r.score:r.prim;
  const last=RE[0],best=RE.reduce((b,r)=>!b||val(r)>val(b)?r:b,null),nd=L.filter(m=>done.has(ex+'|'+m.key)).length,wait=RE.reduce((a,r)=>a+(r.wait||0),0);
- const next=L.find(m=>!done.has(ex+'|'+m.key))||L[0],url=m=>`#/practice/${esc(token)}/${ex}/m/${encodeURIComponent(m.key)}`;
+ const ordL=[...L].sort((a,b)=>(a.ord||0)-(b.ord||0)),next=ordL.find(m=>!done.has(ex+'|'+m.key))||ordL[0],url=m=>`#/practice/${esc(token)}/${ex}/m/${encodeURIComponent(m.key)}`;
  const unit=last&&last.grade!=null?'оценка':last&&last.score!=null?'тест. баллов':'перв. баллов';
- box.hidden=false;box.innerHTML=`<div class="mkhh"><div><h3>Пробники · ${esc((EXAMS[ex]||{t:ex}).t)}</h3><p class="hint">Полные варианты в формате экзамена — с таймером и результатом в баллах.</p></div><a class="btn mini" href="#/practice/${esc(token)}/${ex}">Все пробники ${ic('right')}</a></div>
+ box.hidden=false;box.innerHTML=`<div class="mkhh"><div><h3>Пробники${EX.length>1?'':' · '+esc((EXAMS[ex]||{t:ex}).t)}</h3>${EX.length>1?`<div class="mkexs" role="tablist">${EX.map(k=>`<button role="tab" aria-selected="${k===ex}" class="${k===ex?'act':''}" data-a="mkhex" data-ex="${k}">${esc((EXAMS[k]||{t:k}).t)}</button>`).join('')}</div>`:''}<p class="hint">Полные варианты в формате экзамена — с таймером и результатом в баллах.</p></div><a class="btn mini" href="#/practice/${esc(token)}/${ex}">Все пробники ${ic('right')}</a></div>
   <div class="mkhrow"><div class="mkhsum"><div class="mkhp"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/>${nd?`<circle cx="18" cy="18" r="15.9" class="fg" style="stroke-dasharray:${Math.max(4,Math.round(nd/L.length*100))} 100"/>`:''}</svg><b>${nd}<small>/${L.length}</small></b></div>
     <ul><li><span>Решено вариантов</span><b>${nd} из ${L.length}</b></li><li><span>Последний</span><b>${last?val(last)+' <small>'+unit+'</small>':'—'}</b></li><li><span>Лучший</span><b>${best?val(best):'—'}</b></li>${wait?`<li class="w"><span>У репетитора на проверке</span><b>${wait}</b></li>`:''}</ul>
-    <a class="btn pri" href="${url(next)}">${ic('play',1)}${done.has(ex+'|'+next.key)?'Пройти снова':'Начать: '+esc(next.name.replace(/\s*·\s*Школа Пифагора$/,'').slice(0,28))}</a></div>
-   <div class="mkhl">${(()=>{const todo=L.filter(m=>!done.has(ex+'|'+m.key)),dn=L.filter(m=>done.has(ex+'|'+m.key)).sort((a,b)=>(mkResults(ex,b.key)[0]||{}).at-(mkResults(ex,a.key)[0]||{}).at);const pick=[...dn.slice(0,1),...todo].slice(0,3);
+    <a class="btn pri" href="${url(next)}">${ic('play',1)}${done.has(ex+'|'+next.key)?'Пройти снова':'Следующий вариант'}</a></div>
+   <div class="mkhl">${(()=>{const todo=ordL.filter(m=>!done.has(ex+'|'+m.key)),dn=L.filter(m=>done.has(ex+'|'+m.key)).sort((a,b)=>(mkResults(ex,b.key)[0]||{}).at-(mkResults(ex,a.key)[0]||{}).at);const pick=[...dn.slice(0,1),...todo].slice(0,3);
      return pick.map(m=>mkCardHTML(ex,m,url(m))).join('')+(L.length>pick.length?`<a class="mkmore" href="#/practice/${esc(token)}/${ex}">${ic('list')}<span><b>Ещё ${L.length-pick.length} ${plural(L.length-pick.length,'вариант','варианта','вариантов')}</b><small>реальные ФИПИ, СтатГрад, Школково, Пифагор</small></span>${ic('right')}</a>`:'')})()}</div></div>`}
 async function myStats(token,my){const box=$('#mystat');if(!box)return;let c;
  try{PR.student=true;c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}&tz=${new Date().getTimezoneOffset()}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){return}
