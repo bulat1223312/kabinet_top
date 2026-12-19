@@ -1455,7 +1455,7 @@ p.ttext{white-space:pre-wrap}
 .p2st div{display:flex;flex-direction:column;gap:3px}.p2st span{color:var(--mut);font-size:14px}.p2sw{margin:10px 0 0}
 .rich a.vlink{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 14px;border-radius:12px;background:#FFE9E9;color:#C4161C;font-weight:600;text-decoration:none}.rich a.vlink::before{content:"▶";font-size:11px}
 .sol.rich img{max-width:100%;height:auto;border-radius:12px;background:#fff}
-.mkhome{margin-top:18px;padding:22px;border-radius:28px;background:var(--sf);box-shadow:0 0 0 1px rgba(23,20,31,.06),0 10px 28px -18px rgba(23,20,31,.22)}
+.mkhome{margin:18px 0 20px;padding:22px;border-radius:28px;background:var(--sf);box-shadow:0 0 0 1px rgba(23,20,31,.06),0 10px 28px -18px rgba(23,20,31,.22)}
 .mkhh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}.mkhh h3{font-size:18px;font-weight:700}.mkhh .hint{margin:4px 0 0}
 .mkhrow{display:grid;grid-template-columns:280px minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
 .mkhsum{display:flex;flex-direction:column;gap:14px;padding:18px;border-radius:22px;background:linear-gradient(160deg,#241B4D,#3B2B86);color:#fff}
@@ -1499,6 +1499,12 @@ p.ttext{white-space:pre-wrap}
 .mkexs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
 .mkexs button{height:32px;padding:0 12px;border-radius:10px;font-size:13px;font-weight:600;background:var(--sf2);color:var(--ink2);box-shadow:none}
 .mkexs button.act{background:var(--ink,#17141F);color:#fff}
+
+.stexs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stexs button{height:38px;padding:0 14px;border-radius:12px;font-weight:600;font-size:14px;background:var(--sf2);color:var(--ink2);box-shadow:none}
+.stexs button.act{background:var(--ink,#17141F);color:#fff}
+
+.mkhome .mkcard{--bg:var(--sf);box-shadow:0 0 0 1px var(--line),0 6px 18px -14px rgba(23,20,31,.3)}
 </style>
 </head>
 <body>
@@ -2782,7 +2788,7 @@ const Cloud={on:!!(CFG.url&&CFG.key),t:{},last:null,
  async rpc(fn,args){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
   try{const r=await fetch(String(CFG.url).replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl.signal,headers:{apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
    if(!r.ok)throw new Error('cloud '+r.status);const t=await r.text();return t?JSON.parse(t):null}finally{clearTimeout(tm)}},
- info(s){const now=Date.now();return{v:2,name:s.name,tutor:S.settings.tutor,subjects:S.settings.subjects,hw:s.hw,
+ info(s){const now=Date.now();return{v:2,name:s.name,tutor:S.settings.tutor,subjects:S.settings.subjects,hw:s.hw,exam:s.exam||'',
   boards:s.boards.map(b=>({id:b.id,title:b.title,updated:b.updated})),
   lessons:s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>now-36e5).map(l=>lessonAt(l).toISOString()).sort().slice(0,6),asgs:(s.asgs||[]).slice(0,30).map(a=>({id:a.id,title:a.title,at:a.at,n:a.n})),
   sched:s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>now-75*6e4).map(l=>lessonAt(l).toISOString()).sort().slice(0,40),
@@ -2940,7 +2946,8 @@ function viewStudent(s){
   ${Cloud.on?`<ul class="list">${(s.asgs||[]).map(a=>`<li><a class="grow" href="javascript:void 0" data-a="asgopen" data-id="${a.id}"><b>${esc(a.title)}</b><br><small class="hint">${a.n} ${plural(a.n,'задание','задания','заданий')} · ${fmtDate(a.at)}</small></a><span data-asg="${a.id}"></span><button class="mini" data-a="asgopen" data-id="${a.id}">Ответы</button></li>`).join('')||'<li class="empty">Заданий пока нет. Выберите задачи из базы — ученик решит их в своём кабинете, ответы проверятся сами.</li>'}</ul>`
    :'<p class="hint">Чтобы ученик решал задания у себя и ответы проверялись сами, подключите облако Supabase (см. инструкцию).</p>'}
  </section>
- ${Vault.on?'<section class="panel rise" id="prpanel"><h3>Тренажёр</h3><p class="hint"><span class="spin"></span></p></section>':''}${Vault.on?'<section class="panel rise" id="prattpanel" hidden></section><section class="panel rise" id="mkpanel" hidden></section>':''}
+ ${Vault.on&&window.KABINET_SERVER?`<section class="panel rise stex"><div class="row"><h3>Предмет подготовки</h3><span class="grow"></span><small class="hint" style="margin:0">${Cloud.on?'Ученик увидит его первым на главной и в тренажёре. Остальные предметы тоже доступны.':'Включите облако, чтобы ученик увидел выбор.'}</small></div>
+  <div class="stexs" role="radiogroup">${[['','Не выбран'],...EX_ORDER.filter(k=>EXAMS[k]&&k!=='other').map(k=>[k,EXAMS[k].t])].map(([k,t])=>`<button role="radio" aria-checked="${(s.exam||'')===k}" class="${(s.exam||'')===k?'act':''}" data-a="stexam" data-v="${k}">${esc(t)}</button>`).join('')}</div></section>`:''}${Vault.on?'<section class="panel rise" id="prpanel"><h3>Тренажёр</h3><p class="hint"><span class="spin"></span></p></section>':''}${Vault.on?'<section class="panel rise" id="prattpanel" hidden></section><section class="panel rise" id="mkpanel" hidden></section>':''}
  ${Cloud.on?`<section class="panel rise" id="matsec"><div class="row"><h3>Материалы</h3><span class="grow"></span><button class="pri mini" data-a="matadd" data-t="${esc(s.token||'')}">${ic('plus')}Добавить</button></div>
   <ul class="list mats" id="matlist"><li class="empty">Загружаю…</li></ul><p class="hint" style="margin-bottom:0">Файлы и ссылки, которые ученик видит у себя в кабинете. Можно сразу всем ученикам.</p></section>`:''}
  <section class="panel rise"><div class="row"><h3>Доски и материалы</h3><button class="pri mini" data-a="addboard">${ic('plus')}Новая доска</button></div>
@@ -3104,7 +3111,7 @@ async function viewJoin(token){
  let info=null;try{info=await Cloud.rpc('kab_get',{p_token:token,p_item:'info'})}catch(e){}
  if(my!==rid)return;
  if(!info||typeof info!=='object')return joinBox(token);
- Cloud.last={token,info};
+ Cloud.last={token,info};try{localStorage.setItem('kabex:'+token,info.exam||'')}catch(e){}
  const bs=Array.isArray(info.boards)?info.boards:[],ls=Array.isArray(info.lessons)?info.lessons:[];
  const when=t=>{const d=new Date(t);return isNaN(d)?'':d.toLocaleString('ru-RU',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})};
  const first=String(info.name||'').split(/\s+/)[0]||'';
@@ -3794,6 +3801,7 @@ const A={
    if(nd===l.date&&(nt||'')===(l.time||'')){w.remove();return}
    const was=l.date+' '+(l.time||'');l.from=l.from||was;if(l.from===nd+' '+(nt||''))delete l.from;l.date=nd;l.time=/^\d\d:\d\d$/.test(nt)?nt:'';touch(s);w.remove();rerender();
    toast('Перенесено на '+movedFrom(nd+' '+l.time)+(Cloud.on||Vault.on?'. Ученик увидит новое время в кабинете':''),3500)})},
+ stexam(el){const s=curS;if(!s)return;s.exam=el.dataset.v||'';touch(s);for(const b of $$('.stexs button')){const on=b===el;b.classList.toggle('act',on);b.setAttribute('aria-checked',on)}toast(s.exam?'Предмет: '+EXAMS[s.exam].t:'Предмет не выбран')},
  showpay(el){const s=stOf(el);if(!s)return;s.showPay=el.checked;touch(s);toast(el.checked?'Ученик увидит оплату у себя в кабинете':'Оплата скрыта от ученика')},
  lsall(){LSALL=LSALL===curS.id?null:curS.id;rerender()},
  lsdel(el){const s=stOf(el);if(!s)return;s.lessons=s.lessons.filter(x=>x.id!==el.dataset.id);touch(s);rerender()},
@@ -4558,15 +4566,19 @@ const prImg=id=>`${location.origin}/api/practice/img?t=${encodeURIComponent(PR.t
 // сводка прогресса: по экзамену и номеру
 function prStats(cat,ex){const by={};for(const [id,p] of Object.entries(cat.progress||{})){if(p[4]!==ex)continue;const n=p[5];const s=by[n]=by[n]||{ok:0,tried:0};s.tried++;if(p[0])s.ok++}return by}
 const EX_ORDER=['oge_inf','ege_inf','oge_math','ege_prof','ent_inf','other'];
+function stuExam(token){try{return localStorage.getItem('kabex:'+token)||''}catch(e){return ''}}
+// предмет от репетитора, если ученик открыл тренажёр сразу по ссылке
+async function stuExamLoad(token){try{if(localStorage.getItem('kabex:'+token)!=null||!Cloud.on)return stuExam(token)}catch(e){return ''}try{const i=await Cloud.rpc('kab_get',{p_token:token,p_item:'info'});localStorage.setItem('kabex:'+token,(i&&i.exam)||'')}catch(e){}return stuExam(token)}
 
 async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.student=true;document.title='Тренажёр';
  if(PR.cat&&PR.cat.token===token&&!mode&&Date.now()-(PR.cat.t||0)>3000){try{const c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}&tz=${new Date().getTimezoneOffset()}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){}if(my!==rid)return}
  if(!PR.cat||PR.cat.token!==token){app.innerHTML='<div class="joinbox"><span class="spin"></span>Загружаем тренажёр…</div>';
   try{PR.cat=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}&tz=${new Date().getTimezoneOffset()}`);PR.cat.token=token;PR.cat.t=Date.now()}catch(e){if(my!==rid)return;app.innerHTML=`<div class="joinbox"><p>${esc(e.message||'Тренажёр недоступен')}</p><a class="back" href="#/join/${esc(token)}" style="margin-top:14px">${ic('back')}Назад</a></div>`;return}}
  if(my!==rid)return;
- const cat=PR.cat,exams=EX_ORDER.filter(k=>cat.exams[k]);
+ const pref=await stuExamLoad(token);if(my!==rid)return;
+ const cat=PR.cat,exams=EX_ORDER.filter(k=>cat.exams[k]).sort((a,b)=>(b===pref)-(a===pref));
  if(!exams.length){app.innerHTML=`<div class="joinbox"><p>Репетитор пока не добавил задания в тренажёр.</p><a class="back" href="#/join/${esc(token)}" style="margin-top:14px">${ic('back')}Назад</a></div>`;return}
- ex=ex&&cat.exams[ex]?ex:(PR.ex&&cat.exams[PR.ex]?PR.ex:exams[0]);PR.ex=ex;
+ ex=ex&&cat.exams[ex]?ex:(PR.ex&&cat.exams[PR.ex]?PR.ex:exams[0]);PR.ex=ex;PR.pref=pref;
  if(mode==='n'&&arg!=null)return prSolve(ex,'n',arg);
  if(mode==='v')return prSolve(ex,'v',arg);
  if(mode==='m')return prMock(ex,arg);
@@ -4720,7 +4732,7 @@ function mkSectionHTML(ex,url){const L=((MK.data||{}).mocks||[]).filter(m=>m.exa
   ${G.length>1?`<div class="mkgrps" role="tablist">${G.map(e=>`<button role="tab" aria-selected="${e===cur}" class="${e===cur?'act':''}" data-a="mkgrp" data-ex="${ex}" data-g="${esc(e.g)}">${esc(e.g)}<i>${doneN(e)?doneN(e)+'/':''}${e.L.length}</i></button>`).join('')}</div>`:''}
   <div class="mkgrid">${cur.L.slice(0,MK.all&&MK.all[ex+cur.g]?999:6).map(m=>mkCardHTML(ex,m,url('m',m.key))).join('')}</div>
   ${cur.L.length>6?`<button class="mkshow${MK.all&&MK.all[ex+cur.g]?' open':''}" data-a="mkall" data-ex="${ex}" data-g="${esc(cur.g)}">${MK.all&&MK.all[ex+cur.g]?'Свернуть':`Показать ещё ${cur.L.length-6} ${plural(cur.L.length-6,'вариант','варианта','вариантов')}`}${ic('chv')}</button>`:''}</section>`}
-Object.assign(A,{mkhex(el){const H=MK.home;if(!H)return;try{localStorage.setItem('mkex:'+H.token,el.dataset.ex)}catch(e){}mkHome(H.token,H.c,H.my)},mkall(el){MK.all=MK.all||{};const k=el.dataset.ex+el.dataset.g,open=!MK.all[k];MK.all[k]=open;const sl=$('#mkslot');if(sl&&MK.url)sl.innerHTML=mkSectionHTML(el.dataset.ex,MK.url);if(!open){const s2=$('#mksec');if(s2)s2.scrollIntoView({behavior:prCalm()?'auto':'smooth',block:'start'})}},mkgrp(el){MK.grp=MK.grp||{};MK.grp[el.dataset.ex]=el.dataset.g;const sl=$('#mkslot');if(sl&&MK.url)sl.innerHTML=mkSectionHTML(el.dataset.ex,MK.url)}});
+Object.assign(A,{mkhex(el){const H=MK.home;if(!H)return;MK.hex=MK.hex||{};MK.hex[H.token]=el.dataset.ex;mkHome(H.token,H.c,H.my)},mkall(el){MK.all=MK.all||{};const k=el.dataset.ex+el.dataset.g,open=!MK.all[k];MK.all[k]=open;const sl=$('#mkslot');if(sl&&MK.url)sl.innerHTML=mkSectionHTML(el.dataset.ex,MK.url);if(!open){const s2=$('#mksec');if(s2)s2.scrollIntoView({behavior:prCalm()?'auto':'smooth',block:'start'})}},mkgrp(el){MK.grp=MK.grp||{};MK.grp[el.dataset.ex]=el.dataset.g;const sl=$('#mkslot');if(sl&&MK.url)sl.innerHTML=mkSectionHTML(el.dataset.ex,MK.url)}});
 function mkDraftKey(){return `mk:${PR.token}:${PR.ex}:${MK.key}`}
 function mkDraftSave(){try{const a={};for(const i of $$('[data-pa]'))if(i.value)a[i.dataset.pa]=i.value;localStorage.setItem(mkDraftKey(),JSON.stringify({a,dl:PR.deadline,st:MK.start,aid:MK.aid}))}catch(e){}}
 function mkDraftGet(){try{return JSON.parse(localStorage.getItem(mkDraftKey())||'null')}catch(e){return null}}
@@ -5128,9 +5140,10 @@ async function mkHome(token,c,my){const box=$('#mkhome');if(!box)return;PR.token
  const R=(D.results||[]).filter(r=>allow.has(r.ex)),done=new Set(R.map(r=>r.ex+'|'+r.key));
  // предмет: тот, что ученик выбрал сам; иначе тот, что он решает в тренажёре; иначе последний пробник
  const EX=[...new Set(M.map(m=>m.exam))],cnt={};for(const p of Object.values(c.progress||{}))if(EX.includes(p[4]))cnt[p[4]]=(cnt[p[4]]||0)+1;
- let pick0=null;try{pick0=localStorage.getItem('mkex:'+token)}catch(e){}
+ const pref=stuExam(token),pick0=MK.hex&&MK.hex[token];
  const trained=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0];
- const ex=EX.includes(pick0)?pick0:trained||(R[0]&&R[0].ex)||EX.sort((a,b)=>M.filter(m=>m.exam===b).length-M.filter(m=>m.exam===a).length)[0];
+ const ex=EX.includes(pick0)?pick0:EX.includes(pref)?pref:trained||(R[0]&&R[0].ex)||EX.sort((a,b)=>M.filter(m=>m.exam===b).length-M.filter(m=>m.exam===a).length)[0];
+ EX.sort((a,b)=>(b===pref)-(a===pref)||EX_ORDER.indexOf(a)-EX_ORDER.indexOf(b));
  MK.home={token,c,my};
  const L=M.filter(m=>m.exam===ex),RE=R.filter(r=>r.ex===ex).sort((a,b)=>b.at-a.at),val=r=>r.grade!=null?r.grade:r.score!=null?r.score:r.prim;
  const last=RE[0],best=RE.reduce((b,r)=>!b||val(r)>val(b)?r:b,null),nd=L.filter(m=>done.has(ex+'|'+m.key)).length,wait=RE.reduce((a,r)=>a+(r.wait||0),0);
