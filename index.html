@@ -1370,6 +1370,7 @@ main .form input[type=time]{flex:0 0 140px!important;min-width:140px!important}
 p.ttext{white-space:pre-wrap}
 .lpbal.zero{background:var(--sf2)}.lpbal.zero .lpbig b{color:var(--mint)}.lpbig b.okm{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--mint-l)}.lpbig b.okm svg{width:28px;height:28px}
 .lpbal.zero .lpstats span{background:var(--sf)}.paywarn.zero{background:var(--mint-l);color:var(--mint)}
+.letb.multi button.on{background:var(--vio);color:#fff}.letb button:disabled{opacity:.55;cursor:default}
 </style>
 </head>
 <body>
@@ -4253,14 +4254,14 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
  const lock=t=>t.kind!=='photo'&&(res[t.id]===true||mk[t.id]===true);
  const SHOW=a.show===true||a.show==='true',REV=3,revealed=t=>SHOW&&(att[t.id]||0)>=REV;
  const canSol=t=>!!sub&&(lock(t)||gr.done||(t.kind==='photo'?gr.pts[t.id]!=null:revealed(t)));
- const letters=t=>{if(t.kind==='photo')return null;const txt=String(t.text||'');if(!/укажите букву/i.test(txt))return null;const L=[...new Set([...txt.matchAll(/(?:^|[\s(])([A-F])\)\s/g)].map(m=>m[1]))];return L.length>=2?L:null};const nOpen=a.tasks.filter(t=>t.kind!=='photo'&&!lock(t)).length;
+ const letters=t=>{if(t.kind==='photo')return null;const txt=String(t.text||'');if(!/укажите букву|все верные буквы/i.test(txt))return null;const L=[...new Set([...txt.matchAll(/(?:^|[\s(])([A-F])\)\s/g)].map(m=>m[1]))];return L.length>=2?L:null};const nOpen=a.tasks.filter(t=>t.kind!=='photo'&&!lock(t)).length;
  app.innerHTML=navHTML(`<a class="btn ghost" href="#/join/${esc(token)}">${ic('back')}Кабинет</a>`)+`<main class="wrap hw"><div class="shead rise"><div><h1>${esc(a.title)}</h1><p class="hint" style="margin:8px 0 0;font-size:15px">Заданий: ${a.tasks.length}${sub?` · верно: <b>${sub.score} из ${sub.total}</b>`:''}</p></div></div>
   ${gr.done?`<p class="hwdone rise">${ic('check')}Репетитор отметил домашку выполненной</p>`:sub&&nOpen&&sub.tries?`<p class="hwfix rise">Верные задания закрыты. Исправьте ошибки и отправьте ещё раз — каждая попытка сохраняется.</p>`:''}
   ${a.tasks.map((t,i)=>{const r=res[t.id];return `<section class="panel hwt rise" data-id="${t.id}"><div class="rhead"><b>${i+1}.</b><span class="chip">${esc(numLabel(t.exam,t.num))}</span>
    ${t.kind==='photo'?(gr.pts[t.id]!=null?`<span class="chip ok">оценка: ${esc(gr.pts[t.id])}</span>`:sub?'<span class="chip">на проверке</span>':''):lock(t)?`<span class="chip ok">${ic('check')}верно${mk[t.id]===true&&!(sub&&sub.first&&sub.first[t.id])?' · отметил репетитор':''}</span>`:mk[t.id]===false||r===false?'<span class="chip neg">неверно — исправьте</span>':''}${att[t.id]>1?`<small class="hint" style="margin:0">попыток: ${att[t.id]}</small>`:''}</div>
    ${taskBody(t,t.img?`<img class="tbig" data-timg="${t.id}" alt="Условие задания">`:'')}${t.file?`<p><button class="mini" data-hwfile="${t.id}">${ic('down')}Скачать файл ${esc(t.file.name||'')}</button></p>`:''}
    ${t.kind==='photo'?`<div class="phs" id="ph-${t.id}"></div><div class="phbtns"><label class="btn">${ic('clip')}Добавить фото решения<input type="file" accept="image/*" multiple hidden data-ph="${t.id}"></label><button class="btn" data-phdraw="${t.id}">${ic('pen')}Решить на листке</button></div>`
-    :lock(t)?`<div class="form"><input class="locked" value="${esc(prev[t.id]??'')}" readonly aria-label="Ваш ответ (верно)"></div>`:`<div class="form"><input data-ans="${t.id}" value="${esc(draft[t.id]??(r===false?'':prev[t.id])??'')}" placeholder="${r===false&&prev[t.id]?'Было: '+esc(prev[t.id])+' — впишите новый ответ':'Ваш ответ'}" autocomplete="off">${right[t.id]&&r===false&&revealed(t)?`<span>правильный ответ: <b>${esc(right[t.id])}</b></span>`:''}</div>${(L=>L?`<div class="letb" role="group" aria-label="Выбрать букву">${L.map(x=>`<button type="button" data-let="${t.id}" data-v="${x}">${x}</button>`).join('')}</div>`:'')(letters(t))}`}
+    :lock(t)?`<div class="form"><input class="locked" value="${esc(prev[t.id]??'')}" readonly aria-label="Ваш ответ (верно)"></div>`:`<div class="form"><input data-ans="${t.id}" value="${esc(draft[t.id]??(r===false?'':prev[t.id])??'')}" placeholder="${r===false&&prev[t.id]?'Было: '+esc(prev[t.id])+' — впишите новый ответ':'Ваш ответ'}" autocomplete="off">${right[t.id]&&r===false&&revealed(t)?`<span>правильный ответ: <b>${esc(right[t.id])}</b></span>`:''}</div>${(L=>L?`<div class="letb${/все верные буквы/i.test(String(t.text||''))?' multi':''}" role="group" aria-label="Выбрать букву">${L.map(x=>`<button type="button" data-let="${t.id}" data-v="${x}">${x}</button>`).join('')}</div>`:'')(letters(t))}`}
    ${(gr.chk||{})[t.id]?`<div class="chkbox"><p class="rlab">Проверено репетитором</p><div class="phs" id="chk-${t.id}"></div></div>`:''}${gr.com[t.id]?`<p class="hwbig">${esc(gr.com[t.id])}</p>`:''}
    ${canSol(t)?`<div class="hwsol" data-solbox="${t.id}"><button class="mini" data-hwsol="${t.id}">${ic('eye')}Посмотреть решение</button></div>`:sub&&t.kind!=='photo'?`<p class="hint" style="margin:10px 0 0">${SHOW?`Решение откроется, когда исправите ответ${(att[t.id]||0)<REV?` или после ${REV} попыток (осталось ${REV-(att[t.id]||0)})`:''}.`:'Решение откроется, когда исправите ответ.'}</p>`:sub?'<p class="hint" style="margin:10px 0 0">Решение откроется после проверки репетитором.</p>':''}</section>`}).join('')}
   <div class="hwbar rise"><div class="hwprog"><span>Готово ответов: <b id="hwcnt">0</b> из ${a.tasks.length}</span><div class="bar"><i id="hwbi" style="width:0"></i></div></div>
@@ -4277,8 +4278,9 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
  for(const b of $$('[data-hwfile]'))b.onclick=()=>{const t=a.tasks.find(x=>x.id===b.dataset.hwfile);if(t&&t.file)TaskFiles.download(t.file)};
  const hwProg=()=>{let n=0;for(const t of a.tasks){const i=$(`[data-ans="${CSS.escape(t.id)}"]`);const done=t.kind==='photo'?(phs[t.id]||[]).length>0:lock(t)||!!(i&&i.value.trim());if(i)i.classList.toggle('filled',!!i.value.trim());const sec=$(`.hwt[data-id="${CSS.escape(t.id)}"]`);if(sec)sec.classList.toggle('done',done);if(done)n++}
   const c=$('#hwcnt'),bi=$('#hwbi');if(c)c.textContent=n;if(bi)bi.style.width=(a.tasks.length?n/a.tasks.length*100:0)+'%'};
- for(const i of $$('[data-ans]'))i.oninput=()=>{draft[i.dataset.ans]=i.value;saveDraft();hwProg();const g=i.closest('.hwt');if(g)for(const b of $$('[data-let]',g))b.classList.toggle('on',b.dataset.v===i.value.trim().toUpperCase())};
- for(const b of $$('[data-let]'))b.onclick=()=>{const i=$(`[data-ans="${CSS.escape(b.dataset.let)}"]`);if(!i)return;i.value=b.dataset.v;i.dispatchEvent(new Event('input'))};
+ for(const i of $$('[data-ans]'))i.oninput=()=>{draft[i.dataset.ans]=i.value;saveDraft();hwProg();const g=i.closest('.hwt');if(g)for(const b of $$('[data-let]',g))b.classList.toggle('on',b.parentElement.classList.contains('multi')?i.value.toUpperCase().includes(b.dataset.v):b.dataset.v===i.value.trim().toUpperCase())};
+ for(const b of $$('[data-let]'))b.onclick=()=>{const i=$(`[data-ans="${CSS.escape(b.dataset.let)}"]`);if(!i)return;const x=b.dataset.v;let v=i.value.toUpperCase().replace(/[^A-F]/g,'');
+  i.value=b.parentElement.classList.contains('multi')?(v.includes(x)?v.replace(x,''):[...v+x].sort().join('')):x;i.dispatchEvent(new Event('input'))};
  for(const i of $$('[data-ans]'))if(i.value)i.dispatchEvent(new Event('input'));
  hwProg();
  for(const f of $$('[data-ph]'))f.onchange=async e=>{const id=f.dataset.ph,files=[...e.target.files].slice(0,4);e.target.value='';toast('Загружаем фото…',30000);
@@ -4290,6 +4292,15 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
  $('#hwsend').onclick=async()=>{const ans={};for(const i of $$('[data-ans]'))ans[i.dataset.ans]=i.value.trim();const b=$('#hwsend');b.disabled=true;
   try{const r=await Cloud.rpc('kab_submit',{p_token:token,p_asg:aid,p_answers:ans});try{localStorage.removeItem('kab-hw-'+aid)}catch(_){}toast('Отправлено: верно '+r.score+' из '+r.total);viewHw(token,aid)}
   catch(e){b.disabled=false;toast('Не получилось отправить, попробуйте ещё раз')}}}
+/* кнопки A B C D для заданий с выбором: один ответ — одна буква, «несколько ответов» — переключатели */
+function letPick(t,val,dis){const txt=String(t.text||'');const L=[...new Set([...txt.matchAll(/(?:^|\n)([A-F])\)\s/g)].map(m=>m[1]))];if(L.length<2)return'';
+ const multi=t.sub==='Несколько ответов'||/все верные буквы/i.test(txt),v=String(val).toUpperCase();
+ return `<div class="letb${multi?' multi':''}" role="group" aria-label="${multi?'Выберите все верные буквы':'Выберите букву'}" data-lfor="${esc(t.id)}">${L.map(x=>`<button type="button" class="${v.includes(x)?'on':''}" data-lp="${x}"${dis?' disabled':''} aria-pressed="${v.includes(x)}">${x}</button>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.letb[data-lfor] [data-lp]');if(!b||b.disabled)return;const g=b.parentElement,multi=g.classList.contains('multi');
+ const i=document.querySelector(`[data-pa="${CSS.escape(g.dataset.lfor)}"]`);if(!i||i.disabled)return;let v=i.value.toUpperCase().replace(/[^A-F]/g,'');const x=b.dataset.lp;
+ v=multi?(v.includes(x)?v.replace(x,''):[...v+x].sort().join('')):x;i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}));
+ for(const y of g.querySelectorAll('[data-lp]')){const on=v.includes(y.dataset.lp);y.classList.toggle('on',on);y.setAttribute('aria-pressed',on)}});
+document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('[data-pa]');if(!i)return;const g=document.querySelector(`.letb[data-lfor="${CSS.escape(i.dataset.pa)}"]`);if(!g)return;const v=i.value.toUpperCase();for(const y of g.querySelectorAll('[data-lp]'))y.classList.toggle('on',v.includes(y.dataset.lp))});
 function shrinkPhoto(file){return new Promise(res=>{const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);const k=c.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,c.width,c.height);k.drawImage(im,0,0,c.width,c.height);let q=.78,d=c.toDataURL('image/jpeg',q);while(d.length>1.4e6&&q>.35){q-=.12;d=c.toDataURL('image/jpeg',q)}res(d)};im.onerror=()=>res(null);im.src=rd.result};rd.readAsDataURL(file)})}
 
 /* ---------- задания на доске (панель в комнате) ---------- */
@@ -4493,7 +4504,7 @@ function prTaskHTML(t,i,variant){const done=PR.res[t.id];return `<section class=
   <div class="rhead">${variant?`<b>${i+1}.</b>`:''}<span class="chip">${esc(numLabel(t.exam,t.num))}</span>${t.sub?`<span class="chip soft">${esc(t.sub)}</span>`:''}${t.kind==='photo'?'<span class="chip warn">развёрнутый ответ</span>':''}<span class="grow"></span>${done?(done.max&&done.pts===1&&!done.ok?'<span class="chip warn">1 балл из 2</span>':done.pts!=null&&prCrit(t)?`<span class="chip ${done.ok?'ok':done.pts?'warn':'neg'}">${prPts(done.pts)} из ${prCrit(t).max}</span>`:done.ok===true?'<span class="chip ok">верно</span>':done.ok===false?'<span class="chip neg">неверно</span>':''):''}</div>
   ${taskBody(t,t.img?`<img class="tbig" src="${prImg(t.id)}" alt="Условие задания" loading="lazy">`:'')}
   ${t.file?`<p><button class="mini" data-a="prfile" data-id="${esc(t.id)}">${ic('down')}Скачать файл ${esc(t.file.name||'')}</button></p>`:''}
-  ${t.kind==='photo'?`<p class="hint">Решите на листе или в редакторе, затем откройте ответ и честно отметьте результат.</p>${PR.student?prAttHTML(t.id):''}`:`<div class="form"><input data-pa="${esc(t.id)}" placeholder="${t.kind==='choice'?'Буквы ответа, например AC':'Ваш ответ'}" autocomplete="off" value="${esc(done&&done.given||'')}"${done&&!variant?' disabled':''}></div>`}
+  ${t.kind==='photo'?`<p class="hint">Решите на листе или в редакторе, затем откройте ответ и честно отметьте результат.</p>${PR.student?prAttHTML(t.id):''}`:`<div class="form"><input data-pa="${esc(t.id)}" placeholder="${t.kind==='choice'?(t.sub==='Несколько ответов'?'Буквы ответа, например AC':'Буква ответа'):'Ваш ответ'}" autocomplete="off" value="${esc(done&&done.given||'')}"${done&&!variant?' disabled':''}></div>${t.kind==='choice'?letPick(t,done&&done.given||'',!!(done&&!variant)):''}`}
   <div class="prfb" id="fb-${esc(t.id)}">${done?prFeedback(t,done):''}</div></section>`}
 /* самопроверка заданий с развёрнутым ответом: кратко по критериям ЕГЭ/ОГЭ (своими словами, не дословно ФИПИ) */
 const PR_TWO=['Решение верное и обоснованное, ответ верный','Ход решения верный, но есть вычислительная ошибка или недочёт в обосновании'];
@@ -4524,7 +4535,7 @@ async function prSolve(ex,mode,arg){const my=rid,tok=PR.token;PR.mode=mode;PR.re
  if(my!==rid)return;
  const prog=PR.cat.progress||{};
  if(mode==='n'){const fresh=PR.list.filter(t=>!(prog[t.id]&&prog[t.id][0]));PR.list=fresh.concat(PR.list.filter(t=>prog[t.id]&&prog[t.id][0]));const fi=PR.focus?PR.list.findIndex(t=>t.id===PR.focus):-1;if(fi>0)PR.list.unshift(...PR.list.splice(fi,1));PR.focus=null;PR.i=0;PR.all=PR.list;PR.sub=''}
- PR.anim=true;PR.fin=false;PR.title=mode==='n'?`${numLabel(ex,arg)} · ${numTitle(ex,arg)}`:mode==='c'?PR.cname:(arg||'Свой вариант');
+ PR.anim=true;PR.fin=false;PR.title=mode==='n'?(EXAMS[ex]&&EXAMS[ex].topic?numTitle(ex,arg)||arg:`${numLabel(ex,arg)} · ${numTitle(ex,arg)}`):mode==='c'?PR.cname:(arg||'Свой вариант');
  prDraw()}
 function prDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex;const back=`<a class="btn ghost" href="#/practice/${esc(tok)}/${ex}">${ic('back')}<span class="nl">Тренажёр</span></a>`;
  if(PR.mode==='n'){const t=PR.list[PR.i];const solved=PR.list.filter(x=>(PR.cat.progress[x.id]||[])[0]).length;
