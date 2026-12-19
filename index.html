@@ -1371,6 +1371,72 @@ p.ttext{white-space:pre-wrap}
 .lpbal.zero{background:var(--sf2)}.lpbal.zero .lpbig b{color:var(--mint)}.lpbig b.okm{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--mint-l)}.lpbig b.okm svg{width:28px;height:28px}
 .lpbal.zero .lpstats span{background:var(--sf)}.paywarn.zero{background:var(--mint-l);color:var(--mint)}
 .letb.multi button.on{background:var(--vio);color:#fff}.letb button:disabled{opacity:.55;cursor:default}
+/* пробники */
+.mksec{margin:4px 0 26px}.mkhead{display:flex;align-items:flex-end;gap:16px;margin-bottom:14px}.mkhead h2{margin:0;font:800 26px/1.1 var(--fd);letter-spacing:-.02em}.mkhead p{margin:6px 0 0;color:var(--mut);font-size:14.5px;max-width:62ch}
+.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.mkcard{--tc:var(--vio-d);--tl:var(--vio-l);position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:22px;color:var(--ink);text-decoration:none;
+ background:radial-gradient(circle at 105px 0,var(--bg) 9px,transparent 9.5px),radial-gradient(circle at 105px 100%,var(--bg) 9px,transparent 9.5px),var(--sf);box-shadow:var(--sh);transition:transform .25s var(--ease),box-shadow .25s}
+.mkcard::before{content:"";position:absolute;left:105px;top:14px;bottom:14px;border-left:2px dashed var(--line)}
+.mkcard:hover{transform:translateY(-3px);box-shadow:0 1px 2px rgba(23,20,31,.05),0 18px 40px -20px rgba(23,20,31,.35)}
+.mkcard:focus-visible{outline:3px solid var(--vio);outline-offset:3px}
+.mkstub{height:84px;border-radius:16px;background:var(--tl);color:var(--tc);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.mkstub small{font-size:11px;font-weight:600;opacity:.75}.mkstub b{font:800 34px/1 var(--fd);letter-spacing:-.03em}
+.mkbody{display:flex;flex-direction:column;gap:3px;min-width:0;padding-left:12px}.mkbody>b{font-weight:700;font-size:16px}.mkbody small{color:var(--mut);font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mkmeta{font-size:12.5px;color:var(--ink2);font-weight:600}
+.mkres{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:1px}.mkres b{font:800 30px/1 var(--fd);color:var(--tc);letter-spacing:-.02em}.mkres small{font-size:12px;color:var(--mut)}.mkres i{font-style:normal;font-size:11.5px;color:var(--mut);margin-top:3px;white-space:nowrap}
+.mkgo{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:13.5px}
+.mkcard.done.top{--tc:var(--mint);--tl:var(--mint-l)}.mkcard.done.good{--tc:var(--vio-d);--tl:var(--vio-l)}.mkcard.done.mid{--tc:var(--amber);--tl:var(--amber-l)}.mkcard.done.low{--tc:var(--red);--tl:var(--red-l)}
+/* вступление */
+.mk .mkintro{background:var(--sf);border-radius:28px;box-shadow:var(--sh);padding:28px;margin-bottom:18px}
+.mkhero{display:flex;gap:22px;align-items:center}.mkhero h1{margin:2px 0 4px;font:800 clamp(28px,4vw,40px)/1.05 var(--fd);letter-spacing:-.03em}
+.mkexam{margin:0;color:var(--vio-d);font-weight:700;font-size:14px}.mksrc{margin:0;color:var(--mut);font-size:14px;max-width:60ch}
+.mkbig{flex:none;width:118px;height:118px;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;background:linear-gradient(150deg,#8B73FF,var(--vio-d));box-shadow:0 18px 36px -18px var(--vio-d);animation:pop .5s var(--ease) both}
+.mkbig small{font-size:12px;opacity:.8;font-weight:600}.mkbig b{font:800 54px/1 var(--fd);letter-spacing:-.04em}
+.mkstats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0 20px}.mkstats div{background:var(--sf2);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.mkstats b{font:800 26px/1.1 var(--fd);letter-spacing:-.02em}.mkstats span{color:var(--mut);font-size:13px}
+.mkrules{margin:0 0 22px;padding:0;list-style:none;counter-reset:r;display:grid;gap:10px}.mkrules li{counter-increment:r;position:relative;padding-left:44px;line-height:1.5;color:var(--ink2);font-size:15px}
+.mkrules li::before{content:counter(r);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:10px;background:var(--vio-l);color:var(--vio-d);display:grid;place-items:center;font:800 15px var(--fd)}.mkrules b{color:var(--ink)}
+.mkgo2{display:flex;align-items:center;gap:18px;flex-wrap:wrap}.mkgo2 .big{height:56px;padding:0 30px;font-size:17px;border-radius:18px}.mknotm{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:14px;cursor:pointer}.mknotm input{width:18px;height:18px;accent-color:var(--vio)}
+/* экзамен */
+.mkbar{position:sticky;top:10px;z-index:20;display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;margin-bottom:12px;border-radius:20px;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:var(--sh)}
+.mkbar .prtimer{margin-left:auto;box-shadow:none;background:var(--sf2);padding:8px 14px;font-size:18px}.mkbar .pri{height:42px}
+.mkbt{display:flex;flex-direction:column;min-width:0}.mkbt b{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mkbt small{color:var(--mut);font-size:12.5px}
+.mknav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}.mknav button{width:40px;height:40px;padding:0;border-radius:12px;font:700 14px var(--fd);background:var(--sf);border:1px solid var(--line);color:var(--ink2)}
+.mknav button.on{background:var(--vio);border-color:var(--vio);color:#fff}.mknav button.p2{border-style:dashed}.mknav button:hover{border-color:var(--vio)}
+.mkpart{font:800 22px/1.2 var(--fd);margin:24px 0 12px;letter-spacing:-.02em;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.mkpart small{font-family:inherit;font-weight:500;font-size:14px;line-height:1.3;letter-spacing:0;color:var(--mut)}
+.prt.flash{animation:mkflash 1.2s var(--ease)}@keyframes mkflash{0%,40%{box-shadow:0 0 0 3px var(--vio)}100%{box-shadow:var(--sh)}}
+.mk .prt img.tbig{max-width:100%;border-radius:10px;mix-blend-mode:multiply}
+/* результат */
+.mkres2{--tone:#8F7BFF;display:grid;grid-template-columns:auto minmax(0,1fr);gap:30px;align-items:center;padding:30px;border-radius:30px;background:var(--ink);color:#fff;margin-bottom:18px;position:relative;overflow:hidden}
+.mkres2::after{content:"";position:absolute;right:-120px;top:-140px;width:380px;height:380px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--tone) 38%,transparent),transparent);pointer-events:none}
+.mkres2.top{--tone:#13C08E}.mkres2.good{--tone:#8F7BFF}.mkres2.mid{--tone:#F5AA28}.mkres2.low{--tone:#FF5C72}
+.mkring{--p:0;width:170px;height:170px;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,var(--ink) 80%,transparent 81% 100%),conic-gradient(var(--tone) calc(var(--p)*1%),rgba(255,255,255,.12) 0);animation:pop .6s var(--ease) both}
+.mkring b{font:800 64px/1 var(--fd);letter-spacing:-.04em}.mkring small{font-size:13px;opacity:.7;margin-top:4px}
+.mkrtxt{position:relative;z-index:1}.mkrtxt .mkexam{color:var(--tone)}.mkrtxt h1{margin:4px 0 14px;font:800 clamp(28px,4vw,40px)/1.05 var(--fd);letter-spacing:-.03em}
+.mkchips{display:flex;flex-wrap:wrap;gap:8px}.mkchips span{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.08);font-size:14px;color:rgba(255,255,255,.85)}
+.mkchips b{color:#fff}.mkchips .ic{width:15px;height:15px}.mkchips .dl.up{background:rgba(19,192,142,.18);color:#6BE3BD}.mkchips .dl.down{background:rgba(255,92,114,.16);color:#FF9AA8}
+.mknote{margin:14px 0 0;font-size:13px;color:rgba(255,255,255,.6);max-width:62ch;line-height:1.45}
+.mkwarn{display:flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;color:#FFD27A}.mkwarn .ic{width:16px;height:16px}
+.mkcells{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:8px;margin-top:6px}
+.mkcells button{height:62px;padding:0;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:1.5px solid transparent;animation:popin .4s var(--ease) both}
+.mkcells button b{font:800 18px/1 var(--fd)}.mkcells button small{font-size:11.5px;opacity:.8}
+.mkcells .ok{background:var(--mint-l);color:var(--mint)}.mkcells .half{background:var(--amber-l);color:var(--amber)}.mkcells .no{background:var(--red-l);color:var(--red)}.mkcells .wait{background:var(--sf2);color:var(--mut);border-style:dashed;border-color:var(--line)}
+.mkcells button:hover{transform:translateY(-2px)}
+.mkcells button:nth-child(n){animation-delay:calc(var(--i,0)*20ms)}
+.mklegend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:14px 0 0;font-size:12.5px;color:var(--mut)}.mklegend i{width:12px;height:12px;border-radius:4px;display:inline-block;margin-right:-10px}
+.mklegend i.ok{background:var(--mint-b)}.mklegend i.half{background:#F5AA28}.mklegend i.no{background:var(--red)}.mklegend i.wait{background:var(--sf2);border:1.5px dashed var(--mut)}
+.mkact{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 18px}.mkact button.on{background:var(--ink);color:#fff}
+.mkh{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:8px}.mkhb{flex:1;max-width:64px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.mkhb i{width:100%;border-radius:10px 10px 6px 6px;background:linear-gradient(180deg,#8B73FF,var(--vio));min-height:6px}.mkhb:last-child i{background:linear-gradient(180deg,var(--mint-b),var(--mint))}
+.mkhb b{font:800 14px var(--fd)}.mkhb small{font-size:11px;color:var(--mut);white-space:nowrap}
+.mktut{margin:0;padding:0;list-style:none}.mktut li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.mktut li:first-child{border-top:0}
+.mktut .sc{height:48px;border-radius:14px;display:grid;place-items:center;font:800 20px var(--fd);background:var(--vio-l);color:var(--vio-d)}.mktut .sc.top{background:var(--mint-l);color:var(--mint)}.mktut .sc.mid{background:var(--amber-l);color:var(--amber)}.mktut .sc.low{background:var(--red-l);color:var(--red)}
+.mktut b{display:block}.mktut small{color:var(--mut);font-size:12.5px}
+.mkgo .ic{width:12px;height:12px}
+@media(max-width:760px){.mkgo{width:38px;height:38px;padding:0;justify-content:center}.mkgo span{display:none}.mkmeta{font-size:12px}.mkcard{gap:10px;padding-right:12px}.mkbody{padding-left:10px}.mkres2{grid-template-columns:1fr;justify-items:start;padding:24px;gap:18px}.mkring{width:140px;height:140px}.mkring b{font-size:52px}.mkstats{grid-template-columns:1fr 1fr 1fr;gap:8px}.mkstats b{font-size:20px}
+ .mk .mkintro{padding:20px}.mkhero{gap:16px}.mkbig{width:88px;height:88px;border-radius:24px}.mkbig b{font-size:40px}.mkbar{top:6px;padding:8px 8px 8px 14px}.mkbar .pri{padding:0 14px}.mkbt b{font-size:14px}
+ .mkgrid{grid-template-columns:1fr}.mkcard{grid-template-columns:72px minmax(0,1fr) auto;background:radial-gradient(circle at 93px 0,var(--bg) 9px,transparent 9.5px),radial-gradient(circle at 93px 100%,var(--bg) 9px,transparent 9.5px),var(--sf)}.mkcard::before{left:93px}.mkstub{height:72px}.mkstub b{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.mkcard,.mkring,.mkbig,.mkcells button{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -2812,7 +2878,7 @@ function viewStudent(s){
   ${Cloud.on?`<ul class="list">${(s.asgs||[]).map(a=>`<li><a class="grow" href="javascript:void 0" data-a="asgopen" data-id="${a.id}"><b>${esc(a.title)}</b><br><small class="hint">${a.n} ${plural(a.n,'задание','задания','заданий')} · ${fmtDate(a.at)}</small></a><span data-asg="${a.id}"></span><button class="mini" data-a="asgopen" data-id="${a.id}">Ответы</button></li>`).join('')||'<li class="empty">Заданий пока нет. Выберите задачи из базы — ученик решит их в своём кабинете, ответы проверятся сами.</li>'}</ul>`
    :'<p class="hint">Чтобы ученик решал задания у себя и ответы проверялись сами, подключите облако Supabase (см. инструкцию).</p>'}
  </section>
- ${Vault.on?'<section class="panel rise" id="prpanel"><h3>Тренажёр</h3><p class="hint"><span class="spin"></span></p></section>':''}${Vault.on?'<section class="panel rise" id="prattpanel" hidden></section>':''}
+ ${Vault.on?'<section class="panel rise" id="prpanel"><h3>Тренажёр</h3><p class="hint"><span class="spin"></span></p></section>':''}${Vault.on?'<section class="panel rise" id="prattpanel" hidden></section><section class="panel rise" id="mkpanel" hidden></section>':''}
  ${Cloud.on?`<section class="panel rise" id="matsec"><div class="row"><h3>Материалы</h3><span class="grow"></span><button class="pri mini" data-a="matadd" data-t="${esc(s.token||'')}">${ic('plus')}Добавить</button></div>
   <ul class="list mats" id="matlist"><li class="empty">Загружаю…</li></ul><p class="hint" style="margin-bottom:0">Файлы и ссылки, которые ученик видит у себя в кабинете. Можно сразу всем ученикам.</p></section>`:''}
  <section class="panel rise"><div class="row"><h3>Доски и материалы</h3><button class="pri mini" data-a="addboard">${ic('plus')}Новая доска</button></div>
@@ -3837,7 +3903,7 @@ const Packs={list:null,tasks:{},byId:new Map(),busy:{},gen:0,
  async upload(files){let n=0;for(const f of files){let d;try{d=JSON.parse(await f.text())}catch(e){toast('Не получилось прочитать '+f.name);continue}
    const tasks=Array.isArray(d)?d:d.tasks;if(!Array.isArray(tasks)||!tasks.length)continue;const exs=[...new Set(tasks.map(t=>t.exam))];
    for(const ex of exs){const part=tasks.filter(t=>t.exam===ex);toast(`Загружаю на сервер: ${(EXAMS[ex]||{t:ex}).t}, ${part.length} заданий…`,120000);
-    await this.req('/api/packs/upload?exam='+ex,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.name,made:d.made,tasks:part})});n+=part.length}}
+    await this.req('/api/packs/upload?exam='+ex+(d.tag?'&tag='+encodeURIComponent(d.tag):''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:d.name,made:d.made,tasks:part})});n+=part.length}}
   this.reset();await this.loadList(true);return n},
  hide(ids,on){const s=new Set(S.settings.packHide||[]);for(const id of ids){if(on)s.add(id);else s.delete(id);const t=this.byId.get(id);if(t){if(on)t.hide=true;else delete t.hide}}S.settings.packHide=[...s];saveS()}};
 const imgCache=new Map();
@@ -4439,6 +4505,7 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
  ex=ex&&cat.exams[ex]?ex:(PR.ex&&cat.exams[PR.ex]?PR.ex:exams[0]);PR.ex=ex;
  if(mode==='n'&&arg!=null)return prSolve(ex,'n',arg);
  if(mode==='v')return prSolve(ex,'v',arg);
+ if(mode==='m')return prMock(ex,arg);
  if(mode==='c')return prSolve(ex,'c',arg||'');
  const E=EXAMS[ex]||{t:ex,nums:[]},counts=cat.exams[ex],st=prStats(cat,ex);
  const nums=Object.keys(counts).sort(numSort);
@@ -4469,10 +4536,12 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
   ${wrongN?`<a class="prmode fix" href="${url('c',`nums=${nums.join(',')}&per=5&pick=wrong&tm=0&t=Работа над ошибками`)}"><span class="mi">${ic('pen')}</span><b>Работа над ошибками</b><span>${wrongN} ${plural(wrongN,'задание','задания','заданий')}, где ответ был неверным. Попробуйте ещё раз.</span></a>`
    :`<div class="prmode off"><span class="mi">${ic('pen')}</span><b>Работа над ошибками</b><span>Здесь соберутся задания, в которых вы ошиблись.</span></div>`}
  </section>
+ <div id="mkslot">${MK.data&&MK.tok===token?mkSectionHTML(ex,url):''}</div>
  ${vars.length?`<section class="panel rise"><h3>Варианты прошлых лет и демоверсии</h3><div class="vlist">${vars.map(v=>`<a class="vitem" href="${url('v',v.name)}"><b>${esc(v.name)}</b><small>${v.n} ${plural(v.n,'задание','задания','заданий')}</small></a>`).join('')}</div></section>`:''}
  <div class="prsec rise"><h3>${EXAMS[ex]&&EXAMS[ex].topic?'Задания по темам':'Задания по номерам'}</h3><span class="prlegend"><i class="new"></i>не начато<i class="low"></i>начато<i class="mid"></i>получается<i class="top"></i>освоено</span></div>
  <div class="prgrid rise">${nums.map(n=>{const s=st[n]||{ok:0,tried:0},p=Math.round(s.ok/counts[n]*100);return `<a class="prnum lv-${lvl(s,counts[n])}" href="${url('n',n)}"><b>${esc(E.topic?(numTitle(ex,n)||n):'№ '+n)}</b><span>${esc(E.topic?'':numTitle(ex,n))}</span>
   <div class="bar"><i style="width:${p}%"></i></div><small>${s.ok} из ${counts[n]}${s.tried?` · точность ${Math.round(s.ok/s.tried*100)}%`:''}</small></a>`}).join('')}</div></main>`;
+ mkLoad().then(()=>{const sl=$('#mkslot');if(sl&&my===rid&&PR.ex===ex)sl.innerHTML=mkSectionHTML(ex,url)});
 }
 /* время экзамена, минуты (для пробного экзамена) */
 const PR_EXAM_MIN={ege_inf:235,ege_prof:235,oge_inf:150,oge_math:235,ent_inf:80};
@@ -4501,10 +4570,10 @@ function prBuild(){const ex=PR.ex,cat=PR.cat,counts=cat.exams[ex]||{},nums=Objec
   else if(d.m==='go'){const cfg=`nums=${nums.filter(n=>C.nums.has(n)&&cnt(n)>0).join(',')}&per=${C.per}&pick=${C.pick}&tm=${C.tm}${C.from?'&from='+C.from:''}&t=${C.from==='real'?'Вариант из реальных экзаменов':'Свой вариант'}`;w.remove();location.hash=`#/practice/${PR.token}/${ex}/c/${encodeURIComponent(cfg)}`;return}
   draw()})}
 function prTaskHTML(t,i,variant){const done=PR.res[t.id];return `<section class="panel hwt prt${PR.anim?' rise':''}" data-id="${esc(t.id)}">
-  <div class="rhead">${variant?`<b>${i+1}.</b>`:''}<span class="chip">${esc(numLabel(t.exam,t.num))}</span>${t.sub?`<span class="chip soft">${esc(t.sub)}</span>`:''}${t.kind==='photo'?'<span class="chip warn">развёрнутый ответ</span>':''}<span class="grow"></span>${done?(done.max&&done.pts===1&&!done.ok?'<span class="chip warn">1 балл из 2</span>':done.pts!=null&&prCrit(t)?`<span class="chip ${done.ok?'ok':done.pts?'warn':'neg'}">${prPts(done.pts)} из ${prCrit(t).max}</span>`:done.ok===true?'<span class="chip ok">верно</span>':done.ok===false?'<span class="chip neg">неверно</span>':''):''}</div>
+  <div class="rhead">${variant&&!t.vn?`<b>${i+1}.</b>`:''}<span class="chip${t.vn?' vnum':''}">${esc(t.vn?'Задание '+t.vn:numLabel(t.exam,t.num))}</span>${t.sub?`<span class="chip soft">${esc(t.sub)}</span>`:''}${t.kind==='photo'?'<span class="chip warn">развёрнутый ответ</span>':''}<span class="grow"></span>${done?(done.max&&done.pts===1&&!done.ok?'<span class="chip warn">1 балл из 2</span>':done.pts!=null&&prCrit(t)?`<span class="chip ${done.ok?'ok':done.pts?'warn':'neg'}">${prPts(done.pts)} из ${prCrit(t).max}</span>`:done.ok===true?'<span class="chip ok">верно</span>':done.ok===false?'<span class="chip neg">неверно</span>':''):''}</div>
   ${taskBody(t,t.img?`<img class="tbig" src="${prImg(t.id)}" alt="Условие задания" loading="lazy">`:'')}
   ${t.file?`<p><button class="mini" data-a="prfile" data-id="${esc(t.id)}">${ic('down')}Скачать файл ${esc(t.file.name||'')}</button></p>`:''}
-  ${t.kind==='photo'?`<p class="hint">Решите на листе или в редакторе, затем откройте ответ и честно отметьте результат.</p>${PR.student?prAttHTML(t.id):''}`:`<div class="form"><input data-pa="${esc(t.id)}" placeholder="${t.kind==='choice'?(t.sub==='Несколько ответов'?'Буквы ответа, например AC':'Буква ответа'):'Ваш ответ'}" autocomplete="off" value="${esc(done&&done.given||'')}"${done&&!variant?' disabled':''}></div>${t.kind==='choice'?letPick(t,done&&done.given||'',!!(done&&!variant)):''}`}
+  ${t.kind==='photo'?(PR.mode==='m'&&!PR.fin?'<p class="hint">Решите на листе. Ответ и критерии оценки откроются после завершения пробника.</p>':`<p class="hint">Решите на листе или в редакторе, затем откройте ответ и честно отметьте результат.</p>${PR.student?prAttHTML(t.id):''}`):`<div class="form"><input data-pa="${esc(t.id)}" placeholder="${t.kind==='choice'?(t.sub==='Несколько ответов'?'Буквы ответа, например AC':'Буква ответа'):'Ваш ответ'}" autocomplete="off" value="${esc(done&&done.given||'')}"${done&&!variant?' disabled':''}></div>${t.kind==='choice'?letPick(t,done&&done.given||'',!!(done&&!variant)):''}`}
   <div class="prfb" id="fb-${esc(t.id)}">${done?prFeedback(t,done):''}</div></section>`}
 /* самопроверка заданий с развёрнутым ответом: кратко по критериям ЕГЭ/ОГЭ (своими словами, не дословно ФИПИ) */
 const PR_TWO=['Решение верное и обоснованное, ответ верный','Ход решения верный, но есть вычислительная ошибка или недочёт в обосновании'];
@@ -4537,6 +4606,112 @@ async function prSolve(ex,mode,arg){const my=rid,tok=PR.token;PR.mode=mode;PR.re
  if(mode==='n'){const fresh=PR.list.filter(t=>!(prog[t.id]&&prog[t.id][0]));PR.list=fresh.concat(PR.list.filter(t=>prog[t.id]&&prog[t.id][0]));const fi=PR.focus?PR.list.findIndex(t=>t.id===PR.focus):-1;if(fi>0)PR.list.unshift(...PR.list.splice(fi,1));PR.focus=null;PR.i=0;PR.all=PR.list;PR.sub=''}
  PR.anim=true;PR.fin=false;PR.title=mode==='n'?(EXAMS[ex]&&EXAMS[ex].topic?numTitle(ex,arg)||arg:`${numLabel(ex,arg)} · ${numTitle(ex,arg)}`):mode==='c'?PR.cname:(arg||'Свой вариант');
  prDraw()}
+/* ---------- пробники: готовые варианты из достоверных источников, экзаменационный режим и результат ---------- */
+const MK_CFG={
+ ege_prof:{max:32,min:27,scale:[0,6,11,17,22,27,34,40,46,52,58,64,70,72,74,76,78,80,82,84,86,88,90,92,94,95,96,97,98,99,100,100,100]},
+ ege_inf:{max:29,min:40,scale:[0,7,14,20,27,34,40,43,46,48,51,54,56,59,62,64,67,70,72,75,78,80,83,85,88,90,93,95,98,100]},
+ oge_math:{max:31,grade:[[22,5],[15,4],[8,3],[0,2]]},
+ oge_inf:{max:21,grade:[[17,5],[11,4],[5,3],[0,2]]}};
+const MK={};
+function mkNum(name){const m=String(name).match(/№\s*(\d+)/)||String(name).match(/(\d+)/);return m?m[1]:'·'}
+function mkMaxOf(t){if(t.kind==='photo'){const c=prCrit(t);return c?c.max:1}return t.exam==='ege_inf'&&(t.vn==='26'||t.vn==='27')?2:1}
+function mkPts(t,r){if(!r)return null;if(t.kind==='photo')return r.pts!=null?r.pts:r.self!=null?(r.self?mkMaxOf(t):0):null;if(r.max)return r.pts||0;return r.ok?1:0}
+function mkScore(ex,prim,max){const c=MK_CFG[ex];if(!c)return{};if(c.scale){const p=max&&max!==c.max?Math.round(prim*c.max/max):prim;const v=c.scale[Math.max(0,Math.min(c.scale.length-1,p))];return{score:v,approx:max!==c.max,pass:v>=c.min,min:c.min}}
+ const g=c.grade.find(([lo])=>prim>=Math.round(lo*(max||c.max)/c.max))[1];return{grade:g}}
+function mkBand(ex,o){if(o.grade!=null)return['','','неудовлетворительно','удовлетворительно','хорошо','отлично'][o.grade];const v=o.score||0;return v>=90?'высокий результат':v>=76?'сильный результат':v>=60?'хороший результат':o.pass?'порог пройден':'ниже порога'}
+function mkTone(o){if(o.grade!=null)return o.grade>=5?'top':o.grade>=4?'good':o.grade>=3?'mid':'low';const v=o.score||0;return v>=80?'top':v>=60?'good':o.pass?'mid':'low'}
+async function mkLoad(force){const tok=PR.token;if(!force&&MK.data&&MK.tok===tok&&Date.now()-MK.t<15000)return MK.data;
+ try{MK.data=await prApi(`/api/practice/mocks?t=${encodeURIComponent(tok)}`);MK.tok=tok;MK.t=Date.now()}catch(e){MK.data=MK.data||{mocks:[],results:[]}}return MK.data}
+function mkResults(ex,key){return ((MK.data||{}).results||[]).filter(r=>r.ex===ex&&r.key===key).sort((a,b)=>b.at-a.at)}
+function mkCardHTML(ex,m,url){const R=mkResults(ex,m.key),last=R[0],best=R.reduce((b,r)=>!b||(r.score??r.grade??r.prim)>(b.score??b.grade??b.prim)?r:b,null);
+ const val=last?(last.grade!=null?last.grade:last.score!=null?last.score:last.prim):null,o=last?{score:last.score,grade:last.grade,pass:MK_CFG[ex]&&last.score>=(MK_CFG[ex].min||0)}:null;
+ return `<a class="mkcard${last?' done '+mkTone(o):''}" href="${url}"><span class="mkstub"><small>вариант</small><b>${esc(mkNum(m.name))}</b></span>
+  <span class="mkbody"><b>${esc(m.name.replace(/\s*·.*$/,''))}</b><small>${esc(m.src||'')}</small><span class="mkmeta">${m.n} ${plural(m.n,'задание','задания','заданий')} · ${prDur(PR_EXAM_MIN[ex]||0)}</span></span>
+  <span class="mkres">${last?`<b>${val}</b><small>${last.grade!=null?'оценка':last.score!=null?plural(val,'балл','балла','баллов'):'перв. баллов'}</small>${R.length>1?`<i>попыток: ${R.length}${best&&best!==last?' · лучший '+(best.grade??best.score??best.prim):''}</i>`:''}`:`<span class="mkgo">${ic('play',1)}<span>Начать</span></span>`}</span></a>`}
+function mkSectionHTML(ex,url){const L=((MK.data||{}).mocks||[]).filter(m=>m.exam===ex);if(!L.length)return '';
+ return `<section class="mksec rise"><div class="mkhead"><div><h2>Пробники</h2><p>Полные варианты в формате экзамена: таймер, ответы проверяются в конце, результат — в баллах ${/^oge/.test(ex)?'и оценке':'по шкале ЕГЭ'}.</p></div></div>
+  <div class="mkgrid">${L.map(m=>mkCardHTML(ex,m,url('m',m.key))).join('')}</div></section>`}
+function mkDraftKey(){return `mk:${PR.token}:${PR.ex}:${MK.key}`}
+function mkDraftSave(){try{const a={};for(const i of $$('[data-pa]'))if(i.value)a[i.dataset.pa]=i.value;localStorage.setItem(mkDraftKey(),JSON.stringify({a,dl:PR.deadline,st:MK.start,aid:MK.aid}))}catch(e){}}
+function mkDraftGet(){try{return JSON.parse(localStorage.getItem(mkDraftKey())||'null')}catch(e){return null}}
+function mkDraftDrop(){try{localStorage.removeItem(mkDraftKey())}catch(e){}}
+async function prMock(ex,key){const my=rid,tok=PR.token;PR.mode='m';PR.res={};PR.fin=false;MK.key=key;MK.stage='intro';
+ app.innerHTML='<div class="joinbox"><span class="spin"></span>Загружаем пробник…</div>';
+ await mkLoad();if(my!==rid)return;
+ MK.m=((MK.data||{}).mocks||[]).find(x=>x.exam===ex&&x.key===key);
+ if(!MK.m){toast('Пробник не найден');location.hash=`#/practice/${tok}/${ex}`;return}
+ try{PR.list=await prApi(`/api/practice/mock?t=${encodeURIComponent(tok)}&ex=${ex}&key=${encodeURIComponent(key)}`)}catch(e){toast(e.message);location.hash=`#/practice/${tok}/${ex}`;return}
+ if(my!==rid)return;
+ PR.title=MK.m.name;PR.anim=true;const d=mkDraftGet();
+ if(d&&d.aid&&(!d.dl||d.dl>Date.now())){MK.stage='exam';MK.aid=d.aid;MK.start=d.st;PR.deadline=d.dl||0;MK.draft=d.a||{};return mkDraw()}
+ mkDraw()}
+function mkTotals(){const L=PR.list;let prim=0,max=0,p1=0,p1m=0,p2=0,p2m=0,p2done=0,p2n=0,ok=0;
+ for(const t of L){const mx=mkMaxOf(t),r=PR.res[t.id],p=mkPts(t,r);max+=mx;
+  if(t.kind==='photo'){p2m+=mx;p2n++;if(p!=null){p2+=p;p2done++}}else{p1m+=mx;p1+=p||0;if(r&&r.ok)ok++}prim+=p||0}
+ return{prim,max,p1,p1m,p2,p2m,p2done,p2n,ok}}
+function mkDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex,m=MK.m,L=PR.list,E=EXAMS[ex]||{t:ex};
+ const back=`<a class="btn ghost" href="#/practice/${esc(tok)}/${ex}">${ic('back')}<span class="nl">Пробники</span></a>`;
+ const p2=L.filter(t=>t.kind==='photo').length,p1=L.length-p2,maxP=L.reduce((a,t)=>a+mkMaxOf(t),0),min=PR_EXAM_MIN[ex]||0;
+ if(MK.stage==='intro'){const R=mkResults(ex,MK.key);
+  app.innerHTML=navHTML(back)+`<main class="wrap mk"><section class="mkintro rise">
+   <div class="mkhero"><span class="mkbig"><small>вариант</small><b>${esc(mkNum(m.name))}</b></span><div><p class="mkexam">${esc(E.t)}</p><h1>${esc(m.name.replace(/\s*·.*$/,''))}</h1><p class="mksrc">${esc(m.src||'')}</p></div></div>
+   <div class="mkstats"><div><b>${L.length}</b><span>${plural(L.length,'задание','задания','заданий')}</span></div><div><b>${prDur(min)}</b><span>на всю работу</span></div><div><b>${maxP}</b><span>${plural(maxP,'первичный балл','первичных балла','первичных баллов')} максимум</span></div></div>
+   <ol class="mkrules"><li><b>Часть 1 — ${p1} ${plural(p1,'задание','задания','заданий')} с кратким ответом.</b> Ответ — целое число или десятичная дробь через запятую. Проверка — после завершения, как на экзамене.</li>
+    ${p2?`<li><b>Часть 2 — ${p2} ${plural(p2,'задание','задания','заданий')} с развёрнутым ответом.</b> Решайте на листе. После завершения откроются ответы, и вы оцените себя по критериям ФИПИ.</li>`:''}
+    <li><b>Таймер запустится сразу.</b> Ответы сохраняются: если закрыть страницу, можно продолжить с того же места. Когда время выйдет, работа завершится сама.</li></ol>
+   <div class="mkgo2"><button class="pri big" data-a="mkstart">${ic('play',1)}Начать пробник</button><label class="mknotm"><input type="checkbox" id="mknotm"> без таймера</label></div></section>
+   ${R.length?`<section class="panel rise mkhist"><h3>Ваши попытки</h3>${mkHistHTML(ex,R)}</section>`:''}</main>`;return}
+ if(MK.stage==='exam'){const done=t=>{const i=$(`[data-pa="${CSS.escape(t.id)}"]`);return i&&i.value.trim()};
+  app.innerHTML=navHTML(back)+`<main class="wrap hw mk"><div class="mkbar"><div class="mkbt"><b>${esc(m.name.replace(/\s*·.*$/,''))}</b><small id="mkcnt"></small></div>${PR.deadline?`<div class="prtimer" id="prtimer">${ic('clock')}<b>${prLeft()}</b></div>`:''}<button class="pri" data-a="mkfinish">Завершить</button></div>
+   <nav class="mknav" aria-label="Номера заданий">${L.map(t=>`<button data-a="mkgo" data-id="${esc(t.id)}" class="${t.kind==='photo'?'p2':''}" title="Задание ${esc(t.vn)}">${esc(t.vn)}</button>`).join('')}</nav>
+   ${L.map((t,i)=>(i===L.length-p2&&p2?`<h2 class="mkpart">Часть 2 <small>решения записывайте на листе — ответы и критерии откроются после завершения</small></h2>`:i===0?`<h2 class="mkpart">Часть 1 <small>краткий ответ — целое число или десятичная дробь</small></h2>`:'')+prTaskHTML(t,i,true)).join('')}
+   <div class="prnav"><button class="pri" data-a="mkfinish" style="height:50px;padding:0 26px">${ic('check')}Завершить и посмотреть результат</button></div></main>`;
+  const D=MK.draft||{};for(const i of $$('[data-pa]')){if(D[i.dataset.pa])i.value=D[i.dataset.pa];i.addEventListener('input',()=>{mkDraftSave();mkCnt()})}MK.draft=null;mkCnt();
+  const my=rid;clearInterval(PR.tick);if(PR.deadline)PR.tick=setInterval(()=>{const el=$('#prtimer');if(my!==rid||!el)return clearInterval(PR.tick);
+   const left=PR.deadline-Date.now();el.querySelector('b').textContent=prLeft();el.classList.toggle('warn',left<10*60000);if(left<=0){clearInterval(PR.tick);toast('Время вышло — проверяем ответы',4000);A.mkfinish(null,true)}},1000);return}
+ // результат
+ const T=mkTotals(),S=mkScore(ex,T.prim,T.max),tone=mkTone(S),R=mkResults(ex,MK.key),prev=R.find(r=>r.aid!==MK.aid);
+ const big=S.grade!=null?S.grade:S.score!=null?S.score:T.prim,pct=S.grade!=null?Math.round(T.prim/T.max*100):S.score!=null?S.score:Math.round(T.prim/T.max*100);
+ const pv=prev?(prev.grade!=null?prev.grade:prev.score!=null?prev.score:prev.prim):null,dl=pv!=null?big-pv:null;
+ const dur=MK.dur||0,dm=Math.round(dur/6e4);
+ app.innerHTML=navHTML(back)+`<main class="wrap hw mk"><section class="mkres2 ${tone} rise">
+  <div class="mkring" style="--p:${pct}"><b id="mkbig" data-v="${big}">${big}</b><small>${S.grade!=null?'оценка':S.score!=null?'тестовых баллов':'первичных'}</small></div>
+  <div class="mkrtxt"><p class="mkexam">${esc(E.t)} · ${esc(m.name.replace(/\s*·.*$/,''))}</p><h1>${esc(mkBand(ex,S).replace(/^./,c=>c.toUpperCase()))}</h1>
+   <div class="mkchips"><span><b>${T.prim}</b> из ${T.max} первичных</span><span>часть 1: <b>${T.p1}</b> из ${T.p1m}</span>${T.p2n?`<span>часть 2: <b>${T.p2}</b> из ${T.p2m}${T.p2done<T.p2n?' *':''}</span>`:''}${dur?`<span>${ic('clock')}${dm>=60?Math.floor(dm/60)+' ч '+(dm%60)+' мин':dm<1?'меньше минуты':dm+' мин'}</span>`:''}${dl!=null?`<span class="dl ${dl>0?'up':dl<0?'down':''}">${dl>0?'+':''}${dl} к прошлой попытке</span>`:''}</div>
+   ${S.min&&!S.approx?`<p class="mknote">${S.pass?'Минимальный порог':'До минимального порога'} — ${S.min} баллов. Перевод по шкале прошлого года, на экзамене шкала может немного отличаться.</p>`:S.approx?`<p class="mknote">В этом варианте ${T.max} первичных баллов — тестовый балл посчитан примерно, по шкале прошлого года.</p>`:`<p class="mknote">Оценка по шкале прошлого года.${ex==='oge_math'?' На экзамене для «3» нужно ещё не меньше 2 баллов за геометрию.':''}</p>`}
+   ${T.p2done<T.p2n?`<p class="mkwarn">${ic('pen')}* Оцените вторую часть ниже — балл обновится. Пока не оценено: ${T.p2n-T.p2done}.</p>`:''}</div></section>
+  <section class="panel rise mkblank"><h3>Бланк ответов</h3><div class="mkcells">${PR.list.map(t=>{const r=PR.res[t.id],p=mkPts(t,r),mx=mkMaxOf(t);const c=p==null?'wait':p>=mx?'ok':p>0?'half':'no';
+   return `<button data-a="mkgo" data-id="${esc(t.id)}" class="${c}${t.kind==='photo'?' p2':''}"><b>${esc(t.vn)}</b><small>${p==null?'оценить':p+'/'+mx}</small></button>`}).join('')}</div>
+   <p class="mklegend"><i class="ok"></i>верно<i class="half"></i>частично<i class="no"></i>неверно<i class="wait"></i>ждёт самопроверки</p></section>
+  ${R.length>1?`<section class="panel rise mkhist"><h3>Попытки</h3>${mkHistHTML(ex,R)}</section>`:''}
+  <div class="mkact"><button data-a="mkwrong">${ic('pen')}Показать только ошибки</button><button data-a="mkagain">${ic('redo')}Пройти ещё раз</button><a class="btn" href="#/practice/${esc(tok)}/${ex}">К пробникам</a></div>
+  <div id="mklist">${PR.list.map((t,i)=>prTaskHTML(t,i,true)).join('')}</div></main>`;
+ for(const i of $$('#mklist [data-pa]'))i.disabled=true;for(const b of $$('#mklist .letb button'))b.disabled=true;
+ if(MK.fx){MK.fx=false;mkFx(big,tone)}}
+function mkHistHTML(ex,R){const v=r=>r.grade!=null?r.grade:r.score!=null?r.score:r.prim,mx=Math.max(...R.map(v),1),cap=R[0].grade!=null?5:R[0].score!=null?100:mx;
+ return `<div class="mkh">${R.slice(0,12).reverse().map(r=>`<div class="mkhb" title="${fmtDate(r.at)}"><b>${v(r)}</b><i style="height:${Math.max(6,Math.round(v(r)/cap*100))}%"></i><small>${new Date(r.at).toLocaleDateString('ru-RU',{day:'numeric',month:'short'})}</small></div>`).join('')}</div>`}
+function mkFx(v,tone){const el=$('#mkbig');if(!el)return;if(!prCalm()){const t0=performance.now(),d=Math.min(1600,400+v*12);const step=n=>{const k=Math.min(1,(n-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(v*e);if(k<1)requestAnimationFrame(step)};el.textContent='0';requestAnimationFrame(step)}
+ if(tone==='top'||tone==='good')setTimeout(confetti,prCalm()?0:700)}
+function mkCnt(){const el=$('#mkcnt');if(!el)return;let n=0;for(const t of PR.list){const i=$(`[data-pa="${CSS.escape(t.id)}"]`);const on=!!(i&&i.value.trim());if(on)n++;const b=$(`.mknav [data-id="${CSS.escape(t.id)}"]`);if(b)b.classList.toggle('on',on)}
+ const p1=PR.list.filter(t=>t.kind!=='photo').length;el.textContent=`ответов: ${n} из ${p1}`}
+async function mkSave(){const T=mkTotals(),S=mkScore(PR.ex,T.prim,T.max),items={};
+ for(const t of PR.list){const r=PR.res[t.id];items[t.id]={ok:r?r.ok===true?true:r.ok===false?false:null:null,pts:mkPts(t,r),max:mkMaxOf(t),vn:t.vn,g:r&&r.given||''}}
+ const o={t:PR.token,aid:MK.aid,ex:PR.ex,key:MK.key,name:MK.m.name,at:MK.start||Date.now(),prim:T.prim,max:T.max,score:S.score,grade:S.grade,dur:MK.dur||0,n:PR.list.length,ok:T.ok,p2:T.p2,p2max:T.p2m,p2done:T.p2done,items};
+ try{await prApi('/api/practice/mockres',o);const D=MK.data||(MK.data={mocks:[],results:[]});const {t,...rest}=o;D.results=[{...rest,aid:MK.aid},...D.results.filter(r=>r.aid!==MK.aid)]}catch(e){toast('Результат не сохранился: '+e.message)}}
+Object.assign(A,{
+ mkstart(){const noT=$('#mknotm')&&$('#mknotm').checked;MK.aid='m'+uid();MK.start=Date.now();PR.deadline=noT?0:Date.now()+(PR_EXAM_MIN[PR.ex]||0)*6e4;MK.stage='exam';PR.res={};PR.anim=true;mkDraftSave();mkDraw();scrollTo(0,0)},
+ mkgo(el){const c=$(`.prt[data-id="${CSS.escape(el.dataset.id)}"]`);if(!c)return;const y=c.getBoundingClientRect().top+scrollY-(MK.stage==='exam'?150:90);scrollTo({top:y,behavior:prCalm()?'auto':'smooth'});c.classList.remove('flash');void c.offsetWidth;c.classList.add('flash')},
+ async mkfinish(el,auto){const p1=PR.list.filter(t=>t.kind!=='photo'),empty=p1.filter(t=>{const i=$(`[data-pa="${CSS.escape(t.id)}"]`);return !(i&&i.value.trim())}).length;
+  if(auto!==true&&!(await sure('Завершить пробник?',empty?`Без ответа ${empty} ${plural(empty,'задание','задания','заданий')} первой части. После завершения ответы изменить нельзя.`:'После завершения ответы изменить нельзя.','Завершить')))return;
+  clearInterval(PR.tick);const items=[];for(const t of PR.list){if(t.kind==='photo')items.push({id:t.id,reveal:true});else{const i=$(`[data-pa="${CSS.escape(t.id)}"]`);items.push({id:t.id,answer:(i&&i.value||'').trim()})}}
+  const r=await prSend(items);if(!r)return;
+  for(const it of items){const x=r[it.id];if(!x)continue;PR.res[it.id]={...x,given:it.answer,shown:!!it.reveal};if(!it.reveal)prRemember(it.id,x.ok)}
+  MK.dur=Date.now()-(MK.start||Date.now());MK.stage='res';PR.fin=true;MK.fx=true;mkDraftDrop();await mkSave();mkDraw();scrollTo(0,0)},
+ mkagain(){MK.stage='intro';PR.res={};PR.fin=false;mkDraw();scrollTo(0,0)},
+ mkwrong(el){const on=el.classList.toggle('on');el.innerHTML=on?ic('list')+'Показать все задания':ic('pen')+'Показать только ошибки';
+  for(const t of PR.list){const c=$(`#mklist .prt[data-id="${CSS.escape(t.id)}"]`);if(!c)continue;const p=mkPts(t,PR.res[t.id]);c.hidden=on&&p!=null&&p>=mkMaxOf(t)}}
+});
+
 function prDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex;const back=`<a class="btn ghost" href="#/practice/${esc(tok)}/${ex}">${ic('back')}<span class="nl">Тренажёр</span></a>`;
  if(PR.mode==='n'){const t=PR.list[PR.i];const solved=PR.list.filter(x=>(PR.cat.progress[x.id]||[])[0]).length;
   const subs=[...new Set((PR.all||[]).map(x=>x.sub).filter(Boolean))];
@@ -4638,7 +4813,7 @@ Object.assign(A,{
   toast(okk?(PR.streak>=3?'Верно! Уже '+PR.streak+' подряд':'Верно!'):r[t.id].pts===1?'Частично: 1 балл из 2 — одно число верное':'Неверно. Посмотрите разбор ниже')},
  async prshow(){const t=PR.list[PR.i];if(!t)return;const r=await prSend([{id:t.id,reveal:true}]);if(!r||!r[t.id])return;PR.res[t.id]={...r[t.id],shown:true};prDraw()},
  async prself(el){const t=PR.list.find(x=>x.id===el.dataset.id);if(!t)return;const pts=+el.dataset.v||0,max=+el.dataset.max||1,v=pts>=max;await prSend([{id:t.id,reveal:true,self:v,pts}]);PR.res[t.id]={...PR.res[t.id],self:v,ok:v,pts};prRemember(t.id,v);prFlash(t.id,v);
-  const fb=$('#fb-'+CSS.escape(t.id));if(PR.mode==='n')prDraw();else if(fb)fb.innerHTML=prFeedback(t,PR.res[t.id])},
+  const fb=$('#fb-'+CSS.escape(t.id));if(PR.mode==='n')prDraw();else if(PR.mode==='m'){const y=scrollY;mkSave();mkDraw();scrollTo(0,y)}else if(fb)fb.innerHTML=prFeedback(t,PR.res[t.id])},
  prbuild(){prBuild()},
  prdraw(el){prDrawSol(el.dataset.id)},
  async prattdel(el){const id=el.dataset.id,f=+el.dataset.f;try{const r=await fetch(`${location.origin}/api/practice/attach?t=${encodeURIComponent(PR.token)}&f=${f}`,{method:'DELETE'});if(!r.ok)throw 0;PR.att[id]=(PR.att[id]||[]).filter(x=>x.rid!==f);prAttDraw(id)}catch(e){toast('Не удалось удалить')}},
@@ -4655,8 +4830,14 @@ function stWeak(H,ex){const g=new Map();for(const [id,o] of Object.entries(H.st)
  return [...g.values()].map(v=>({...v,p:Math.round(v.first/v.n*100)})).filter(v=>v.n>=2&&v.p<67).sort((a,b)=>a.p-b.p||b.n-a.n).slice(0,6)}
 function weakHTML(ex,W,s){return W.length?`<ul class="list weak">${W.map(v=>`<li><span class="wn"><b>${esc(numLabel(ex,v.num))}</b><small>${esc(v.sub||numTitle(ex,v.num)||'')}</small></span><span class="wbar"><i style="width:${Math.max(4,v.p)}%"></i></span><small class="wp">${v.first} из ${v.n} с первой попытки</small></li>`).join('')}</ul>
  <button class="mini" data-a="weakhw" data-ex="${ex}" data-sid="${s.id}">${ic('plus')}ДЗ по слабым темам</button>`:'<p class="hint">Слабых мест пока не видно: нужно хотя бы по 2 задания на тип.</p>'}
+async function mkTutor(s){if(!$('#mkpanel')||!Vault.on)return;let d;try{PR.student=false;d=await prApi(`/api/practice/mocks?t=${encodeURIComponent(s.token)}`)}catch(e){return}
+ const box=$('#mkpanel');if(!box||!curS||curS.id!==s.id)return;const R=(d.results||[]).slice(0,12);if(!R.length){box.hidden=true;return}box.hidden=false;
+ box.innerHTML=`<div class="row"><h3>Пробники</h3><span class="grow"></span><span class="chip soft">${(d.results||[]).length} ${plural((d.results||[]).length,'попытка','попытки','попыток')}</span></div>
+  <ul class="mktut">${R.map(r=>{const o={score:r.score,grade:r.grade,pass:MK_CFG[r.ex]&&r.score>=(MK_CFG[r.ex].min||0)},v=r.grade!=null?r.grade:r.score!=null?r.score:r.prim;
+   return `<li><span class="sc ${mkTone(o)}">${v}</span><span><b>${esc(r.name)}</b><small>${esc((EXAMS[r.ex]||{t:r.ex}).t)} · ${fmtDate(r.at)} · ${r.prim} из ${r.max} перв.${r.p2max?` · часть 2: ${r.p2} из ${r.p2max}`:''}${r.dur>=6e4?` · ${Math.round(r.dur/6e4)} мин`:''}</small></span>
+    <span class="chip ${mkTone(o)==='low'?'neg':mkTone(o)==='mid'?'warn':'ok'}">${esc(mkBand(r.ex,o))}</span></li>`}).join('')}</ul>`}
 async function prTutorPanel(s){const box=$('#prpanel');if(!box||!Vault.on)return;
- PR.student=false;prTutorAtt(s);
+ PR.student=false;prTutorAtt(s);mkTutor(s);
  try{const H=await stHist(s,true);if(!$('#prpanel')||!curS||curS.id!==s.id)return;const ids=Object.keys(H.st);const ok=ids.filter(id=>H.st[id].ok).length,first=ids.filter(id=>H.st[id].first===1).length,last=Math.max(0,...ids.map(id=>H.st[id].last));
   const exs=[...new Set(ids.map(id=>(stMeta(H,id)||{}).exam).filter(Boolean))];
   box.innerHTML=`<div class="row"><h3>Успехи ученика</h3><span class="grow"></span>${ids.length?`<a class="btn mini pri" href="#/s/${s.id}/stats">${ic('list')}Подробная статистика</a>`:''}</div>${ids.length?`

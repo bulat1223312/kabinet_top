@@ -376,6 +376,20 @@ function packsLoad() {
   })().finally(() => { PK.loading = null; if (PK.again) { PK.again = false; packsLoad(); } });
   return PK.loading;
 }
+// готовые наборы из репозитория (папка packs/, только файлы с тегом: ege_prof.prob.json) — сами копируются в базы сервера
+function packsSeed() {
+  const dir = path.join(SITE, 'packs'); let files = [];
+  try { files = fs.readdirSync(dir).filter(f => /^[a-z_]+\.[a-z0-9_]+\.json$/.test(f)); } catch (e) { return; }
+  for (const f of files) {
+    try {
+      const src = fs.readFileSync(path.join(dir, f)), dst = path.join(PACK_DIR, f);
+      let same = false; try { same = fs.readFileSync(dst).equals(src); } catch (e) {}
+      if (!same) { fs.writeFileSync(dst + '.tmp', src); fs.renameSync(dst + '.tmp', dst); console.log('pack seed', f); }
+    } catch (e) { console.error('pack seed', f, e.message); }
+  }
+}
+try { packsSeed(); } catch (e) {}
+setInterval(() => { try { packsSeed(); packsFresh(); } catch (e) {} }, 5 * 60 * 1000).unref();
 function packsFresh() { try { if (fs.statSync(PACK_DIR).mtimeMs !== PK.mt && !PK.loading) packsLoad(); } catch (e) {} }
 packsLoad();
 // в списке для «Базы заданий» — только лёгкая карточка: без разметки и решений, текст укорочен.
@@ -425,12 +439,26 @@ function variantsOf(D) {
   const vars = {}, examNums = {};
   for (const t of D.tasks) {
     (examNums[t.exam] = examNums[t.exam] || new Set()).add(t.num);
+    if (t.mock) continue;
     const vn = t.pack ? t.var : (t.src && t.src !== 'Своя база' ? t.src : ''); if (!vn) continue;
     const k = t.exam + '|' + vn; const v = vars[k] = vars[k] || { exam: t.exam, name: vn, n: 0, nums: new Set(), pack: !!t.pack }; v.n++; v.nums.add(t.num);
   }
   return Object.entries(vars).map(([k, v]) => { const need = v.pack ? Math.max(4, Math.ceil(0.6 * (examNums[v.exam] || new Set()).size)) : 2;
     return { key: k, exam: v.exam, name: v.name, n: v.n, nums: v.nums.size, pack: v.pack, real: v.nums.size >= need && v.n >= 2, hidden: D.vhide.has(k) }; });
 }
+/* пробники: только готовые варианты из достоверных источников — задания пакетов с полем mock (название варианта) */
+let MC = { v: -1 };
+function mocksAll(D) {
+  if (MC.v === PK.v && MC.D === D) return MC.list;
+  const fixed = new Map();
+  for (const t of D.tasks) if (t.pack && t.mock) { const k = t.exam + '|' + t.mock; if (!fixed.has(k)) fixed.set(k, { key: t.mock, exam: t.exam, name: t.mock, src: t.src || '', ts: [] }); fixed.get(k).ts.push(t); }
+  const list = [...fixed.values()].map(m => ({ key: m.key, exam: m.exam, name: m.name, src: m.src, ids: m.ts.sort((a, b) => numKey(a.vn || a.num) - numKey(b.vn || b.num)).map(t => t.id) }))
+    .sort((a, b) => a.exam < b.exam ? -1 : a.exam > b.exam ? 1 : a.name.localeCompare(b.name, 'ru', { numeric: true }));
+  MC = { v: PK.v, D, list }; return list;
+}
+db.exec(`create table if not exists pmock (token text not null, aid text not null, ex text not null, mkey text not null, name text not null, at integer not null, body text not null, primary key (token, aid));`);
+const PMK = { put: db.prepare(`insert into pmock (token, aid, ex, mkey, name, at, body) values (?, ?, ?, ?, ?, ?, ?) on conflict (token, aid) do update set body = excluded.body`),
+  all: db.prepare('select aid, ex, mkey, name, at, body from pmock where token = ? order by at desc limit 200') };
 // откуда задание: реальный экзамен (основная волна, досрок, резерв, демоверсия ФИПИ), пробник / СтатГрад или тренировочное
 const SRC_STAT = /статград|пробн|тренировочн/i, SRC_REAL = /прошлых лет|досрок|основн|резерв|демо|егкр|апробац|волн|фипи|(егэ|огэ)\s*[-–—]?\s*20\d\d|20\d\d\s*(год|г\.)/i;
 function srcKind(t) { const s = String(t.var || '') + ' ' + String(t.src || '').replace(/^Своя база$/, ''); if (SRC_STAT.test(s)) return 'stat'; if (SRC_REAL.test(s)) return 'real'; return 'train'; }
@@ -668,7 +696,25 @@ async function practice(req, res, url) {
   const p = url.pathname;
   if (/^\/api\/practice\/(history|hwgrade|tgrade|inbox)$/.test(p)) { if (!tutor) return fail(res, 403, 'forbidden'); return practiceTutor(req, res, p, q, body, token, D); }
   const hide = tutor ? new Set() : hwIds(token);
-  const T = D.tasks.filter(t => !hide.has(t.id));
+  const T = D.tasks.filter(t => !hide.has(t.id) && !t.mock);
+  if (p === '/api/practice/mocks') {
+    const results = token ? PMK.all.all(token).map(r => ({ aid: r.aid, ex: r.ex, key: r.mkey, name: r.name, at: r.at, ...JSON.parse(r.body) })) : [];
+    return sendJson(res, 200, { mocks: mocksAll(D).map(m => ({ key: m.key, exam: m.exam, name: m.name, src: m.src, n: m.ids.length })), results });
+  }
+  if (p === '/api/practice/mock') {
+    const m = mocksAll(D).find(x => x.exam === q.get('ex') && x.key === q.get('key'));
+    if (!m) return fail(res, 404, 'Пробник не найден');
+    return sendJson(res, 200, m.ids.map(id => D.byId.get(id)).filter(Boolean).map(t => ({ ...pub(t), vn: String(t.vn || t.num) })));
+  }
+  if (p === '/api/practice/mockres' && req.method === 'POST') {
+    if (!D.tokens.has(token)) return fail(res, 400, 'no student');
+    const aid = String(body.aid || '');
+    if (!/^[\w-]{6,40}$/.test(aid)) return fail(res, 400, 'bad id');
+    const o = {}; for (const k of ['prim', 'max', 'score', 'grade', 'dur', 'n', 'ok', 'p2', 'p2max', 'p2done']) if (body[k] != null && Number.isFinite(+body[k])) o[k] = +body[k];
+    o.items = {}; for (const [id, v] of Object.entries(body.items || {}).slice(0, 60)) if (v && typeof v === 'object') o.items[String(id).slice(0, 60)] = { ok: v.ok === true ? 1 : v.ok === false ? 0 : null, pts: Number.isFinite(+v.pts) && v.pts !== null ? +v.pts : null, max: Number.isFinite(+v.max) ? +v.max : 1, vn: String(v.vn || '').slice(0, 6), g: String(v.g || '').slice(0, 60) };
+    PMK.put.run(token, aid, String(body.ex || '').slice(0, 20), String(body.key || '').slice(0, 120), String(body.name || '').slice(0, 120), Number(body.at) || Date.now(), JSON.stringify(o));
+    return sendJson(res, 200, { ok: true });
+  }
   if (p === '/api/practice/catalog') {
     const ex = {};
     const src = {};
@@ -798,9 +844,11 @@ async function packsApi(req, res, url) {
     let d; try { d = JSON.parse(body); } catch (e) { return fail(res, 400, 'Файл повреждён'); }
     const tasks = (Array.isArray(d) ? d : d.tasks || []).filter(t => t && t.id && t.exam === ex);
     if (!tasks.length) return fail(res, 400, 'В файле нет заданий этого экзамена');
-    const tmp = path.join(PACK_DIR, ex + '.json.tmp');
+    const tag = url.searchParams.get('tag') || '';
+    if (tag && !/^[a-z0-9_]{1,20}$/.test(tag)) return fail(res, 400, 'bad tag');
+    const fn = ex + (tag ? '.' + tag : '') + '.json', tmp = path.join(PACK_DIR, fn + '.tmp');
     await fsp.writeFile(tmp, JSON.stringify({ v: 2, exam: ex, name: d.name || 'Готовая база', made: d.made || '', tasks }));
-    await fsp.rename(tmp, path.join(PACK_DIR, ex + '.json'));
+    await fsp.rename(tmp, path.join(PACK_DIR, fn));
     await packsLoad();
     return sendJson(res, 200, { ok: true, n: tasks.length });
   }
@@ -1135,7 +1183,7 @@ async function site(req, res, url) {
   if (rel === '/' || rel === '') rel = '/index.html';
   const parts = rel.split('/').filter(Boolean);
   // закрытые места репозитория
-  if (parts.some(x => x.startsWith('.')) || ['server', 'node_modules', 'kabinet.js', 'shkolkovo.js'].includes(parts[0]) ||
+  if (parts.some(x => x.startsWith('.')) || ['server', 'node_modules', 'kabinet.js', 'shkolkovo.js', 'packs'].includes(parts[0]) ||
       /\.(sql|ts|sh|md|txt|env|db)$/i.test(rel)) return fail(res, 404, 'not found');
   const cache = /\.(woff2?|mjs|wasm)$/i.test(rel) ? 'public, max-age=604800' : 'no-cache';
   const r = await serveFile(req, res, SITE, path.normalize(parts.join('/')), cache);
