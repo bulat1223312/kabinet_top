@@ -12,10 +12,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Кабинет">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="preload" href="onest-1.woff" as="font" type="font/woff" crossorigin>
 <style>
+/* Onest (OFL) лежит на нашем сервере: сайт не зависит от Google Fonts */
+@font-face{font-family:Onest;src:url(onest-1.woff) format('woff');font-weight:100 900;font-display:swap}
 @font-face{font-family:Inter;src:url(inter-400.woff) format('woff');font-weight:400;font-display:swap}
 @font-face{font-family:Inter;src:url(inter-600.woff) format('woff');font-weight:500 700;font-display:swap}
 @font-face{font-family:'Inter Display';src:url(inter-display-800.woff) format('woff');font-weight:800;font-display:swap}
@@ -1505,6 +1505,33 @@ p.ttext{white-space:pre-wrap}
 .stexs button.act{background:var(--ink,#17141F);color:#fff}
 
 .mkhome .mkcard{--bg:var(--sf);box-shadow:0 0 0 1px var(--line),0 6px 18px -14px rgba(23,20,31,.3)}
+
+/* ---------- телефон: удобство ---------- */
+.zimg{position:fixed;inset:0;z-index:300;background:rgba(14,12,22,.94);display:flex;flex-direction:column;animation:fade .18s both}
+.zbar{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));color:#fff;font-weight:600}
+.zbar .icb{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;box-shadow:none}
+.zst{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab}
+.zst img{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;background:#fff;border-radius:6px;user-select:none;-webkit-user-drag:none}
+.zhint{margin:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));text-align:center;color:rgba(255,255,255,.65);font-size:13px}
+.prt img.tbig,.sol img{cursor:zoom-in}
+@media(max-width:600px){
+ .mkbar{flex-wrap:nowrap!important;gap:8px;padding:8px 8px 8px 12px;border-radius:16px;margin-bottom:10px}
+ .mkbt{min-width:0;flex:1}.mkbt b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}.mkbt small{font-size:12px}
+ .mkbar .prtimer{margin-left:0;padding:6px 10px;font-size:15px}.mkbar .prtimer .ic{width:15px;height:15px}
+ .mkbar .pri{height:40px;padding:0 12px;font-size:14px}
+ .mknav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px 2px}.mknav::-webkit-scrollbar{display:none}.mknav button{flex:none;width:42px;height:42px}
+ .mkpart small{display:block;margin-top:4px}
+ .prt img.tbig{width:100%}
+ .mknotm{min-height:44px;padding:0 6px;font-size:15px}.mknotm input{width:22px;height:22px}
+ .mkexs button,.mkgrps button,.extabs a{min-height:40px}
+ .skw .skd,.mkstub small,.mkhp b small{font-size:12px}
+ .mkbig small{font-size:11.5px}.mkbig i{font-size:11px}
+}
+@media(max-width:600px){.lptabs button{min-height:40px}.sthelp .phead .mini{min-height:40px;padding:0 14px}}
+@media(pointer:coarse) and (max-width:760px){.room .seg button{min-height:40px}.room .sw{width:32px;height:32px}.vcard .vhead .icb{width:40px;height:40px}}
+@media(pointer:coarse){
+ .zoom [data-a=zin],.zoom [data-a=zout]{display:none}
+}
 </style>
 </head>
 <body>
@@ -2852,7 +2879,7 @@ function rerender(){app.classList.remove('enter');if(Room.on)return;if(/\/stats$
 
 /* ---------- кабинет репетитора ---------- */
 let HOMEH='#/';
-const navHTML=(right,o)=>{o=o||{};return `<div class="navw"><header class="nav"><a class="logo" href="${HOMEH}"><img src="icon-192.png" alt="" width="40" height="40"><span class="lt"><b>${esc(o.t||'Кабинет')}</b>${o.sub?`<small>${esc(o.sub)}</small>`:''}</span></a>${right||''}</header></div>`};
+const navHTML=(right,o)=>{o=o||{};return `<div class="navw"><header class="nav"><a class="logo" href="${HOMEH}" aria-label="На главную"><img src="icon-192.png" alt="" width="40" height="40"><span class="lt"><b>${esc(o.t||'Кабинет')}</b>${o.sub?`<small>${esc(o.sub)}</small>`:''}</span></a>${right||''}</header></div>`};
 // верхнее меню репетитора: вкладки разделов, активная — тёмная пилюля
 const TTABS=[['#/','Главная','home'],['#/bank','База заданий','img'],['#/money','Доходы','chart'],['#/settings','Настройки','gear']];
 const tutorNav=(act,extra)=>navHTML(`<nav class="tabs" aria-label="Разделы">${TTABS.map(([h,t,i])=>`<a class="tab${h===act?' on':''}" href="${h}"${h===act?' aria-current="page"':''}>${ic(i)}<span>${t}</span></a>`).join('')}</nav><span class="navr">${extra||''}</span>`)+`<nav class="bnav tbn" aria-label="Разделы">${TTABS.map(([h,t,i])=>`<a class="${h===act?'on':''}" href="${h}">${ic(i)}${t==='База заданий'?'Задания':t}</a>`).join('')}</nav>`;
@@ -3062,7 +3089,7 @@ function viewLogin(){
 /* ---------- сторона ученика ---------- */
 function savedName(){try{return localStorage.getItem('kab-name')||''}catch(e){return''}}
 function joinBox(token){
- app.innerHTML=`<div class="joinbox rise"><h2>Вход на урок</h2><label>Как вас зовут?<input id="jn" value="${esc(savedName())}" placeholder="Имя"></label><button class="pri" id="jb">${ic('play',1)}Войти</button><p class="hint" style="margin-bottom:0">Браузер спросит доступ к камере и микрофону. Разрешите, чтобы репетитор вас слышал.</p></div>`;
+ app.innerHTML=`<div class="joinbox rise"><h2>Вход на урок</h2><label>Как вас зовут?<input id="jn" value="${esc(savedName())}" placeholder="Имя"></label><button class="pri" id="jb" aria-label="Войти в урок">${ic('play',1)}Войти</button><p class="hint" style="margin-bottom:0">Браузер спросит доступ к камере и микрофону. Разрешите, чтобы репетитор вас слышал.</p></div>`;
  const go=()=>{try{localStorage.setItem('kab-name',$('#jn').value.trim()||'Ученик')}catch(e){}location.hash='#/lesson/'+token};
  $('#jb').onclick=go;$('#jn').onkeydown=e=>{if(e.key==='Enter')go()};
 }
@@ -3120,7 +3147,7 @@ async function viewJoin(token){
  const asgs=Array.isArray(info.asgs)?info.asgs:[];
  const cd=nx?countdown(+nx):null;
  const tm=d=>d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
- app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab on" href="#/join/${esc(token)}" aria-current="page">${ic('home')}<span>Главная</span></a>${window.KABINET_SERVER?`<a class="tab" href="#/practice/${esc(token)}">${ic('target')}<span>Тренажёр</span></a>`:''}</nav><span class="navr"><button class="pri" id="jb">${ic('video')}<span class="nl">Войти в урок</span></button><span class="me">${initials(info.name)}</span></span>`)+`<main class="wrap shome">
+ app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab on" href="#/join/${esc(token)}" aria-current="page" aria-label="Главная">${ic('home')}<span>Главная</span></a>${window.KABINET_SERVER?`<a class="tab" href="#/practice/${esc(token)}" aria-label="Тренажёр">${ic('target')}<span>Тренажёр</span></a>`:''}</nav><span class="navr"><button class="pri" id="jb" aria-label="Войти в урок">${ic('video')}<span class="nl">Войти в урок</span></button><span class="me">${initials(info.name)}</span></span>`)+`<main class="wrap shome">
  <section class="hhead rise"><div><p class="date">${esc(new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))}</p><h1>${first?'Привет, '+esc(first):'Кабинет ученика'}</h1><p class="sub">Репетитор: ${esc(info.tutor)}</p></div></section>
  <section class="hrow">
   <article class="next rise">${nx?`<div class="nxtop"><span class="nxpill"><i class="dot"></i>Следующее занятие · <span class="cd${cd.now?' now':''}" data-at="${+nx}">${esc(cd.t)}</span></span><span class="nxtime">${esc(tm(nx))}</span></div>
@@ -3247,7 +3274,8 @@ const B={board:null,cur:0,tool:'pen',color:'#17141F',size:3,imgs:new Map(),undo:
   this.views=[];this.ptrs.clear();this.gest=null;this.glock=false;this.curs.clear();Sheet.reset();
   for(const n of['I','K','O'])this['k'+n]=$('#c'+n).getContext('2d');
   const o=$('#cO');o.onpointerdown=e=>this.down(e);o.onpointermove=e=>this.move(e);o.onpointerup=o.onpointercancel=e=>this.up(e);o.onpointerleave=()=>this.leave();
-  o.addEventListener('wheel',e=>this.wheel(e),{passive:false});o.oncontextmenu=e=>e.preventDefault();
+  o.addEventListener('wheel',e=>this.wheel(e),{passive:false});o.oncontextmenu=e=>e.preventDefault();this.penSeen=false;
+  if(matchMedia('(pointer:coarse)').matches)setTimeout(()=>this.mobile(),300);
   const st=$('#stage');st.ondragover=e=>e.preventDefault();st.ondrop=e=>{e.preventDefault();const f=e.dataTransfer.files[0];if(f)this.addFile(f)};
   if(!this.ro){$('#sz').oninput=e=>this.size=+e.target.value;
    $('#imgf').onchange=e=>{if(e.target.files[0])this.addFile(e.target.files[0]);e.target.value=''};
@@ -3268,7 +3296,10 @@ const B={board:null,cur:0,tool:'pen',color:'#17141F',size:3,imgs:new Map(),undo:
    else if(it.t==='g'){if(it.k==='circ'){const r=Math.hypot(it.x1-it.x0,it.y1-it.y0);add(it.x0,it.y0,r+it.w)}else{add(it.x0,it.y0,it.w*3);add(it.x1,it.y1,it.w*3)}}}
   return x0===Infinity?null:{x:x0,y:y0,w:Math.max(1,x1-x0),h:Math.max(1,y1-y0)}},
  area(){const mob=window.innerWidth<=900;const vc=!this.ro&&$('#vcard')&&!$('#room').classList.contains('vmin')&&!mob;return{l:12,t:mob?110:64,r:vc?290:12,b:78}},
- fitView(r){r=r||this.bbox(this.page().items)||{x:0,y:0,w:1600,h:1000};const a=this.area(),aw=Math.max(100,this.cw-a.l-a.r),ah=Math.max(100,this.ch-a.t-a.b);
+ mobile(){if(!Room.on)return;const vc=$('#vcard'),vb=$('[data-a=vmin]');if(vc&&vb&&innerWidth<760&&!vc.classList.contains('min'))A.vmin(vb);
+  let seen=false;try{seen=localStorage.getItem('kab-gest')==='1';localStorage.setItem('kab-gest','1')}catch(e){}
+  if(!seen)toast(this.ro?'Двигайте доску пальцем, приближайте двумя пальцами':'Рисуйте одним пальцем. Двумя пальцами — двигать и приближать доску',5000)},
+ fitView(r){const auto=!r;r=r||this.bbox(this.page().items);const a=this.area();if(!r&&auto&&this.cw<760){const z=.8;return{x:-(a.l+12)/z,y:-(a.t+12)/z,z}}r=r||{x:0,y:0,w:1600,h:1000};const aw=Math.max(100,this.cw-a.l-a.r),ah=Math.max(100,this.ch-a.t-a.b);
   let z=Math.min(aw/(r.w+60),ah/(r.h+60));let top=false;if(r.h>r.w*1.4&&aw/(r.w+60)>z*1.6){z=aw/(r.w+60);top=true}z=clamp(z,.1,2);
   return{x:r.x+r.w/2-(a.l+aw/2)/z,y:top?r.y-30-a.t/z:r.y+r.h/2-(a.t+ah/2)/z,z}},
  resize(){const st=$('#stage');if(!st)return;this.cw=st.clientWidth;this.ch=st.clientHeight;this.dpr=Math.min(2,window.devicePixelRatio||1);
@@ -3353,10 +3384,10 @@ const B={board:null,cur:0,tool:'pen',color:'#17141F',size:3,imgs:new Map(),undo:
  cancelDraw(){if(this.live){const it=this.live;this.live=null;const pg=this.page();pg.items=pg.items.filter(x=>x!==it);if(this.undo.length&&this.undo[this.undo.length-1].id===it.id)this.undo.pop();Net.send({op:'del',p:this.cur,id:it.id});this.renderInk()}
   this.shapeP=null;this.drag=null;this.pid=null;this.renderOver()},
  down(e){if(e.button===2)return;const o=$('#cO');try{o.setPointerCapture(e.pointerId)}catch(_){}
-  this.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});this.hideText();
+  this.ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});this.hideText();if(e.pointerType==='pen')this.penSeen=true;
   if(this.ptrs.size===2){this.cancelDraw();const[a,b]=[...this.ptrs.values()];this.gest={k:'pinch',d0:Math.hypot(a.x-b.x,a.y-b.y)||1,m0:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},v0:{...this.v}};this.glock=true;return}
   if(this.ptrs.size>2||this.glock)return;
-  if(this.tool==='hand'||this.space||e.button===1||this.ro||this.view!=='board'){this.gest={k:'pan',sx:e.clientX,sy:e.clientY,v0:{...this.v}};o.style.cursor='grabbing';return}
+  if(this.tool==='hand'||this.space||e.button===1||this.ro||this.view!=='board'||(e.pointerType==='touch'&&this.penSeen)){this.gest={k:'pan',sx:e.clientX,sy:e.clientY,v0:{...this.v}};o.style.cursor='grabbing';return}
   if(e.button)return;
   const[x,y]=this.pos(e),t=this.tool;
   if(t==='text'){e.preventDefault();return this.askText(x,y)}
@@ -3702,7 +3733,7 @@ const Call={pcs:new Map(),tries:new Map(),
  mk(id){const pc=new RTCPeerConnection({iceServers:this.ice()});pc.q=[];this.pcs.set(id,pc);
   const st=Net.local;if(st)for(const t of st.getTracks()){const tt=t.kind==='video'&&Net.shareTrack?Net.shareTrack:t;pc.addTrack(tt,st)}
   pc.onicecandidate=e=>{if(e.candidate)Net.raw({t:'rtc',to:id,c:e.candidate.toJSON()})};
-  pc.ontrack=e=>{const v=$('#rv'),s=e.streams[0];if(v&&s&&v.srcObject!==s){v.srcObject=s;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>Net.vstat('Нажмите на видео, чтобы включить звук'))}};
+  pc.ontrack=e=>{const v=$('#rv'),s=e.streams[0];if(v&&s&&v.srcObject!==s&&innerWidth<760){const vc=$('#vcard'),vb=$('[data-a=vmin]');if(vc&&vb&&vc.classList.contains('min'))A.vmin(vb)}if(v&&s&&v.srcObject!==s){v.srcObject=s;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>Net.vstat('Нажмите на видео, чтобы включить звук'))}};
   pc.onconnectionstatechange=()=>this.state(id,pc);
   return pc},
  async open(id){if(!window.RTCPeerConnection)return Net.vstat('Этот браузер не поддерживает видеозвонки');
@@ -4595,7 +4626,7 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
  const examCfg=`nums=${nums.join(',')}&per=1&pick=new&tm=${PR_EXAM_MIN[ex]||0}&t=Пробный экзамен`;
  const ENT=ex==='ent_inf',entCfg=`fmt=ent&pick=new&tm=${PR_EXAM_MIN[ex]}&t=Пробный ЕНТ`;
  const lvl=(s,c)=>!s.tried?'new':s.ok/c>=.8?'top':s.ok/c>=.3||s.ok>=10?'mid':'low';
- app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab" href="#/join/${esc(token)}">${ic('home')}<span>Главная</span></a><a class="tab on" href="#/practice/${esc(token)}" aria-current="page">${ic('target')}<span>Тренажёр</span></a></nav>`)+`<main class="wrap">
+ app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab" href="#/join/${esc(token)}" aria-label="Главная">${ic('home')}<span>Главная</span></a><a class="tab on" href="#/practice/${esc(token)}" aria-current="page" aria-label="Тренажёр">${ic('target')}<span>Тренажёр</span></a></nav>`)+`<main class="wrap">
  <div class="shead rise"><div><h1>Тренажёр</h1></div>${skChip(cat.days,true)}</div>
  ${exams.length>1?`<div class="extabs rise">${exams.map(k=>`<a class="${k===ex?'act':''}" href="#/practice/${esc(token)}/${k}">${esc((EXAMS[k]||{t:k}).t)}</a>`).join('')}</div>`:`<p class="hint rise" style="margin:-6px 0 18px;font-size:15px">${esc(E.t)}</p>`}
  <section class="prtop rise"><div class="ring" style="--p:${pc}"><b>${ok&&pc<1?'<1':pc}%</b><small>решено</small></div>
@@ -4754,7 +4785,7 @@ function mkTotals(){const L=PR.list;let prim=0,max=0,p1=0,p1m=0,p2=0,p2m=0,p2don
   if(t.kind==='photo'){p2m+=mx;p2n++;if(p!=null){p2+=p;p2done++}}else{p1m+=mx;p1+=p||0;if(r&&r.ok)ok++}prim+=p||0}
  return{prim,max,p1,p1m,p2,p2m,p2done,p2n,ok}}
 function mkDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex,m=MK.m,L=PR.list,E=EXAMS[ex]||{t:ex};
- const back=`<a class="btn ghost" href="#/practice/${esc(tok)}/${ex}">${ic('back')}<span class="nl">Пробники</span></a>`;
+ const back=`<a class="btn ghost" href="#/practice/${esc(tok)}/${ex}" aria-label="К пробникам">${ic('back')}<span class="nl">Пробники</span></a>`;
  const p2=L.filter(t=>t.kind==='photo').length,p1=L.length-p2,maxP=L.reduce((a,t)=>a+(mkAlt(t)&&String(t.vn)==='13.2'?0:mkMaxOf(t)),0),min=PR_EXAM_MIN[ex]||0;
  if(MK.stage==='intro'){const R=mkResults(ex,MK.key);
   app.innerHTML=navHTML(back)+`<main class="wrap mk"><section class="mkintro rise">
@@ -4763,12 +4794,12 @@ function mkDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex,m=
    <ol class="mkrules"><li><b>Часть 1 — ${p1} ${plural(p1,'задание','задания','заданий')} с кратким ответом.</b> ${/inf/.test(ex)?'Ответ — число, слово или последовательность символов, как просят в условии.':'Ответ — целое число или десятичная дробь через запятую.'} Проверка — после завершения, как на экзамене.</li>
     ${p2?`<li><b>Часть 2 — ${p2} ${plural(p2,'задание','задания','заданий')} ${ex==='oge_inf'?'на компьютере':'с развёрнутым ответом'}.</b> ${ex==='oge_inf'?'Выполните одно из заданий 13.1 или 13.2 (засчитывается лучшее), затем 14–16 — в редакторе, таблице и Кумире или Python. После завершения сами оцените работу по критериям или отправьте файлы репетитору.':'Решайте на листе. После завершения проверьте себя по критериям ФИПИ или отправьте фото решения репетитору.'}</li>`:''}
     <li><b>Таймер запустится сразу.</b> Ответы сохраняются: если закрыть страницу, можно продолжить с того же места. Когда время выйдет, работа завершится сама.</li></ol>
-   <div class="mkgo2"><button class="pri big" data-a="mkstart">${ic('play',1)}Начать пробник</button><label class="mknotm"><input type="checkbox" id="mknotm"> без таймера</label></div></section>
+   <div class="mkgo2"><button class="pri big" data-a="mkstart">${ic('play',1)}Начать пробник</button><label class="mknotm"><input type="checkbox" id="mknotm"> Без таймера</label></div></section>
    ${R.length?`<section class="panel rise mkhist"><h3>Ваши попытки</h3>${mkHistHTML(ex,R)}</section>`:''}</main>`;return}
  if(MK.stage==='exam'){const done=t=>{const i=$(`[data-pa="${CSS.escape(t.id)}"]`);return i&&i.value.trim()};
   app.innerHTML=navHTML(back)+`<main class="wrap hw mk"><div class="mkbar"><div class="mkbt"><b>${esc(m.name.replace(/\s*·\s*Школа Пифагора$/,''))}</b><small id="mkcnt"></small></div>${PR.deadline?`<div class="prtimer" id="prtimer">${ic('clock')}<b>${prLeft()}</b></div>`:''}<button class="pri" data-a="mkfinish">Завершить</button></div>
    <nav class="mknav" aria-label="Номера заданий">${L.map(t=>`<button data-a="mkgo" data-id="${esc(t.id)}" class="${t.kind==='photo'?'p2':''}" title="Задание ${esc(t.vn)}">${esc(t.vn)}</button>`).join('')}</nav>
-   ${L.map((t,i)=>(i===L.length-p2&&p2?`<h2 class="mkpart">Часть 2 <small>${L.some(mkAlt)?'выполните одно из заданий 13.1 или 13.2 — засчитывается лучшее. ':''}решения записывайте на листе — ответы и критерии откроются после завершения</small></h2>`:i===0?`<h2 class="mkpart">Часть 1 <small>${/inf/.test(PR.ex)?'краткий ответ':'краткий ответ — целое число или десятичная дробь'}</small></h2>`:'')+prTaskHTML(t,i,true)).join('')}
+   ${L.map((t,i)=>(i===L.length-p2&&p2?`<h2 class="mkpart">Часть 2 <small>${L.some(mkAlt)?'выполните одно из заданий 13.1 или 13.2 — засчитывается лучшее. ':''}решения записывайте на листе — ответы и критерии откроются после завершения</small></h2>`:i===0?`<h2 class="mkpart">Часть 1 <small>${/inf/.test(PR.ex)?'краткий ответ':'краткий ответ — целое число или десятичная дробь'}${matchMedia('(pointer:coarse)').matches?'. Нажмите на условие, чтобы увеличить':''}</small></h2>`:'')+prTaskHTML(t,i,true)).join('')}
    <div class="prnav"><button class="pri" data-a="mkfinish" style="height:50px;padding:0 26px">${ic('check')}Завершить и посмотреть результат</button><button class="ghost" data-a="mkquit">Выйти без результата</button></div></main>`;
   const D=MK.draft||{};for(const i of $$('[data-pa]')){if(D[i.dataset.pa])i.value=D[i.dataset.pa];i.addEventListener('input',()=>{mkDraftSave();mkCnt()})}MK.draft=null;mkCnt();
   const my=rid;clearInterval(PR.tick);if(PR.deadline)PR.tick=setInterval(()=>{const el=$('#prtimer');if(my!==rid||!el)return clearInterval(PR.tick);
@@ -4900,6 +4931,29 @@ document.addEventListener('change',async e=>{const inp=e.target;if(!inp.matches|
   toast('Загружаю '+name+'…');const a=await prApi('/api/practice/attach',{t:PR.token,id,name,type,data});(PR.att[id]=PR.att[id]||[]).push(a);prAttDraw(id);mkAttDone(id);toast('Решение прикреплено')}
  catch(err){toast(err.message||'Не удалось загрузить файл',4000)}}});
 async function prDrawSol(id){const d=await drawSolution();if(!d)return;try{toast('Прикрепляю…');const a=await prApi('/api/practice/attach',{t:PR.token,id,name:'Решение на листке.jpg',type:'image/jpeg',data:d});(PR.att[id]=PR.att[id]||[]).push(a);prAttDraw(id);toast('Решение прикреплено')}catch(err){toast(err.message||'Не удалось прикрепить',4000)}}
+/* увеличение картинки задания: щипок, двойное касание, перетаскивание */
+function zoomImg(src,alt){const w=document.createElement('div');w.className='zimg';w.innerHTML=`<div class="zbar"><span>${esc(alt||'Задание')}</span><span class="grow"></span><button class="icb" data-z="out" aria-label="Уменьшить">${ic('minus')}</button><button class="icb" data-z="in" aria-label="Увеличить">${ic('plus')}</button><button class="icb" data-z="x" aria-label="Закрыть">${ic('x')}</button></div><div class="zst"><img src="${esc(src)}" alt="${esc(alt||'')}" draggable="false"></div><p class="zhint">Два пальца — приблизить, одним — двигать. Двойное касание — увеличить.</p>`;
+ document.body.appendChild(w);const st=w.querySelector('.zst'),im=st.querySelector('img');let z=1,x=0,y=0,P=new Map(),g=null,last=0;
+ const fit=()=>{const r=st.getBoundingClientRect();return Math.min(r.width/(im.naturalWidth||1),r.height/(im.naturalHeight||1),2.5)};
+ const put=()=>{im.style.transform=`translate(${x}px,${y}px) scale(${z})`};
+ const reset=()=>{z=fit();const r=st.getBoundingClientRect();x=(r.width-im.naturalWidth*z)/2;y=Math.max(0,(r.height-im.naturalHeight*z)/2);put()};
+ const zoomAt=(px,py,nz)=>{nz=clamp(nz,.2,8);x=px-(px-x)*nz/z;y=py-(py-y)*nz/z;z=nz;put()};
+ im.complete?reset():im.onload=reset;
+ const rel=e=>{const r=st.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+ st.onpointerdown=e=>{st.setPointerCapture(e.pointerId);P.set(e.pointerId,rel(e));
+  if(P.size===2){const[a,b]=[...P.values()];g={k:'p',d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z0:z,m:[(a[0]+b[0])/2,(a[1]+b[1])/2],x0:x,y0:y}}
+  else{const n=Date.now(),[px,py]=rel(e);if(n-last<300){if(z<fit()*1.6)zoomAt(px,py,z*2.2);else reset();last=0;g=null;return}last=n;g={k:'m',s:[px,py],x0:x,y0:y}}};
+ st.onpointermove=e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,rel(e));
+  if(g&&g.k==='p'&&P.size>=2){const[a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],nz=clamp(g.z0*d/g.d,.2,8);x=m[0]-(g.m[0]-g.x0)*nz/g.z0;y=m[1]-(g.m[1]-g.y0)*nz/g.z0;z=nz;put()}
+  else if(g&&g.k==='m'){const[px,py]=rel(e);x=g.x0+px-g.s[0];y=g.y0+py-g.s[1];put()}};
+ st.onpointerup=st.onpointercancel=e=>{P.delete(e.pointerId);if(P.size<2&&g&&g.k==='p')g=P.size?(()=>{const[q]=[...P.values()];return{k:'m',s:q,x0:x,y0:y}})():null;if(!P.size&&g&&g.k==='m')g=null};
+ st.onwheel=e=>{e.preventDefault();const[px,py]=rel(e);zoomAt(px,py,z*Math.exp(-e.deltaY*.0025))};
+ let shut=false;const close=()=>{if(shut)return;shut=true;w.remove();removeEventListener('keydown',key);removeEventListener('popstate',pop)};
+ const key=e=>{if(e.key==='Escape')back()};const pop=()=>close();
+ const back=()=>{if(history.state&&history.state.zimg)history.back();else close()};
+ history.pushState({zimg:1},'');addEventListener('popstate',pop);addEventListener('keydown',key);
+ w.addEventListener('click',e=>{const b=e.target.closest('[data-z]');if(!b)return;const r=st.getBoundingClientRect();if(b.dataset.z==='x')back();else zoomAt(r.width/2,r.height/2,z*(b.dataset.z==='in'?1.5:1/1.5))})}
+document.addEventListener('click',e=>{const im=e.target.closest&&e.target.closest('.prt img.tbig,.prt .rich img:not(.m),.sol img,.hwt img.tbig');if(!im||im.closest('a')||(im.naturalWidth||0)<60)return;e.preventDefault();zoomImg(im.currentSrc||im.src,im.alt)});
 /* анимации ответа и итога варианта */
 const prCalm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function prFlash(id,ok){const c=$(`.prt[data-id="${CSS.escape(id)}"]`);if(!c)return;c.classList.remove('fx-ok','fx-no');void c.offsetWidth;c.classList.add(ok?'fx-ok':'fx-no');
