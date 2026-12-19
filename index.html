@@ -1547,6 +1547,19 @@ p.ttext{white-space:pre-wrap}
 
 @media(max-width:1100px){.list li.lrow:not(:has([data-v=done])){grid-template-columns:58px minmax(0,1fr) auto}.list li.lrow:not(:has([data-v=done])) .lacts{grid-column:auto;margin-top:0;justify-content:flex-end}}
 @media(max-width:640px){.list li.lrow:not(:has([data-v=done])){grid-template-columns:52px minmax(0,1fr) auto}.grid>.addcard:not(:only-child){display:none}}
+
+/* доходы: пустые месяцы без чёрточек, подсказка прокрутки таблицы */
+.mcol .bars i[style*="height:0%"]{display:none}
+.mtab{background:linear-gradient(90deg,var(--sf) 30%,rgba(255,255,255,0)) left/40px 100% no-repeat local,linear-gradient(270deg,var(--sf) 30%,rgba(255,255,255,0)) right/40px 100% no-repeat local,radial-gradient(farthest-side at 100% 50%,rgba(23,20,31,.14),transparent) right/14px 100% no-repeat scroll,radial-gradient(farthest-side at 0 50%,rgba(23,20,31,.14),transparent) left/14px 100% no-repeat scroll}
+@media(max-width:640px){
+ .mtab td,.mtab th{padding:10px 8px}
+ /* вкладки предметов — одна лента с прокруткой */
+ .extabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:0 16px 2px}.extabs::-webkit-scrollbar{display:none}.extabs button,.extabs a{flex:none}
+ /* темы тренажёра в две колонки */
+ .prgrid{grid-template-columns:1fr 1fr;gap:10px}.prgrid .prnum{padding:14px;min-height:0}.prgrid .prnum b{font-size:14.5px;line-height:1.25}.prgrid .prnum small{font-size:12px}
+}
+.mcol b:empty{display:block;height:13px}
+@media(max-width:900px){.mtiles>.mt:last-child:nth-child(even){grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -3047,7 +3060,7 @@ function viewMoney(mk){
   <div class="mt"><small>Ещё ожидается</small><b>${money(T.expect)}</b><span>${T.plan} ${plural(T.plan,'занятие','занятия','занятий')} до конца месяца${T.miss?` · ${T.miss} не отмечено`:''}</span></div>
   <div class="mt${T.debt?' bad':''}"><small>Долги учеников</small><b>${money(T.debt)}</b><span>${debtors?`${debtors} ${plural(debtors,'ученик','ученика','учеников')} занимается в долг`:'никто не должен'}</span></div>
  </section>
- <section class="panel rise"><h3>По месяцам</h3><div class="mchart">${H.map(h=>`<a class="mcol${h.cur?' cur':''}" href="#/money/${h.k}" title="${esc(h.lbl)}: получено ${money(h.got)}, заработано ${money(h.earned)}"><span class="bars"><i class="g" style="height:${Math.round(h.got/mx*100)}%"></i><i class="e" style="height:${Math.round(h.earned/mx*100)}%"></i></span><b>${h.got?Math.round(h.got/1000)+'k':'—'}</b><small>${esc(h.lbl)}</small></a>`).join('')}</div>
+ <section class="panel rise"><h3>По месяцам</h3><div class="mchart">${H.map(h=>`<a class="mcol${h.cur?' cur':''}" href="#/money/${h.k}" title="${esc(h.lbl)}: получено ${money(h.got)}, заработано ${money(h.earned)}"><span class="bars"><i class="g" style="height:${Math.round(h.got/mx*100)}%"></i><i class="e" style="height:${Math.round(h.earned/mx*100)}%"></i></span><b>${h.got?(h.got>=1000?(Math.round(h.got/100)/10).toLocaleString('ru-RU')+' тыс':h.got):''}</b><small>${esc(h.lbl)}</small></a>`).join('')}</div>
   <p class="mleg"><span><i class="g"></i>получено</span><span><i class="e"></i>заработано за проведённые</span></p></section>
  <section class="panel rise"><h3>Ученики за ${esc(new Date(Y,M,1).toLocaleDateString('ru-RU',{month:'long'}))}</h3>
   ${rows.length?`<div class="mtab"><table><thead><tr><th>Ученик</th><th>Цена</th><th>Проведено</th><th>Заработано</th><th>Оплатил</th><th>Баланс</th></tr></thead><tbody>${rows.sort((a,b)=>b.earned+b.got-a.earned-a.got).map(r=>`<tr><td><a href="#/s/${r.s.id}">${esc(r.s.name)}</a></td><td>${r.pr?money(r.pr):'<span class="hint">не указана</span>'}</td><td>${r.done}${r.skip?` <small class="hint">+${r.skip} отмена</small>`:''}${r.plan?` <small class="hint">+${r.plan} впереди</small>`:''}</td><td>${money(r.earned)}</td><td>${r.got?money(r.got):'—'}</td><td>${r.bal.left<0?`<span class="chip neg">долг ${-r.bal.left} ${plural(-r.bal.left,'занятие','занятия','занятий')}${r.debt?' · '+money(r.debt):''}</span>`:r.bal.left>0?`<span class="chip ok">оплачено вперёд ${r.bal.left}</span>`:'<span class="chip soft">всё оплачено</span>'}</td></tr>`).join('')}</tbody><tfoot><tr><td>Итого</td><td></td><td>${T.done}</td><td>${money(T.earned)}</td><td>${money(T.got)}</td><td>${T.debt?money(T.debt)+' долг':''}</td></tr></tfoot></table></div>`:'<p class="empty">В этом месяце занятий и оплат нет.</p>'}
@@ -3067,7 +3080,7 @@ function viewSettings(){
   <p class="vstat" id="vstat"></p>
   <label class="chkl"><input type="checkbox" data-a="prtoggle"${S.settings.practiceOff?'':' checked'}> Тренажёр открыт ученикам (задания из базы, ответы проверяет сервер)</label>
   <div class="form"><button data-a="vsync">Синхронизировать</button><button data-a="vpass">Сменить пароль</button><button data-a="vout">Выйти</button><button class="danger" data-a="voutwipe">Выйти и стереть с устройства</button></div>
-  <p class="hint">Пароль меняется на сервере командой <code>kabinet passwd</code>. После смены все устройства попросят войти заново.</p>
+  <p class="hint">После смены пароля все другие устройства попросят войти заново.</p>
   <h3 style="margin-top:20px">Полная копия</h3><p class="hint">Всё в одном архиве: ученики, домашки, доски, фото решений, ваши пометки и базы заданий. Сервер каждый день копирует базу и раз в неделю — фото, но всё это лежит на нём же. Раз в неделю-две скачивайте копию себе на компьютер или в облако.</p>
   <div class="form"><button class="pri" data-a="fullbackup">${ic('down')}Скачать полную копию</button></div></section>`:`<section class="panel rise"><h3>Пароль на кабинет</h3>
   <p class="hint">${p?'Пароль установлен. Его спросят при каждом новом открытии кабинета.':'Пароля нет. Кабинет открывается сразу.'} Ссылки учеников работают без пароля.</p>
