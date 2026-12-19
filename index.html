@@ -1373,7 +1373,7 @@ p.ttext{white-space:pre-wrap}
 .letb.multi button.on{background:var(--vio);color:#fff}.letb button:disabled{opacity:.55;cursor:default}
 /* пробники */
 .mksec{margin:4px 0 26px}.mkhead{display:flex;align-items:flex-end;gap:16px;margin-bottom:14px}.mkhead h2{margin:0;font:800 26px/1.1 var(--fd);letter-spacing:-.02em}.mkhead p{margin:6px 0 0;color:var(--mut);font-size:14.5px;max-width:62ch}
-.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.mkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:14px}
 .mkcard{--tc:var(--vio-d);--tl:var(--vio-l);position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:14px;padding:12px 18px 12px 12px;border-radius:22px;color:var(--ink);text-decoration:none;
  background:radial-gradient(circle at 105px 0,var(--bg) 9px,transparent 9.5px),radial-gradient(circle at 105px 100%,var(--bg) 9px,transparent 9.5px),var(--sf);box-shadow:var(--sh);transition:transform .25s var(--ease),box-shadow .25s}
 .mkcard::before{content:"";position:absolute;left:105px;top:14px;bottom:14px;border-left:2px dashed var(--line)}
@@ -1471,6 +1471,22 @@ p.ttext{white-space:pre-wrap}
 .mkgrps button i{font-style:normal;font-size:12px;color:var(--mut);background:var(--sf2);border-radius:8px;padding:2px 7px}
 .mkgrps button.act{background:var(--ink,#17141F);color:#fff;box-shadow:none}.mkgrps button.act i{background:rgba(255,255,255,.16);color:#fff}
 .mkstub.long b,.mkbig.long b{font-size:22px;letter-spacing:-.02em}
+
+/* билет варианта: цвет по источнику */
+.mkstub,.mkbig{--tc:var(--vio-d);--tl:var(--vio-l);--tb:rgba(82,51,238,.28)}
+.tk-demo{--tc:var(--vio-d);--tl:var(--vio-l);--tb:rgba(82,51,238,.28)}
+.tk-real{--tc:#0B7F5C;--tl:#DFF5EC;--tb:rgba(14,159,116,.32)}
+.tk-stat{--tc:#9A5B00;--tl:#FFF0CC;--tb:rgba(165,106,0,.3)}
+.tk-shk{--tc:#1F5BD8;--tl:#E4EDFF;--tb:rgba(31,91,216,.28)}
+.mkstub{background:var(--tl);color:var(--tc);box-shadow:inset 0 0 0 1.5px var(--tb)}
+.mkstub small{font-size:10.5px;font-weight:700;opacity:1;background:var(--sf);color:var(--tc);padding:2px 7px;border-radius:7px;line-height:1.3}
+.mkbig{position:relative;width:124px;height:132px;border-radius:24px;gap:6px;color:var(--tc);background:radial-gradient(circle at 0 74%,var(--sf) 8px,transparent 8.5px),radial-gradient(circle at 100% 74%,var(--sf) 8px,transparent 8.5px),var(--tl);box-shadow:inset 0 0 0 1.5px var(--tb)}
+.mkbig::after{content:"";position:absolute;left:14px;right:14px;top:74%;border-top:1.5px dashed var(--tb)}
+.mkbig{justify-content:flex-start;padding-top:20px}.mkbig small{font-size:11.5px;font-weight:700;opacity:1;background:var(--sf);color:var(--tc);padding:3px 9px;border-radius:8px;box-shadow:0 1px 0 var(--tb)}
+.mkbig b{font:800 46px/1 var(--fd);letter-spacing:-.04em;margin-top:2px}.mkbig.long b{font-size:34px;letter-spacing:-.03em}
+.mkbig i{position:absolute;bottom:9px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.7}
+@media(max-width:760px){.mkbig{width:96px;height:104px;border-radius:20px}.mkbig b{font-size:34px}.mkbig.long b{font-size:26px}.mkbig{padding-top:14px}.mkbig small{font-size:10.5px}.mkbig::after{top:72%}.mkbig i{bottom:8px;font-size:10px}}
+.mkcard.done .mkstub{box-shadow:inset 0 0 0 1.5px var(--tb)}
 </style>
 </head>
 <body>
@@ -4660,6 +4676,7 @@ const MK_CFG={
  oge_inf:{max:21,grade:[[17,5],[11,4],[5,3],[0,2]]}};
 const MK={};
 function mkStub(m){return m.stub||mkNum(m.name)}
+function mkTk(m){const c=m.cap||'';return /демо|ФИПИ|ЕГКР/.test(c)?'tk-demo':c==='экзамен'?'tk-real':/СтатГрад|апробац|пробник/.test(c)?'tk-stat':c==='Школково'?'tk-shk':''}
 function mkNum(name){const m=String(name).match(/№\s*(\d+)/)||String(name).match(/(\d+)/);return m?m[1]:'·'}
 function mkMaxOf(t){if(t.kind==='photo'){const c=prCrit(t);return c?c.max:1}return t.exam==='ege_inf'&&(t.vn==='26'||t.vn==='27')?2:1}
 function mkTg(id,at){const g=((MK.data||{}).tg||{})[id];return g&&(!at||g.at>=at)?g:null}
@@ -4679,7 +4696,7 @@ function mkFix(r,tg){const I=r.items||{};let prim=0,p2=0,p2done=0,wait=0,p2n=0;
  if(!Object.keys(I).length)return r;const S=mkScore(r.ex,prim,r.max);return{...r,items:J,prim,p2,p2done,wait,score:S.score,grade:S.grade}}
 function mkCardHTML(ex,m,url){const R=mkResults(ex,m.key),last=R[0],best=R.reduce((b,r)=>!b||(r.score??r.grade??r.prim)>(b.score??b.grade??b.prim)?r:b,null);
  const val=last?(last.grade!=null?last.grade:last.score!=null?last.score:last.prim):null,o=last?{score:last.score,grade:last.grade,pass:MK_CFG[ex]&&last.score>=(MK_CFG[ex].min||0)}:null;
- return `<a class="mkcard${last?' done '+mkTone(o):''}" href="${url}"><span class="mkstub${(m.stub||'').length>3?' long':''}"><small>${esc(m.cap||'вариант')}</small><b>${esc(mkStub(m))}</b></span>
+ return `<a class="mkcard${last?' done '+mkTone(o):''}" href="${url}"><span class="mkstub ${mkTk(m)}${(m.stub||'').length>3?' long':''}"><small>${esc(m.cap||'вариант')}</small><b>${esc(mkStub(m))}</b></span>
   <span class="mkbody"><b>${esc(m.name.replace(/\s*·\s*Школа Пифагора$/,''))}</b><small>${esc(m.src||'')}</small><span class="mkmeta">${m.n} ${plural(m.n,'задание','задания','заданий')} · ${prDur(PR_EXAM_MIN[ex]||0)}</span></span>
   <span class="mkres">${last?`<b>${val}</b><small>${last.grade!=null?'оценка':last.score!=null?plural(val,'балл','балла','баллов'):'перв. баллов'}</small>${R.length>1?`<i>попыток: ${R.length}${best&&best!==last?' · лучший '+(best.grade??best.score??best.prim):''}</i>`:''}`:`<span class="mkgo">${ic('play',1)}<span>Начать</span></span>`}</span></a>`}
 const mkGrp=m=>m.grp||(/пифагор/i.test(m.src||m.name)?'Школа Пифагора':'Другие варианты');
@@ -4716,7 +4733,7 @@ function mkDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex,m=
  const p2=L.filter(t=>t.kind==='photo').length,p1=L.length-p2,maxP=L.reduce((a,t)=>a+(mkAlt(t)&&String(t.vn)==='13.2'?0:mkMaxOf(t)),0),min=PR_EXAM_MIN[ex]||0;
  if(MK.stage==='intro'){const R=mkResults(ex,MK.key);
   app.innerHTML=navHTML(back)+`<main class="wrap mk"><section class="mkintro rise">
-   <div class="mkhero"><span class="mkbig${(m.stub||'').length>3?' long':''}"><small>${esc(m.cap||'вариант')}</small><b>${esc(mkStub(m))}</b></span><div><p class="mkexam">${esc(E.t)}</p><h1>${esc(m.name.replace(/\s*·\s*Школа Пифагора$/,''))}</h1><p class="mksrc">${esc(m.src||'')}</p></div></div>
+   <div class="mkhero"><span class="mkbig ${mkTk(m)}${(m.stub||'').length>3?' long':''}"><small>${esc(m.cap||'вариант')}</small><b>${esc(mkStub(m))}</b><i>${esc(/^oge/.test(PR.ex)?'ОГЭ':'ЕГЭ')}</i></span><div><p class="mkexam">${esc(E.t)}</p><h1>${esc(m.name.replace(/\s*·\s*Школа Пифагора$/,''))}</h1><p class="mksrc">${esc(m.src||'')}</p></div></div>
    <div class="mkstats"><div><b>${L.length}</b><span>${plural(L.length,'задание','задания','заданий')}</span></div><div><b>${prDur(min)}</b><span>на всю работу</span></div><div><b>${maxP}</b><span>${plural(maxP,'первичный балл','первичных балла','первичных баллов')} максимум</span></div></div>
    <ol class="mkrules"><li><b>Часть 1 — ${p1} ${plural(p1,'задание','задания','заданий')} с кратким ответом.</b> ${/inf/.test(ex)?'Ответ — число, слово или последовательность символов, как просят в условии.':'Ответ — целое число или десятичная дробь через запятую.'} Проверка — после завершения, как на экзамене.</li>
     ${p2?`<li><b>Часть 2 — ${p2} ${plural(p2,'задание','задания','заданий')} ${ex==='oge_inf'?'на компьютере':'с развёрнутым ответом'}.</b> ${ex==='oge_inf'?'Выполните одно из заданий 13.1 или 13.2 (засчитывается лучшее), затем 14–16 — в редакторе, таблице и Кумире или Python. После завершения сами оцените работу по критериям или отправьте файлы репетитору.':'Решайте на листе. После завершения проверьте себя по критериям ФИПИ или отправьте фото решения репетитору.'}</li>`:''}
