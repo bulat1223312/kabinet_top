@@ -448,17 +448,26 @@ function variantsOf(D) {
 }
 /* пробники: только готовые варианты из достоверных источников — задания пакетов с полем mock (название варианта) */
 let MC = { v: -1 };
+// варианты Школково и ФИПИ, собранные из заданий базы по номерам (packs/mocks.json в папке сайта)
+function mockDefs() { try { const f = path.join(SITE, 'packs', 'mocks.json'), st = fs.statSync(f); if (MD.t !== st.mtimeMs) { MD.t = st.mtimeMs; MD.list = JSON.parse(fs.readFileSync(f, 'utf8')).mocks || []; } } catch (e) { MD.list = MD.list || []; } return MD.list; }
+const MD = { t: 0, list: null };
 function mocksAll(D) {
-  if (MC.v === PK.v && MC.D === D) return MC.list;
+  const defs = mockDefs();
+  if (MC.v === PK.v && MC.D === D && MC.defs === defs) return MC.list;
   const fixed = new Map();
   for (const t of D.tasks) if (t.pack && t.mock) { const k = t.exam + '|' + t.mock; if (!fixed.has(k)) fixed.set(k, { key: t.mock, exam: t.exam, name: t.mock, src: t.src || '', ts: [] }); fixed.get(k).ts.push(t); }
   const list = [...fixed.values()].map(m => ({ key: m.key, exam: m.exam, name: m.name, src: m.src, ids: m.ts.sort((a, b) => numKey(a.vn || a.num) - numKey(b.vn || b.num)).map(t => t.id) }))
     .sort((a, b) => a.exam < b.exam ? -1 : a.exam > b.exam ? 1 : a.name.localeCompare(b.name, 'ru', { numeric: true }));
-  MC = { v: PK.v, D, list }; return list;
+  // вариант из базы показываем, только если в базе есть все его задания
+  for (const d of defs) { if (!d || !Array.isArray(d.ids) || !d.ids.length) continue; const ids = d.ids.map(String); if (!ids.every(id => D.byId.has(id))) continue;
+    const vns = {}; ids.forEach((id, i) => { vns[id] = String((d.vn || [])[i] || i + 1); });
+    list.push({ key: String(d.key || d.name), exam: String(d.exam), name: String(d.name), src: String(d.src || ''), ids, vns, grp: String(d.grp || ''), ord: +d.ord || 0, stub: String(d.stub || ''), cap: String(d.cap || '') }); }
+  MC = { v: PK.v, D, defs, list }; return list;
 }
 db.exec(`create table if not exists pmock (token text not null, aid text not null, ex text not null, mkey text not null, name text not null, at integer not null, body text not null, primary key (token, aid));`);
 const PMK = { put: db.prepare(`insert into pmock (token, aid, ex, mkey, name, at, body) values (?, ?, ?, ?, ?, ?, ?) on conflict (token, aid) do update set body = excluded.body`),
-  all: db.prepare('select aid, ex, mkey, name, at, body from pmock where token = ? order by at desc limit 200') };
+  all: db.prepare('select aid, ex, mkey, name, at, body from pmock where token = ? order by at desc limit 200'),
+  del: db.prepare('delete from pmock where token = ? and aid = ?') };
 // откуда задание: реальный экзамен (основная волна, досрок, резерв, демоверсия ФИПИ), пробник / СтатГрад или тренировочное
 const SRC_STAT = /статград|пробн|тренировочн/i, SRC_REAL = /прошлых лет|досрок|основн|резерв|демо|егкр|апробац|волн|фипи|(егэ|огэ)\s*[-–—]?\s*20\d\d|20\d\d\s*(год|г\.)/i;
 function srcKind(t) { const s = String(t.var || '') + ' ' + String(t.src || '').replace(/^Своя база$/, ''); if (SRC_STAT.test(s)) return 'stat'; if (SRC_REAL.test(s)) return 'real'; return 'train'; }
@@ -699,19 +708,26 @@ async function practice(req, res, url) {
   const T = D.tasks.filter(t => !hide.has(t.id) && !t.mock);
   if (p === '/api/practice/mocks') {
     const results = token ? PMK.all.all(token).map(r => ({ aid: r.aid, ex: r.ex, key: r.mkey, name: r.name, at: r.at, ...JSON.parse(r.body) })) : [];
-    return sendJson(res, 200, { mocks: mocksAll(D).map(m => ({ key: m.key, exam: m.exam, name: m.name, src: m.src, n: m.ids.length })), results });
+    // оценки репетитора за развёрнутые ответы — пересчитывают балл пробника
+    const need = new Set(); for (const r of results) for (const [id, v] of Object.entries(r.items || {})) if (v && v.k === 'p') need.add(id);
+    const tg = {}; if (need.size) for (const g of PG.all.all(token)) if (need.has(g.id) && (g.pts != null || g.ok != null)) tg[g.id] = { pts: g.pts, ok: g.ok, at: g.at };
+    return sendJson(res, 200, { mocks: mocksAll(D).map(m => ({ key: m.key, exam: m.exam, name: m.name, src: m.src, n: m.ids.length, ...(m.grp ? { grp: m.grp, ord: m.ord, stub: m.stub, cap: m.cap } : {}) })), results, tg });
+  }
+  if (p === '/api/practice/mockdel' && req.method === 'POST') {
+    if (!tutor) return fail(res, 403, 'forbidden');
+    PMK.del.run(token, String(body.aid || '')); return sendJson(res, 200, { ok: true });
   }
   if (p === '/api/practice/mock') {
     const m = mocksAll(D).find(x => x.exam === q.get('ex') && x.key === q.get('key'));
     if (!m) return fail(res, 404, 'Пробник не найден');
-    return sendJson(res, 200, m.ids.map(id => D.byId.get(id)).filter(Boolean).map(t => ({ ...pub(t), vn: String(t.vn || t.num) })));
+    return sendJson(res, 200, m.ids.map(id => D.byId.get(id)).filter(Boolean).map(t => ({ ...pub(t), vn: String((m.vns && m.vns[t.id]) || t.vn || t.num) })));
   }
   if (p === '/api/practice/mockres' && req.method === 'POST') {
     if (!D.tokens.has(token)) return fail(res, 400, 'no student');
     const aid = String(body.aid || '');
     if (!/^[\w-]{6,40}$/.test(aid)) return fail(res, 400, 'bad id');
     const o = {}; for (const k of ['prim', 'max', 'score', 'grade', 'dur', 'n', 'ok', 'p2', 'p2max', 'p2done']) if (body[k] != null && Number.isFinite(+body[k])) o[k] = +body[k];
-    o.items = {}; for (const [id, v] of Object.entries(body.items || {}).slice(0, 60)) if (v && typeof v === 'object') o.items[String(id).slice(0, 60)] = { ok: v.ok === true ? 1 : v.ok === false ? 0 : null, pts: Number.isFinite(+v.pts) && v.pts !== null ? +v.pts : null, max: Number.isFinite(+v.max) ? +v.max : 1, vn: String(v.vn || '').slice(0, 6), g: String(v.g || '').slice(0, 60) };
+    o.items = {}; for (const [id, v] of Object.entries(body.items || {}).slice(0, 60)) if (v && typeof v === 'object') o.items[String(id).slice(0, 60)] = { ok: v.ok === true ? 1 : v.ok === false ? 0 : null, pts: Number.isFinite(+v.pts) && v.pts !== null ? +v.pts : null, max: Number.isFinite(+v.max) ? +v.max : 1, vn: String(v.vn || '').slice(0, 6), g: String(v.g || '').slice(0, 60), ...(v.k === 'p' ? { k: 'p' } : {}), ...(v.via === 'self' || v.via === 'tutor' ? { via: v.via } : {}) };
     PMK.put.run(token, aid, String(body.ex || '').slice(0, 20), String(body.key || '').slice(0, 120), String(body.name || '').slice(0, 120), Number(body.at) || Date.now(), JSON.stringify(o));
     return sendJson(res, 200, { ok: true });
   }
