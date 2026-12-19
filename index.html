@@ -1487,6 +1487,14 @@ p.ttext{white-space:pre-wrap}
 .mkbig i{position:absolute;bottom:9px;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;opacity:.7}
 @media(max-width:760px){.mkbig{width:96px;height:104px;border-radius:20px}.mkbig b{font-size:34px}.mkbig.long b{font-size:26px}.mkbig{padding-top:14px}.mkbig small{font-size:10.5px}.mkbig::after{top:72%}.mkbig i{bottom:8px;font-size:10px}}
 .mkcard.done .mkstub{box-shadow:inset 0 0 0 1.5px var(--tb)}
+
+.mkhl{grid-template-columns:1fr}
+.mkmore{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:22px;border:1.5px dashed var(--line);color:var(--ink);text-decoration:none}
+.mkmore>.ic:first-child{width:22px;height:22px;color:var(--vio)}.mkmore span{flex:1;display:flex;flex-direction:column}.mkmore small{color:var(--mut);font-size:13px}
+.mkmore:hover{border-color:var(--vio);background:var(--vio-l)}
+.mkhp .fg{stroke-linecap:butt}
+.mkshow{display:flex;margin:14px auto 0;height:44px;padding:0 20px;border-radius:14px;gap:8px;background:var(--sf);box-shadow:0 0 0 1px var(--line);font-weight:600}
+.mkshow .ic{width:16px;height:16px;transition:transform .2s}.mkshow.open .ic{transform:rotate(180deg)}.mkshow:hover{box-shadow:0 0 0 1.5px var(--vio)}
 </style>
 </head>
 <body>
@@ -4706,8 +4714,9 @@ function mkSectionHTML(ex,url){const L=((MK.data||{}).mocks||[]).filter(m=>m.exa
  const doneN=e=>e.L.filter(m=>mkResults(ex,m.key).length).length;
  return `<section class="mksec rise" id="mksec"><div class="mkhead"><div><h2>Пробники</h2><p>Полные варианты в формате экзамена: таймер, ответы проверяются в конце, результат — в баллах ${/^oge/.test(ex)?'и оценке':'по шкале ЕГЭ'}.</p></div></div>
   ${G.length>1?`<div class="mkgrps" role="tablist">${G.map(e=>`<button role="tab" aria-selected="${e===cur}" class="${e===cur?'act':''}" data-a="mkgrp" data-ex="${ex}" data-g="${esc(e.g)}">${esc(e.g)}<i>${doneN(e)?doneN(e)+'/':''}${e.L.length}</i></button>`).join('')}</div>`:''}
-  <div class="mkgrid">${cur.L.map(m=>mkCardHTML(ex,m,url('m',m.key))).join('')}</div></section>`}
-Object.assign(A,{mkgrp(el){MK.grp=MK.grp||{};MK.grp[el.dataset.ex]=el.dataset.g;const sl=$('#mkslot');if(sl&&MK.url)sl.innerHTML=mkSectionHTML(el.dataset.ex,MK.url)}});
+  <div class="mkgrid">${cur.L.slice(0,MK.all&&MK.all[ex+cur.g]?999:6).map(m=>mkCardHTML(ex,m,url('m',m.key))).join('')}</div>
+  ${cur.L.length>6?`<button class="mkshow${MK.all&&MK.all[ex+cur.g]?' open':''}" data-a="mkall" data-ex="${ex}" data-g="${esc(cur.g)}">${MK.all&&MK.all[ex+cur.g]?'Свернуть':`Показать ещё ${cur.L.length-6} ${plural(cur.L.length-6,'вариант','варианта','вариантов')}`}${ic('chv')}</button>`:''}</section>`}
+Object.assign(A,{mkall(el){MK.all=MK.all||{};const k=el.dataset.ex+el.dataset.g,open=!MK.all[k];MK.all[k]=open;const sl=$('#mkslot');if(sl&&MK.url)sl.innerHTML=mkSectionHTML(el.dataset.ex,MK.url);if(!open){const s2=$('#mksec');if(s2)s2.scrollIntoView({behavior:prCalm()?'auto':'smooth',block:'start'})}},mkgrp(el){MK.grp=MK.grp||{};MK.grp[el.dataset.ex]=el.dataset.g;const sl=$('#mkslot');if(sl&&MK.url)sl.innerHTML=mkSectionHTML(el.dataset.ex,MK.url)}});
 function mkDraftKey(){return `mk:${PR.token}:${PR.ex}:${MK.key}`}
 function mkDraftSave(){try{const a={};for(const i of $$('[data-pa]'))if(i.value)a[i.dataset.pa]=i.value;localStorage.setItem(mkDraftKey(),JSON.stringify({a,dl:PR.deadline,st:MK.start,aid:MK.aid}))}catch(e){}}
 function mkDraftGet(){try{return JSON.parse(localStorage.getItem(mkDraftKey())||'null')}catch(e){return null}}
@@ -5119,10 +5128,11 @@ async function mkHome(token,c,my){const box=$('#mkhome');if(!box)return;PR.token
  const next=L.find(m=>!done.has(ex+'|'+m.key))||L[0],url=m=>`#/practice/${esc(token)}/${ex}/m/${encodeURIComponent(m.key)}`;
  const unit=last&&last.grade!=null?'оценка':last&&last.score!=null?'тест. баллов':'перв. баллов';
  box.hidden=false;box.innerHTML=`<div class="mkhh"><div><h3>Пробники · ${esc((EXAMS[ex]||{t:ex}).t)}</h3><p class="hint">Полные варианты в формате экзамена — с таймером и результатом в баллах.</p></div><a class="btn mini" href="#/practice/${esc(token)}/${ex}">Все пробники ${ic('right')}</a></div>
-  <div class="mkhrow"><div class="mkhsum"><div class="mkhp"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/><circle cx="18" cy="18" r="15.9" class="fg" style="stroke-dasharray:${Math.round(nd/L.length*100)} 100"/></svg><b>${nd}<small>/${L.length}</small></b></div>
+  <div class="mkhrow"><div class="mkhsum"><div class="mkhp"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15.9" class="bg"/>${nd?`<circle cx="18" cy="18" r="15.9" class="fg" style="stroke-dasharray:${Math.max(4,Math.round(nd/L.length*100))} 100"/>`:''}</svg><b>${nd}<small>/${L.length}</small></b></div>
     <ul><li><span>Решено вариантов</span><b>${nd} из ${L.length}</b></li><li><span>Последний</span><b>${last?val(last)+' <small>'+unit+'</small>':'—'}</b></li><li><span>Лучший</span><b>${best?val(best):'—'}</b></li>${wait?`<li class="w"><span>У репетитора на проверке</span><b>${wait}</b></li>`:''}</ul>
     <a class="btn pri" href="${url(next)}">${ic('play',1)}${done.has(ex+'|'+next.key)?'Пройти снова':'Начать: '+esc(next.name.replace(/\s*·\s*Школа Пифагора$/,'').slice(0,28))}</a></div>
-   <div class="mkhl">${L.slice(0,6).map(m=>mkCardHTML(ex,m,url(m))).join('')}</div></div>`}
+   <div class="mkhl">${(()=>{const todo=L.filter(m=>!done.has(ex+'|'+m.key)),dn=L.filter(m=>done.has(ex+'|'+m.key)).sort((a,b)=>(mkResults(ex,b.key)[0]||{}).at-(mkResults(ex,a.key)[0]||{}).at);const pick=[...dn.slice(0,1),...todo].slice(0,3);
+     return pick.map(m=>mkCardHTML(ex,m,url(m))).join('')+(L.length>pick.length?`<a class="mkmore" href="#/practice/${esc(token)}/${ex}">${ic('list')}<span><b>Ещё ${L.length-pick.length} ${plural(L.length-pick.length,'вариант','варианта','вариантов')}</b><small>реальные ФИПИ, СтатГрад, Школково, Пифагор</small></span>${ic('right')}</a>`:'')})()}</div></div>`}
 async function myStats(token,my){const box=$('#mystat');if(!box)return;let c;
  try{PR.student=true;c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}&tz=${new Date().getTimezoneOffset()}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){return}
  if(my!==rid||!box.isConnected)return;
