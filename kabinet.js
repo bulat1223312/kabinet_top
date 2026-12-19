@@ -269,7 +269,7 @@ const RPC = {
         if (good && !first[n]) first[n] = att[n];
         if (student && given !== '') practiceMark(t, n, good, now, given, 'hw:' + asg);
       }
-      if (show) right[n] = k.ans[n] == null ? null : String(k.ans[n]);
+      if (show && (good || att[n] >= 3)) right[n] = k.ans[n] == null ? null : String(k.ans[n]);
     }
     const hist = ((prev && prev.hist) || (prev ? [{ at: prev.at, score: prev.score, total: prev.total }] : [])).concat([{ at: new Date(now).toISOString(), score, total }]).slice(-30);
     const out = { answers: clean, res, score, total, right, att, first, hist, at: new Date(now).toISOString(),
@@ -646,7 +646,7 @@ function hwSol(res, q, D) {
   if (!/^[A-Za-z0-9_-]{1,40}$/.test(asg)) return fail(res, 400, 'bad request');
   const key = jget(token, 'key:' + asg), sub = jget(token, 'sub:' + asg); if (!key || !sub || !Object.hasOwn(key.ans || {}, id)) return fail(res, 403, 'Решение откроется после сдачи');
   const g = jget(token, 'grade:' + asg) || {}, photo = ((key.kind || {})[id]) === 'photo', show = key.show === true || key.show === 'true';
-  const ok = (sub.res || {})[id] === true || (g.mark || {})[id] === true || g.done || (photo ? (g.pts || {})[id] != null : show);
+  const ok = (sub.res || {})[id] === true || (g.mark || {})[id] === true || g.done || (photo ? (g.pts || {})[id] != null : show && ((sub.att || {})[id] || 0) >= 3);
   if (!ok) return fail(res, 403, 'Решение откроется, когда исправите ошибку или репетитор проверит работу');
   const t = D.byId.get(id) || PK.byId.get(id); if (!t) return sendJson(res, 200, { ans: String(key.ans[id] || ''), sol: '', solh: '' });
   return sendJson(res, 200, { ans: t.ans || String(key.ans[id] || ''), ansh: t.ansh || '', sol: t.sol || '', solh: t.solh || '' });
