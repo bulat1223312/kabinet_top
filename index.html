@@ -3031,7 +3031,7 @@ function viewLanding(){
   <figure class="ldya"><img src="ya-1.jpg" alt="Булат Булатов и Иван Ященко" width="587" height="784"><figcaption>С Иваном Валериевичем Ященко — руководителем разработки ЕГЭ по математике</figcaption></figure></section>
  <section class="ldend" id="ld-contact"><h2>Начнём с пробного занятия</h2><p>Напишите, какой экзамен и в каком вы классе. Подберём время с учётом вашего часового пояса.</p>
   <div class="ldcta">${CONTACTS.map((c,i)=>ldBtn(c,i?'':'pri')).join('')}</div></section>
- <footer class="ldf"><span>Булат Булатов · репетитор по математике и информатике · занятия онлайн</span><a href="#/login">Вход для репетитора</a></footer>
+ <footer class="ldf"><span>Булат Булатов · репетитор по математике и информатике · занятия онлайн</span><a href="${Vault.on&&Vault.tok?'#/':'#/login'}">${Vault.on&&Vault.tok?'Вернуться в кабинет':'Вход для репетитора'}</a></footer>
  <nav class="ldbar" aria-label="Связаться">${CONTACTS.map(c=>`<a class="k-${c.kind}" href="${esc(c.href)}"${c.kind==='tel'?'':' target="_blank" rel="noopener"'} aria-label="${esc(c.label)}">${LDI[c.kind]}<span>${esc(c.kind==='tel'?'Звонок':c.label)}</span></a>`).join('')}</nav>
  </div>`;
  app.querySelectorAll('.ldnav a,.ldlogo').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const el=id&&id[0]!=='/'?document.getElementById(id):null;e.preventDefault();(el||document.body).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
@@ -3044,6 +3044,7 @@ async function route(){
  const h=location.hash.replace(/^#\/?/,'').split('/');
  // ученик по своей ссылке: логотип ведёт в его кабинет, а не на вход репетитора
  HOMEH=['join','hw','practice','view','lesson'].includes(h[0])&&h[1]?'#/join/'+h[1]:'#/';PWA.manifest(HOMEH);
+ if(h[0]==='site')return viewLanding();
  if(h[0]==='join'&&h[1])return viewJoin(h[1]);
  if(h[0]==='lesson'&&h[1])return viewLesson(h[1]);
  if(h[0]==='view'&&h[1]&&h[2])return viewView(h[1],h[2]);
@@ -3253,7 +3254,8 @@ function viewSettings(){
  <div class="two">
  <section class="panel rise"><h3>О вас</h3>
   <label>Имя<input data-g="tutor" value="${esc(S.settings.tutor)}"></label>
-  <label>Предметы<input data-g="subjects" value="${esc(S.settings.subjects)}"></label></section>
+  <label>Предметы<input data-g="subjects" value="${esc(S.settings.subjects)}"></label>
+  <div class="row" style="margin-top:14px;gap:10px;flex-wrap:wrap"><a class="btn" href="#/site">${ic('eye')}Моя страница для учеников</a><span class="hint" style="margin:0">Её видят все, кто открывает сайт без входа. Контакты меняются в коде (список CONTACTS).</span></div></section>
  <div class="col">
  ${Vault.on?`<section class="panel rise"><h3>Ваш сервер</h3>
   <p class="hint">Ученики, доски, база заданий и оплаты хранятся на сервере. Войдите с паролем на любом устройстве, и всё будет там. Каждый день сервер делает копию базы.</p>
