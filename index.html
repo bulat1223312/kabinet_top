@@ -547,7 +547,7 @@ a.btn.pri{background:var(--vio);border-color:var(--vio);color:#fff;box-shadow:0 
 @keyframes spinonce{from{transform:rotate(-200deg)}}
 .prrev>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.prrev b{font:800 17px/1.2 var(--fd)}.prrev div span{color:var(--ink2);font-size:14px}
 .prrevsoon{display:flex;align-items:center;gap:8px;margin:-2px 0 14px;color:var(--ink2);font-size:14px}.prrevsoon .ic{color:var(--vio);width:16px;height:16px}
-@media(max-width:640px){.prrev{flex-wrap:wrap}.prrev .btn{width:100%}}
+@media(max-width:640px){.prrev{flex-wrap:wrap}.prrev .btn{width:100%}.prrev>button{width:100%}}
 .vmng li{gap:10px;padding:12px 0}.vmng .grow{display:flex;flex-direction:column;min-width:0}.vmng b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vmng small{color:var(--mut);font-size:13px}.vmng .neg{color:var(--red)}
 .ansl{margin:12px 0;font-weight:600}.ansl .rich{display:inline;font-weight:400}.ansl .rich p{display:inline;margin:0}
 .vmng li.dim b{color:var(--mut)}.vmng li.dim small span{color:var(--mut)}
@@ -2865,7 +2865,7 @@ const Vault={on:!!window.KABINET_SERVER,tok:'',meta:{},dirty:new Set(),gen:{},t:
  later(ms){clearTimeout(this.t);this.t=setTimeout(()=>{this.t=0;this.flush()},ms)},
  async req(method,url,body,ms){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),ms||60000);
   try{const r=await fetch(location.origin+url,{method,signal:ctl.signal,headers:{Authorization:'Bearer '+this.tok,'Content-Type':'application/json'},body});
-   if(r.status===401&&this.tok&&!url.startsWith('/api/login')){this.tok='';try{localStorage.removeItem('kab-sess')}catch(e){}toast('Вход истёк, войдите снова',4000);if(!curB)route()}
+   if(r.status===401&&this.tok&&!url.startsWith('/api/login')){this.tok='';try{localStorage.removeItem('kab-sess')}catch(e){}toast('Вход истёк, войдите снова',4000);if(!curB&&!/^#\/(practice|hw)\//.test(location.hash))route()}
    return r}finally{clearTimeout(tm)}},
  async login(password){const r=await this.req('POST','/api/login',JSON.stringify({password}),20000);const j=await r.json().catch(()=>({}));
   if(!r.ok)throw new Error(j.message||('Ошибка сервера '+r.status));this.tok=j.token;try{localStorage.setItem('kab-sess',this.tok)}catch(e){}},
@@ -2913,7 +2913,7 @@ const Vault={on:!!window.KABINET_SERVER,tok:'',meta:{},dirty:new Set(),gen:{},t:
  async apply(ch){if(!ch||!ch.size)return false;let re=false;
   if(ch.has('state')){const st=await DB.get('state');if(st&&Array.isArray(st.students)){this.useState(st);re=true}}
   if(ch.has('bank')&&typeof Bank!=='undefined'){Bank.meta=null;re=true}
-  if(re&&!curB&&!$('.modal')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))route();
+  if(re&&!curB&&!/^#\/(practice|hw)\//.test(location.hash)&&!$('.modal')&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))route();
   return re},
  ui(){const el=$('#vstat');if(!el)return;el.textContent=this.err?('Нет связи: '+this.err+(this.dirty.size?'. Ждут отправки: '+this.dirty.size:'')):
   this.dirty.size?'Отправляю изменения…':this.last?'Всё сохранено на сервере · '+new Date(this.last).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}):'Ещё не синхронизировано';
@@ -4832,14 +4832,14 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
  const pc=tot?Math.round(ok/tot*100):0,acc=tried?Math.round(ok/tried*100):0;
  // «Продолжить»: номер, где больше всего осталось и меньше всего получается
  const nextN=nums.map(n=>{const s=st[n]||{ok:0,tried:0};return{n,left:counts[n]-s.ok,rate:s.tried?s.ok/s.tried:.5,share:s.ok/counts[n]}}).filter(x=>x.left>0).sort((a,b)=>(a.share-b.share)||(a.rate-b.rate)||numSort(a.n,b.n))[0];
- const url=(m,a)=>`#/practice/${esc(token)}/${ex}/${m}${a!=null?'/'+encodeURIComponent(a):''}`;
+ const url=(m,a)=>`#/practice/${esc(token)}/${ex}/${m}${a!=null?'/'+encodeURIComponent(m==='c'?a+'&v='+uid():a):''}`;
  const examCfg=`nums=${nums.join(',')}&per=1&pick=new&tm=${PR_EXAM_MIN[ex]||0}&t=Пробный экзамен`;
  const ENT=ex==='ent_inf',entCfg=`fmt=ent&pick=new&tm=${PR_EXAM_MIN[ex]}&t=Пробный ЕНТ`;
  const lvl=(s,c)=>!s.tried?'new':s.ok/c>=.8?'top':s.ok/c>=.3||s.ok>=10?'mid':'low';
  app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab" href="#/join/${esc(token)}" aria-label="Главная">${ic('home')}<span>Главная</span></a><a class="tab on" href="#/practice/${esc(token)}" aria-current="page" aria-label="Тренажёр">${ic('target')}<span>Тренажёр</span></a></nav>`)+`<main class="wrap">
  <div class="shead rise"><div><h1>Тренажёр</h1></div>${skChip(cat.days,true)}</div>
  ${exams.length>1?`<div class="extabs rise">${exams.map(k=>`<a class="${k===ex?'act':''}" href="#/practice/${esc(token)}/${k}">${esc((EXAMS[k]||{t:k}).t)}</a>`).join('')}</div>`:`<p class="hint rise" style="margin:-6px 0 18px;font-size:15px">${esc(E.t)}</p>`}
- <section class="prtop rise"><div class="ring" style="--p:${pc}"><b>${ok&&pc<1?'<1':pc}%</b><small>решено</small></div>
+ ${PV.html(token)}<section class="prtop rise"><div class="ring" style="--p:${pc}"><b>${ok&&pc<1?'<1':pc}%</b><small>решено</small></div>
   <div class="prtxt"><h2>${ok?`Решено верно ${ok} из ${tot}`:'Начнём!'}</h2><p>${tried?`Точность ${acc}%. ${wrongN?`Ошибок, которые стоит разобрать: ${wrongN}.`:'Ошибок нет — так держать.'}`:(EXAMS[ex]&&EXAMS[ex].topic?'Выберите тему':'Выберите номер')+' ниже или нажмите «Продолжить» — тренажёр сам подберёт, с чего начать.'}</p></div>
   ${nextN?`<a class="btn pri prgo" href="${url('n',nextN.n)}">${ic('play',1)}<span>Продолжить<small>${esc(numLabel(ex,nextN.n))}${numTitle(ex,nextN.n)&&!(EXAMS[ex]&&EXAMS[ex].topic)?' · '+esc(numTitle(ex,nextN.n)):''}</small></span></a>`:''}</section>
  ${(()=>{const F=Object.entries(cat.fb||{}).map(([id,f])=>({id,f,p:(cat.progress||{})[id]})).filter(x=>x.p&&x.p[4]===ex).sort((a,b)=>b.f.at-a.f.at).slice(0,5);if(!F.length)return '';
@@ -4884,7 +4884,7 @@ function prBuild(){const ex=PR.ex,cat=PR.cat,counts=cat.exams[ex]||{},nums=Objec
   if(d.n!=null){C.nums.has(d.n)?C.nums.delete(d.n):C.nums.add(d.n)}
   else if(d.q){C.nums=new Set(d.q==='all'?nums:d.q==='p1'?p1:d.q==='p2'?p2:[])}
   else if(d.from!=null)C.from=d.from;else if(d.per)C.per=+d.per;else if(d.pick)C.pick=d.pick;else if(d.tm!=null)C.tm=+d.tm;
-  else if(d.m==='go'){const cfg=`nums=${nums.filter(n=>C.nums.has(n)&&cnt(n)>0).join(',')}&per=${C.per}&pick=${C.pick}&tm=${C.tm}${C.from?'&from='+C.from:''}&t=${C.from==='real'?'Вариант из реальных экзаменов':'Свой вариант'}`;w.remove();location.hash=`#/practice/${PR.token}/${ex}/c/${encodeURIComponent(cfg)}`;return}
+  else if(d.m==='go'){const cfg=`nums=${nums.filter(n=>C.nums.has(n)&&cnt(n)>0).join(',')}&per=${C.per}&pick=${C.pick}&tm=${C.tm}${C.from?'&from='+C.from:''}&t=${C.from==='real'?'Вариант из реальных экзаменов':'Свой вариант'}&v=${uid()}`;w.remove();location.hash=`#/practice/${PR.token}/${ex}/c/${encodeURIComponent(cfg)}`;return}
   draw()})}
 function prTaskHTML(t,i,variant){const done=PR.res[t.id];return `<section class="panel hwt prt${PR.anim?' rise':''}" data-id="${esc(t.id)}">
   <div class="rhead">${variant&&!t.vn?`<b>${i+1}.</b>`:''}<span class="chip${t.vn?' vnum':''}">${esc(t.vn?'Задание '+t.vn:numLabel(t.exam,t.num))}</span>${t.sub?`<span class="chip soft">${esc(t.sub)}</span>`:''}${t.kind==='photo'?'<span class="chip warn">развёрнутый ответ</span>':''}<span class="grow"></span>${done?(done.max&&done.pts===1&&!done.ok?'<span class="chip warn">1 балл из 2</span>':done.pts!=null&&prCrit(t)?`<span class="chip ${done.ok?'ok':done.pts?'warn':'neg'}">${prPts(done.pts)} из ${prCrit(t).max}</span>`:done.ok===true?'<span class="chip ok">верно</span>':done.ok===false?'<span class="chip neg">неверно</span>':''):''}</div>
@@ -4919,7 +4919,22 @@ function mkP2HTML(t,r){r=r||{};const id=esc(t.id),mx=mkMaxOf(t);
 function prSelfHTML(t){const c=prCrit(t),id=esc(t.id);
  if(!c)return `<div class="selfg"><p>Сравните своё решение с решением выше и честно отметьте результат.</p><div class="sgb"><button data-a="prself" data-id="${id}" data-v="1" data-max="1"><b>Решил верно</b><span>Ответ и ход решения совпадают</span></button><button data-a="prself" data-id="${id}" data-v="0" data-max="1"><b>Ошибся</b><span>Решение или ответ отличаются</span></button></div></div>`;
  return `<div class="selfg"><p>Сравните решение с образцом и поставьте себе баллы, как эксперт на экзамене:</p><div class="sgb">${c.lv.map((txt,i)=>{const v=c.max-i;return `<button data-a="prself" data-id="${id}" data-v="${v}" data-max="${c.max}"><b>${prPts(v)}</b><span>${esc(txt)}</span></button>`}).join('')}<button data-a="prself" data-id="${id}" data-v="0" data-max="${c.max}"><b>0 баллов</b><span>Решение не подходит ни под один пункт выше</span></button></div></div>`}
-async function prSolve(ex,mode,arg){const my=rid,tok=PR.token;PR.mode=mode;PR.res={};
+/* собранный вариант живёт в браузере: после обновления страницы — те же задания, ответы и таймер */
+const PV={
+ all(tok){try{const l=JSON.parse(localStorage.getItem('pvar:'+tok)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}},
+ put(tok,l){try{for(const x of l.slice(5))localStorage.removeItem('pvl:'+tok+':'+x.k);localStorage.setItem('pvar:'+tok,JSON.stringify(l.slice(0,5)))}catch(e){}},
+ get(tok,k){try{const m=this.all(tok).find(x=>x.k===k),b=m&&JSON.parse(localStorage.getItem('pvl:'+tok+':'+k)||'null');return b&&Array.isArray(b.list)&&b.list.length?{...m,...b}:null}catch(e){return null}},
+ save(full){if(!PR.pv)return;const tok=PR.token,k=PR.pv;
+  if(full)try{localStorage.setItem('pvl:'+tok+':'+k,JSON.stringify({list:PR.list,res:PR.res}))}catch(e){}
+  const l=this.all(tok),old=l.find(x=>x.k===k)||{},a=PR.fin?old.a||{}:{};if(!PR.fin)for(const i of $$('[data-pa]'))if(i.value)a[i.dataset.pa]=i.value;
+  this.put(tok,[{k,ex:PR.ex,mode:PR.mode,arg:PR.arg,title:PR.title,n:PR.list.length,dl:PR.deadline||0,fin:!!PR.fin,a},...l.filter(x=>x.k!==k)])},
+ drop(tok,k){try{localStorage.removeItem('pvl:'+tok+':'+k)}catch(e){}this.put(tok,this.all(tok).filter(x=>x.k!==k))},
+ html(tok){const L=this.all(tok).filter(x=>!x.fin&&(x.mode==='c'||Object.keys(x.a||{}).length)&&(!x.dl||x.dl>Date.now())).slice(0,3);
+  return L.map(x=>{const n=Object.keys(x.a||{}).length;return `<section class="prrev rise"><span class="mi">${ic('play',1)}</span><div><b>${esc(x.title)} — не закончен</b><span>${esc((EXAMS[x.ex]||{t:x.ex}).t)} · заполнено ${n} из ${x.n}${x.dl?' · осталось '+prDur(Math.max(1,Math.round((x.dl-Date.now())/6e4))):''}</span></div><a class="btn pri" href="#/practice/${esc(tok)}/${x.ex}/${x.mode}/${encodeURIComponent(x.arg)}">Продолжить</a><button data-a="pvdrop" data-k="${esc(x.k)}">Убрать</button></section>`}).join('')}
+};
+async function prSolve(ex,mode,arg){const my=rid,tok=PR.token;PR.mode=mode;PR.res={};PR.arg=arg||'';PR.pv=null;PR.draft=null;clearInterval(PR.tick);
+ const pk=mode==='n'?'':ex+'|'+mode+'|'+PR.arg,old=pk&&PV.get(tok,pk);
+ if(old){PR.list=old.list;PR.res=old.res||{};PR.fin=!!old.fin;PR.deadline=old.dl||0;PR.title=old.title;PR.cname=old.title;PR.ent=mode==='c'&&new URLSearchParams(PR.arg).get('fmt')==='ent';PR.anim=true;PR.draft=old.a||{};PR.pv=pk;return prDraw()}
  app.innerHTML='<div class="joinbox"><span class="spin"></span>Загружаем задания…</div>';
  try{PR.list=mode==='n'?await prApi(`/api/practice/list?t=${encodeURIComponent(tok)}&ex=${ex}&num=${encodeURIComponent(arg)}`)
   :mode==='c'?await prApi(`/api/practice/variant?t=${encodeURIComponent(tok)}&ex=${ex}&${prCfgQ(arg)}`)
@@ -4932,6 +4947,7 @@ async function prSolve(ex,mode,arg){const my=rid,tok=PR.token;PR.mode=mode;PR.re
  const prog=PR.cat.progress||{};
  if(mode==='n'){const fresh=PR.list.filter(t=>!(prog[t.id]&&prog[t.id][0]));PR.list=fresh.concat(PR.list.filter(t=>prog[t.id]&&prog[t.id][0]));const fi=PR.focus?PR.list.findIndex(t=>t.id===PR.focus):-1;if(fi>0)PR.list.unshift(...PR.list.splice(fi,1));PR.focus=null;PR.i=0;PR.all=PR.list;PR.sub=''}
  PR.anim=true;PR.fin=false;PR.title=mode==='n'?(EXAMS[ex]&&EXAMS[ex].topic?numTitle(ex,arg)||arg:`${numLabel(ex,arg)} · ${numTitle(ex,arg)}`):mode==='c'?PR.cname:(arg||'Свой вариант');
+ if(pk){PR.pv=pk;PV.save(true)}
  prDraw()}
 /* ---------- пробники: готовые варианты из достоверных источников, экзаменационный режим и результат ---------- */
 const MK_CFG={
@@ -5074,6 +5090,7 @@ function prDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex;co
   ${fin&&PR.ent?entSummary():''}
   ${PR.list.map((t,i)=>(PR.ent?entHead(t,i):'')+prTaskHTML(t,i,true)).join('')}
   <div class="prnav${PR.anim?' rise':''}">${fin?`<a class="btn pri" href="#/practice/${esc(tok)}/${ex}">Готово</a>`:`<button class="pri" data-a="prfinish" style="height:48px;padding:0 24px">${ic('play',1)}Завершить и проверить</button><span class="hint" style="margin:0">Ответы проверятся все сразу, как на экзамене.</span>`}</div></main>`;
+ if(!fin&&PR.pv){const D=PR.draft||{};PR.draft=null;for(const i of $$('[data-pa]')){if(D[i.dataset.pa]){i.value=D[i.dataset.pa];i.dispatchEvent(new Event('input',{bubbles:true}))}i.addEventListener('input',()=>PV.save())}}
  if(!fin&&PR.deadline){const my=rid;clearInterval(PR.tick);PR.tick=setInterval(()=>{const el=$('#prtimer');if(my!==rid||!el)return clearInterval(PR.tick);
   const left=PR.deadline-Date.now();el.querySelector('b').textContent=prLeft();el.classList.toggle('warn',left<5*60000);
   if(left<=0){clearInterval(PR.tick);toast('Время вышло — проверяем ответы',4000);A.prfinish()}},1000)}}
@@ -5112,7 +5129,7 @@ async function tgOpen(s,g){const u=f=>`${location.origin}/api/practice/attfile?t
    try{PR.student=false;await prApi('/api/practice/tgrade',{t:s.token,id:g.id,ok:G.ok==null?null:!!G.ok,...(G.pts!=null?{pts:G.pts}:{}),com:G.com,marks:G.marks,drop:[...G.drop]});delete HIST[s.id];toast('Проверка сохранена — ученик её увидит');w.remove();inboxRefresh();if(curS&&curS.id===s.id){prTutorAtt(s);prTutorPanel(s)}}
    catch(err){b.disabled=false;toast(err.message||'Не получилось сохранить')}}})}
 Object.assign(A,{prexam(el,e){const ex=PR.ex,S=(PR.cat.src||{})[ex]||{},nums=Object.keys((PR.cat.exams||{})[ex]||{}).sort(numSort);const real=S.real||{},rn=nums.filter(n=>real[n]).length;if(!rn)return;e.preventDefault();
-  const base=`per=1&pick=new&tm=${PR_EXAM_MIN[ex]||0}`,go=(nn,from,t)=>{w.remove();location.hash=`#/practice/${PR.token}/${ex}/c/${encodeURIComponent(`nums=${nn.join(',')}&${base}${from?'&from='+from:''}&t=${t}`)}`};
+  const base=`per=1&pick=new&tm=${PR_EXAM_MIN[ex]||0}`,go=(nn,from,t)=>{w.remove();location.hash=`#/practice/${PR.token}/${ex}/c/${encodeURIComponent(`nums=${nn.join(',')}&${base}${from?'&from='+from:''}&t=${t}&v=${uid()}`)}`};
   const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox"><h2>Пробный экзамен</h2><p>По одному заданию на каждый номер${PR_EXAM_MIN[ex]?`, таймер ${prDur(PR_EXAM_MIN[ex])}`:''}. Ответы проверятся в конце.</p>
    <div class="sgb"><button data-x="real"><b>Из реальных экзаменов</b><span>Задания основной и досрочной волны, резерва и демоверсий${rn<nums.length?` · есть для ${rn} из ${nums.length} номеров, остальные — из всей базы`:''}</span></button><button data-x="all"><b>Из всей базы</b><span>Любые задания, сначала те, что вы ещё не решали</span></button></div>
    <div class="mact"><button data-m="no">Отмена</button></div></div>`;document.body.appendChild(w);
@@ -5186,13 +5203,14 @@ Object.assign(A,{
   toast(okk?(PR.streak>=3?'Верно! Уже '+PR.streak+' подряд':'Верно!'):r[t.id].pts===1?'Частично: 1 балл из 2 — одно число верное':'Неверно. Посмотрите разбор ниже')},
  async prshow(){const t=PR.list[PR.i];if(!t)return;const r=await prSend([{id:t.id,reveal:true}]);if(!r||!r[t.id])return;PR.res[t.id]={...r[t.id],shown:true};prDraw()},
  async prself(el){const t=PR.list.find(x=>x.id===el.dataset.id);if(!t)return;const pts=+el.dataset.v||0,max=+el.dataset.max||1,v=pts>=max;await prSend([{id:t.id,reveal:true,self:v,pts}]);PR.res[t.id]={...PR.res[t.id],self:v,ok:v,pts};prRemember(t.id,v);prFlash(t.id,v);
-  const fb=$('#fb-'+CSS.escape(t.id));if(PR.mode==='n')prDraw();else if(PR.mode==='m'){const y=scrollY;mkSave();mkDraw();scrollTo(0,y)}else if(fb)fb.innerHTML=prFeedback(t,PR.res[t.id])},
+  const fb=$('#fb-'+CSS.escape(t.id));if(PR.mode==='n')prDraw();else if(PR.mode==='m'){const y=scrollY;mkSave();mkDraw();scrollTo(0,y)}else{if(PR.fin&&PR.mode==='c')PV.save(true);if(fb)fb.innerHTML=prFeedback(t,PR.res[t.id])}},
  prbuild(){prBuild()},
  prdraw(el){prDrawSol(el.dataset.id)},
  async prattdel(el){const id=el.dataset.id,f=+el.dataset.f;try{const r=await fetch(`${location.origin}/api/practice/attach?t=${encodeURIComponent(PR.token)}&f=${f}`,{method:'DELETE'});if(!r.ok)throw 0;PR.att[id]=(PR.att[id]||[]).filter(x=>x.rid!==f);prAttDraw(id)}catch(e){toast('Не удалось удалить')}},
  async prfinish(){clearInterval(PR.tick);const items=[];for(const t of PR.list){if(t.kind==='photo')items.push({id:t.id,reveal:true});else{const i=$(`[data-pa="${CSS.escape(t.id)}"]`);items.push({id:t.id,answer:(i&&i.value||'').trim()})}}
   const b=$('[data-a=prfinish]');if(b)b.disabled=true;const r=await prSend(items);if(!r){if(b)b.disabled=false;return}
-  for(const it of items){const x=r[it.id];if(!x)continue;PR.res[it.id]={...x,given:it.answer,shown:!!it.reveal};if(!it.reveal)prRemember(it.id,x.ok)}PR.fin=true;prDraw();scrollTo(0,0);prScoreFx()},
+  for(const it of items){const x=r[it.id];if(!x)continue;PR.res[it.id]={...x,given:it.answer,shown:!!it.reveal};if(!it.reveal)prRemember(it.id,x.ok)}PR.fin=true;if(PR.mode==='v')PV.drop(PR.token,PR.pv);else PV.save(true);prDraw();scrollTo(0,0);prScoreFx()},
+ pvdrop(el){PV.drop(PR.token,el.dataset.k);el.closest('section').remove()},
  prfile(el){const t=(PR.list||[]).find(x=>x.id===el.dataset.id)||Bank.get&&Bank.get(el.dataset.id);if(t&&t.file)TaskFiles.download(t.file)}
 });
 
@@ -5437,7 +5455,7 @@ async function myStats(token,my){const box=$('#mystat');if(!box)return;let c;
  const errN=Object.values(byEx).reduce((a,e)=>a+e.n,0);
  const fix=Object.entries(byEx).filter(([ex])=>EXAMS[ex]).map(([ex,e])=>{const nums=[...e.nums].sort(numSort).join(',');
   return `<li><span class="grow"><b>${esc(EXAMS[ex].t)}</b><small>${e.n?`${e.n} ${plural(e.n,'задание','задания','заданий')} с ошибкой`:''}${e.n&&e.due?' · ':''}${e.due?`${e.due} пора повторить`:''}</small></span>
-   ${e.n?`<a class="btn mini pri" href="#/practice/${esc(token)}/${ex}/c/${encodeURIComponent(`nums=${nums}&per=10&pick=wrong&tm=0&t=Работа над ошибками`)}">${ic('redo')}Исправить</a>`:`<a class="btn mini" href="#/practice/${esc(token)}/${ex}">Повторить</a>`}</li>`}).join('');
+   ${e.n?`<a class="btn mini pri" href="#/practice/${esc(token)}/${ex}/c/${encodeURIComponent(`nums=${nums}&per=10&pick=wrong&tm=0&t=Работа над ошибками&v=${uid()}`)}">${ic('redo')}Исправить</a>`:`<a class="btn mini" href="#/practice/${esc(token)}/${ex}">Повторить</a>`}</li>`}).join('');
  const first=P.length?Math.round(P.filter(([,p])=>p[0]&&p[2]===1).length/P.length*100):0;
  box.hidden=false;box.innerHTML=`<div class="mscard"><div class="msmain"><div class="ring" style="--p:${next?Math.round(okN/next*100):100}"><b>${okN}</b><small>${next?'из '+next:'решено'}</small></div>
    <div><h3>Решено верно: ${okN} ${plural(okN,'задание','задания','заданий')}</h3><p>${next?`Ещё ${next-okN} до отметки ${next}.`:'Ты прошёл все отметки — мощно!'} ${esc(motiv)}</p>
