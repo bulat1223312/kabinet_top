@@ -191,6 +191,9 @@ function checkOne(kind, key, given) {
   return false;
 }
 
+// соответствие: «1 4», «1,4» и «A1 B4» — это один и тот же ответ 14 (и в тренажёре, и в домашней работе)
+const matchGiven = (t, given) => t && t.sub === 'Соответствие' && /^\d+$/.test(String(t.ans || '')) ? String(given).replace(/\D/g, '') : given;
+
 const RPC = {
   kab_put(a) {
     const { p_token: t, p_key: k, p_item: it, p_data: d } = a;
@@ -260,7 +263,7 @@ const RPC = {
       total++;
       if (pres[n] === true || mark[n] === true) { res[n] = true; score++; if (pans[n] != null) clean[n] = pans[n]; if (show) right[n] = k.ans[n] == null ? null : String(k.ans[n]); continue; }
       const given = String(ans[n] == null ? '' : ans[n]).slice(0, 300).trim();
-      const good = checkOne(kind, k.ans[n], given);
+      const good = checkOne(kind, k.ans[n], matchGiven(PK.byId.get(n), given));
       if (good) score++;
       res[n] = good;
       clean[String(n).slice(0, 40)] = given === '' && pans[n] != null ? pans[n] : given;
@@ -320,6 +323,20 @@ function longAnswer(t) {
 // · задания, которым нужен файл, а файла нет, и задания с потерянными числами — убираются из выдачи;
 // · «ответ», который не набрать (многострочный, словами) в математике — развёрнутый.
 const PACK_BAD = new Set(['sk-6084', 'sk-6092']);
+// неверные ключи в базе ЕНТ (проверено пересчётом): сравнение чисел — верная буква; SQL по пустой выборке — NULL, а не 0
+const ENT_KEY = { 'e2-ns-0158': 'D', 'e2-ns-0160': 'C', 'e2-ns-0161': 'B', 'e2-ns-0162': 'B', 'e2-ns-0164': 'C', 'e2-ns-0165': 'A', 'e2-ns-0166': 'C', 'e2-ns-0169': 'C', 'e2-ns-0172': 'B', 'e2-ns-0180': 'C', 'e2-ns-0183': 'B', 'e2-ns-0184': 'D', 'e2-ns-0185': 'D', 'e2-ns-0186': 'D', 'e2-ns-0187': 'D' };
+const ENT_NULL = new Set(['e2-db-0170', 'e2-db-0185', 'e2-db-0192', 'e2-db-0211']);
+const DIG = '₀₁₂₃₄₅₆₇₈₉';
+function entFix(t) {
+  if (ENT_KEY[t.id]) {
+    const o = [...String(t.text || '').matchAll(/(?:^|\n)([A-F])\) ([0-9A-F]+)([₀-₉]+)/g)].map(m => [m[1], m[2] + m[3], parseInt(m[2], +[...m[3]].map(c => DIG.indexOf(c)).join(''))]);
+    const best = o.slice().sort((x, y) => y[2] - x[2])[0];
+    if (best && best[0] === ENT_KEY[t.id]) { t.ans = best[0]; t.sol = `Ответ: ${best[0]}. Переводим в десятичную: ${o.map(x => x[1] + ' = ' + x[2]).join(', ')}. Наибольшее: ${best[1]}.`; }
+  } else if (ENT_NULL.has(t.id)) {
+    t.text = String(t.text || '').replace(new RegExp('(^|\\n)' + t.ans + '\\) 0(?=\\n|$)'), '$1' + t.ans + ') NULL');
+    t.sol = `Ответ: ${t.ans}. Под условие не подходит ни одна запись. SUM, MIN и MAX по пустой выборке возвращают NULL («нет значения»), а не 0.`;
+  }
+}
 const FILE_NUMS = new Set(['3', '9', '10', '14', '17', '18', '22', '24', '26', '27']);
 const FILE_RX = /(откройте|в файле|файл[еа]?\s|файлов|прилагаем|электронн\w+ таблиц)/i;
 function packFix(cur, byId) {
@@ -328,6 +345,7 @@ function packFix(cur, byId) {
   const drop = new Set(); let fixed = 0;
   for (const t of cur.tasks) {
     if (PACK_BAD.has(t.id)) { drop.add(t.id); continue; }
+    if (cur.exam === 'ent_inf') entFix(t);
     if (/_inf$/.test(cur.exam) && FILE_NUMS.has(t.num) && !(t.files && t.files.length) && !t.file && FILE_RX.test(t.text || '')) { drop.add(t.id); continue; }
     if (/_(math|prof|base)$/.test(cur.exam) && t.kind === 'short' && /\n|[а-яё]{4,}\s+[а-яё]/i.test(String(t.ans || ''))) t.kind = 'photo';
     if ((t.num === '20' || t.num === '21') && /описанн\w* в задани\w* 19|для игры, описанной/i.test(t.text || '')) {
@@ -369,6 +387,7 @@ function packsLoad() {
     for (const f of files) { const c = PKF.get(f); if (!c) continue; const ex = f.split('.')[0], tag = f.split('.').length > 2 ? f.split('.')[1] : '';
       const tasks = c.tasks.filter(t => !byId.has(t.id));
       const cur = byExam.get(ex) || { exam: ex, name: c.name, made: c.made, tasks: [], parts: [] };
+      if (!tag) { cur.name = c.name; cur.made = c.made; } // название базы — от основного файла, а не от дополнения
       cur.tasks = cur.tasks.concat(tasks); cur.parts.push({ tag, name: c.name, n: tasks.length, made: c.made }); byExam.set(ex, cur);
       for (const t of tasks) byId.set(t.id, t); }
     for (const cur of byExam.values()) { packFix(cur, byId); await tick(); }
@@ -469,7 +488,7 @@ const PMK = { put: db.prepare(`insert into pmock (token, aid, ex, mkey, name, at
   all: db.prepare('select aid, ex, mkey, name, at, body from pmock where token = ? order by at desc limit 200'),
   del: db.prepare('delete from pmock where token = ? and aid = ?') };
 // откуда задание: реальный экзамен (основная волна, досрок, резерв, демоверсия ФИПИ), пробник / СтатГрад или тренировочное
-const SRC_STAT = /статград|пробн|тренировочн/i, SRC_REAL = /прошлых лет|досрок|основн|резерв|демо|егкр|апробац|волн|фипи|(егэ|огэ)\s*[-–—]?\s*20\d\d|20\d\d\s*(год|г\.)/i;
+const SRC_STAT = /статград|пробн|тренировочн(?!ое)/i, SRC_REAL = /прошлых лет|досрок|основн|резерв|демо|егкр|апробац|волн|фипи|(егэ|огэ)\s*[-–—]?\s*20\d\d|20\d\d\s*(год|г\.)|нцт\s*·|ент-20\d\d\s*\(itest/i;
 function srcKind(t) { const s = String(t.var || '') + ' ' + String(t.src || '').replace(/^Своя база$/, ''); if (SRC_STAT.test(s)) return 'stat'; if (SRC_REAL.test(s)) return 'real'; return 'train'; }
 const pub = t => ({ id: t.id, exam: t.exam, num: t.num, kind: t.kind || 'short', text: t.img === false || t.fig || (t.pack && !t.img) ? (t.text || '') : '', img: t.pack ? !!t.img : t.img !== false, fig: !!t.fig, file: t.file || null, src: t.src || '', sub: t.sub || '', ...(t.grp ? { grp: t.grp } : {}), ...(t.html ? { html: t.html } : {}), ...(t.files ? { files: t.files } : {}) });
 const numKey = n => { const m = /^(\d+)(?:\.(\d+))?/.exec(n || ''); return m ? +m[1] * 100 + (+m[2] || 0) : 1e6; };
@@ -782,7 +801,9 @@ async function practice(req, res, url) {
         if (G.length) list.push(...G[0].sort((x, y) => String(x.id) < String(y.id) ? -1 : 1).slice(0, 5));
         // текст короче пяти вопросов — добираем до 40 заданием с одним ответом
         { const n = 30 - list.length; if (n > 0) { const rest = Object.values(Object.fromEntries([...byNum].map(([k, v]) => [k, v]))).flat(); list.splice(25, 0, ...rest.slice(0, n)); } }
-        list.push(...fresh(all.filter(isMatch)).slice(0, 5), ...fresh(all.filter(isMulti)).slice(0, 5));
+        // на ЕНТ в соответствии две пары (A и B): такие берём первыми
+        const match = fresh(all.filter(isMatch)), two = t => String(t.ans || '').length === 2;
+        list.push(...match.filter(two).concat(match.filter(t => !two(t))).slice(0, 5), ...fresh(all.filter(isMulti)).slice(0, 5));
         return sendJson(res, 200, list.map(pub));
       }
       for (const a of Object.values(by)) {
@@ -795,7 +816,7 @@ async function practice(req, res, url) {
       }
     }
     list.sort((a, b) => numKey(a.num) - numKey(b.num) || (a.at || 0) - (b.at || 0));
-    return sendJson(res, 200, list.slice(0, 80).map(pub));
+    return sendJson(res, 200, list.slice(0, 120).map(pub));
   }
   if (p === '/api/practice/img') {
     const id = q.get('id') || '';
@@ -812,7 +833,7 @@ async function practice(req, res, url) {
   if (p === '/api/practice/check' && req.method === 'POST') {
     if (tutor && !token) { const out = {}; for (const it of (Array.isArray(body.items) ? body.items : [])) { const t = PK.byId.get(String(it.id || '')); if (t) out[t.id] = { ans: t.ans || '', ansh: t.ansh || '', sol: t.sol || '', solh: t.solh || '' }; } return sendJson(res, 200, out); }
     const out = {};
-    const items = Array.isArray(body.items) ? body.items.slice(0, 80) : [];
+    const items = Array.isArray(body.items) ? body.items.slice(0, 120) : [];
     for (const it of items) {
       const t = D.byId.get(String(it.id || ''));
       if (!t || hide.has(t.id)) continue;
@@ -821,7 +842,7 @@ async function practice(req, res, url) {
       if (kind === 'photo' || it.reveal) {
         if (typeof it.self === 'boolean' && token && !tutor) { const pts = Number.isInteger(it.pts) && it.pts >= 0 && it.pts <= 10 ? it.pts : null; practiceMark(token, t.id, it.self, Date.now(), null, 'tr', pts); if (pts != null) PQ.ptsSet.run(pts, token, t.id); }
       } else {
-        r.ok = checkOne(kind, t.ans, String(it.answer == null ? '' : it.answer).slice(0, 300));
+        r.ok = checkOne(kind, t.ans, matchGiven(t, String(it.answer == null ? '' : it.answer).slice(0, 300)));
         // ЕГЭ информатика 26 и 27: ответ из двух чисел, за одно верное — 1 балл из 2, как на экзамене
         if (t.exam === 'ege_inf' && (t.num === '26' || t.num === '27')) {
           const k = String(t.ans || '').split('|')[0].trim().split(/\s+/), g = String(it.answer || '').trim().split(/[\s,;]+/).filter(Boolean);

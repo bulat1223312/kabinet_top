@@ -4320,7 +4320,7 @@ const Imp={
 /* ---------- история ученика: все попытки по заданиям (тренажёр, ДЗ, отметки репетитора) ---------- */
 const HIST={};
 // откуда задание — так же, как считает сервер
-function srcKind(t){const s=String(t.var||'')+' '+String(t.src||'').replace(/^Своя база$/,'');if(/статград|пробн|тренировочн/i.test(s))return 'stat';if(/досрок|основн|резерв|демо|егкр|апробац|волн|фипи|(егэ|огэ)\s*[-–—]?\s*20\d\d|20\d\d\s*(год|г\.)/i.test(s))return 'real';return 'train'}
+function srcKind(t){const s=String(t.var||'')+' '+String(t.src||'').replace(/^Своя база$/,'');if(/статград|пробн|тренировочн(?!ое)/i.test(s))return 'stat';if(/досрок|основн|резерв|демо|егкр|апробац|волн|фипи|(егэ|огэ)\s*[-–—]?\s*20\d\d|20\d\d\s*(год|г\.)|нцт\s*·|ент-20\d\d\s*\(itest/i.test(s))return 'real';return 'train'}
 async function stHist(s,force){const c=HIST[s.id];if(c&&!force&&Date.now()-c.t<20000)return c.d;if(!Vault.on)return {att:{},tasks:{},tg:{},st:{}};
  PR.student=false;const d=await prApi(`/api/practice/history?t=${encodeURIComponent(s.token)}`);d.st={};
  for(const [id,L] of Object.entries(d.att||{})){const o={n:0,wrong:0,ok:false,first:0,last:0,hw:false,old:false};
@@ -5489,12 +5489,10 @@ function entHead(t,i){const k=entKind(t),p=i?entKind(PR.list[i-1]):'';if(k===p)r
  return `<div class="enthead${PR.anim?' rise':''}"><b>${i+1}–${i+n}</b><span>${ENT_HEAD[k]}${k==='match'||k==='multi'?' До 2 баллов за задание.':' 1 балл за задание.'}</span></div>`}
 function entPts(t){const r=PR.res[t.id];if(!r)return 0;const k=entKind(t),g=String(r.given||'').toUpperCase().replace(/[^A-Z0-9]/g,''),a=String(r.ans||t.ans||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  if(k==='one'||k==='ctx')return r.ok?1:0;
- if(k==='match'){let p=0;for(let i=0;i<a.length;i++)if(g[i]===a[i])p++;return Math.min(2,p)}
+ if(k==='match'){const d=g.replace(/[^0-9]/g,'');let p=0;for(let i=0;i<a.length;i++)if(d[i]===a[i])p++;return p===a.length?2:p&&p===a.length-1?1:0}
  const G=new Set(g.replace(/[^A-F]/g,'')),A=new Set(a.replace(/[^A-F]/g,''));let c=0,w=0;for(const x of G)A.has(x)?c++:w++;const K=A.size;
- if(w>=2)return 0;if(c===K&&w===0)return 2;
- if(K===1)return c===1&&w===1?1:0;
- if(K===2)return c>=1?1:0;
- return (c===2)||(c===3&&w===1)?1:0}
+ // всё верно — 2; не больше одного пропуска и не больше одной лишней буквы — 1
+ if(c===K&&w===0)return 2;return c>=1&&K-c<=1&&w<=1?1:0}
 function entTotal(){let pts=0,max=0;for(const t of PR.list){const k=entKind(t);max+=k==='match'||k==='multi'?2:1;pts+=entPts(t)}return {pts,max}}
 function entSummary(){const P=entTotal(),by={one:[0,0],ctx:[0,0],match:[0,0],multi:[0,0]};for(const t of PR.list){const k=entKind(t);by[k][0]+=entPts(t);by[k][1]+=k==='match'||k==='multi'?2:1}
  return `<section class="panel entsum rise"><h3>Результат пробного ЕНТ</h3><div class="entgrid">${[['one','Один ответ'],['ctx','По тексту'],['match','Соответствие'],['multi','Несколько ответов']].filter(([k])=>by[k][1]).map(([k,n])=>`<div><small>${n}</small><b>${by[k][0]}<i> / ${by[k][1]}</i></b></div>`).join('')}</div>
