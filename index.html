@@ -457,7 +457,7 @@ input.shake{animation:shake .4s;border-color:var(--red)!important}
 .nbar{width:100%;max-width:440px;height:9px;border-radius:9px;background:rgba(255,255,255,.28);margin-top:20px;overflow:hidden}.nbar i{display:block;height:100%;border-radius:9px;background:#fff}
 .nowb{margin-top:auto;height:52px;padding:0 26px;font-size:17px;background:#fff;color:var(--ink);border-color:#fff;position:relative;top:4px}.nowb:hover{background:#F3F0FF}
 .lsn{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:var(--sf);box-shadow:0 0 0 1px rgba(23,20,31,.06),0 10px 28px -18px rgba(23,20,31,.22)}.lsn b{display:block;font:700 16px/1.25 var(--fd)}.lsn small{color:var(--ink2);font-size:14px}.lsn button{height:44px}.lsn.live{box-shadow:0 0 0 2px var(--mint-b)}.lsn .cal b{font-size:22px}
-.sh2>.panel,.sh2>.mystat,.sh2>.mkhome,.sh2>.exmap{margin-bottom:18px}.hwg{margin:16px 12px 4px;font:700 15px/1.3 var(--fd);color:var(--ink2)}.hwold summary{cursor:pointer;padding:12px;font-weight:600;color:var(--ink2);min-height:44px;box-sizing:border-box}
+.sh2>.panel,.sh2>.mystat,.sh2>.mkhome,.sh2>.exmap{margin-bottom:18px}#hwlist>.empty{padding:4px 12px 12px;margin:0}.hwg{margin:16px 12px 4px;font:700 15px/1.3 var(--fd);color:var(--ink2)}.hwold summary{cursor:pointer;padding:12px;font-weight:600;color:var(--ink2);min-height:44px;box-sizing:border-box}
 .hwic.done{background:var(--mint-l);color:#0B6E50}.hwic.fix{background:var(--amber-l);color:#7A4E00}.hwi .chip{flex:none}
 .hwmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:16px;color:var(--ink2)}.hwmeta .chip{display:inline-flex;gap:5px;align-items:center;font-size:14px;padding:5px 12px}.hwmeta .ic{width:15px;height:15px}
 /* серия спокойная, чтобы главным было «Сделать сейчас» */
@@ -3422,7 +3422,7 @@ function stLessonsWire(){const s=$('#lesssec');if(!s)return;const m=s.querySelec
  for(const b of $$('[data-lt]',s))b.onclick=()=>{for(const x of $$('[data-lt]',s)){const on=x===b;x.classList.toggle('act',on);x.setAttribute('aria-selected',on)}for(const u of $$('[data-lp]',s))u.hidden=u.dataset.lp!==b.dataset.lt;upd()};upd()}
 /* «Сделать сейчас»: одно главное дело — ближайшая по сроку домашка, потом ошибки, потом тренажёр */
 function nowCard(o){const t=esc(o.token);
- if(o.kind==='free')return `<div class="nowc calm"><p class="nl1">${o.did?'Домашка сделана':'Домашки сейчас нет'}</p><h2>${o.did?'Отличная работа!':'Можно потренироваться'}</h2><p class="nl2">Пара заданий в тренажёре — и серия дней продолжится.</p>${window.KABINET_SERVER?`<a class="btn nowb" href="#/practice/${t}">Открыть тренажёр</a>`:''}</div>`;
+ if(o.kind==='free')return `<div class="nowc calm"><p class="nl1">${o.did?'Домашка сделана':'Домашки сейчас нет'}</p><h2>${o.did?'Отличная работа!':'Можно потренироваться'}</h2><p class="nl2">Реши пару заданий в тренажёре, чтобы не терять форму.</p>${window.KABINET_SERVER?`<a class="btn nowb" href="#/practice/${t}">Открыть тренажёр</a>`:''}</div>`;
  const {a,st}=o,x=dueInfo(a.due),late=x&&x.n<0,fix=st.k==='fix',n=st.n||0;
  return `<div class="nowc${late&&!fix?' late':''}"><p class="nl1">${fix?'Исправь ошибки':late?'Срок прошёл — сдай как можно скорее':'Сделать сейчас'}</p><h2>${esc(a.title)}</h2><p class="nl2">${esc(a.n)} ${plural(+a.n||0,'задание','задания','заданий')}${x&&!fix?' · '+esc(x.t):''}</p>
   ${n||fix?`<div class="nbar" role="img" aria-label="Решено ${n} из ${a.n}"><i style="width:${Math.round(n/(+a.n||1)*100)}%"></i></div><p class="nl3">Решено ${n} из ${esc(a.n)}</p>`:''}
@@ -4762,14 +4762,14 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
   ${gr.chk[t.id]?`<div class="chkbox"><p class="rlab">Проверено репетитором</p><div class="phs" data-chkb="${id}"></div></div>`:''}${gr.com[t.id]?`<p class="hwbig">${esc(gr.com[t.id])}</p>`:''}
   ${acts(t,x)}${sol[t.id]?`<div class="hwsol">${sol[t.id]}</div>`:''}</section>`};
  const mixed=hasHand&&T.some(t=>!isPh(t));
- const barHTML=()=>{const nb=T.filter(t=>!isPh(t)),ok=nb.filter(t=>st(t)==='ok').length,n=T.filter(filled).length,left=nb.filter(t=>!closed(t)).length;
+ const barHTML=()=>{const nb=T.filter(t=>!isPh(t)),ok=nb.filter(t=>st(t)==='ok').length,n=T.filter(t=>isSub()&&!isPh(t)?closed(t):filled(t)).length,left=nb.filter(t=>!closed(t)).length;
   const fin=isSub()&&!left&&!hasHand;
   return `<div class="hwnav" role="navigation" aria-label="Задания">${T.map((t,i)=>`<button data-go="${i}" class="s-${st(t)||(filled(t)?'fill':'new')}" aria-label="Задание ${i+1}: ${({ok:'верно',bad:'неверно',open:'разобрано по решению',sent:'ждёт проверки'})[st(t)]||(filled(t)?'ответ записан':'не решено')}">${i+1}</button>`).join('')}</div>
   <div class="hwrow"><div class="hwprog"><span>${nb.length?`Верно <b>${ok}</b> из ${nb.length}`:`Решений: <b>${n}</b> из ${T.length}`}${nb.length&&hasHand?` · решений <b>${T.filter(t=>isPh(t)&&filled(t)).length}</b> из ${T.length-nb.length}`:''}</span><div class="bar"><i style="width:${n/T.length*100}%"></i></div></div>
-  ${fin?`<a class="btn pri" href="#/join/${esc(token)}">${ic('check')}Готово</a>`:`<button class="pri" id="hwsend">${isSub()?'Отправить исправления':'Сдать домашку'}</button>`}</div>`};
+  ${fin?`<a class="btn pri" href="#/join/${esc(token)}">${ic('check')}Готово</a>`:isSub()&&!hasHand?`<button class="pri" id="hwnext">${T.some(t=>st(t)==='bad')?'К следующей ошибке':'К нерешённому'}${ic('right')}</button>`:`<button class="pri" id="hwsend">${isSub()?'Отправить исправления':'Сдать домашку'}</button>`}</div>`};
  const topHTML=()=>{const nb=T.filter(t=>!isPh(t)),ok=nb.filter(t=>st(t)==='ok').length,bad=T.filter(t=>st(t)==='bad');
   if(gr.done)return `<p class="hwdone">${ic('check')}Репетитор отметил домашку выполненной</p>`;
-  if(isSub())return `<p class="${bad.length?'hwfix':'hwdone'}">${bad.length?'':ic('check')}Домашка сдана${nb.length?`: верно ${ok} из ${nb.length}`:''}.${bad.length?' Ошибки можно исправить прямо здесь.':hasHand?' Решения проверит репетитор.':''}</p>`;
+  if(isSub())return `<p class="${bad.length?'hwfix':'hwdone'}">${bad.length?'':ic('check')}Домашка сдана${nb.length?`: верно ${ok} из ${nb.length}`:''}.${bad.length?(hasHand?' Ошибки можно исправить прямо здесь.':' Исправляй ошибки прямо здесь — всё сохраняется сразу.'):hasHand?' Решения проверит репетитор.':''}</p>`;
   return `<p class="hint" style="margin:0 0 16px;font-size:15px">${nb.length?'Впиши ответ и нажми «Проверить» — сразу увидишь результат.':''}${hasHand?' К заданиям с решением прикрепи фото или реши на листке.':''} Всё сохраняется само.</p>`};
  app.innerHTML=navHTML(`<a class="btn ghost" href="#/join/${esc(token)}">${ic('back')}Кабинет</a>`)+`<main class="wrap hw hw2"><div class="shead rise"><div><h1>${esc(a.title)}</h1><p class="hwmeta">${T.length} ${plural(T.length,'задание','задания','заданий')}<span id="hwdue"></span></p></div></div><div id="hwtop" class="rise"></div>
   ${T.map((t,i)=>(mixed&&(!i||isPh(t)!==isPh(T[i-1]))?`<h2 class="hwsec">${isPh(t)?'С решением — проверит репетитор':'Только ответ — проверяется сразу'}</h2>`:'')+card(t,i)).join('')}<div class="hwbar" id="hwbar"></div></main>`;
@@ -4779,7 +4779,8 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
  // пока ученик печатает, карточку не перерисовываем — меняются только кнопка и номер внизу
  const typed=t=>{saveDraft();const c=$('#hwt-'+T.indexOf(t)),b=c&&c.querySelector('.hwact');if(b)b.outerHTML=acts(t,st(t));bar()};
  const nextTo=i=>{const L=[...T.keys()].map(k=>(i+1+k)%T.length),k=L.find(k=>!filled(T[k])&&!closed(T[k]))??L.find(k=>st(T[k])==='bad');if(k==null)return;go(k)};
- const go=k=>{const el=$('#hwt-'+k);if(!el)return;el.scrollIntoView({behavior:prCalm()?'auto':'smooth',block:'start'});const i=el.querySelector('input[data-ans],textarea[data-ans]');if(i&&!matchMedia('(pointer:coarse)').matches)i.focus({preventScroll:true})};
+ let cur=-1;const nextBad=()=>{const L=[...T.keys()].map(k=>(cur+1+k)%T.length),k=L.find(k=>st(T[k])==='bad')??L.find(k=>!closed(T[k]));if(k!=null)go(k)};
+ const go=k=>{const el=$('#hwt-'+k);if(!el)return;cur=k;el.scrollIntoView({behavior:prCalm()?'auto':'smooth',block:'start'});const i=el.querySelector('input[data-ans],textarea[data-ans]');if(i&&!matchMedia('(pointer:coarse)').matches)i.focus({preventScroll:true})};
  const loadSol=async(id,give)=>{PR.student=true;const t=byId(id),r=await prApi(`/api/practice/hwsol?t=${encodeURIComponent(token)}&asg=${encodeURIComponent(aid)}&id=${encodeURIComponent(id)}${give?'&give=1':''}`);if(r.sub)sub=r.sub;
   sol[id]=`${(isPh(t)?ansHTML(r,t):r.ansh?ansHTML(r,t):`<p>Ответ: <b>${nice(r.ans)||'—'}</b></p>`)}${(r.solh||r.sol)?solHTML(r).replace('<details>','<details open>'):'<p class="hint">Подробного решения к этому заданию нет.</p>'}`};
  const wasSub=()=>isSub(),party=b=>{if(!b&&isSub()){const nb=T.filter(t=>!isPh(t)),ok=nb.filter(t=>st(t)==='ok').length;toast(`Домашка сдана: верно ${ok} из ${nb.length}`,5000);if(nb.length&&ok/nb.length>=.7)confetti()}};
@@ -4800,7 +4801,7 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
  root.addEventListener('change',async e=>{const f=e.target.closest('[data-ph]');if(!f)return;const id=f.dataset.ph,free=4-phs[id].length,files=[...f.files].slice(0,Math.max(0,free));const more=f.files.length>files.length;f.value='';if(!files.length)return toast('Можно прикрепить до 4 фото — убери лишнее');toast('Загружаем фото…',30000);
   try{const list=[];for(const x of files){const d=await shrinkPhoto(x);if(d)list.push(d)}if(!list.length)return toast('Это не похоже на фото — выбери картинку');await savePh(id,[...phs[id],...list],more?'Загружено, но больше 4 фото нельзя':'Фото загружено')}catch(err){console.warn(err);toast('Не получилось загрузить фото')}});
  root.addEventListener('click',async e=>{const im=e.target.closest('[data-phz]');if(im)return zoomImg(im.src,im.alt);const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
-  if(d.go!=null)return go(+d.go);if(d.nx)return nextTo(T.findIndex(t=>t.id===d.nx));if(b.id==='hwsend')return send();if(d.chk)return check(d.chk);
+  if(d.go!=null)return go(+d.go);if(d.nx)return nextTo(T.findIndex(t=>t.id===d.nx));if(b.id==='hwsend')return send();if(b.id==='hwnext')return nextBad();if(d.chk)return check(d.chk);
   if(d.let||d.pr){const t=byId(d.let||d.pr);if(d.pr){const c=pv(t,pairs(t));c[+d.i]=c[+d.i]===d.v?'_':d.v;draft[t.id]=c.join('')}else{const v=String(val(t)).toUpperCase().replace(/[^A-F]/g,'');draft[t.id]=multi(t)?(v.includes(d.v)?v.replace(d.v,''):[...v+d.v].sort().join('')):d.v}
    for(const q of $$('button',b.closest('.letb,.hwpair'))){const on=d.pr?pv(t,pairs(t))[+q.dataset.i]===q.dataset.v:String(draft[t.id]).includes(q.dataset.v);q.classList.toggle('on',on);q.setAttribute('aria-pressed',on)}return typed(t)}
   if(d.hwfile){const t=byId(d.hwfile);if(t&&t.file)TaskFiles.download(t.file);return}
