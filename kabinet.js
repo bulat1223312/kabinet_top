@@ -394,6 +394,8 @@ function packFix(cur, byId) {
 // Базы заданий большие (десятки мегабайт). Раньше при любом изменении все файлы перечитывались разом и синхронно —
 // сервер на это время «замирал», а на слабом сервере мог и упасть по памяти. Теперь: читается только изменившийся файл,
 // файлы читаются без блокировки, между ними сервер успевает отвечать, а до конца загрузки работает прежняя версия базы.
+// задания, которые в базе стояли не под своим номером (сверено с каталогом Школково 23.12.2026)
+const NUM_FIX = { 'sk-137588': 5, 'sk-137594': 5, 'sk-144243': 5 };
 const PKF = new Map(); // файл → { mt, size, tasks, name, made }
 const tick = () => new Promise(r => setImmediate(r));
 function packsLoad() {
@@ -408,7 +410,7 @@ function packsLoad() {
         if (c && c.mt === st.mtimeMs && c.size === st.size) continue;
         const raw = await fsp.readFile(path.join(PACK_DIR, f), 'utf8'); await tick();
         const d = JSON.parse(raw); const ex = f.split('.')[0]; await tick();
-        const tasks = (d.tasks || []).filter(t => t && t.id && t.exam === ex).map(t => ({ ...t, pack: true, kind: longAnswer(t) ? 'photo' : t.kind }));
+        const tasks = (d.tasks || []).filter(t => t && t.id && t.exam === ex).map(t => ({ ...t, pack: true, kind: longAnswer(t) ? 'photo' : t.kind, ...(NUM_FIX[t.id] ? { num: NUM_FIX[t.id] } : {}) }));
         PKF.set(f, { mt: st.mtimeMs, size: st.size, tasks, name: d.name || 'Готовая база', made: d.made || '' }); await tick();
       } catch (e) { console.error('pack', f, e.message); }
     }
