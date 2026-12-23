@@ -431,6 +431,8 @@ function hwRepair() {
     let a; try { a = JSON.parse(row.body); } catch (e) { continue; } if (!a || !Array.isArray(a.tasks)) continue;
     const kr = Q.get.get(row.token, 'key:' + row.item.slice(4)); if (!kr) continue; const k = JSON.parse(kr.body) || {}; k.ans = k.ans || {}; k.kind = k.kind || {};
     const ch = [];
+    let nn = false; for (const t of a.tasks) { const p = PK.byId.get(t.id); if (p && t.exam === p.exam && t.num !== p.num) { t.num = p.num; nn = true; } } // номера экзамена поменялись
+    if (nn) { Q.put.run(row.token, row.item, JSON.stringify(a), Date.now()); console.log('hw renum', row.item); }
     for (const t of a.tasks) { const p = PK.byId.get(t.id); if (!p || !p.ans || p.kind === 'photo') continue;
       const ph = t.kind === 'photo' && firstPart(p.exam, p.num), key = !!ENT_KEY[t.id] && k.ans[t.id] !== p.ans, nul = ENT_NULL.has(t.id) && t.text && t.text !== p.text;
       if (!ph && !key && !nul) continue;
