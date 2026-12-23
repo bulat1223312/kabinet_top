@@ -673,9 +673,14 @@ function practiceTutor(req, res, p, q, body, token, D) {
         const ka = (jget(tk, 'key:' + aid) || {}).ans || {};
         if (tasks.length && tasks.every(t => t.kind !== 'photo' && String(ka[t.id] || '').trim())) auto.push({ id: aid, title: String(a.title || 'Домашка').slice(0, 120), score: +sb.score || 0, total: +sb.total || tasks.length, tries: +sb.tries || 1, at: Date.parse(sb.at) || 0 });
         else hw.push(aid); }
+      // домашки, которые не сданы в срок (за последние две недели)
+      const late = [], day = d => new Date(d - tz).toISOString().slice(0, 10), td = day(now), from = day(now - 14 * DAY);
+      for (const r of PQ.asg.all(tk)) { const m = /"due":"(\d{4}-\d\d-\d\d)"/.exec(r.body.slice(0, 600) + r.body.slice(-60)); if (!m || m[1] >= td || m[1] < from) continue;
+        const aid = r.item.slice(4), sb = jget(tk, 'sub:' + aid), g = jget(tk, 'grade:' + aid); if ((sb && !sb.part) || (g && g.done)) continue;
+        try { const a = JSON.parse(r.body); late.push({ id: aid, title: String(a.title || 'Домашка').slice(0, 120), due: m[1], n: (a.tasks || []).length, ok: sb ? Object.values(sb.res || {}).filter(v => v === true).length : 0 }); } catch (e) {} }
       let tr = 0; for (const a of PX.attNew.all(tk)) { const g = PG.get.get(tk, a.id); if (!g || a.at > g.at) tr++; }
       const days = daysOf(tk, tz, now);
-      if (hw.length || auto.length || tr || days.length) out[tk] = { hw, auto, tr, days };
+      if (hw.length || auto.length || late.length || tr || days.length) out[tk] = { hw, auto, late, tr, days };
     }
     return sendJson(res, 200, out);
   }

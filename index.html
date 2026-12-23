@@ -448,6 +448,35 @@ input.shake{animation:shake .4s;border-color:var(--red)!important}
 .hwt.done{box-shadow:inset 3px 0 0 var(--mint-b),var(--sh)}
 .hwt .rhead .chip.ok,.hwt .rhead .chip.neg{animation:chippop .45s var(--ease) both}
 @media(max-width:640px){.hwbar{bottom:8px;padding:10px 10px 10px 14px;gap:10px}.hwbar button.pri{padding:0 14px}.hwprog span{font-size:13px}}
+/* главная ученика: одно главное дело */
+.sh2 .hhead{margin-bottom:18px}.nowrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:18px;margin-bottom:18px}.nowside{display:grid;gap:18px;grid-template-rows:auto 1fr}
+.nowc{position:relative;overflow:hidden;isolation:isolate;height:100%;min-height:250px;border-radius:28px;padding:28px;background:var(--vio);color:#fff;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 20px 40px -24px rgba(80,50,220,.8)}
+.nowc::before{content:'';position:absolute;z-index:-1;width:300px;height:300px;border-radius:50%;right:-110px;top:-130px;background:rgba(255,255,255,.12)}.nowc::after{content:'';position:absolute;z-index:-1;width:96px;height:96px;border-radius:26px;right:40px;bottom:-42px;background:var(--mint-b);transform:rotate(14deg)}
+.nowc.wait{justify-content:center;align-items:center}.nowc.late{background:#C22740}.nowc.calm{background:var(--ink)}
+.nowc .nl1{margin:0 0 8px;font-weight:600;font-size:16px;color:rgba(255,255,255,.92)}.nowc h2{margin:0;font:800 clamp(26px,3.4vw,36px)/1.12 var(--fd);letter-spacing:-.02em;color:#fff;overflow-wrap:anywhere}.nowc .nl2{margin:8px 0 0;font-size:17px;color:#fff}.nowc .nl3{margin:8px 0 0;font-size:15px;color:rgba(255,255,255,.92)}
+.nbar{width:100%;max-width:440px;height:9px;border-radius:9px;background:rgba(255,255,255,.28);margin-top:20px;overflow:hidden}.nbar i{display:block;height:100%;border-radius:9px;background:#fff}
+.nowb{margin-top:auto;height:52px;padding:0 26px;font-size:17px;background:#fff;color:var(--ink);border-color:#fff;position:relative;top:4px}.nowb:hover{background:#F3F0FF}
+.lsn{display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:22px;background:var(--sf);box-shadow:0 0 0 1px rgba(23,20,31,.06),0 10px 28px -18px rgba(23,20,31,.22)}.lsn b{display:block;font:700 16px/1.25 var(--fd)}.lsn small{color:var(--ink2);font-size:14px}.lsn button{height:44px}.lsn.live{box-shadow:0 0 0 2px var(--mint-b)}.lsn .cal b{font-size:22px}
+.sh2>.panel,.sh2>.mystat,.sh2>.mkhome,.sh2>.exmap{margin-bottom:18px}.hwg{margin:16px 12px 4px;font:700 15px/1.3 var(--fd);color:var(--ink2)}.hwold summary{cursor:pointer;padding:12px;font-weight:600;color:var(--ink2);min-height:44px;box-sizing:border-box}
+.hwic.done{background:var(--mint-l);color:#0B6E50}.hwic.fix{background:var(--amber-l);color:#7A4E00}.hwi .chip{flex:none}
+.hwmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0 0;font-size:16px;color:var(--ink2)}.hwmeta .chip{display:inline-flex;gap:5px;align-items:center;font-size:14px;padding:5px 12px}.hwmeta .ic{width:15px;height:15px}
+/* серия спокойная, чтобы главным было «Сделать сейчас» */
+.sh2 .skcard,.sh2 .skcard.cold{background:var(--sf);color:var(--ink);box-shadow:0 0 0 1px rgba(23,20,31,.06),0 10px 28px -18px rgba(23,20,31,.22);padding:18px;border-radius:22px;gap:12px;background-image:none}.sh2 .skcard::before,.sh2 .skcard::after,.sh2 .skcard.cold::before,.sh2 .skcard.cold::after{display:none}
+.sh2 .skh,.sh2 .skh span,.sh2 .skcard.cold .skh{color:var(--ink2)}.sh2 .skh .ic{color:#E08A1E}.sh2 .skn b{font-size:32px;color:var(--ink)}.sh2 .skn span{color:var(--ink)}.sh2 .skn small{color:var(--ink2)}.sh2 .skw .skd{color:var(--ink2)}.sh2 .skh .ic,.sh2 .skcard.cold .skh .ic{stroke:#E08A1E}.sh2 .skcard.cold .skn b,.sh2 .skcard.cold .skn span{color:var(--ink)}.sh2 .skcard.cold .skw i{background:var(--line)}.sh2 .skw i{background:var(--line)}.sh2 .skw i.on{background:var(--mint-b)}.sh2 .skw i.now{box-shadow:0 0 0 2px var(--sf),0 0 0 4px var(--vio)}
+.prt .letb button.on:disabled,.prt .hwpair button.on:disabled{opacity:1}
+/* тренажёр: типы свёрнуты, ответ кнопками */
+.subd{margin:0 0 16px}.subd summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;padding:0 16px;border-radius:14px;background:var(--sf);box-shadow:var(--sh);cursor:pointer;list-style:none;font-size:15px}.subd summary::-webkit-details-marker{display:none}.subd summary .ic{transition:transform .2s}.subd[open] summary .ic{transform:rotate(180deg)}.subd .subbar{margin:10px 0 0}.subd .subbar button{height:40px;font-size:14px}
+.prt .form:has(+.letb),.prt .form:has(+.hwpair){display:none}.prt .hwpair{margin-top:14px}
+/* карточка ученика: вкладки */
+.stabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:-8px 0 20px;padding:2px}.stabs::-webkit-scrollbar{display:none}.stabs button{flex:none;height:44px;padding:0 18px;border-radius:14px;font-weight:600;background:var(--sf);border-color:transparent;color:var(--ink2)}.stabs .act{background:var(--ink);color:#fff}
+.sumr{width:100%;height:auto;min-height:60px;padding:8px 0;border:0;background:none;box-shadow:none;display:flex;gap:12px;align-items:center;text-align:left}.sumr b{display:block;font:700 16px/1.25 var(--fd)}.sumr small{color:var(--ink2);font-size:14px;font-weight:400}.sumr>.ic{color:var(--mut)}.stsum .hic,.lsn .hic{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;background:var(--vio-l);color:var(--vio-d)}
+.hwfree{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}.hwfree summary{cursor:pointer;font-weight:600;padding:10px 0;color:var(--ink2)}.asgst{display:inline-flex;gap:6px;flex-wrap:wrap}
+.duebox{margin:16px 0}.duebox>b{font-size:14px}.duebox .stexs{margin:8px 0}.duebox .stexs button{min-height:42px}.duebox input{width:auto}.dueed{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 12px;font-weight:600}.dueed input{width:auto;margin:0}
+@media(max-width:900px){.nowrow{grid-template-columns:minmax(0,1fr);gap:14px}.nowside{gap:14px}}
+@media(max-width:640px){.nowc{padding:22px;min-height:0;border-radius:24px}.nowb{width:100%;margin-top:20px;top:0}.lsn{padding:14px}.stabs{margin:-14px 0 14px}
+ .nowc::after{display:none}.hwi{flex-wrap:wrap}.hwi .grow{flex:1 1 0;min-width:calc(100% - 110px)}.hwi>.ic{order:2}.hwi .chip{order:3;margin-left:54px}.hwi .chip+.ic~.chip,.hwi .chip+.chip{margin-left:0}
+ .list li:has(>.asgst){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center}.list li>.asgst{grid-row:2;grid-column:1}.list li:has(>.asgst)>.inbchip{grid-row:2;grid-column:2;justify-self:end}.list li:has(>.asgst)>button{grid-row:1;grid-column:2}
+ .ttab th,.ttab td{padding:7px 8px;font-size:14px}.sh2>.panel,.sh2>.mystat,.sh2>.mkhome,.sh2>.exmap{margin-bottom:14px}.stabp .row .pri{height:44px}}
 /* домашка: карточки, проверка по одному, номера внизу */
 .hw2 .hwt{scroll-margin-top:84px;border-left-width:1px}.hw2 .hwt.done{box-shadow:none}
 .hw2 .hwt.s-ok{border-color:var(--mint-b);box-shadow:inset 3px 0 0 var(--mint-b)}.hw2 .hwt.s-bad{border-color:#F3B9C1;box-shadow:inset 3px 0 0 var(--red)}.hw2 .hwt.s-open{border-color:#F0D3A0;box-shadow:inset 3px 0 0 #E8B04A}
@@ -2822,7 +2851,7 @@ const plural=(n,a,b,c)=>{const m=Math.abs(n)%100,k=m%10;return m>10&&m<20?c:k===
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function dayLabel(date){const n=new Date();if(date===ymd(n))return'Сегодня';if(date===ymd(new Date(n.getFullYear(),n.getMonth(),n.getDate()+1)))return'Завтра';
  const[y,m,d]=date.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('ru-RU',{weekday:'short',day:'numeric',month:'short'})}
-const IC={flame:'M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-3 2-4 2-7 2 1 3 3 3 5',snow:'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9',home:'M3 11l9-7 9 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1z',hwk:'M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM9 8h6M9 12h6M9 16h3',target:'M12 3a9 9 0 110 18 9 9 0 010-18zM12 8a4 4 0 110 8 4 4 0 010-8z',video:'M4 6h10a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zM16 10l6-3v10l-6-3',folder:'M4 5h6l2 2h8a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z',cal:'M6 4h12a3 3 0 013 3v11a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3zM3 9h18M8 2v4M16 2v4',clip:'M20 11.5l-8.3 8.3a5 5 0 01-7.1-7.1l8.6-8.6a3.3 3.3 0 014.7 4.7l-8.6 8.6a1.7 1.7 0 01-2.4-2.4l7.9-7.9',plus:'M12 5v14M5 12h14',cut:'M6 4l12 13M18 4L6 17M7 20a2 2 0 100-4 2 2 0 000 4zM17 20a2 2 0 100-4 2 2 0 000 4z',paste:'M9 4h6v3H9zM7 5H5v15h14V5h-2M9 12h6M9 16h4',bucket:'M5 11l7-7 7 7-7 7zM19 15c1 1.5 1.5 2.5 1.5 3a1.5 1.5 0 01-3 0c0-.5.5-1.5 1.5-3z',alignl:'M4 6h16M4 10h10M4 14h16M4 18h10',alignc:'M4 6h16M7 10h10M4 14h16M7 18h10',alignr:'M4 6h16M10 10h10M4 14h16M10 18h10',border:'M4 4h16v16H4zM4 12h16M12 4v16',insrow:'M4 14h16v6H4zM12 3v8M8 7h8',inscol:'M4 4h6v16H4zM17 8v8M13 12h8',delrow:'M4 14h16v6H4zM8 7h8',delcol:'M4 4h6v16H4zM13 12h8',expand:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',collapse:'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',sortup:'M4 6h7M4 12h5M4 18h3M17 20V4m0 0l-3 3m3-3l3 3',sortdn:'M4 6h3M4 12h5M4 18h7M17 4v16m0 0l-3-3m3 3l3-3',filter:'M4 5h16l-6 7.5V18l-4 2v-7.5z',chart:'M4 20V11M10 20V5M16 20v-6M21 20H3',check:'M5 12.5l4.5 4.5L19 7',xx:'M6 6l12 12M18 6L6 18',list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',redo:'M20 11a8 8 0 10-2.3 5.7M20 5v6h-6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
+const IC={coin:'M3 6h18v12H3zM3 10h18M7 15h3',flame:'M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-3 2-4 2-7 2 1 3 3 3 5',snow:'M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9',home:'M3 11l9-7 9 7v9a1 1 0 01-1 1H4a1 1 0 01-1-1z',hwk:'M7 3h10a2 2 0 012 2v14a2 2 0 01-2 2H7a2 2 0 01-2-2V5a2 2 0 012-2zM9 8h6M9 12h6M9 16h3',target:'M12 3a9 9 0 110 18 9 9 0 010-18zM12 8a4 4 0 110 8 4 4 0 010-8z',video:'M4 6h10a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V8a2 2 0 012-2zM16 10l6-3v10l-6-3',folder:'M4 5h6l2 2h8a1 1 0 011 1v10a1 1 0 01-1 1H4a1 1 0 01-1-1V6a1 1 0 011-1z',cal:'M6 4h12a3 3 0 013 3v11a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3zM3 9h18M8 2v4M16 2v4',clip:'M20 11.5l-8.3 8.3a5 5 0 01-7.1-7.1l8.6-8.6a3.3 3.3 0 014.7 4.7l-8.6 8.6a1.7 1.7 0 01-2.4-2.4l7.9-7.9',plus:'M12 5v14M5 12h14',cut:'M6 4l12 13M18 4L6 17M7 20a2 2 0 100-4 2 2 0 000 4zM17 20a2 2 0 100-4 2 2 0 000 4z',paste:'M9 4h6v3H9zM7 5H5v15h14V5h-2M9 12h6M9 16h4',bucket:'M5 11l7-7 7 7-7 7zM19 15c1 1.5 1.5 2.5 1.5 3a1.5 1.5 0 01-3 0c0-.5.5-1.5 1.5-3z',alignl:'M4 6h16M4 10h10M4 14h16M4 18h10',alignc:'M4 6h16M7 10h10M4 14h16M7 18h10',alignr:'M4 6h16M10 10h10M4 14h16M10 18h10',border:'M4 4h16v16H4zM4 12h16M12 4v16',insrow:'M4 14h16v6H4zM12 3v8M8 7h8',inscol:'M4 4h6v16H4zM17 8v8M13 12h8',delrow:'M4 14h16v6H4zM8 7h8',delcol:'M4 4h6v16H4zM13 12h8',expand:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',collapse:'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5',sortup:'M4 6h7M4 12h5M4 18h3M17 20V4m0 0l-3 3m3-3l3 3',sortdn:'M4 6h3M4 12h5M4 18h7M17 4v16m0 0l-3-3m3 3l3-3',filter:'M4 5h16l-6 7.5V18l-4 2v-7.5z',chart:'M4 20V11M10 20V5M16 20v-6M21 20H3',check:'M5 12.5l4.5 4.5L19 7',xx:'M6 6l12 12M18 6L6 18',list:'M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01',redo:'M20 11a8 8 0 10-2.3 5.7M20 5v6h-6',clock:'M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2',pen:'M4 20l1-4L16.5 4.5a2.1 2.1 0 013 3L8 19l-4 1z',line:'M5 19L19 5',arrow:'M5 19L19 5M10 5h9v9',rect:'M4 6h16v12H4z',circ:'M12 4a8 8 0 100 16 8 8 0 000-16z',
  eraser:'M7 20l-3.5-3.5a2 2 0 010-2.8L13 4.2a2 2 0 012.8 0l4 4a2 2 0 010 2.8L11 20H7zM9 9l6 6M11 20h9',erasepx:'M12 4a8 8 0 100 16 8 8 0 000-16zM12 9a3 3 0 100 6 3 3 0 000-6z',text:'M5 7V5h14v2M12 5v14M9 19h6',
  select:'M5 3l14 8-6 2-2 6z',hand:'M8 13V5.5a1.5 1.5 0 013 0V12M11 11V4.5a1.5 1.5 0 013 0V11M14 11V6.5a1.5 1.5 0 013 0v7.5a6 6 0 01-6 6h-1a6 6 0 01-4.6-2.2L3.8 15a1.5 1.5 0 012.3-2l1.9 2',
  img:'M4 5h16v14H4zM4 16l4.5-4.5 4 4 3-3L20 17M14 9.5a1.2 1.2 0 102.4 0 1.2 1.2 0 00-2.4 0',undo:'M8 8L4 12l4 4M4 12h11a4 4 0 010 8h-3',trash:'M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13',
@@ -2978,7 +3007,7 @@ const Cloud={on:!!(CFG.url&&CFG.key),t:{},last:null,
    if(!r.ok)throw new Error('cloud '+r.status);const t=await r.text();return t?JSON.parse(t):null}finally{clearTimeout(tm)}},
  info(s){const now=Date.now();return{v:2,name:s.name,tutor:S.settings.tutor,subjects:S.settings.subjects,hw:s.hw,exam:s.exam||'',
   boards:s.boards.map(b=>({id:b.id,title:b.title,updated:b.updated})),
-  lessons:s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>now-36e5).map(l=>lessonAt(l).toISOString()).sort().slice(0,6),asgs:(s.asgs||[]).slice(0,30).map(a=>({id:a.id,title:a.title,at:a.at,n:a.n})),
+  lessons:s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>now-36e5).map(l=>lessonAt(l).toISOString()).sort().slice(0,6),asgs:(s.asgs||[]).slice(0,30).map(a=>({id:a.id,title:a.title,at:a.at,n:a.n,...(isDay(a.due)?{due:a.due}:{})})),
   sched:s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>now-75*6e4).map(l=>lessonAt(l).toISOString()).sort().slice(0,40),
   past:s.lessons.filter(l=>l.status!=='plan').map(l=>({at:lessonAt(l).toISOString(),st:l.status})).sort((a,b)=>a.at<b.at?1:-1).slice(0,40),
   pay:s.showPay===false?null:(()=>{const b=balance(s);return{...b,skip:s.lessons.filter(l=>l.status==='skip').length,cur:cur(),list:s.payments.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,20).map(p=>({date:p.date,count:+p.count||0,sum:p.sum===''||p.sum==null?null:+p.sum}))}})()}},
@@ -3102,6 +3131,23 @@ const PWA={ev:null,
    else if(a==='ios'){const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox"><h2>Добавить на экран «Домой»</h2><ol class="iosl"><li>Откройте эту страницу в <b>Safari</b>.</li><li>Нажмите кнопку <b>«Поделиться»</b> — квадрат со стрелкой вверх внизу экрана.</li><li>Выберите <b>«На экран „Домой“»</b> и нажмите <b>«Добавить»</b>.</li></ol><p class="hint">Значок «Кабинет» появится рядом с другими приложениями и будет открывать сразу ваш кабинет.</p><div class="mact"><button class="pri" data-m="ok">Понятно</button></div></div>`;document.body.appendChild(w);w.onclick=e=>{if(e.target===w||e.target.closest('[data-m]'))w.remove()}}}}
 };
 PWA.init();
+/* срок домашки: дата «ГГГГ-ММ-ДД», день сдачи включительно */
+const isDay=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d);
+function dueInfo(d){if(!isDay(d))return null;const x=new Date(d+'T12:00:00'),n=Math.round((x-new Date(today()+'T12:00:00'))/864e5);
+ const wd=x.toLocaleDateString('ru-RU',{weekday:'short'}),dm=x.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+ return{n,t:n<0?'срок был '+dm:n===0?'сдать сегодня':n===1?'сдать до завтра':`сдать до ${dm}, ${wd}`,short:n<0?'просрочено':n===0?'сегодня':n===1?'завтра':`до ${dm}`,cls:n<0?'neg':n<=1?'warn':'soft'}}
+/* состояние домашки одинаково для ученика и репетитора: new — не начата, part — решает, wait — на проверке, fix — есть ошибки, done — всё */
+function hwState(sub,gr,a){gr=gr||{};const nx=dueInfo(a&&a.due);
+ if(gr.done)return{k:'done',t:'выполнено',cls:'ok'};
+ if(!sub||sub.by==='t')return{k:'new',t:'не начато',cls:nx&&nx.n<0?'neg':'soft',n:0};
+ const R=Object.entries(sub.res||{}),n=R.filter(([id,v])=>v===true||(sub.open||{})[id]).length;
+ if(sub.part)return{k:'part',t:`решено ${n} из ${a.n}`,cls:'warn',n};
+ const graded=gr.pts&&Object.keys(gr.pts).length||gr.com&&Object.keys(gr.com).length||gr.chk&&Object.keys(gr.chk).length,hand=R.some(([id,v])=>v===null&&!(gr.pts&&gr.pts[id]!=null)),left=R.some(([id,v])=>v===false&&!(sub.open||{})[id]);
+ const sc=sub.total?`${sub.score} из ${sub.total}`:'';
+ if(left)return{k:'fix',t:'ошибки · '+sc,cls:'warn',n};
+ if(hand&&!graded)return{k:'wait',t:'на проверке'+(sc?' · '+sc:''),cls:'',n};
+ return{k:'done',t:(graded?'проверено':'сдано')+(sc?' · '+sc:''),cls:'ok',n}}
+const lateSub=(sub,a)=>{if(!sub||sub.part||sub.by==='t'||!isDay(a.due))return false;const t=(sub.hist&&sub.hist[0]&&sub.hist[0].at)||sub.at;return ymd(new Date(t))>a.due};
 function rerender(){app.classList.remove('enter');if(Room.on)return;if(/\/stats$/.test(location.hash))return;const y=window.scrollY;if(curS)viewStudent(curS);else viewHome();window.scrollTo(0,y)}
 
 /* ---------- кабинет репетитора ---------- */
@@ -3170,15 +3216,31 @@ function viewHome(){setTimeout(()=>homeSeen=true,1500);if(Cloud.on&&!Cloud.mig){
  {const my=rid,cdEl=$('.next .cd[data-at]');if(cdEl){const tk=setInterval(()=>{if(my!==rid||!cdEl.isConnected)return clearInterval(tk);const c=countdown(+cdEl.dataset.at);if(cdEl.textContent!==c.t){cdEl.textContent=c.t;cdEl.classList.toggle('now',!!c.now);cdEl.classList.remove('tick');void cdEl.offsetWidth;cdEl.classList.add('tick')}},15000)}}
 }
 let LSALL=null;
+const STAB={};
 function viewStudent(s){
  curS=s;document.title=s.name;
  const ls=s.lessons.slice().sort((a,b)=>{const pa=a.status==='plan',pb=b.status==='plan';if(pa!==pb)return pa?-1:1;return pa?lessonAt(a)-lessonAt(b):lessonAt(b)-lessonAt(a)});
- const lastTime=(s.lessons[s.lessons.length-1]||{}).time||'17:00',bal=balance(s);
+ const lastTime=(s.lessons[s.lessons.length-1]||{}).time||'17:00',bal=balance(s),tab=STAB[s.id]||'main';
  app.innerHTML=tutorNav('#/')+`<main class="wrap"><a class="back" href="#/">${ic('back')}Все ученики</a>
  <div class="shead rise">${avatar(s.name,true)}<div><h1>${esc(s.name)}</h1>${s.goal?`<p class="hint" style="margin:6px 0 0;font-size:15px">${esc(s.goal)}</p>`:''}</div>
   <div class="acts"><button data-a="copy">${ic('link')}Ссылка ученику</button><button class="pri" data-a="startlesson" data-s="${s.id}">${ic('play',1)}Начать урок</button></div></div>
- <div class="two">
- <div class="col">
+ <div class="stabs" role="tablist" aria-label="Разделы">${[['main','Обзор'],['les','Занятия и оплата'],['mat','Материалы'],['set','Настройки']].map(([k,t])=>`<button role="tab" aria-selected="${tab===k}" class="${tab===k?'act':''}" data-a="stab" data-v="${k}">${t}</button>`).join('')}</div>
+<div class="stabp" data-tab="main"${tab==='main'?'':' hidden'}><div class="two"><div class="col">
+ <section class="panel rise"><div class="row"><h3>Домашние задания</h3><span class="grow"></span><button class="pri" data-a="hwbuild">${ic('plus')}Задать ДЗ</button></div>
+  ${Cloud.on?`<ul class="list">${(s.asgs||[]).map(a=>`<li><a class="grow" href="javascript:void 0" data-a="asgopen" data-id="${a.id}"><b>${esc(a.title)}</b><br><small class="hint">${a.n} ${plural(a.n,'задание','задания','заданий')} · ${(x=>x?x.t:'без срока')(dueInfo(a.due))}</small></a><span class="asgst" data-asg="${a.id}"></span><button class="mini" data-a="asgopen" data-id="${a.id}">Ответы</button></li>`).join('')||'<li class="empty">Заданий пока нет. Выберите задачи из базы — ученик решит их в своём кабинете, ответы проверятся сами.</li>'}</ul>`
+   :'<p class="hint">Чтобы ученик решал задания у себя и ответы проверялись сами, подключите облако Supabase (см. инструкцию).</p>'}
+  ${Cloud.on?`<details class="hwfree"${s.hw?' open':''}><summary>Добавить задание словами</summary><textarea data-f="hw" placeholder="Например: повторить конспект, стр. 14–16" aria-label="Задание словами, видит ученик">${esc(s.hw)}</textarea><p class="hint" style="margin:6px 0 0">Ученик увидит это рядом с домашкой. Сохраняется само.</p></details>`:''}
+ </section>
+${Vault.on?'<section class="panel rise" id="prattpanel" hidden></section><section class="panel rise" id="mkpanel" hidden></section>':''}
+</div><div class="col">
+ ${(()=>{const nx=s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>Date.now()-75*6e4).sort((a,b)=>lessonAt(a)-lessonAt(b))[0],miss=s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)<Date.now()-75*6e4).length;
+  const row=(i,b,h,tab,act)=>`<li><button class="sumr" data-a="stab" data-v="${tab}"><span class="hic">${ic(i)}</span><span class="grow"><b>${b}</b><small>${h}</small></span>${act?`<span class="chip warn">${act}</span>`:''}${ic('right')}</button></li>`;
+  return `<section class="panel rise stsum"><h3>Коротко</h3><ul class="list">
+   ${row('cal',nx?esc(dayLabel(nx.date))+(nx.time?', '+esc(nx.time):''):'Занятие не назначено',nx?'следующее занятие':'добавьте дату и время','les',miss?`отметить: ${miss}`:'')}
+   ${row('coin',bal.left<0?`Долг: ${-bal.left} ${plural(-bal.left,'занятие','занятия','занятий')}`:bal.left?`Оплачено вперёд: ${bal.left}`:'Оплаты вперёд нет',`проведено ${bal.done}, оплачено ${bal.paid}`,'les',bal.left<0?'к оплате':'')}
+   ${Vault.on&&window.KABINET_SERVER?row('target',s.exam&&EXAMS[s.exam]?esc(EXAMS[s.exam].t):'Предмет не выбран','предмет подготовки','set',s.exam?'':'выбрать'):''}</ul></section>`})()}
+${Vault.on?'<section class="panel rise" id="prpanel"><h3>Тренажёр</h3><p class="hint"><span class="spin"></span></p></section>':''}
+</div></div></div><div class="stabp" data-tab="les"${tab==='les'?'':' hidden'}><div class="two"><div class="col">
  <section class="panel rise"><h3>Занятия</h3>
   <div class="form"><input type="date" id="ld" value="${today()}" aria-label="Дата"><input type="time" id="lt" value="${esc(lastTime)}" aria-label="Время"><span>× недель</span><input type="number" id="lw" min="1" max="30" value="1" aria-label="Недель подряд"><button class="pri" data-a="lsadd">Добавить</button></div>
   <p class="hint" style="margin:10px 0 0">${Cloud.on?'Ученик видит расписание у себя в кабинете. ':''}После урока отметьте «Проведено» или «Не состоялось» — от этого считается, сколько занятий осталось оплаченных.</p>
@@ -3186,6 +3248,7 @@ function viewStudent(s){
    return `<ul class="list lslist${LSALL===s.id?' all':''}">${pl.map((l,i)=>lessonRow(s,l,false).replace('<li class="lrow','<li class="lrow'+(i>=6?' lmore':''))).join('')}${pa.length?`<li class="lsep">Прошедшие</li>`:''}${pa.map((l,i)=>lessonRow(s,l,false).replace('<li class="lrow','<li class="lrow'+(i>=4?' lmore':''))).join('')}${ls.length?'':'<li class="empty">Занятий пока нет. Добавьте дату и время выше — можно сразу на несколько недель вперёд.</li>'}</ul>
    ${hid?`<button class="mini lpmore" data-a="lsall">${LSALL===s.id?'Свернуть':'Показать все занятия · ещё '+hid}</button>`:''}`})()}
  </section>
+</div><div class="col">
  <section class="panel rise"><h3>Оплаты</h3>
   ${Cloud.on?`<label class="tgl"><input type="checkbox" data-a="showpay" ${s.showPay===false?'':'checked'}><span><b>Ученик видит оплату</b><small>Сколько занятий оплачено, проведено и осталось, и список оплат. Расписание ученик видит всегда.</small></span></label>`:''}
   <p class="sum">Оплачено занятий: <b>${bal.paid}</b>, проведено: <b>${bal.done}</b>, ${bal.left>=0?'осталось оплаченных':'долг'}: <b>${Math.abs(bal.left)}</b>${bal.left<0&&priceOf(s)?` (${money(-bal.left*priceOf(s))})`:''}</p>
@@ -3194,32 +3257,30 @@ function viewStudent(s){
   <div class="form"><input type="date" id="pd" value="${today()}" aria-label="Дата оплаты"><span>занятий</span><input type="number" id="pc" min="1" max="200" value="4" aria-label="Сколько занятий оплачено"><input type="number" id="ps" min="0" placeholder="${priceOf(s)?esc(String(priceOf(s)*4)):'сумма'}" aria-label="Сумма, ${esc(cur())}"><button class="pri" data-a="payadd">Добавить</button></div>
   <ul class="list">${s.payments.slice().sort((a,b)=>a.date<b.date?1:-1).map(p=>`<li><span class="when"><b>${esc(dayLabel(p.date))}</b></span>${+p.count} ${plural(+p.count,'занятие','занятия','занятий')}${p.sum?' · '+esc(money(+p.sum)):''}<span class="grow"></span><button class="mini icb" data-a="paydel" data-id="${p.id}" title="Удалить оплату" aria-label="Удалить оплату">${ic('x')}</button></li>`).join('')||'<li class="empty">Оплат пока нет.</li>'}</ul>
  </section>
- </div>
- <div class="col">
- <section class="panel rise"><div class="row"><h3>Домашние задания</h3><span class="grow"></span><button class="pri mini" data-a="hwbuild">${ic('plus')}Задать ДЗ</button></div>
-  ${Cloud.on?`<ul class="list">${(s.asgs||[]).map(a=>`<li><a class="grow" href="javascript:void 0" data-a="asgopen" data-id="${a.id}"><b>${esc(a.title)}</b><br><small class="hint">${a.n} ${plural(a.n,'задание','задания','заданий')} · ${fmtDate(a.at)}</small></a><span data-asg="${a.id}"></span><button class="mini" data-a="asgopen" data-id="${a.id}">Ответы</button></li>`).join('')||'<li class="empty">Заданий пока нет. Выберите задачи из базы — ученик решит их в своём кабинете, ответы проверятся сами.</li>'}</ul>`
-   :'<p class="hint">Чтобы ученик решал задания у себя и ответы проверялись сами, подключите облако Supabase (см. инструкцию).</p>'}
- </section>
- ${Vault.on&&window.KABINET_SERVER?`<section class="panel rise stex"><h3>Предмет подготовки</h3><small class="hint" style="margin:4px 0 0;display:block">${Cloud.on?'Ученик увидит его первым на главной и в тренажёре. Остальные предметы тоже доступны.':'Включите облако, чтобы ученик увидел выбор.'}</small>
-  <div class="stexs" role="radiogroup">${[['','Не выбран'],...EX_ORDER.filter(k=>EXAMS[k]&&k!=='other').map(k=>[k,EXAMS[k].t])].map(([k,t])=>`<button role="radio" aria-checked="${(s.exam||'')===k}" class="${(s.exam||'')===k?'act':''}" data-a="stexam" data-v="${k}">${esc(t)}</button>`).join('')}</div></section>`:''}${Vault.on?'<section class="panel rise" id="prpanel"><h3>Тренажёр</h3><p class="hint"><span class="spin"></span></p></section>':''}${Vault.on?'<section class="panel rise" id="prattpanel" hidden></section><section class="panel rise" id="mkpanel" hidden></section>':''}
+</div></div></div><div class="stabp" data-tab="mat"${tab==='mat'?'':' hidden'}><div class="two"><div class="col">
  ${Cloud.on?`<section class="panel rise" id="matsec"><div class="row"><h3>Материалы</h3><span class="grow"></span><button class="pri mini" data-a="matadd" data-t="${esc(s.token||'')}">${ic('plus')}Добавить</button></div>
   <ul class="list mats" id="matlist"><li class="empty">Загружаю…</li></ul><p class="hint" style="margin-bottom:0">Файлы и ссылки, которые ученик видит у себя в кабинете. Можно сразу всем ученикам.</p></section>`:''}
+</div><div class="col">
  <section class="panel rise"><div class="row"><h3>Доски уроков</h3><button class="pri mini" data-a="addboard">${ic('plus')}Новая доска</button></div>
   <ul class="list boards">${s.boards.map(b=>`<li><a href="#/b/${s.id}/${b.id}"><b>${esc(b.title)}</b><small>${fmtDate(b.updated)}</small></a><button class="mini icb" data-a="renboard" data-id="${b.id}" title="Переименовать" aria-label="Переименовать">${ic('pen')}</button><button class="mini icb" data-a="delboard" data-id="${b.id}" title="Удалить доску" aria-label="Удалить доску">${ic('x')}</button></li>`).join('')||'<li class="empty">Досок пока нет. Нажмите «Начать урок» или создайте доску.</li>'}</ul>
  </section>
+</div></div></div><div class="stabp" data-tab="set"${tab==='set'?'':' hidden'}><div class="two"><div class="col">
  <section class="panel rise"><h3>Об ученике</h3>
   <label>Имя<input data-f="name" value="${esc(s.name)}"></label>
   <label>Цель<input data-f="goal" value="${esc(s.goal)}" placeholder="ОГЭ информатика, олимпиады, оценки…"></label>
   <label>Контакт<input data-f="contact" value="${esc(s.contact)}" placeholder="Telegram, телефон"></label>
   <label>Цена одного занятия, ${esc(cur())}<input data-f="price" value="${esc(s.price)}" inputmode="decimal" placeholder="например, 2000"></label>
   <label>Заметки (видите только вы)<textarea data-f="notes">${esc(s.notes)}</textarea></label>
-  <label>Домашнее задание (видит ученик)<textarea data-f="hw">${esc(s.hw)}</textarea></label>
-  <h3 style="margin-top:22px">Ссылка ученика</h3>
+ </section>
+</div><div class="col">
+ ${Vault.on&&window.KABINET_SERVER?`<section class="panel rise stex"><h3>Предмет подготовки</h3><small class="hint" style="margin:4px 0 0;display:block">${Cloud.on?'Ученик увидит его первым на главной и в тренажёре. Остальные предметы тоже доступны.':'Включите облако, чтобы ученик увидел выбор.'}</small>
+  <div class="stexs" role="radiogroup">${[['','Не выбран'],...EX_ORDER.filter(k=>EXAMS[k]&&k!=='other').map(k=>[k,EXAMS[k].t])].map(([k,t])=>`<button role="radio" aria-checked="${(s.exam||'')===k}" class="${(s.exam||'')===k?'act':''}" data-a="stexam" data-v="${k}">${esc(t)}</button>`).join('')}</div></section>`:''}
+ <section class="panel rise"><h3>Ссылка ученика</h3>
   <div class="link"><input readonly value="${esc(studentLink(s))}" aria-label="Ссылка ученика"><button data-a="copy">${ic('copy')}Копировать</button></div>
   <p class="hint">Ссылка постоянная. ${Cloud.on?'По ней ученик в любое время видит домашнее задание и доски, а во время занятия входит на урок.':'Ученик открывает её и попадает на урок, когда вы открыли любую его доску.'}</p>
   <div class="row" style="gap:8px;flex-wrap:wrap">${Vault.on?`<button data-a="retoken">${ic('redo')}Сменить ссылку</button>`:''}<button class="danger" data-a="delst">${ic('trash')}Удалить ученика</button></div>
  </section>
-</div></div></main>`;
+</div></div></div></main>`;
  asgStatus(s);
  {const pc=$('#pc'),ps=$('#ps');if(pc&&ps&&priceOf(s))pc.oninput=()=>{ps.placeholder=String(priceOf(s)*(+pc.value||0))}}
  if(Vault.on){prTutorPanel(s);inboxRefresh()}
@@ -3322,8 +3383,8 @@ function joinBox(token){
  $('#jb').onclick=go;$('#jn').onkeydown=e=>{if(e.key==='Enter')go()};
 }
 function stHelp(token){let seen=false;try{seen=localStorage.getItem('kab-help')==='1'}catch(e){}
- const it=[['video','Урок','Во время занятия нажми «Войти в урок» — откроется видео и общая доска.'],
-  ['hwk','Домашка','Открой задание, впиши ответы и нажми «Отправить». Первая часть проверяется сразу.'],
+ const it=[['video','Урок','Во время занятия нажми «Войти» — откроется видео и общая доска.'],
+  ['hwk','Домашка','Впиши ответ и нажми «Проверить» — сразу увидишь, верно ли, и сможешь открыть решение.'],
   ['cal','Занятия и оплата','Расписание, прошедшие уроки и сколько занятий оплачено.'],
   ...(window.KABINET_SERVER?[['target','Тренажёр','Решай задания по номерам и варианты, когда хочешь.']]:[])];
  return `<section class="sthelp panel rise" id="sthelp"${seen?' hidden':''}><div class="phead"><h3>Как пользоваться кабинетом</h3><button class="mini" data-hlp="x">Понятно</button></div>
@@ -3359,6 +3420,19 @@ function stLessonsWire(){const s=$('#lesssec');if(!s)return;const m=s.querySelec
  const upd=()=>{const u=s.querySelector('[data-lp]:not([hidden])'),n=u?u.querySelectorAll('li.lrow').length:0;m.hidden=n<=5;m.textContent=u&&u.classList.contains('all')?'Свернуть':`Показать все · ${n}`};
  m.onclick=()=>{const u=s.querySelector('[data-lp]:not([hidden])');if(u)u.classList.toggle('all');upd()};
  for(const b of $$('[data-lt]',s))b.onclick=()=>{for(const x of $$('[data-lt]',s)){const on=x===b;x.classList.toggle('act',on);x.setAttribute('aria-selected',on)}for(const u of $$('[data-lp]',s))u.hidden=u.dataset.lp!==b.dataset.lt;upd()};upd()}
+/* «Сделать сейчас»: одно главное дело — ближайшая по сроку домашка, потом ошибки, потом тренажёр */
+function nowCard(o){const t=esc(o.token);
+ if(o.kind==='free')return `<div class="nowc calm"><p class="nl1">${o.did?'Домашка сделана':'Домашки сейчас нет'}</p><h2>${o.did?'Отличная работа!':'Можно потренироваться'}</h2><p class="nl2">Пара заданий в тренажёре — и серия дней продолжится.</p>${window.KABINET_SERVER?`<a class="btn nowb" href="#/practice/${t}">Открыть тренажёр</a>`:''}</div>`;
+ const {a,st}=o,x=dueInfo(a.due),late=x&&x.n<0,fix=st.k==='fix',n=st.n||0;
+ return `<div class="nowc${late&&!fix?' late':''}"><p class="nl1">${fix?'Исправь ошибки':late?'Срок прошёл — сдай как можно скорее':'Сделать сейчас'}</p><h2>${esc(a.title)}</h2><p class="nl2">${esc(a.n)} ${plural(+a.n||0,'задание','задания','заданий')}${x&&!fix?' · '+esc(x.t):''}</p>
+  ${n||fix?`<div class="nbar" role="img" aria-label="Решено ${n} из ${a.n}"><i style="width:${Math.round(n/(+a.n||1)*100)}%"></i></div><p class="nl3">Решено ${n} из ${esc(a.n)}</p>`:''}
+  <a class="btn nowb" href="#/hw/${t}/${esc(a.id)}">${fix?'Исправить ошибки':n?'Продолжить домашку':'Начать домашку'}</a></div>`}
+function stHwDraw(token,L){const box=$('#hwlist'),ord=(p,q)=>{const x=isDay(p.a.due)?p.a.due:'9',y=isDay(q.a.due)?q.a.due:'9';return x<y?-1:x>y?1:(+p.a.at||0)-(+q.a.at||0)};
+ const todo=L.filter(x=>x.st.k==='new'||x.st.k==='part').sort(ord),fix=L.filter(x=>x.st.k==='fix'),rest=L.filter(x=>x.st.k==='wait'||x.st.k==='done');
+ const row=({a,st})=>{const x=dueInfo(a.due),open=st.k==='new'||st.k==='part';return `<li><a class="hwi" href="#/hw/${esc(token)}/${esc(a.id)}"><span class="hwic ${st.k}">${ic(st.k==='done'?'check':st.k==='wait'?'clock':st.k==='fix'?'redo':'pen')}</span><span class="grow"><b>${esc(a.title)}</b><small>${esc(a.n)} ${plural(+a.n||0,'задание','задания','заданий')}${open&&x?' · '+esc(x.t):''}</small></span>${open&&x&&x.n<=1?`<span class="chip ${x.cls}">${esc(x.short)}</span>`:''}${st.k==='new'?'':`<span class="chip ${st.cls}">${esc(st.t)}</span>`}${ic('right')}</a></li>`};
+ const grp=(t,l)=>l.length?`<h4 class="hwg">${t}</h4><ul class="list hwl">${l.map(row).join('')}</ul>`:'';
+ box.innerHTML=grp('Нужно сделать',todo)+grp('Есть ошибки — исправь',fix)+(rest.length?(todo.length||fix.length?`<details class="hwold"><summary>Сданные · ${rest.length}</summary><ul class="list hwl">${rest.map(row).join('')}</ul></details>`:grp('Сдано',rest.slice(0,3))+(rest.length>3?`<details class="hwold"><summary>Ещё ${rest.length-3}</summary><ul class="list hwl">${rest.slice(3).map(row).join('')}</ul></details>`:'')):'');
+ const top=todo[0]||fix[0];$('#now').innerHTML=top?nowCard({kind:'hw',token,...top}):nowCard({kind:'free',token,did:rest.length>0})}
 async function viewJoin(token){
  const my=rid;document.title='Кабинет ученика';
  if(!Cloud.on)return joinBox(token);
@@ -3375,42 +3449,31 @@ async function viewJoin(token){
  const asgs=Array.isArray(info.asgs)?info.asgs:[];
  const cd=nx?countdown(+nx):null;
  const tm=d=>d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
- app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab on" href="#/join/${esc(token)}" aria-current="page" aria-label="Главная">${ic('home')}<span>Главная</span></a>${window.KABINET_SERVER?`<a class="tab" href="#/practice/${esc(token)}" aria-label="Тренажёр">${ic('target')}<span>Тренажёр</span></a>`:''}</nav><span class="navr"><button class="pri" id="jb" aria-label="Войти в урок">${ic('video')}<span class="nl">Войти в урок</span></button><span class="me">${initials(info.name)}</span></span>`)+`<main class="wrap shome">
- <section class="hhead rise"><div><p class="date">${esc(new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))}</p><h1>${first?'Привет, '+esc(first):'Кабинет ученика'}</h1><p class="sub">Репетитор: ${esc(info.tutor)}</p></div></section>
- <section class="hrow">
-  <article class="next rise">${nx?`<div class="nxtop"><span class="nxpill"><i class="dot"></i>Следующее занятие · <span class="cd${cd.now?' now':''}" data-at="${+nx}">${esc(cd.t)}</span></span><span class="nxtime">${esc(tm(nx))}</span></div>
-   <div>${ymd(nx)===today()?'<p class="nxgoal">Сегодня</p>':''}<h2 class="nxwho">${esc(nx.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))}</h2><p class="nxinfo">Подготовь тетрадь и домашку. Ссылка на урок — здесь.${info.pay?(info.pay.left>0?' Занятие оплачено.':info.pay.left<0?' Есть неоплаченные занятия.':''):''}</p></div>`
-   :`<div class="nxtop"><span class="nxpill">Следующее занятие</span></div><div><h2 class="nxwho">Пока не назначено</h2><p class="nxinfo">Репетитор добавит занятие, и оно появится здесь.</p></div>`}
-   <div class="nxacts"><button class="nxmain" data-jb>${ic('video')}Войти в урок</button></div></article>
-  <article class="skcard rise" id="skcard" style="animation-delay:.08s"><div class="skh"><span>Серия занятий</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/></svg></div><div class="skn"><b>0</b><span>дней подряд</span></div><div class="skw">${'<i></i>'.repeat(7)}</div></article>
- </section>
+ app.innerHTML=navHTML(`<nav class="tabs" aria-label="Разделы"><a class="tab on" href="#/join/${esc(token)}" aria-current="page" aria-label="Главная">${ic('home')}<span>Главная</span></a>${window.KABINET_SERVER?`<a class="tab" href="#/practice/${esc(token)}" aria-label="Тренажёр">${ic('target')}<span>Тренажёр</span></a>`:''}</nav><span class="navr"><button class="pri" id="jb" aria-label="Войти в урок">${ic('video')}<span class="nl">Войти в урок</span></button><span class="me">${initials(info.name)}</span></span>`)+`<main class="wrap shome sh2">
+ <section class="hhead rise"><div><p class="date">${esc(new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'}).replace(/^./,c=>c.toUpperCase()))}</p><h1>${first?'Привет, '+esc(first):'Кабинет ученика'}</h1></div></section>
+ <section class="nowrow"><div id="now" class="rise">${asgs.length?'<div class="nowc wait"><span class="spin"></span></div>':nowCard({kind:'free',token})}</div>
+  <div class="nowside"><article class="lsn rise${cd&&cd.now?' live':''}" id="lsn">${nx?`<span class="cal"><b>${nx.getDate()}</b><small>${esc(nx.toLocaleDateString('ru-RU',{weekday:'short'}))}, ${esc(nx.toLocaleDateString('ru-RU',{month:'short'}).replace('.',''))}</small></span><span class="grow"><b>Занятие ${esc(/^(Сегодня|Завтра)$/.test(dayLabel(ymd(nx)))?dayLabel(ymd(nx)).toLowerCase()+' ':'')}в ${esc(tm(nx))}</b><small class="cd${cd.now?' now':''}" data-at="${+nx}">${esc(cd.t)}</small></span>`:`<span class="hic">${ic('cal')}</span><span class="grow"><b>Занятие не назначено</b><small>Появится здесь, когда репетитор его добавит</small></span>`}<button class="${cd&&cd.now?'pri':''}" data-jb>${ic('video')}Войти</button></article>
+  <article class="skcard rise" id="skcard"><div class="skh"><span>Серия занятий</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 01-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/></svg></div><div class="skn"><b>0</b><span>дней подряд</span></div><div class="skw">${'<i></i>'.repeat(7)}</div></article></div></section>
  <div id="appoffer" hidden></div>
- ${stHelp(token)}
- ${stLessons(info)}
- <section class="hrow2 mhw">
-  <article class="panel exmap rise" id="exmap" hidden style="animation-delay:.12s"></article>
-  <div class="scol"><section class="panel rise shw" id="hwsec" style="animation-delay:.16s"><div class="phead"><h3>Домашка</h3></div>
+ <section class="panel rise shw" id="hwsec"><div class="phead"><h3>Домашка</h3></div>
   ${info.hw?`<div class="hwbig">${esc(info.hw)}</div>`:''}
-  <ul class="list hwl" style="margin-top:6px">${asgs.map(a=>`<li><a class="hwi" href="#/hw/${esc(token)}/${esc(a.id)}"><span class="hwic">${ic('pen')}</span><span class="grow"><b>${esc(a.title)}</b><small>${esc(a.n)} ${plural(+a.n||0,'задание','задания','заданий')}</small></span><span class="chip soft" data-hwst="${esc(a.id)}">…</span>${ic('right')}</a></li>`).join('')||(info.hw?'':'<li class="empty">Пока ничего не задано. Отдыхайте!</li>')}</ul></section></div>
- </section>
+  <div id="hwlist">${asgs.length?'<p class="hint"><span class="spin"></span></p>':info.hw?'':'<p class="empty">Пока ничего не задано. Отдыхай!</p>'}</div></section>
+ ${stHelp(token)}
  <section class="mystat rise" id="mystat" hidden></section>
+ <article class="panel exmap rise" id="exmap" hidden></article>
  <section class="mkhome rise" id="mkhome" hidden></section>
- <section class="hrow2 sbot">
+ ${stLessons(info)}
+ <section class="hrow2 sbot" id="files">
  ${window.KABINET_SERVER?`<a class="promo rise" href="#/practice/${esc(token)}"><span class="pic" aria-hidden="true"><i></i><i></i><i></i></span><b>Тренажёр</b><span>Задания ОГЭ, ЕГЭ и ЕНТ по номерам, свои варианты, варианты прошлых лет и прогресс.</span><span class="go">Открыть тренажёр ${ic('right')}</span></a>`:''}
-
  <section class="panel rise smat" id="matsec" hidden><div class="phead"><h3>Материалы</h3><span class="hint">от репетитора</span></div><ul class="list mats" id="matlist"></ul></section>
  <section class="panel rise" id="bdsec"><div class="phead"><h3>Доски с уроков</h3></div><ul class="list boards">${bs.map(b=>`<li><a href="#/view/${esc(token)}/${esc(b.id)}"><b>${esc(b.title)}</b><small>${fmtDate(b.updated)}</small></a></li>`).join('')||'<li class="empty">Досок пока нет. Они появятся после первого урока.</li>'}</ul></section>
  </section><p class="sthelpl"><button class="mini" id="helpopen" hidden>${ic('list')}Как пользоваться кабинетом</button></p></main>
- <nav class="bnav" aria-label="Быстрые переходы"><button data-go="lesssec">${ic('cal')}Занятия</button><button data-go="hwsec">${ic('hwk')}Домашка</button>${window.KABINET_SERVER?`<a href="#/practice/${esc(token)}">${ic('target')}Тренажёр</a>`:''}<button data-go="matsec">${ic('folder')}Материалы</button><button data-go="bdsec">${ic('pen')}Доски</button></nav>`;
- for(const b of $$('.bnav [data-go]'))b.onclick=()=>{const el=$('#'+b.dataset.go);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};
+ <nav class="bnav" aria-label="Быстрые переходы"><button data-go="hwsec">${ic('hwk')}Домашка</button>${window.KABINET_SERVER?`<a href="#/practice/${esc(token)}">${ic('target')}Тренажёр</a>`:''}<button data-go="lesssec">${ic('cal')}Занятия</button><button data-go="matsec" data-alt="bdsec">${ic('folder')}Материалы</button></nav>`;
+ for(const b of $$('.bnav [data-go]'))b.onclick=()=>{let el=$('#'+b.dataset.go);if((!el||el.hidden)&&b.dataset.alt)el=$('#'+b.dataset.alt);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};
  for(const b of $$('[data-jb]'))b.onclick=()=>$('#jb').click();PWA.offer();stLessonsWire();stHelpWire();
  if(window.KABINET_SERVER){myStats(token,my);Mat.student(token)}
- for(const el of $$('[data-hwst]'))Promise.all(['sub:','grade:'].map(pf=>Cloud.rpc('kab_get',{p_token:token,p_item:pf+el.dataset.hwst}).catch(()=>null))).then(([sub,gr])=>{if(!el.isConnected)return;
-  if(!sub){el.textContent='не сдано';el.className='chip warn';return}
-  if(sub.part){el.textContent=`в процессе · верно ${sub.score} из ${sub.total}`;el.className='chip warn';return}
-  gr=gr||{};const fix=sub.total&&sub.score<sub.total&&!gr.done;
-  el.textContent=gr.done?'выполнено':gr.at&&(gr.chk||gr.pts&&Object.keys(gr.pts).length||gr.com&&Object.keys(gr.com).length)?`проверено · ${sub.score} из ${sub.total}`:fix?`есть ошибки · ${sub.score} из ${sub.total}`:sub.total?`сдано · ${sub.score} из ${sub.total}`:'сдано';el.className='chip '+(fix?'warn':'ok')+' pop'});
- {const cdEl=$('.next .cd[data-at]');if(cdEl){const tk=setInterval(()=>{if(my!==rid||!cdEl.isConnected)return clearInterval(tk);const c=countdown(+cdEl.dataset.at);if(cdEl.textContent!==c.t){cdEl.textContent=c.t;cdEl.classList.toggle('now',!!c.now)}},15000)}}
+ if(asgs.length)Promise.all(asgs.map(a=>Promise.all(['sub:','grade:'].map(pf=>Cloud.rpc('kab_get',{p_token:token,p_item:pf+a.id}).catch(()=>null))))).then(R=>{if(my!==rid||!$('#hwlist'))return;stHwDraw(token,asgs.map((a,i)=>({a,st:hwState(R[i][0],R[i][1],a)})))});
+ {const cdEl=$('#lsn [data-at]');if(cdEl){const tk=setInterval(()=>{if(my!==rid||!cdEl.isConnected)return clearInterval(tk);const c=countdown(+cdEl.dataset.at);if(cdEl.textContent!==c.t){cdEl.textContent=c.t;cdEl.classList.toggle('now',!!c.now);$('#lsn').classList.toggle('live',!!c.now);$('#lsn button').classList.toggle('pri',!!c.now)}},15000)}}
  $('#jb').onclick=()=>{try{localStorage.setItem('kab-name',String(info.name||'Ученик'))}catch(e){}location.hash='#/lesson/'+token};
 }
 function viewLesson(token){
@@ -4061,6 +4124,7 @@ const A={
    if(nd===l.date&&(nt||'')===(l.time||'')){w.remove();return}
    const was=l.date+' '+(l.time||'');l.from=l.from||was;if(l.from===nd+' '+(nt||''))delete l.from;l.date=nd;l.time=/^\d\d:\d\d$/.test(nt)?nt:'';touch(s);w.remove();rerender();
    toast('Перенесено на '+movedFrom(nd+' '+l.time)+(Cloud.on||Vault.on?'. Ученик увидит новое время в кабинете':''),3500)})},
+ stab(el){if(!curS)return;const v=el.dataset.v;STAB[curS.id]=v;for(const p of $$('.stabp'))p.hidden=p.dataset.tab!==v;for(const b of $$('.stabs button')){const on=b.dataset.v===v;b.classList.toggle('act',on);b.setAttribute('aria-selected',on);if(on)b.scrollIntoView({block:'nearest',inline:'nearest'})}},
  stexam(el){const s=curS;if(!s)return;s.exam=el.dataset.v||'';touch(s);for(const b of $$('.stexs button')){const on=b===el;b.classList.toggle('act',on);b.setAttribute('aria-checked',on)}toast(s.exam?'Предмет: '+EXAMS[s.exam].t:'Предмет не выбран')},
  showpay(el){const s=stOf(el);if(!s)return;s.showPay=el.checked;touch(s);toast(el.checked?'Ученик увидит оплату у себя в кабинете':'Оплата скрыта от ученика')},
  lsall(){LSALL=LSALL===curS.id?null:curS.id;rerender()},
@@ -4358,7 +4422,7 @@ async function hwBuild(st,pre,cb){await Bank.load();await Packs.loadList();
  const exams=Object.keys(EXAMS).filter(k=>Bank.count(k)>0);if(!exams.length)return toast('В базе пока нет заданий');
  let H={st:{}};try{H=await stHist(st)}catch(e){}
  const done=id=>H.st[id]&&H.st[id].ok;
- const C={ex:pre&&pre.ex&&exams.includes(pre.ex)?pre.ex:exams.includes(BV.ex)?BV.ex:exams[0],rows:new Map(),fresh:true,loading:false,open:null,lim:40};
+ const C={ex:pre&&pre.ex&&exams.includes(pre.ex)?pre.ex:exams.includes(st.exam)?st.exam:exams.includes(BV.ex)?BV.ex:exams[0],rows:new Map(),fresh:true,loading:false,open:null,lim:40};
  if(pre&&pre.rows)for(const r of pre.rows)C.rows.set(r.n,{sub:r.sub||'',n:r.count||3,mode:'rand',pick:new Set(),only:r.only||''});
  const w=document.createElement('div');w.className='modal';w.innerHTML='<div class="mbox wide tall hwb"></div>';document.body.appendChild(w);
  const all=(n,sub)=>Bank.items(C.ex,n).filter(t=>!t.hide&&(!sub||t.sub===sub)&&(!C.from||srcKind(t)===C.from));
@@ -4515,17 +4579,21 @@ async function pickTasks(title){await Bank.load();return new Promise(res=>{let e
 async function assignTo(s,ids){if(!Cloud.on)return toast('Для домашних заданий нужно подключить облако (Supabase) — см. инструкцию',5000);
  await Bank.load();const tasks=ids.map(id=>Bank.get(id)).filter(Boolean).sort((a,b)=>a.exam.localeCompare(b.exam)||numSort(a.num,b.num));if(!tasks.length)return;
  try{await Packs.fill(tasks)}catch(e){return toast('Не удалось загрузить задания. Проверьте интернет.')}
+ const inD=n=>{const d=new Date();return ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()+n))},nl=(s.lessons||[]).filter(l=>l.status==='plan'&&l.date>today()).map(l=>l.date).sort()[0];
+ const dueOpts=[...(nl?[[nl,'К занятию · '+dayLabel(nl).toLowerCase()]]:[]),...(nl===inD(3)?[]:[[inD(3),'3 дня']]),...(nl===inD(7)?[]:[[inD(7),'Неделя']]),['','Без срока']],due=nl||'';
  const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox"><h2>Отправить ДЗ · ${esc(s.name)}</h2><p>${tasks.length} ${plural(tasks.length,'задание','задания','заданий')}${(n=>n?`, у ${n} нет ответа в базе — их проверите вы`:'')(tasks.filter(t=>t.kind!=='photo'&&!t.ans).length)}.</p>
   <label>Название<input id="asgt" value="ДЗ от ${esc(new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'}))}"></label>
+  <div class="duebox"><b>Сдать до</b><div class="stexs" role="radiogroup" aria-label="Срок сдачи">${dueOpts.map(([v,t])=>`<button type="button" role="radio" aria-checked="${v===due}" class="${v===due?'act':''}" data-due="${v}">${esc(t)}</button>`).join('')}</div><input type="date" id="asgd" value="${due}" min="${today()}" aria-label="Дата сдачи"></div>
   <label class="chkl"><input type="checkbox" id="asgs" checked> Если ученик ошибся, он может открыть ответ и решение</label>
   <div class="mact"><button data-m="no">Отмена</button><button class="pri" data-m="ok">Отправить ученику</button></div></div>`;document.body.appendChild(w);$('#asgt',w).focus();
+ const setDue=v=>{$('#asgd',w).value=v;for(const b of $$('[data-due]',w)){const on=b.dataset.due===v;b.classList.toggle('act',on);b.setAttribute('aria-checked',on)}};for(const b of $$('[data-due]',w))b.onclick=()=>setDue(b.dataset.due);$('#asgd',w).onchange=e=>setDue(e.target.value);
  const ok=await new Promise(r=>w.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(e.target===w||b&&b.dataset.m==='no')r(false);else if(b&&b.dataset.m==='ok')r(true)}));
- const title=$('#asgt',w).value.trim()||'ДЗ',show=$('#asgs',w).checked;w.remove();if(!ok)return;
+ const title=$('#asgt',w).value.trim()||'ДЗ',show=$('#asgs',w).checked,dueV=isDay($('#asgd',w).value)?$('#asgd',w).value:'';w.remove();if(!ok)return;
  toast('Отправляем задание…',60000);const id=uid(),k=Cloud.wkey();
  try{for(const t of tasks){const img=t.img===false?null:await taskImg(t.id);if(img)await Cloud.rpc('kab_put',{p_token:s.token,p_key:k,p_item:'timg:'+t.id,p_data:img})}
-  await Cloud.rpc('kab_put',{p_token:s.token,p_key:k,p_item:'asg:'+id,p_data:{id,title,at:Date.now(),show,tasks:tasks.map(t=>({id:t.id,exam:t.exam,num:t.num,kind:hwKind(t),text:t.html?'':t.img===false||t.fig?t.text:'',img:t.img!==false,...(t.file?{file:t.file}:{}),...(t.html?{html:t.html}:{}),...(t.files?{files:t.files}:{})}))}});
+  await Cloud.rpc('kab_put',{p_token:s.token,p_key:k,p_item:'asg:'+id,p_data:{id,title,at:Date.now(),show,...(dueV?{due:dueV}:{}),tasks:tasks.map(t=>({id:t.id,exam:t.exam,num:t.num,kind:hwKind(t),text:t.html?'':t.img===false||t.fig?t.text:'',img:t.img!==false,...(t.file?{file:t.file}:{}),...(t.html?{html:t.html}:{}),...(t.files?{files:t.files}:{})}))}});
   await Cloud.rpc('kab_put',{p_token:s.token,p_key:k,p_item:'key:'+id,p_data:{show,ans:Object.fromEntries(tasks.map(t=>[t.id,t.ans||''])),kind:Object.fromEntries(tasks.map(t=>[t.id,hwKind(t)]))}});
-  s.asgs=s.asgs||[];s.asgs.unshift({id,title,at:Date.now(),n:tasks.length});touch(s);await Cloud.pushInfo(s);toast('Задание отправлено ученику');BV.sel.clear();if(curS===s)viewStudent(s)}
+  s.asgs=s.asgs||[];s.asgs.unshift({id,title,at:Date.now(),n:tasks.length,...(dueV?{due:dueV}:{})});touch(s);await Cloud.pushInfo(s);toast('Задание отправлено ученику');BV.sel.clear();if(curS===s)viewStudent(s)}
  catch(e){console.warn(e);toast('Не получилось отправить: проверьте облако в настройках',5000)}}
 /* ---------- пометки на фото решения и «решение на листке»: ручка поверх фото или листа в клетку ---------- */
 function markPhoto(src,o={}){return new Promise(done=>{const blank=!!o.blank;const im=new Image();if(!blank){im.crossOrigin='anonymous';im.onerror=()=>{toast('Не удалось открыть фото');done(null)};im.onload=()=>open();im.src=src}else setTimeout(open,0);
@@ -4599,6 +4667,7 @@ async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('di
  const draw=()=>{const box=w.firstChild,top=box.scrollTop;const hist=(sub&&sub.hist)||[];
   box.innerHTML=`<div class="row"><h2 style="margin:0">${esc(a.title)}</h2><span class="grow"></span><button class="mini" data-ed="add" title="Добавить задания в это ДЗ">${ic('plus')}Добавить задания</button><button class="mini icb" data-m="no" aria-label="Закрыть">${ic('x')}</button></div>
   <p>${sub&&sub.part?`Ученик ещё решает, домашка не сдана. Сейчас верно <b>${sub.score} из ${sub.total}</b>.`:sub&&sub.by!=='t'?`Сдано ${esc(dayLabel(ymd(new Date(sub.at))).toLowerCase())} в ${new Date(sub.at).toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'})}${sub.tries>1?', отправок: '+sub.tries:''}. Автопроверка: <b>${sub.score} из ${sub.total}</b>.`:'Ученик ещё не сдавал это задание.'}${G.done?' <span class="chip ok">отмечено выполненным</span>':''}</p>
+  <label class="dueed">Сдать до<input type="date" data-dueed value="${esc(isDay(a.due)?a.due:'')}">${(x=>x?`<span class="chip ${sub&&!sub.part?'soft':x.cls}">${esc(sub&&!sub.part?(lateSub(sub,a)?'сдано позже срока':'сдано вовремя'):x.short)}</span>`:'<span class="hint">без срока</span>')(dueInfo(a.due))}</label>
   ${hist.length>1?`<p class="hint" style="margin-top:-4px">По отправкам: ${hist.map((h,i)=>`${i+1}) ${h.score} из ${h.total}`).join(' · ')}</p>`:''}
   ${(()=>{const sh=data.filter(x=>x.t.kind!=='photo');if(!sh.length)return '';const bad=sh.filter(x=>{const m=G.mark[x.t.id],r=sub&&sub.res?sub.res[x.t.id]:undefined;return m===false||(m===undefined&&r!==true)}).length;
    return `<div class="rflt" role="group" aria-label="Фильтр"><span class="hint">Первая часть, ${sh.length} ${plural(sh.length,'задание','задания','заданий')}:</span><button class="${G.flt==='all'?'act':''}" data-flt="all">Все</button><button class="${G.flt==='bad'?'act':''}" data-flt="bad">С ошибкой · ${bad}</button><button class="${G.flt==='ok'?'act':''}" data-flt="ok">Верные · ${sh.length-bad}</button><span class="grow"></span>${(()=>{const allOpen=sh.every(x=>G.open.has(x.t.id));return `<button data-all="${allOpen?0:1}">${ic(allOpen?'chu':'chv')}${allOpen?'Свернуть все':'Раскрыть все'}</button>`})()}</div>`})()}
@@ -4621,6 +4690,8 @@ async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('di
   <div class="mact"><button class="danger" data-m="del">${ic('trash')}Удалить всё ДЗ</button><span class="grow"></span><button data-m="done">${G.done?'Снять отметку «выполнено»':ic('check')+'Отметить выполненным'}</button><button data-m="no">Закрыть</button><button class="pri" data-m="ok">Сохранить проверку</button></div>`;
   box.scrollTop=top;
   for(const i of $$('[data-cm]',w))i.oninput=()=>{G.com[i.dataset.cm]=i.value};
+  {const i=$('[data-dueed]',w);i.onchange=async()=>{const v=i.value;if(v&&!isDay(v))return;if(v){a.due=v;pub.due=v}else{delete a.due;delete pub.due}touch(s);
+   try{await Cloud.rpc('kab_put',{p_token:s.token,p_key:k,p_item:'asg:'+a.id,p_data:pub});await Cloud.pushInfo(s);toast(v?'Срок сохранён — ученик его увидит':'Срок убран');draw();if(curS===s)rerender()}catch(e){toast('Не получилось сохранить срок')}}}
   for(const i of $$('[data-pt]',w))i.oninput=()=>{if(i.value==='')delete G.pts[i.dataset.pt];else G.pts[i.dataset.pt]=+i.value};
   for(const f of $$('[data-myph]',w))f.onchange=async()=>{const id=f.dataset.myph,file=f.files[0];if(!file)return;const d=await shrinkPhoto(file);if(!d)return;const m=await markPhoto(d);(G.chk[id]=G.chk[id]||[]).push(m||d);G.chkDirty.add(id);draw()}};
  draw();
@@ -4633,7 +4704,7 @@ async function asgResults(s,a){const k=Cloud.wkey(),w=document.createElement('di
   if(d.rsol){await Bank.load();const r=data.find(x=>x.t.id===d.rsol);tutorSolution(Bank.get(d.rsol)||r.t);return}
   if(d.flt){G.flt=d.flt;return draw()}
   
-  if(d.ed==='add'){hwBuild(s,undefined,async ids=>{ids=ids.filter(id=>!pub.tasks.some(t=>t.id===id));if(!ids.length)return toast('Эти задания уже есть в ДЗ');if(await asgEdit(s,a,pub,key,{add:ids})){w.remove();asgResults(s,a)}});return}
+  if(d.ed==='add'){hwBuild(s,{ex:(pub.tasks[0]||{}).exam},async ids=>{ids=ids.filter(id=>!pub.tasks.some(t=>t.id===id));if(!ids.length)return toast('Эти задания уже есть в ДЗ');if(await asgEdit(s,a,pub,key,{add:ids})){w.remove();asgResults(s,a)}});return}
   if(d.all!==undefined){const sh=data.filter(x=>x.t.kind!=='photo');for(const x of sh)d.all==='1'?G.open.add(x.t.id):G.open.delete(x.t.id);return draw()}
   if(d.rmt){const t=pub.tasks.find(x=>x.id===d.rmt);if(pub.tasks.length<2)return toast('В ДЗ должно остаться хотя бы одно задание — лучше удалите всё ДЗ');
    if(!await sure('Убрать задание из ДЗ?',`Задание ${data.findIndex(x=>x.t.id===d.rmt)+1} (${numLabel(t.exam,t.num)}) исчезнет у ученика. Его ответ на это задание больше не будет учитываться.`,'Убрать',true))return;
@@ -4665,16 +4736,16 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
  // варианты A–F кнопками; соответствие — по строке кнопок на каждую букву
  const letters=t=>{const x=String(t.text||'');if(!/укажите букву|все верные буквы/i.test(x))return null;const L=[...new Set([...x.matchAll(/(?:^|[\s(])([A-F])\)\s/g)].map(m=>m[1]))];return L.length>=2?L:null};
  const multi=t=>/все верные буквы/i.test(String(t.text||''));
- const pairs=t=>{const x=String(t.text||''),m=/номера ответов для ([A-F](?:(?:, | и )[A-F])*)/.exec(x);if(!m)return null;const v=x.slice(x.lastIndexOf('Варианты:'));const N=[...new Set([...v.matchAll(/(?:^|\s)([1-9])\)\s/g)].map(q=>q[1]))];return N.length>=2&&/Варианты:/.test(x)?{L:m[1].match(/[A-F]/g),N}:null};
- const pv=(t,P)=>{const d=String(val(t)).replace(/[^\d_]/g,'');return P.L.map((_,i)=>/\d/.test(d[i]||'')?d[i]:'_')};
+ const pairs=pairSet;
+ const pv=(t,P)=>pairVal(val(t),P);
  // готовый к проверке ответ (в соответствии должны быть выбраны все пары)
  function full(t){const v=String(val(t)).trim(),P=pairs(t);return P?(pv(t,P).includes('_')?'':pv(t,P).join('')):v}
  const table=t=>t.exam==='ege_inf'&&(t.num==='25'||t.num==='27');
  const input=(t,x)=>{const id=esc(t.id),dis=x==='ok'||x==='open',L=letters(t),P=pairs(t),v=String(val(t));
   if(P){const c=pv(t,P);return `<div class="hwpair">${P.L.map((l,i)=>`<div role="group" aria-label="Пара для ${l}"><b>${l}</b>${P.N.map(n=>`<button type="button" data-pr="${id}" data-i="${i}" data-v="${n}" class="${c[i]===n?'on':''}" aria-pressed="${c[i]===n}"${dis?' disabled':''}>${n}</button>`).join('')}</div>`).join('')}</div>`}
   if(L){const c=v.toUpperCase();return `${multi(t)?'<p class="hint hwm">Можно выбрать несколько</p>':''}<div class="letb${multi(t)?' multi':''}" role="group" aria-label="Варианты ответа">${L.map(q=>`<button type="button" data-let="${id}" data-v="${q}" class="${c.includes(q)?'on':''}" aria-pressed="${c.includes(q)}"${dis?' disabled':''}>${q}</button>`).join('')}</div>`}
-  if(dis)return x==='ok'?`<p class="hwans">Ваш ответ: <b>${nice(v)||'—'}</b></p>`:'';
-  return table(t)?`<textarea data-ans="${id}" rows="3" placeholder="Числа через пробел, каждая строка с новой строки" autocomplete="off" spellcheck="false">${esc(v)}</textarea>`:`<input data-ans="${id}" value="${esc(v)}" placeholder="Ваш ответ" aria-label="Ваш ответ" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">`};
+  if(dis)return x==='ok'?`<p class="hwans">Твой ответ: <b>${nice(v)||'—'}</b></p>`:'';
+  return table(t)?`<textarea data-ans="${id}" rows="3" placeholder="Числа через пробел, каждая строка с новой строки" autocomplete="off" spellcheck="false">${esc(v)}</textarea>`:`<input data-ans="${id}" value="${esc(v)}" placeholder="Твой ответ" aria-label="Твой ответ" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">`};
  const chip=(t,x)=>isPh(t)?(gr.pts[t.id]!=null?`<span class="chip ok">${esc(prPts(gr.pts[t.id]))}${prCrit(t)?' из '+prCrit(t).max:''}</span>`:x==='sent'?`<span class="chip">${isSub()?'на проверке':'решение прикреплено'}</span>`:'')
   :x==='ok'?`<span class="chip ok">${ic('check')}верно</span>`:x==='bad'?'<span class="chip neg">неверно</span>':x==='open'?'<span class="chip warn">разобрано по решению</span>':x==='sent'?'<span class="chip">проверит репетитор</span>':'';
  const phHTML=t=>phs[t.id].map((p,i)=>`<span class="phi"><img src="${p}" alt="Фото решения ${i+1}" data-phz="${esc(t.id)}" data-i="${i}">${gr.pts[t.id]==null?`<button class="mini icb" data-phrm="${esc(t.id)}" data-i="${i}" title="Убрать фото" aria-label="Убрать фото ${i+1}">${ic('x')}</button>`:''}</span>`).join('');
@@ -4687,7 +4758,7 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
  const card=(t,i)=>{const x=st(t),id=esc(t.id),n=S1('att',t.id);return `<section class="panel hwt s-${x||'new'}" data-id="${id}" id="hwt-${i}"><div class="rhead"><span class="hwno">${i+1}</span><span class="chip soft">${esc(numLabel(t.exam,t.num))}</span>${chip(t,x)}${n>1?`<small class="hint" style="margin:0">попыток: ${n}</small>`:''}</div>
   ${taskBody(t,t.img?`<img class="tbig" data-timg="${id}"${img[t.id]?` src="${img[t.id]}"`:''} alt="Условие задания">`:'')}${t.file?`<p><button class="mini" data-hwfile="${id}">${ic('down')}Скачать файл ${esc(t.file.name||'')}</button></p>`:''}
   ${isPh(t)?`<div class="phs" data-phs="${id}">${phHTML(t)}</div>${gr.pts[t.id]!=null?'':`<div class="phbtns"><label class="btn">${ic('clip')}Фото решения<input type="file" accept="image/*" multiple hidden data-ph="${id}"></label><button class="btn" data-phdraw="${id}">${ic('pen')}Решить на листке</button></div>`}`:`<div class="hwin">${input(t,x)}</div>`}
-  ${x==='bad'?`<p class="hwno-t">${SHOW?'Попробуйте ещё раз или откройте решение — тогда задание закроется.':'Попробуйте ещё раз. Решение откроется после верного ответа.'}</p>`:x==='open'?`<p class="hwans">Ваш ответ: <b>${nice(S1('answers',t.id))||'—'}</b> · правильный: <b>${nice(S1('right',t.id))||'—'}</b></p>`:''}
+  ${x==='bad'?`<p class="hwno-t">${SHOW?'Попробуй ещё раз или открой решение — тогда задание закроется.':'Попробуй ещё раз. Решение откроется после верного ответа.'}</p>`:x==='open'?`<p class="hwans">Твой ответ: <b>${nice(S1('answers',t.id))||'—'}</b> · правильный: <b>${nice(S1('right',t.id))||'—'}</b></p>`:''}
   ${gr.chk[t.id]?`<div class="chkbox"><p class="rlab">Проверено репетитором</p><div class="phs" data-chkb="${id}"></div></div>`:''}${gr.com[t.id]?`<p class="hwbig">${esc(gr.com[t.id])}</p>`:''}
   ${acts(t,x)}${sol[t.id]?`<div class="hwsol">${sol[t.id]}</div>`:''}</section>`};
  const mixed=hasHand&&T.some(t=>!isPh(t));
@@ -4699,10 +4770,10 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
  const topHTML=()=>{const nb=T.filter(t=>!isPh(t)),ok=nb.filter(t=>st(t)==='ok').length,bad=T.filter(t=>st(t)==='bad');
   if(gr.done)return `<p class="hwdone">${ic('check')}Репетитор отметил домашку выполненной</p>`;
   if(isSub())return `<p class="${bad.length?'hwfix':'hwdone'}">${bad.length?'':ic('check')}Домашка сдана${nb.length?`: верно ${ok} из ${nb.length}`:''}.${bad.length?' Ошибки можно исправить прямо здесь.':hasHand?' Решения проверит репетитор.':''}</p>`;
-  return `<p class="hint" style="margin:0 0 16px;font-size:15px">${nb.length?'Впишите ответ и нажмите «Проверить» — сразу увидите результат.':''}${hasHand?' К заданиям с решением прикрепите фото или решите на листке.':''} Всё сохраняется само.</p>`};
- app.innerHTML=navHTML(`<a class="btn ghost" href="#/join/${esc(token)}">${ic('back')}Кабинет</a>`)+`<main class="wrap hw hw2"><div class="shead rise"><div><h1>${esc(a.title)}</h1></div></div><div id="hwtop" class="rise"></div>
+  return `<p class="hint" style="margin:0 0 16px;font-size:15px">${nb.length?'Впиши ответ и нажми «Проверить» — сразу увидишь результат.':''}${hasHand?' К заданиям с решением прикрепи фото или реши на листке.':''} Всё сохраняется само.</p>`};
+ app.innerHTML=navHTML(`<a class="btn ghost" href="#/join/${esc(token)}">${ic('back')}Кабинет</a>`)+`<main class="wrap hw hw2"><div class="shead rise"><div><h1>${esc(a.title)}</h1><p class="hwmeta">${T.length} ${plural(T.length,'задание','задания','заданий')}<span id="hwdue"></span></p></div></div><div id="hwtop" class="rise"></div>
   ${T.map((t,i)=>(mixed&&(!i||isPh(t)!==isPh(T[i-1]))?`<h2 class="hwsec">${isPh(t)?'С решением — проверит репетитор':'Только ответ — проверяется сразу'}</h2>`:'')+card(t,i)).join('')}<div class="hwbar" id="hwbar"></div></main>`;
- const bar=()=>{const b=$('#hwbar');if(!b)return;const n=$('.hwnav',b),x=n?n.scrollLeft:0;b.innerHTML=barHTML();$('.hwnav',b).scrollLeft=x;$('#hwtop').innerHTML=topHTML()};
+ const bar=()=>{const b=$('#hwbar');if(!b)return;const n=$('.hwnav',b),x=n?n.scrollLeft:0;b.innerHTML=barHTML();$('.hwnav',b).scrollLeft=x;$('#hwtop').innerHTML=topHTML();const du=dueInfo(a.due),d=$('#hwdue');if(du&&d)d.innerHTML=isSub()||gr.done?'':`<span class="chip ${du.cls}">${ic('clock')}${esc(du.t)}</span>`};
  const chkImgs=id=>{const n=gr.chk[id];if(n)Promise.all([...Array(n).keys()].map(i=>get(`chk:${aid}:${id}:${i}`).catch(()=>null))).then(l=>{const el=sq('data-chkb',id);if(el)el.innerHTML=l.filter(Boolean).map(p=>`<a href="${p}" target="_blank" rel="noopener"><img src="${p}" alt="Проверенное решение"></a>`).join('')})};
  const paint=(id,fx)=>{const i=T.findIndex(t=>t.id===id),el=$('#hwt-'+i);if(!el)return;el.outerHTML=card(T[i],i);if(fx)$('#hwt-'+i).classList.add(fx);chkImgs(id);bar()};
  // пока ученик печатает, карточку не перерисовываем — меняются только кнопка и номер внизу
@@ -4714,31 +4785,38 @@ async function viewHw(token,aid){const my=rid;document.title='Домашнее �
  const wasSub=()=>isSub(),party=b=>{if(!b&&isSub()){const nb=T.filter(t=>!isPh(t)),ok=nb.filter(t=>st(t)==='ok').length;toast(`Домашка сдана: верно ${ok} из ${nb.length}`,5000);if(nb.length&&ok/nb.length>=.7)confetti()}};
  const check=async id=>{const t=byId(id),v=t&&full(t);if(!v||busy.has(id)||closed(t))return;busy.add(id);const b=sq('data-chk',id);if(b){b.disabled=true;b.textContent='Проверяем…'}const w=wasSub();
   try{const r=await Cloud.rpc('kab_submit',{p_token:token,p_asg:aid,p_answers:{[id]:v},p_only:[id]});if(my!==rid)return;sub=r;if(String(val(t)).trim()===v||pairs(t)){delete draft[id];saveDraft()}
-   const x=st(t);paint(id,x==='ok'?'fxok':x==='bad'?'fxno':'');toast(x==='ok'?'Верно!':x==='bad'?'Неверно — попробуйте ещё раз':'Ответ сохранён — его проверит репетитор');party(w);
+   const x=st(t);paint(id,x==='ok'?'fxok':x==='bad'?'fxno':'');toast(x==='ok'?'Верно!':x==='bad'?'Неверно — попробуй ещё раз':'Ответ сохранён — его проверит репетитор');party(w);
    if(x==='bad'){const i=$('#hwt-'+T.indexOf(t)+' input[data-ans]');if(i&&!matchMedia('(pointer:coarse)').matches){i.focus();i.select()}}}
-  catch(e){console.warn(e);if(my===rid){paint(id);toast('Нет связи — ответ сохранён, попробуйте ещё раз')}}finally{busy.delete(id)}};
- const savePh=async(id,all,msg)=>{for(let i=0;i<4;i++)if(i<all.length||i<phs[id].length)await Cloud.rpc('kab_photo',{p_token:token,p_item:`ph:${aid}:${id}:${i}`,p_data:all[i]||null});phs[id]=all;paint(id);toast(msg+(isSub()?'. Нажмите «Отправить исправления», чтобы репетитор увидел':''))};
+  catch(e){console.warn(e);if(my===rid){paint(id);toast('Нет связи — ответ сохранён, попробуй ещё раз')}}finally{busy.delete(id)}};
+ const savePh=async(id,all,msg)=>{for(let i=0;i<4;i++)if(i<all.length||i<phs[id].length)await Cloud.rpc('kab_photo',{p_token:token,p_item:`ph:${aid}:${id}:${i}`,p_data:all[i]||null});phs[id]=all;paint(id);toast(msg+(isSub()?'. Нажми «Отправить исправления», чтобы репетитор увидел':''))};
  const send=async()=>{const miss=T.map((t,i)=>filled(t)?0:i+1).filter(Boolean);
   if(miss.length&&!isSub()&&!await sure('Сдать не всё?',`Без ответа: ${miss.slice(0,12).join(', ')}${miss.length>12?' и ещё '+(miss.length-12):''}. Их можно будет доделать и после сдачи.`,'Сдать так'))return;
   const ans={};for(const t of T)if(!isPh(t)&&!closed(t)){const v=full(t);if(v)ans[t.id]=v}const b=$('#hwsend');if(b)b.disabled=true;const w=wasSub();
   try{sub=await Cloud.rpc('kab_submit',{p_token:token,p_asg:aid,p_answers:ans});if(my!==rid)return;for(const id of Object.keys(ans))delete draft[id];saveDraft();T.forEach(t=>paint(t.id));scrollTo({top:0,behavior:prCalm()?'auto':'smooth'});if(w)toast('Исправления отправлены');else if(T.some(t=>!isPh(t)))party(w);else toast('Домашка сдана — решения проверит репетитор',5000)}
-  catch(e){console.warn(e);if(b)b.disabled=false;toast('Не получилось отправить, попробуйте ещё раз')}};
+  catch(e){console.warn(e);if(b)b.disabled=false;toast('Не получилось отправить, попробуй ещё раз')}};
  const root=$('.hw2');
  root.addEventListener('input',e=>{const i=e.target.closest('[data-ans]');if(!i)return;draft[i.dataset.ans]=i.value;typed(byId(i.dataset.ans))});
  root.addEventListener('keydown',e=>{const i=e.target.closest('input[data-ans]');if(i&&e.key==='Enter'){e.preventDefault();check(i.dataset.ans)}});
- root.addEventListener('change',async e=>{const f=e.target.closest('[data-ph]');if(!f)return;const id=f.dataset.ph,free=4-phs[id].length,files=[...f.files].slice(0,Math.max(0,free));const more=f.files.length>files.length;f.value='';if(!files.length)return toast('Можно прикрепить до 4 фото — уберите лишнее');toast('Загружаем фото…',30000);
-  try{const list=[];for(const x of files){const d=await shrinkPhoto(x);if(d)list.push(d)}if(!list.length)return toast('Это не похоже на фото — выберите картинку');await savePh(id,[...phs[id],...list],more?'Загружено, но больше 4 фото нельзя':'Фото загружено')}catch(err){console.warn(err);toast('Не получилось загрузить фото')}});
+ root.addEventListener('change',async e=>{const f=e.target.closest('[data-ph]');if(!f)return;const id=f.dataset.ph,free=4-phs[id].length,files=[...f.files].slice(0,Math.max(0,free));const more=f.files.length>files.length;f.value='';if(!files.length)return toast('Можно прикрепить до 4 фото — убери лишнее');toast('Загружаем фото…',30000);
+  try{const list=[];for(const x of files){const d=await shrinkPhoto(x);if(d)list.push(d)}if(!list.length)return toast('Это не похоже на фото — выбери картинку');await savePh(id,[...phs[id],...list],more?'Загружено, но больше 4 фото нельзя':'Фото загружено')}catch(err){console.warn(err);toast('Не получилось загрузить фото')}});
  root.addEventListener('click',async e=>{const im=e.target.closest('[data-phz]');if(im)return zoomImg(im.src,im.alt);const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
   if(d.go!=null)return go(+d.go);if(d.nx)return nextTo(T.findIndex(t=>t.id===d.nx));if(b.id==='hwsend')return send();if(d.chk)return check(d.chk);
   if(d.let||d.pr){const t=byId(d.let||d.pr);if(d.pr){const c=pv(t,pairs(t));c[+d.i]=c[+d.i]===d.v?'_':d.v;draft[t.id]=c.join('')}else{const v=String(val(t)).toUpperCase().replace(/[^A-F]/g,'');draft[t.id]=multi(t)?(v.includes(d.v)?v.replace(d.v,''):[...v+d.v].sort().join('')):d.v}
    for(const q of $$('button',b.closest('.letb,.hwpair'))){const on=d.pr?pv(t,pairs(t))[+q.dataset.i]===q.dataset.v:String(draft[t.id]).includes(q.dataset.v);q.classList.toggle('on',on);q.setAttribute('aria-pressed',on)}return typed(t)}
   if(d.hwfile){const t=byId(d.hwfile);if(t&&t.file)TaskFiles.download(t.file);return}
   if(d.hwsol){if(sol[d.hwsol]){delete sol[d.hwsol];return paint(d.hwsol)}b.disabled=true;try{await loadSol(d.hwsol);paint(d.hwsol)}catch(err){b.disabled=false;toast(err.message||'Не удалось загрузить решение')}return}
-  if(d.give){if(!gr.done&&!await sure('Открыть решение?','Задание закроется: исправить ответ в нём уже не получится. Репетитор увидит, что вы разобрали его по решению.','Открыть решение'))return;const w=wasSub();b.disabled=true;try{await loadSol(d.give,true);delete draft[d.give];saveDraft();paint(d.give);party(w)}catch(err){b.disabled=false;toast(err.message||'Не удалось загрузить решение')}return}
+  if(d.give){if(!gr.done&&!await sure('Открыть решение?','Задание закроется: исправить ответ в нём уже не получится. Репетитор увидит, что ты разобрал его по решению.','Открыть решение'))return;const w=wasSub();b.disabled=true;try{await loadSol(d.give,true);delete draft[d.give];saveDraft();paint(d.give);party(w)}catch(err){b.disabled=false;toast(err.message||'Не удалось загрузить решение')}return}
   if(d.phrm){const id=d.phrm,all=phs[id].filter((_,i)=>i!==+d.i);b.disabled=true;try{await savePh(id,all,'Фото убрано')}catch(err){b.disabled=false;toast('Не получилось убрать фото')}return}
-  if(d.phdraw){const id=d.phdraw;if(phs[id].length>=4)return toast('Можно прикрепить до 4 фото — уберите лишнее');const x=await drawSolution();if(!x)return;toast('Сохраняем решение…',30000);try{await savePh(id,[...phs[id],x],'Решение прикреплено')}catch(err){console.warn(err);toast('Не получилось сохранить решение')}}});
+  if(d.phdraw){const id=d.phdraw;if(phs[id].length>=4)return toast('Можно прикрепить до 4 фото — убери лишнее');const x=await drawSolution();if(!x)return;toast('Сохраняем решение…',30000);try{await savePh(id,[...phs[id],x],'Решение прикреплено')}catch(err){console.warn(err);toast('Не получилось сохранить решение')}}});
  bar();for(const t of T){chkImgs(t.id);if(t.img)get('timg:'+t.id).then(d=>{if(d){img[t.id]=d;const el=sq('data-timg',t.id);if(el)el.src=d}}).catch(()=>{});
   if(isPh(t))Promise.all([0,1,2,3].map(i=>get(`ph:${aid}:${t.id}:${i}`).catch(()=>null))).then(l=>{l=l.filter(Boolean);if(l.length&&my===rid){phs[t.id]=l;paint(t.id)}})}}
+/* соответствие: для каждой буквы — ряд номеров; незаполненная пара в ответе — «_» */
+function pairSet(t){const x=String(t.text||''),m=/номера ответов для ([A-F](?:(?:, | и )[A-F])*)/.exec(x);if(!m||!/Варианты:/.test(x))return null;const N=[...new Set([...x.slice(x.lastIndexOf('Варианты:')).matchAll(/(?:^|\s)([1-9])\)\s/g)].map(q=>q[1]))];return N.length>=2?{L:m[1].match(/[A-F]/g),N}:null}
+const pairVal=(v,P)=>{const d=String(v).replace(/[^\d_]/g,'');return P.L.map((_,i)=>/\d/.test(d[i]||'')?d[i]:'_')};
+function pairPick(t,val,dis){const P=pairSet(t);if(!P)return'';const c=pairVal(val,P);return `<div class="hwpair" data-pfor="${esc(t.id)}">${P.L.map((l,i)=>`<div role="group" aria-label="Пара для ${l}"><b>${l}</b>${P.N.map(n=>`<button type="button" data-pp="${i}" data-v="${n}" class="${c[i]===n?'on':''}" aria-pressed="${c[i]===n}"${dis?' disabled':''}>${n}</button>`).join('')}</div>`).join('')}</div>`}
+{const paint=(g,v)=>{for(const y of g.querySelectorAll('[data-pp]')){const on=v[+y.dataset.pp]===y.dataset.v;y.classList.toggle('on',on);y.setAttribute('aria-pressed',on)}},rows=g=>({L:[...g.children]});
+ document.addEventListener('click',e=>{const b=e.target.closest('.hwpair[data-pfor] [data-pp]');if(!b||b.disabled)return;const g=b.closest('.hwpair'),i=document.querySelector(`[data-pa="${CSS.escape(g.dataset.pfor)}"]`);if(!i||i.disabled)return;const c=pairVal(i.value,rows(g)),k=+b.dataset.pp;c[k]=c[k]===b.dataset.v?'_':b.dataset.v;i.value=c.every(x=>x==='_')?'':c.join('');i.dispatchEvent(new Event('input',{bubbles:true}))});
+ document.addEventListener('input',e=>{const i=e.target.closest&&e.target.closest('[data-pa]');if(!i)return;const g=document.querySelector(`.hwpair[data-pfor="${CSS.escape(i.dataset.pa)}"]`);if(g)paint(g,pairVal(i.value,rows(g)))})}
 /* кнопки A B C D для заданий с выбором: один ответ — одна буква, «несколько ответов» — переключатели */
 function letPick(t,val,dis){const txt=String(t.text||'');const L=[...new Set([...txt.matchAll(/(?:^|\n)([A-F])\)\s/g)].map(m=>m[1]))];if(L.length<2)return'';
  const multi=t.sub==='Несколько ответов'||/все верные буквы/i.test(txt),v=String(val).toUpperCase();
@@ -4843,7 +4921,8 @@ Object.assign(A,{
 async function chooseStudent(){if(!S.students.length){toast('Сначала добавьте ученика');return null}const w=document.createElement('div');w.className='modal';
  w.innerHTML=`<div class="mbox"><h2>Кому назначить?</h2><div class="slist">${S.students.map(s=>`<button data-sid="${s.id}">${avatar(s.name)}<span>${esc(s.name)}</span></button>`).join('')}</div><div class="mact"><button data-m="no">Отмена</button></div></div>`;document.body.appendChild(w);
  return new Promise(r=>w.addEventListener('click',e=>{const b=e.target.closest('[data-sid]');if(b){w.remove();r(S.students.find(s=>s.id===b.dataset.sid))}else if(e.target===w||e.target.closest('[data-m=no]')){w.remove();r(null)}}))}
-async function asgStatus(s){if(!Cloud.on||!(s.asgs||[]).length)return;for(const a of s.asgs.slice(0,12)){try{const sub=await Cloud.rpc('kab_get',{p_token:s.token,p_item:'sub:'+a.id});const el=$(`[data-asg="${a.id}"]`);if(el)el.innerHTML=sub&&sub.part?`<span class="chip warn">решает: верно ${sub.score} из ${sub.total}</span>`:sub?`<span class="chip ok">сдано: ${sub.score} из ${sub.total}</span>`:'<span class="chip">не сдано</span>'}catch(_){}}}
+async function asgStatus(s){if(!Cloud.on)return;await Promise.all((s.asgs||[]).slice(0,20).map(async a=>{try{const [sub,gr]=await Promise.all(['sub:','grade:'].map(p=>Cloud.rpc('kab_get',{p_token:s.token,p_item:p+a.id})));const el=$(`[data-asg="${a.id}"]`);if(!el)return;const st=hwState(sub,gr,a),x=dueInfo(a.due),open=st.k==='new'||st.k==='part';
+ el.innerHTML=(x&&open&&x.n<0?'<span class="chip neg">просрочено</span>':lateSub(sub,a)?'<span class="chip soft">позже срока</span>':'')+`<span class="chip ${st.cls==='neg'?'soft':st.cls}">${esc(st.t)}</span>`}catch(_){}}))}
 
 /* ---------- файлы к заданиям: создаются по «зерну» прямо в браузере ---------- */
 // Один и тот же код работает в браузере (скачать файл) и в генераторе базы (посчитать ответ).
@@ -4908,18 +4987,18 @@ async function viewPractice(token,ex,mode,arg){const my=rid;PR.token=token;PR.st
  <div class="shead rise"><div><h1>Тренажёр</h1></div>${skChip(cat.days,true)}</div>
  ${exams.length>1?`<div class="extabs rise">${exams.map(k=>`<a class="${k===ex?'act':''}" href="#/practice/${esc(token)}/${k}">${esc((EXAMS[k]||{t:k}).t)}</a>`).join('')}</div>`:`<p class="hint rise" style="margin:-6px 0 18px;font-size:15px">${esc(E.t)}</p>`}
  ${PV.html(token)}<section class="prtop rise"><div class="ring" style="--p:${pc}"><b>${ok&&pc<1?'<1':pc}%</b><small>решено</small></div>
-  <div class="prtxt"><h2>${ok?`Решено верно ${ok} из ${tot}`:'Начнём!'}</h2><p>${tried?`Точность ${acc}%. ${wrongN?`Ошибок, которые стоит разобрать: ${wrongN}.`:'Ошибок нет — так держать.'}`:(EXAMS[ex]&&EXAMS[ex].topic?'Выберите тему':'Выберите номер')+' ниже или нажмите «Продолжить» — тренажёр сам подберёт, с чего начать.'}</p></div>
+  <div class="prtxt"><h2>${ok?`Решено верно ${ok} из ${tot}`:'Начнём!'}</h2><p>${tried?`Точность ${acc}%. ${wrongN?`Ошибок, которые стоит разобрать: ${wrongN}.`:'Ошибок нет — так держать.'}`:(EXAMS[ex]&&EXAMS[ex].topic?'Выбери тему':'Выбери номер')+' ниже или нажми «Продолжить» — тренажёр сам подберёт, с чего начать.'}</p></div>
   ${nextN?`<a class="btn pri prgo" href="${url('n',nextN.n)}">${ic('play',1)}<span>Продолжить<small>${esc(numLabel(ex,nextN.n))}${numTitle(ex,nextN.n)&&!(EXAMS[ex]&&EXAMS[ex].topic)?' · '+esc(numTitle(ex,nextN.n)):''}</small></span></a>`:''}</section>
  ${(()=>{const F=Object.entries(cat.fb||{}).map(([id,f])=>({id,f,p:(cat.progress||{})[id]})).filter(x=>x.p&&x.p[4]===ex).sort((a,b)=>b.f.at-a.f.at).slice(0,5);if(!F.length)return '';
-  return `<section class="prchk rise"><h3>${ic('check')}Репетитор проверил ваши решения</h3><ul>${F.map(x=>`<li><a href="${url('n',x.p[5])}" data-a="prfocus" data-id="${esc(x.id)}"><span class="chip">${esc(numLabel(ex,x.p[5]))}</span><span class="grow">${esc(x.f.com||'Посмотрите пометки на фото')}</span><b class="${x.f.ok?'ok':'no'}">${x.f.pts!=null?prPts(x.f.pts):x.f.ok?'верно':'есть ошибки'}</b></a></li>`).join('')}</ul></section>`})()}
+  return `<section class="prchk rise"><h3>${ic('check')}Репетитор проверил твои решения</h3><ul>${F.map(x=>`<li><a href="${url('n',x.p[5])}" data-a="prfocus" data-id="${esc(x.id)}"><span class="chip">${esc(numLabel(ex,x.p[5]))}</span><span class="grow">${esc(x.f.com||'Посмотри пометки на фото')}</span><b class="${x.f.ok?'ok':'no'}">${x.f.pts!=null?prPts(x.f.pts):x.f.ok?'верно':'есть ошибки'}</b></a></li>`).join('')}</ul></section>`})()}
  ${(()=>{const rv=(cat.review||{})[ex];if(!rv||(!rv.due&&!rv.wait))return'';
-  if(rv.due)return `<section class="prrev rise"><span class="mi">${ic('redo')}</span><div><b>Пора повторить: ${rv.due} ${plural(rv.due,'задание','задания','заданий')}</b><span>Задачи, в которых вы ошиблись пару дней назад. Решите их снова, чтобы закрепить.</span></div><a class="btn pri" href="${url('c',`nums=${nums.join(',')}&per=10&pick=review&tm=0&t=Повторение`)}">Повторить</a></section>`;
+  if(rv.due)return `<section class="prrev rise"><span class="mi">${ic('redo')}</span><div><b>Пора повторить: ${rv.due} ${plural(rv.due,'задание','задания','заданий')}</b><span>Задачи, в которых ты ошибся пару дней назад. Реши их снова, чтобы закрепить.</span></div><a class="btn pri" href="${url('c',`nums=${nums.join(',')}&per=10&pick=review&tm=0&t=Повторение`)}">Повторить</a></section>`;
   const d=Math.max(1,Math.ceil((rv.next-Date.now())/864e5));return `<p class="prrevsoon rise">${ic('redo')}Следующее повторение — ${d===1?'завтра':'через '+d+' '+plural(d,'день','дня','дней')}: ${rv.wait} ${plural(rv.wait,'задание','задания','заданий')} с ошибками ${rv.wait%10===1&&rv.wait%100!==11?'вернётся само':'вернутся сами'}.</p>`})()}
  <section class="prmodes rise">
   ${ENT?`<a class="prmode exam" href="${url('c',entCfg)}"><span class="mi">${ic('clock')}</span><b>Пробный ЕНТ</b><span>40 заданий как на настоящем тесте: 25 с одним ответом, 5 по тексту, 5 на соответствие и 5 с несколькими ответами. 80 минут, до 50 баллов.</span></a>`:`<a class="prmode exam" href="${url('c',examCfg)}" data-a="prexam"><span class="mi">${ic('clock')}</span><b>Пробный экзамен</b><span>По одному заданию на каждый номер${PR_EXAM_MIN[ex]?`, таймер ${prDur(PR_EXAM_MIN[ex])}`:''}. Ответы проверяются в конце.</span></a>`}
-  <button class="prmode" data-a="prbuild"><span class="mi">${ic('plus')}</span><b>Собрать свой вариант</b><span>Выберите номера, сколько заданий на каждый и нужен ли таймер.</span></button>
-  ${wrongN?`<a class="prmode fix" href="${url('c',`nums=${nums.join(',')}&per=5&pick=wrong&tm=0&t=Работа над ошибками`)}"><span class="mi">${ic('pen')}</span><b>Работа над ошибками</b><span>${wrongN} ${plural(wrongN,'задание','задания','заданий')}, где ответ был неверным. Попробуйте ещё раз.</span></a>`
-   :`<div class="prmode off"><span class="mi">${ic('pen')}</span><b>Работа над ошибками</b><span>Здесь соберутся задания, в которых вы ошиблись.</span></div>`}
+  <button class="prmode" data-a="prbuild"><span class="mi">${ic('plus')}</span><b>Собрать свой вариант</b><span>Выбери номера, сколько заданий на каждый и нужен ли таймер.</span></button>
+  ${wrongN?`<a class="prmode fix" href="${url('c',`nums=${nums.join(',')}&per=5&pick=wrong&tm=0&t=Работа над ошибками`)}"><span class="mi">${ic('pen')}</span><b>Работа над ошибками</b><span>${wrongN} ${plural(wrongN,'задание','задания','заданий')}, где ответ был неверным. Попробуй ещё раз.</span></a>`
+   :`<div class="prmode off"><span class="mi">${ic('pen')}</span><b>Работа над ошибками</b><span>Здесь соберутся задания, в которых ты ошибся.</span></div>`}
  </section>
  <div id="mkslot">${(MK.url=url,MK.data&&MK.tok===token?mkSectionHTML(ex,url):'')}</div>
  ${vars.length?`<section class="panel rise"><h3>Варианты прошлых лет и демоверсии</h3><div class="vlist">${vars.map(v=>`<a class="vitem" href="${url('v',v.name)}"><b>${esc(v.name)}</b><small>${v.n} ${plural(v.n,'задание','задания','заданий')}</small></a>`).join('')}</div></section>`:''}
@@ -4958,7 +5037,7 @@ function prTaskHTML(t,i,variant){const done=PR.res[t.id];return `<section class=
   <div class="rhead">${variant&&!t.vn?`<b>${i+1}.</b>`:''}<span class="chip${t.vn?' vnum':''}">${esc(t.vn?'Задание '+t.vn:numLabel(t.exam,t.num))}</span>${t.sub?`<span class="chip soft">${esc(t.sub)}</span>`:''}${t.kind==='photo'?'<span class="chip warn">развёрнутый ответ</span>':''}<span class="grow"></span>${done?(done.max&&done.pts===1&&!done.ok?'<span class="chip warn">1 балл из 2</span>':done.pts!=null&&prCrit(t)?`<span class="chip ${done.ok?'ok':done.pts?'warn':'neg'}">${prPts(done.pts)} из ${prCrit(t).max}</span>`:done.ok===true?'<span class="chip ok">верно</span>':done.ok===false?'<span class="chip neg">неверно</span>':''):''}</div>
   ${taskBody(t,t.img?`<img class="tbig" src="${prImg(t.id)}" alt="Условие задания" loading="lazy">`:'')}
   ${t.file?`<p><button class="mini" data-a="prfile" data-id="${esc(t.id)}">${ic('down')}Скачать файл ${esc(t.file.name||'')}</button></p>`:''}
-  ${t.kind==='photo'?(PR.mode==='m'?(PR.fin?'':'<p class="hint">Решите на листе. Ответ и критерии оценки откроются после завершения пробника.</p>'):`<p class="hint">Решите на листе или в редакторе, затем откройте ответ и честно отметьте результат.</p>${PR.student?prAttHTML(t.id):''}`):`<div class="form"><input data-pa="${esc(t.id)}" placeholder="${t.kind==='choice'?(t.sub==='Несколько ответов'?'Буквы ответа, например AC':'Буква ответа'):'Ваш ответ'}" autocomplete="off" value="${esc(done&&done.given||'')}"${done&&!variant?' disabled':''}></div>${t.kind==='choice'?letPick(t,done&&done.given||'',!!(done&&!variant)):''}`}
+  ${t.kind==='photo'?(PR.mode==='m'?(PR.fin?'':'<p class="hint">Реши на листе. Ответ и критерии оценки откроются после завершения пробника.</p>'):`<p class="hint">Реши на листе или в редакторе, затем открой ответ и честно отметь результат.</p>${PR.student?prAttHTML(t.id):''}`):`<div class="form"><input data-pa="${esc(t.id)}" placeholder="${t.kind==='choice'?(t.sub==='Несколько ответов'?'Буквы ответа, например AC':'Буква ответа'):'Твой ответ'}" autocomplete="off" value="${esc(done&&done.given||'')}"${done&&!variant?' disabled':''}></div>${t.kind==='choice'?letPick(t,done&&done.given||'',!!(done&&!variant)):pairPick(t,done&&done.given||'',!!(done&&!variant))}`}
   <div class="prfb" id="fb-${esc(t.id)}">${done?prFeedback(t,done):''}</div></section>`}
 /* самопроверка заданий с развёрнутым ответом: кратко по критериям ЕГЭ/ОГЭ (своими словами, не дословно ФИПИ) */
 const PR_TWO=['Решение верное и обоснованное, ответ верный','Ход решения верный, но есть вычислительная ошибка или недочёт в обосновании'];
@@ -4973,20 +5052,20 @@ const PR_CRIT={ege_prof:{13:['Верно решены оба пункта: ур�
 function prCrit(t){const c=(PR_CRIT[t.exam]||{})[parseInt(t.num,10)];return c?{max:c.length,lv:c}:null}
 const prPts=n=>n+' '+plural(n,'балл','балла','баллов');
 function prFeedback(t,r){if(PR.mode==='m'&&PR.fin&&t.kind==='photo')return mkP2HTML(t,r);if(!r||(!r.shown&&r.ok==null))return'';return `${r.ok===false||t.kind==='photo'||r.shown?ansHTML(r,t):''}${solHTML(r)}
- ${t.kind==='photo'&&r.self==null?prSelfHTML(t):''}${t.kind==='photo'&&r.pts!=null&&prCrit(t)?`<p class="selfres">Ваша оценка: <b>${prPts(r.pts)} из ${prCrit(t).max}</b></p>`:''}`}
+ ${t.kind==='photo'&&r.self==null?prSelfHTML(t):''}${t.kind==='photo'&&r.pts!=null&&prCrit(t)?`<p class="selfres">Твоя оценка: <b>${prPts(r.pts)} из ${prCrit(t).max}</b></p>`:''}`}
 /* вторая часть пробника: проверить самому по критериям или отправить решение репетитору */
 function mkP2HTML(t,r){r=r||{};const id=esc(t.id),mx=mkMaxOf(t);
  if(r.via==='tutor'){const g=mkTg(t.id,MK.start);
   if(g){const p=mkTgPts(g,mx);return `<div class="p2st ok"><span class="p2i">${ic('check')}</span><div><b>Проверено репетитором: ${prPts(p)} из ${mx}</b><span>Балл уже учтён в результате пробника.</span></div></div>${ansHTML(r,t)}${solHTML(r)}${PR.student?prAttHTML(t.id):''}`}
   const n=(PR.att[t.id]||[]).filter(f=>f.by!=='t').length;
-  return `<div class="p2st ${n?'wait':'todo'}"><span class="p2i">${ic(n?'clock':'clip')}</span><div><b>${n?'Отправлено репетитору — ждёт проверки':'Прикрепите фото или файл с решением'}</b><span>${n?'Когда репетитор поставит баллы, результат пробника обновится сам. Ответ и решение откроются после проверки.':'Сфотографируйте лист с решением или загрузите файл — репетитор увидит его у себя и проверит.'}</span></div></div>
+  return `<div class="p2st ${n?'wait':'todo'}"><span class="p2i">${ic(n?'clock':'clip')}</span><div><b>${n?'Отправлено репетитору — ждёт проверки':'Прикрепи фото или файл с решением'}</b><span>${n?'Когда репетитор поставит баллы, результат пробника обновится сам. Ответ и решение откроются после проверки.':'Сфотографируй лист с решением или загрузи файл — репетитор увидит его у себя и проверит.'}</span></div></div>
    ${PR.student?prAttHTML(t.id):''}<p class="p2sw"><button class="mini ghost" data-a="mkvia" data-id="${id}" data-v="self">Передумал(а) — проверю сам(а)</button></p>`}
- if(r.via==='self'||r.self!=null)return `${ansHTML(r,t)}${solHTML(r)}${r.self==null?prSelfHTML(t):r.pts!=null&&prCrit(t)?`<p class="selfres">Ваша оценка: <b>${prPts(r.pts)} из ${prCrit(t).max}</b> <button class="mini ghost" data-a="mkvia" data-id="${id}" data-v="self">Оценить заново</button></p>`:''}
+ if(r.via==='self'||r.self!=null)return `${ansHTML(r,t)}${solHTML(r)}${r.self==null?prSelfHTML(t):r.pts!=null&&prCrit(t)?`<p class="selfres">Твоя оценка: <b>${prPts(r.pts)} из ${prCrit(t).max}</b> <button class="mini ghost" data-a="mkvia" data-id="${id}" data-v="self">Оценить заново</button></p>`:''}
   ${r.self==null&&PR.student?`<p class="p2sw"><button class="mini ghost" data-a="mkvia" data-id="${id}" data-v="tutor">Лучше отправлю репетитору</button></p>`:''}`;
  return `<div class="p2ch"><p>Как проверить это задание?</p><div class="sgb p2two"><button data-a="mkvia" data-id="${id}" data-v="self"><b>${ic('eye')}Проверю сам(а)</b><span>Откроются ответ и решение, оценю себя по критериям ФИПИ</span></button>${PR.student?`<button data-a="mkvia" data-id="${id}" data-v="tutor"><b>${ic('clip')}Отправлю репетитору</b><span>Прикреплю фото или файл решения — репетитор проверит и поставит баллы</span></button>`:''}</div></div>`}
 function prSelfHTML(t){const c=prCrit(t),id=esc(t.id);
- if(!c)return `<div class="selfg"><p>Сравните своё решение с решением выше и честно отметьте результат.</p><div class="sgb"><button data-a="prself" data-id="${id}" data-v="1" data-max="1"><b>Решил верно</b><span>Ответ и ход решения совпадают</span></button><button data-a="prself" data-id="${id}" data-v="0" data-max="1"><b>Ошибся</b><span>Решение или ответ отличаются</span></button></div></div>`;
- return `<div class="selfg"><p>Сравните решение с образцом и поставьте себе баллы, как эксперт на экзамене:</p><div class="sgb">${c.lv.map((txt,i)=>{const v=c.max-i;return `<button data-a="prself" data-id="${id}" data-v="${v}" data-max="${c.max}"><b>${prPts(v)}</b><span>${esc(txt)}</span></button>`}).join('')}<button data-a="prself" data-id="${id}" data-v="0" data-max="${c.max}"><b>0 баллов</b><span>Решение не подходит ни под один пункт выше</span></button></div></div>`}
+ if(!c)return `<div class="selfg"><p>Сравни своё решение с решением выше и честно отметь результат.</p><div class="sgb"><button data-a="prself" data-id="${id}" data-v="1" data-max="1"><b>Решил верно</b><span>Ответ и ход решения совпадают</span></button><button data-a="prself" data-id="${id}" data-v="0" data-max="1"><b>Ошибся</b><span>Решение или ответ отличаются</span></button></div></div>`;
+ return `<div class="selfg"><p>Сравни решение с образцом и поставь себе баллы, как эксперт на экзамене:</p><div class="sgb">${c.lv.map((txt,i)=>{const v=c.max-i;return `<button data-a="prself" data-id="${id}" data-v="${v}" data-max="${c.max}"><b>${prPts(v)}</b><span>${esc(txt)}</span></button>`}).join('')}<button data-a="prself" data-id="${id}" data-v="0" data-max="${c.max}"><b>0 баллов</b><span>Решение не подходит ни под один пункт выше</span></button></div></div>`}
 /* собранный вариант живёт в браузере: после обновления страницы — те же задания, ответы и таймер */
 const PV={
  all(tok){try{const l=JSON.parse(localStorage.getItem('pvar:'+tok)||'[]');return Array.isArray(l)?l:[]}catch(e){return []}},
@@ -5086,14 +5165,14 @@ function mkDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex,m=
    <div class="mkhero"><span class="mkbig ${mkTk(m)}${(m.stub||'').length>3?' long':''}"><small>${esc(m.cap||'вариант')}</small><b>${esc(mkStub(m))}</b><i>${esc(/^oge/.test(PR.ex)?'ОГЭ':'ЕГЭ')}</i></span><div><p class="mkexam">${esc(E.t)}</p><h1>${esc(m.name.replace(/\s*·\s*Школа Пифагора$/,''))}</h1><p class="mksrc">${esc(m.src||'')}</p></div></div>
    <div class="mkstats"><div><b>${L.length}</b><span>${plural(L.length,'задание','задания','заданий')}</span></div><div><b>${prDur(min)}</b><span>на всю работу</span></div><div><b>${maxP}</b><span>${plural(maxP,'первичный балл','первичных балла','первичных баллов')} максимум</span></div></div>
    <ol class="mkrules"><li><b>Часть 1 — ${p1} ${plural(p1,'задание','задания','заданий')} с кратким ответом.</b> ${/inf/.test(ex)?'Ответ — число, слово или последовательность символов, как просят в условии.':'Ответ — целое число или десятичная дробь через запятую.'} Проверка — после завершения, как на экзамене.</li>
-    ${p2?`<li><b>Часть 2 — ${p2} ${plural(p2,'задание','задания','заданий')} ${ex==='oge_inf'?'на компьютере':'с развёрнутым ответом'}.</b> ${ex==='oge_inf'?'Выполните одно из заданий 13.1 или 13.2 (засчитывается лучшее), затем 14–16 — в редакторе, таблице и Кумире или Python. После завершения сами оцените работу по критериям или отправьте файлы репетитору.':'Решайте на листе. После завершения проверьте себя по критериям ФИПИ или отправьте фото решения репетитору.'}</li>`:''}
+    ${p2?`<li><b>Часть 2 — ${p2} ${plural(p2,'задание','задания','заданий')} ${ex==='oge_inf'?'на компьютере':'с развёрнутым ответом'}.</b> ${ex==='oge_inf'?'Выполни одно из заданий 13.1 или 13.2 (засчитывается лучшее), затем 14–16 — в редакторе, таблице и Кумире или Python. После завершения сам оцени работу по критериям или отправьте файлы репетитору.':'Решай на листе. После завершения проверь себя по критериям ФИПИ или отправь фото решения репетитору.'}</li>`:''}
     <li><b>Таймер запустится сразу.</b> Ответы сохраняются: если закрыть страницу, можно продолжить с того же места. Когда время выйдет, работа завершится сама.</li></ol>
    <div class="mkgo2"><button class="pri big" data-a="mkstart">${ic('play',1)}Начать пробник</button><label class="mknotm"><input type="checkbox" id="mknotm"> Без таймера</label></div></section>
-   ${R.length?`<section class="panel rise mkhist"><h3>Ваши попытки</h3>${mkHistHTML(ex,R)}</section>`:''}</main>`;return}
+   ${R.length?`<section class="panel rise mkhist"><h3>Твои попытки</h3>${mkHistHTML(ex,R)}</section>`:''}</main>`;return}
  if(MK.stage==='exam'){const done=t=>{const i=$(`[data-pa="${CSS.escape(t.id)}"]`);return i&&i.value.trim()};
   app.innerHTML=navHTML(back)+`<main class="wrap hw mk"><div class="mkbar"><div class="mkbt"><b>${esc(m.name.replace(/\s*·\s*Школа Пифагора$/,''))}</b><small id="mkcnt"></small></div>${PR.deadline?`<div class="prtimer" id="prtimer">${ic('clock')}<b>${prLeft()}</b></div>`:''}<button class="pri" data-a="mkfinish">Завершить</button></div>
    <nav class="mknav" aria-label="Номера заданий">${L.map(t=>`<button data-a="mkgo" data-id="${esc(t.id)}" class="${t.kind==='photo'?'p2':''}" title="Задание ${esc(t.vn)}">${esc(t.vn)}</button>`).join('')}</nav>
-   ${L.map((t,i)=>(i===L.length-p2&&p2?`<h2 class="mkpart">Часть 2 <small>${L.some(mkAlt)?'выполните одно из заданий 13.1 или 13.2 — засчитывается лучшее. ':''}решения записывайте на листе — ответы и критерии откроются после завершения</small></h2>`:i===0?`<h2 class="mkpart">Часть 1 <small>${/inf/.test(PR.ex)?'краткий ответ':'краткий ответ — целое число или десятичная дробь'}${matchMedia('(pointer:coarse)').matches?'. Нажмите на условие, чтобы увеличить':''}</small></h2>`:'')+prTaskHTML(t,i,true)).join('')}
+   ${L.map((t,i)=>(i===L.length-p2&&p2?`<h2 class="mkpart">Часть 2 <small>${L.some(mkAlt)?'выполни одно из заданий 13.1 или 13.2 — засчитывается лучшее. ':''}решения записывай на листе — ответы и критерии откроются после завершения</small></h2>`:i===0?`<h2 class="mkpart">Часть 1 <small>${/inf/.test(PR.ex)?'краткий ответ':'краткий ответ — целое число или десятичная дробь'}${matchMedia('(pointer:coarse)').matches?'. Нажми на условие, чтобы увеличить':''}</small></h2>`:'')+prTaskHTML(t,i,true)).join('')}
    <div class="prnav"><button class="pri" data-a="mkfinish" style="height:50px;padding:0 26px">${ic('check')}Завершить и посмотреть результат</button><button class="ghost" data-a="mkquit">Выйти без результата</button></div></main>`;
   const D=MK.draft||{};for(const i of $$('[data-pa]')){if(D[i.dataset.pa])i.value=D[i.dataset.pa];i.addEventListener('input',()=>{mkDraftSave();mkCnt()})}MK.draft=null;mkCnt();
   const my=rid;clearInterval(PR.tick);if(PR.deadline)PR.tick=setInterval(()=>{const el=$('#prtimer');if(my!==rid||!el)return clearInterval(PR.tick);
@@ -5109,7 +5188,7 @@ function mkDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex,m=
    <div class="mkchips"><span><b>${T.prim}</b> из ${T.max} первичных</span><span>часть 1: <b>${T.p1}</b> из ${T.p1m}</span>${T.p2n?`<span>часть 2: <b>${T.p2}</b> из ${T.p2m}${T.p2done<T.p2n?' *':''}</span>`:''}${dur?`<span>${ic('clock')}${dm>=60?Math.floor(dm/60)+' ч '+(dm%60)+' мин':dm<1?'меньше минуты':dm+' мин'}</span>`:''}${dl!=null?`<span class="dl ${dl>0?'up':dl<0?'down':''}">${dl>0?'+':''}${dl} к прошлой попытке</span>`:''}</div>
    ${S.min&&!S.approx?`<p class="mknote">${S.pass?'Минимальный порог':'До минимального порога'} — ${S.min} баллов. Перевод по шкале прошлого года, на экзамене шкала может немного отличаться.</p>`:S.approx?`<p class="mknote">В этом варианте ${T.max} первичных баллов — тестовый балл посчитан примерно, по шкале прошлого года.</p>`:`<p class="mknote">Оценка по шкале прошлого года.${ex==='oge_math'?' На экзамене для «3» нужно ещё не меньше 2 баллов за геометрию.':''}</p>`}
    ${T.p2done<T.p2n?(()=>{const w=PR.list.filter(t=>t.kind==='photo'&&(PR.res[t.id]||{}).via==='tutor'&&mkPts(t,PR.res[t.id])==null).length,o=T.p2n-T.p2done-w;
-    return `<p class="mkwarn">${ic('pen')}* ${o?`Вторая часть: выберите для каждого задания — проверить самому или отправить репетитору. Не оценено: ${o}.`:''}${o&&w?' ':''}${w?`У репетитора на проверке: ${w}. Балл обновится после проверки.`:''}</p>`})():''}</div></section>
+    return `<p class="mkwarn">${ic('pen')}* ${o?`Вторая часть: выбери для каждого задания — проверить самому или отправить репетитору. Не оценено: ${o}.`:''}${o&&w?' ':''}${w?`У репетитора на проверке: ${w}. Балл обновится после проверки.`:''}</p>`})():''}</div></section>
   <section class="panel rise mkblank"><h3>Бланк ответов</h3><div class="mkcells">${PR.list.map(t=>{const r=PR.res[t.id],p=mkPts(t,r),mx=mkMaxOf(t);const c=p==null?'wait':p>=mx?'ok':p>0?'half':'no';
    return `<button data-a="mkgo" data-id="${esc(t.id)}" class="${c}${t.kind==='photo'?' p2':''}"><b>${esc(t.vn)}</b><small>${p==null?((PR.res[t.id]||{}).via==='tutor'?'у репетитора':'оценить'):p+'/'+mx}</small></button>`}).join('')}</div>
    <p class="mklegend"><i class="ok"></i>верно<i class="half"></i>частично<i class="no"></i>неверно<i class="wait"></i>ждёт проверки</p></section>
@@ -5148,11 +5227,11 @@ Object.assign(A,{
 function prDraw(){setTimeout(()=>PR.anim=false,0);const tok=PR.token,ex=PR.ex;const back=`<a class="btn ghost" href="#/practice/${esc(tok)}/${ex}">${ic('back')}<span class="nl">Тренажёр</span></a>`;
  if(PR.mode==='n'){const t=PR.list[PR.i];const solved=PR.list.filter(x=>(PR.cat.progress[x.id]||[])[0]).length;
   const subs=[...new Set((PR.all||[]).map(x=>x.sub).filter(Boolean))];
-  const subBar=subs.length>1?`<div class="subbar${PR.anim?' rise':''}"><button class="${PR.sub?'':'act'}" data-a="prsub" data-v="">Все типы</button>${subs.map(x=>{const a=PR.all.filter(y=>y.sub===x),ok=a.filter(y=>(PR.cat.progress[y.id]||[])[0]).length;return `<button class="${PR.sub===x?'act':''}" data-a="prsub" data-v="${esc(x)}">${esc(x)}<i>${ok}/${a.length}</i></button>`}).join('')}</div>`:'';
-  app.innerHTML=navHTML(back)+`<main class="wrap hw"><div class="shead${PR.anim?' rise':''}"><div><h1>${esc(PR.title)}</h1><p class="hint" style="margin:8px 0 0;font-size:15px">Задание ${PR.i+1} из ${PR.list.length} · решено верно: ${solved}</p></div></div>${subBar}
+  const subBar=subs.length>1?`<details class="subd${PR.anim?' rise':''}"><summary><span>Тип задания: <b>${esc(PR.sub||'все')}</b></span>${ic('chv')}</summary><div class="subbar"><button class="${PR.sub?'':'act'}" data-a="prsub" data-v="">Все типы</button>${subs.map(x=>{const a=PR.all.filter(y=>y.sub===x),ok=a.filter(y=>(PR.cat.progress[y.id]||[])[0]).length;return `<button class="${PR.sub===x?'act':''}" data-a="prsub" data-v="${esc(x)}">${esc(x)}<i>${ok}/${a.length}</i></button>`}).join('')}</div></details>`:'';
+  app.innerHTML=navHTML(back)+`<main class="wrap hw"><div class="shead${PR.anim?' rise':''}"><div><h1>${esc(PR.title)}</h1><p class="hint" style="margin:8px 0 0;font-size:15px">Задание ${PR.i+1} · решено верно ${solved} из ${PR.list.length}</p></div></div>${subBar}
    ${t?prTaskHTML(t,PR.i,false):'<p class="panel empty">Заданий нет.</p>'}
    <div class="prnav${PR.anim?' rise':''}"><button data-a="prprev"${PR.i?'':' disabled'}>${ic('left')}Назад</button>${t&&t.kind!=='photo'&&!PR.res[t.id]?`<button class="pri" data-a="prcheck">Проверить</button><button data-a="prshow">Показать ответ</button>`:t&&t.kind==='photo'&&!PR.res[t.id]?`<button class="pri" data-a="prshow">Показать ответ</button>`:''}<span class="grow"></span><button data-a="prnext"${PR.i<PR.list.length-1?'':' disabled'}>Дальше${ic('right')}</button></div></main>`;
-  const inp=$('[data-pa]');if(inp&&!inp.disabled){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')A.prcheck()}}return}
+  const inp=$('[data-pa]');if(inp&&!inp.disabled){if(!matchMedia('(pointer:coarse)').matches)inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')A.prcheck()}}return}
  const fin=PR.fin;const short=PR.list.filter(t=>t.kind!=='photo');const score=short.filter(t=>PR.res[t.id]&&PR.res[t.id].ok).length;
  app.innerHTML=navHTML(back)+`<main class="wrap hw"><div class="shead${PR.anim?' rise':''}"><div><h1>${esc(PR.title)}</h1><p class="hint" style="margin:8px 0 0;font-size:15px">Заданий: ${PR.list.length}</p></div>${!fin&&PR.deadline?`<div class="prtimer" id="prtimer">${ic('clock')}<b>${prLeft()}</b></div>`:''}${fin&&short.length?(PR.ent?(()=>{const P=entTotal();return `<div class="prscore"><b id="prscore" data-v="${P.pts}" style="--p:${Math.round(P.pts/P.max*100)}">${P.pts}</b><span>из ${P.max}<br>баллов</span></div>`})():`<div class="prscore"><b id="prscore" data-v="${score}" style="--p:${Math.round(score/short.length*100)}">${score}</b><span>из ${short.length}<br>верно</span></div>`):''}</div>
   ${fin&&PR.ent?entSummary():''}
@@ -5199,7 +5278,7 @@ async function tgOpen(s,g){const u=f=>`${location.origin}/api/practice/attfile?t
 Object.assign(A,{prexam(el,e){const ex=PR.ex,S=(PR.cat.src||{})[ex]||{},nums=Object.keys((PR.cat.exams||{})[ex]||{}).sort(numSort);const real=S.real||{},rn=nums.filter(n=>real[n]).length;if(!rn)return;e.preventDefault();
   const base=`per=1&pick=new&tm=${PR_EXAM_MIN[ex]||0}`,go=(nn,from,t)=>{w.remove();location.hash=`#/practice/${PR.token}/${ex}/c/${encodeURIComponent(`nums=${nn.join(',')}&${base}${from?'&from='+from:''}&t=${t}&v=${uid()}`)}`};
   const w=document.createElement('div');w.className='modal';w.innerHTML=`<div class="mbox"><h2>Пробный экзамен</h2><p>По одному заданию на каждый номер${PR_EXAM_MIN[ex]?`, таймер ${prDur(PR_EXAM_MIN[ex])}`:''}. Ответы проверятся в конце.</p>
-   <div class="sgb"><button data-x="real"><b>Из реальных экзаменов</b><span>Задания основной и досрочной волны, резерва и демоверсий${rn<nums.length?` · есть для ${rn} из ${nums.length} номеров, остальные — из всей базы`:''}</span></button><button data-x="all"><b>Из всей базы</b><span>Любые задания, сначала те, что вы ещё не решали</span></button></div>
+   <div class="sgb"><button data-x="real"><b>Из реальных экзаменов</b><span>Задания основной и досрочной волны, резерва и демоверсий${rn<nums.length?` · есть для ${rn} из ${nums.length} номеров, остальные — из всей базы`:''}</span></button><button data-x="all"><b>Из всей базы</b><span>Любые задания, сначала те, что ты ещё не решал</span></button></div>
    <div class="mact"><button data-m="no">Отмена</button></div></div>`;document.body.appendChild(w);
   w.addEventListener('click',ev=>{const b=ev.target.closest('button');if(ev.target===w||b&&b.dataset.m==='no')return w.remove();if(!b||!b.dataset.x)return;
    if(b.dataset.x==='all')return go(nums,'','Пробный экзамен');
@@ -5266,9 +5345,9 @@ function prRemember(id,ok){const p=PR.cat.progress[id]||[0,0,0,0,PR.ex,(PR.list.
 Object.assign(A,{
  prsub(el){PR.sub=el.dataset.v;const prog=PR.cat.progress||{};const l=(PR.all||[]).filter(t=>!PR.sub||t.sub===PR.sub);PR.list=l.filter(t=>!(prog[t.id]&&prog[t.id][0])).concat(l.filter(t=>prog[t.id]&&prog[t.id][0]));PR.i=0;prDraw()},
  prprev(){if(PR.i>0){PR.i--;prDraw()}},prnext(){if(PR.i<PR.list.length-1){PR.i++;prDraw()}},
- async prcheck(){const t=PR.list[PR.i];if(!t||PR.res[t.id])return;const v=($('[data-pa]')||{}).value||'';if(!v.trim())return toast('Впишите ответ');
+ async prcheck(){const t=PR.list[PR.i];if(!t||PR.res[t.id])return;const v=($('[data-pa]')||{}).value||'';if(!v.trim())return toast('Сначала дай ответ');if(/^[\d_]*_[\d_]*$/.test(v))return toast('Выбери ответ для каждой буквы');
   const r=await prSend([{id:t.id,answer:v.trim()}]);if(!r||!r[t.id])return;skTick();PR.res[t.id]={...r[t.id],given:v.trim()};prRemember(t.id,r[t.id].ok);const okk=!!r[t.id].ok;PR.streak=okk?(PR.streak||0)+1:0;prDraw();prFlash(t.id,okk);
-  toast(okk?(PR.streak>=3?'Верно! Уже '+PR.streak+' подряд':'Верно!'):r[t.id].pts===1?'Частично: 1 балл из 2 — одно число верное':'Неверно. Посмотрите разбор ниже')},
+  toast(okk?(PR.streak>=3?'Верно! Уже '+PR.streak+' подряд':'Верно!'):r[t.id].pts===1?'Частично: 1 балл из 2 — одно число верное':'Неверно. Посмотри разбор ниже')},
  async prshow(){const t=PR.list[PR.i];if(!t)return;const r=await prSend([{id:t.id,reveal:true}]);if(!r||!r[t.id])return;PR.res[t.id]={...r[t.id],shown:true};prDraw()},
  async prself(el){const t=PR.list.find(x=>x.id===el.dataset.id);if(!t)return;const pts=+el.dataset.v||0,max=+el.dataset.max||1,v=pts>=max;await prSend([{id:t.id,reveal:true,self:v,pts}]);PR.res[t.id]={...PR.res[t.id],self:v,ok:v,pts};prRemember(t.id,v);prFlash(t.id,v);
   const fb=$('#fb-'+CSS.escape(t.id));if(PR.mode==='n')prDraw();else if(PR.mode==='m'){const y=scrollY;mkSave();mkDraw();scrollTo(0,y)}else{if(PR.fin&&PR.mode==='c')PV.save(true);if(fb)fb.innerHTML=prFeedback(t,PR.res[t.id])}},
@@ -5457,11 +5536,12 @@ function inboxDraw(){const ago=t=>{const m=Math.round((Date.now()-t)/6e4);return
   el.innerHTML=(n?`<span class="chip warn pop" title="Ждёт проверки">${ic('check')}${n} на проверку</span>`:'')+(au.length?`<span class="chip ${au[0].score>=au[0].total?'ok':au[0].score>=au[0].total*.6?'warn':'neg'} pop" title="Сдал домашку (автопроверка)">ДЗ ${au[0].score}/${au[0].total}</span>`:'')+(x&&x.days?skChip(x.days):'')}
  const box=$('#inbox');if(box){const rows=S.students.map(s=>({s,x:INBOX[s.token]})).filter(r=>r.x&&(r.x.hw.length||r.x.tr)),auto=[];
   for(const s of S.students){const x=INBOX[s.token];for(const a of (x&&x.auto)||[])auto.push({s,a})}auto.sort((p,q)=>q.a.at-p.a.at);
-  box.hidden=!rows.length&&!auto.length;
-  box.innerHTML=(auto.length?`<div class="phead"><h3>Сделали домашку</h3><span class="hint">автопроверка</span></div><ul class="list autolist">${auto.map(({s,a})=>`<li><span class="grow"><a href="#/s/${s.id}"><b>${esc(s.name)}</b></a> · ${esc(a.title)}<br><small class="hint">${ago(a.at)}${a.tries>1?` · отправок: ${a.tries}`:''}</small></span>${res(a)}<button class="mini ghost icb" data-a="autook" data-t="${esc(s.token)}" data-id="${esc(a.id)}" title="Понятно, убрать из списка" aria-label="Убрать из списка">${ic('x')}</button></li>`).join('')}</ul>`:'')
+  const late=[];for(const s of S.students){const x=INBOX[s.token];for(const a of (x&&x.late)||[])if((s.asgs||[]).some(z=>z.id===a.id))late.push({s,a})}late.sort((p,q)=>p.a.due<q.a.due?1:-1);
+  box.hidden=!rows.length&&!auto.length&&!late.length;
+  box.innerHTML=(late.length?`<div class="phead"><h3>Не сдали в срок</h3></div><ul class="list" style="margin:0 0 16px">${late.slice(0,6).map(({s,a})=>`<li><a class="grow" href="#/s/${s.id}"><b>${esc(s.name)}</b> · ${esc(a.title)}<br><small class="hint">${esc((dueInfo(a.due)||{}).t||'')} · решено ${a.ok} из ${a.n}</small></a></li>`).join('')}</ul>`:'')+(auto.length?`<div class="phead"><h3>Сделали домашку</h3><span class="hint">автопроверка</span></div><ul class="list autolist">${auto.map(({s,a})=>`<li><span class="grow"><a href="#/s/${s.id}"><b>${esc(s.name)}</b></a> · ${esc(a.title)}<br><small class="hint">${ago(a.at)}${a.tries>1?` · отправок: ${a.tries}`:''}</small></span>${res(a)}<button class="mini ghost icb" data-a="autook" data-t="${esc(s.token)}" data-id="${esc(a.id)}" title="Понятно, убрать из списка" aria-label="Убрать из списка">${ic('x')}</button></li>`).join('')}</ul>`:'')
    +(rows.length?`<h3${auto.length?' style="margin-top:18px"':''}>На проверку</h3><ul class="list" style="margin-top:6px">${rows.map(({s,x})=>`<li><a class="grow" href="#/s/${s.id}"><b>${esc(s.name)}</b><br><small class="hint">${[x.hw.length?`${x.hw.length} ${plural(x.hw.length,'домашка сдана','домашки сданы','домашек сдано')}`:'',x.tr?`${x.tr} ${plural(x.tr,'решение','решения','решений')} из тренажёра`:''].filter(Boolean).join(' · ')}</small></a><a class="btn mini" href="#/s/${s.id}">Открыть</a></li>`).join('')}</ul>`:'')}
  if(curS){const x=INBOX[curS.token]||{hw:[]},au=x.auto||[];for(const b of $$('.list [data-a=asgopen].grow')){const li=b.closest('li'),on=x.hw.includes(b.dataset.id),ao=au.find(z=>z.id===b.dataset.id);let c=li.querySelector('.inbchip');
-  if((on||ao)&&!c){c=document.createElement('span');b.after(c)}if(c){if(ao){c.className='chip inbchip '+(ao.score>=ao.total?'ok':'warn');c.textContent=`сдал · ${ao.score} из ${ao.total}`}else if(on){c.className='chip warn inbchip';c.textContent='новое'}else c.remove()}}}}
+  if((on||ao)&&!c){c=document.createElement('span');b.after(c)}if(c){if(ao){c.className='chip inbchip';c.textContent='новое'}else if(on){c.className='chip warn inbchip';c.textContent='новое'}else c.remove()}}}}
 Object.assign(A,{async autook(el){el.disabled=true;try{PR.student=false;await prApi('/api/practice/hwgrade',{t:el.dataset.t,asg:el.dataset.id})}catch(e){el.disabled=false;return toast('Не получилось: '+e.message)}const li=el.closest('li');if(li){li.style.transition='opacity .2s,transform .2s';li.style.opacity=0;li.style.transform='translateX(8px)'}setTimeout(inboxRefresh,200)}});
 
 /* ---------- кабинет ученика: мои успехи, серия дней, работа над ошибками ---------- */
@@ -5476,16 +5556,17 @@ function homeCards(c,token){
   sk.querySelector('.skw').innerHTML=[...Array(7)].map((_,i)=>{const t=wk0+i*864e5,on=ds.has(dayNo(t+432e5));return `<span class="skd"><i class="${on?'on':''}${t===+t0?' now':''}"></i>${['пн','вт','ср','чт','пт','сб','вс'][i]}</span>`}).join('');
   sk.classList.toggle('cold',!n);animNums(sk)}
  const mp=$('#exmap');if(!mp)return;const P=Object.values(c.progress||{});const cnt={};for(const p of P)cnt[p[4]]=(cnt[p[4]]||0)+1;
- const ex=Object.keys(cnt).filter(k=>EXAMS[k]&&c.exams[k]).sort((a,b)=>cnt[b]-cnt[a])[0];if(!ex){mp.hidden=true;return}
+ const ex=Object.keys(cnt).filter(k=>EXAMS[k]&&c.exams[k]).sort((a,b)=>(b===stuExam(token))-(a===stuExam(token))||cnt[b]-cnt[a])[0];if(!ex){mp.hidden=true;return}
  const nums=Object.keys(c.exams[ex]).sort(numSort),st={};for(const p of P)if(p[4]===ex){const e=st[p[5]]=st[p[5]]||{ok:0,t:0};e.t++;if(p[0])e.ok++}
  const rows=nums.map(n=>{const e=st[n],pc=e?Math.round(e.ok/e.t*100):null;return{n,e,pc,lv:pc==null?'t':pc>=80?'a':'m'}});
  const done=rows.filter(r=>r.lv==='a').length,inp=rows.filter(r=>r.lv==='m').length,topic=EXAMS[ex].topic;
  const href=n=>`#/practice/${esc(token)}/${ex}/n/${encodeURIComponent(n)}`;
  mp.hidden=false;mp.innerHTML=`<div class="phead"><div><h3>Мой прогресс · ${esc(EXAMS[ex].t)}</h3><p class="hint">Освоено ${done} из ${rows.length}${inp?`, в работе ${inp}`:''} · нажми, чтобы потренировать</p></div><span class="mpc" data-cu>${Math.round(done/rows.length*100)}%</span></div>
-  <div class="mcells">${rows.map((r,i)=>`<a class="mc ${r.lv}" style="--i:${i}" href="${href(r.n)}" title="${esc(numTitle(ex,r.n)||'')}${r.pc==null?'':' · '+r.pc+'% верно'}"><b>${esc(topic?String(i+1):r.n)}</b><small data-cu="${r.pc==null?'':r.pc}">${r.pc==null?'—':r.pc+'%'}</small></a>`).join('')}</div>`;
+  <div class="mcells${topic?' wide':''}">${rows.map((r,i)=>`<a class="mc ${r.lv}" style="--i:${i}" href="${href(r.n)}" title="${esc(numTitle(ex,r.n)||'')}${r.pc==null?'':' · '+r.pc+'% верно'}"><b>${esc(topic?numTitle(ex,r.n)||r.n:r.n)}</b><small data-cu="${r.pc==null?'':r.pc}">${r.pc==null?'—':r.pc+'%'}</small></a>`).join('')}</div>`;
  animNums(mp)}
 /* пробники на главной ученика */
 async function mkHome(token,c,my){const box=$('#mkhome');if(!box)return;PR.token=token;PR.student=true;await mkLoad(true);if(my!==rid||!box.isConnected)return;
+ if(stuExam(token)==='ent_inf'&&(c.exams||{}).ent_inf){box.hidden=false;box.innerHTML=`<div class="mkhh"><div><h3>Пробный ЕНТ</h3><p class="hint">40 заданий как на настоящем тесте, 80 минут, до 50 баллов. Каждый раз новый вариант.</p></div><a class="btn pri" href="#/practice/${esc(token)}/ent_inf/c/${encodeURIComponent(`fmt=ent&pick=new&tm=${PR_EXAM_MIN.ent_inf}&t=Пробный ЕНТ&v=${uid()}`)}">Начать</a></div>`;return}
  const D=MK.data||{},ce=Object.keys(c.exams||{}),allow=new Set(ce.length?ce:(D.mocks||[]).map(m=>m.exam)),M=(D.mocks||[]).filter(m=>allow.has(m.exam));if(!M.length){box.hidden=true;return}
  const R=(D.results||[]).filter(r=>allow.has(r.ex)),done=new Set(R.map(r=>r.ex+'|'+r.key));
  // предмет: тот, что ученик выбрал сам; иначе тот, что он решает в тренажёре; иначе последний пробник
@@ -5552,12 +5633,12 @@ function skTick(){const c=PR.cat;if(!c||!Array.isArray(c.days))return;const t=da
 /* ---------- пробный ЕНТ: разделы и баллы как у НЦТ ----------
    1–25 и 26–30 (по тексту): 1 балл. 31–35 соответствие и 36–40 «один или несколько ответов»: до 2 баллов, частично — 1. */
 const entKind=t=>t.sub==='Соответствие'?'match':t.sub==='Несколько ответов'?'multi':t.grp?'ctx':'one';
-const ENT_HEAD={one:'Задания с выбором одного правильного ответа из четырёх.',ctx:'Задания на основе текста: прочитайте текст и выберите один правильный ответ.',match:'Задания на установление соответствия: для A и B выберите по одному варианту.',multi:'Задания с выбором одного или нескольких правильных ответов.'};
+const ENT_HEAD={one:'Задания с выбором одного правильного ответа из четырёх.',ctx:'Задания на основе текста: прочитай текст и выбери один правильный ответ.',match:'Задания на установление соответствия: для A и B выбери по одному варианту.',multi:'Задания с выбором одного или нескольких правильных ответов.'};
 function entHead(t,i){const k=entKind(t),p=i?entKind(PR.list[i-1]):'';if(k===p)return '';const n=PR.list.filter(x=>entKind(x)===k).length;
  return `<div class="enthead${PR.anim?' rise':''}"><b>${i+1}–${i+n}</b><span>${ENT_HEAD[k]}${k==='match'||k==='multi'?' До 2 баллов за задание.':' 1 балл за задание.'}</span></div>`}
-function entPts(t){const r=PR.res[t.id];if(!r)return 0;const k=entKind(t),g=String(r.given||'').toUpperCase().replace(/[^A-Z0-9]/g,''),a=String(r.ans||t.ans||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+function entPts(t){const r=PR.res[t.id];if(!r)return 0;const k=entKind(t),g=String(r.given||'').toUpperCase().replace(/[^A-Z0-9_]/g,''),a=String(r.ans||t.ans||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
  if(k==='one'||k==='ctx')return r.ok?1:0;
- if(k==='match'){const d=g.replace(/[^0-9]/g,'');let p=0;for(let i=0;i<a.length;i++)if(d[i]===a[i])p++;return p===a.length?2:p&&p===a.length-1?1:0}
+ if(k==='match'){const d=g.replace(/[^0-9_]/g,'');let p=0;for(let i=0;i<a.length;i++)if(d[i]===a[i])p++;return p===a.length?2:p&&p===a.length-1?1:0}
  const G=new Set(g.replace(/[^A-F]/g,'')),A=new Set(a.replace(/[^A-F]/g,''));let c=0,w=0;for(const x of G)A.has(x)?c++:w++;const K=A.size;
  // всё верно — 2; не больше одного пропуска и не больше одной лишней буквы — 1
  if(c===K&&w===0)return 2;return c>=1&&K-c<=1&&w<=1?1:0}
