@@ -186,6 +186,7 @@ const cnorm = x => [...String(x == null ? '' : x).toLowerCase().replace(/[^a-zа
 function checkOne(kind, key, given) {
   for (const alt of String(key == null ? '' : key).split('|')) {
     const x = kind === 'choice' ? cnorm(alt) : knorm(alt), y = kind === 'choice' ? cnorm(given) : knorm(given);
+    if (kind !== 'choice' && /\n/.test(alt)) { const nums = v => String(v == null ? '' : v).split(/[\s,;]+/).filter(Boolean).join(' '); if (nums(alt) === nums(given)) return true; }
     if (x !== '' && (x === y || (NUM.test(x) && NUM.test(y) && Number(x) === Number(y)))) return true;
   }
   return false;
@@ -193,6 +194,17 @@ function checkOne(kind, key, given) {
 
 // соответствие: «1 4», «1,4» и «A1 B4» — это один и тот же ответ 14 (и в тренажёре, и в домашней работе)
 const matchGiven = (t, given) => t && t.sub === 'Соответствие' && /^\d+$/.test(String(t.ans || '')) ? String(given).replace(/\D/g, '') : given;
+
+// домашка сдана: ученик нажал «Сдать» или закрыл все задания, а проверять руками нечего
+function hwDone(sb, key, force) {
+  const ids = Object.keys(key.ans || {}), hand = ids.some(n => ((key.kind || {})[n]) === 'photo' || !String(key.ans[n] == null ? '' : key.ans[n]).trim());
+  const all = !hand && ids.every(n => sb.res[n] === true || (sb.open || {})[n]);
+  if (!force && !(sb.part && all)) return;
+  delete sb.part; sb.tries = (+sb.tries || 0) + 1; sb.hist = (sb.hist || []).concat([{ at: sb.at, score: sb.score, total: sb.total }]).slice(-30);
+}
+// первая часть экзамена и тест: нужен только ответ, решение на листе не просим
+const P1_MAX = { oge_math: 19, ege_prof: 12, oge_inf: 12, ege_inf: 27 };
+const firstPart = (ex, num) => ex === 'ent_inf' || (P1_MAX[ex] > 0 && /^\d/.test(String(num)) && parseInt(num, 10) <= P1_MAX[ex]);
 
 const RPC = {
   kab_put(a) {
@@ -235,6 +247,7 @@ const RPC = {
     const { p_token: t, p_item: it, p_data: d } = a;
     need(isStr(t) && !!Q.ownerGet.get(t), 403, 'forbidden');
     need(isStr(it) && /^ph:[A-Za-z0-9_-]{1,40}:[A-Za-z0-9_-]{1,40}:[0-9]{1,2}$/.test(it), 400, 'bad item');
+    if (d === null) { Q.delOne.run(t, it); return ''; } // ученик убрал фото
     need(isStr(d) && d.length <= 2000000 && /^data:image\/(jpeg|png|webp);base64,/.test(d), 400, 'bad photo');
     Q.put.run(t, it, JSON.stringify(d), Date.now());
     return '';
@@ -250,33 +263,42 @@ const RPC = {
     const prev = pr ? JSON.parse(pr.body) : null;
     const gr = (() => { try { const r = Q.get.get(t, 'grade:' + asg); return r ? JSON.parse(r.body) || {} : {}; } catch (e) { return {}; } })();
     const mark = gr.mark || {};
-    // пересдача: верно решённые задания (и отмеченные репетитором как верные) закрыты, ученик исправляет только ошибки.
+    // p_only — ученик нажал «Проверить» у одного задания: проверяется только оно, домашка ещё не сдана (part).
+    // Без p_only — сдача целиком. Верно решённые (и отмеченные репетитором как верные) закрыты, открытое решение тоже закрывает задание.
     // Каждая попытка пишется в журнал и засчитывается в тренажёре — ДЗ и тренажёр связаны.
-    const pres = (prev && prev.res) || {}, pans = (prev && prev.answers) || {};
+    const only = Array.isArray(a.p_only) ? new Set(a.p_only.slice(0, 300).map(String)) : null;
+    const pres = (prev && prev.res) || {}, pans = (prev && prev.answers) || {}, pright = (prev && prev.right) || {}, open = { ...((prev && prev.open) || {}) };
+    const fresh = !prev || prev.part === true || prev.by === 't';
     const res = {}, right = {}, att = { ...((prev && prev.att) || {}) }, first = { ...((prev && prev.first) || {}) };
     let score = 0, total = 0;
     const show = k.show === true || k.show === 'true', now = Date.now(), student = practiceData().tokens.has(t);
     const clean = {};
     for (const n of Object.keys(k.ans || {})) {
-      const kind = (k.kind && k.kind[n]) || 'short';
+      const kind = (k.kind && k.kind[n]) || 'short', given = String(ans[n] == null ? '' : ans[n]).slice(0, 300).trim();
       if (kind === 'photo') { res[n] = null; continue; }
+      if (pans[n] != null) clean[n] = pans[n];
+      // в базе нет ответа — проверит репетитор
+      if (!String(k.ans[n] == null ? '' : k.ans[n]).trim() && mark[n] === undefined) { if (given !== '' && (!only || only.has(n))) clean[n] = given; if (clean[n] != null) res[n] = null; continue; }
       total++;
-      if (pres[n] === true || mark[n] === true) { res[n] = true; score++; if (pans[n] != null) clean[n] = pans[n]; if (show) right[n] = k.ans[n] == null ? null : String(k.ans[n]); continue; }
-      const given = String(ans[n] == null ? '' : ans[n]).slice(0, 300).trim();
+      if (pres[n] === true || mark[n] === true) { res[n] = true; score++; if (show) right[n] = k.ans[n] == null ? null : String(k.ans[n]); continue; }
+      if (open[n]) { res[n] = false; right[n] = String(k.ans[n]); continue; }
+      const same = given !== '' && pres[n] === false && given === pans[n];
+      if (same || (only && (!only.has(n) || given === ''))) { if (pres[n] !== undefined) res[n] = pres[n]; if (pright[n] != null) right[n] = pright[n]; continue; }
       const good = checkOne(kind, k.ans[n], matchGiven(PK.byId.get(n), given));
       if (good) score++;
       res[n] = good;
-      clean[String(n).slice(0, 40)] = given === '' && pans[n] != null ? pans[n] : given;
-      if (given !== '' || !prev) {
+      clean[n] = given === '' && pans[n] != null ? pans[n] : given;
+      if (given !== '' || (fresh && !att[n])) {
         att[n] = (att[n] || 0) + 1;
         if (good && !first[n]) first[n] = att[n];
         if (student && given !== '') practiceMark(t, n, good, now, given, 'hw:' + asg);
       }
-      if (show && (good || att[n] >= 3)) right[n] = k.ans[n] == null ? null : String(k.ans[n]);
+      if (show && good) right[n] = String(k.ans[n]); else if (pright[n] != null) right[n] = pright[n];
     }
-    const hist = ((prev && prev.hist) || (prev ? [{ at: prev.at, score: prev.score, total: prev.total }] : [])).concat([{ at: new Date(now).toISOString(), score, total }]).slice(-30);
-    const out = { answers: clean, res, score, total, right, att, first, hist, at: new Date(now).toISOString(),
-      tries: ((prev && +prev.tries) || 0) + 1 };
+    const out = { answers: clean, res, score, total, right, att, first, open, hist: (prev && prev.hist) || (prev && !prev.part && prev.by !== 't' ? [{ at: prev.at, score: prev.score, total: prev.total }] : []),
+      at: new Date(now).toISOString(), tries: (prev && +prev.tries) || 0 };
+    if (only && fresh) out.part = true;
+    hwDone(out, k, !only);
     Q.put.run(t, 'sub:' + asg, JSON.stringify(out), now);
     return JSON.stringify(out);
   },
@@ -297,13 +319,13 @@ const PQ = {
   ptsAll: db.prepare('select id, pts, ok, at from practice where token = ?'),
   rvSet: db.prepare('update practice set rv = ?, due = ? where token = ? and id = ?'),
   asg: db.prepare("select item, body from data where token = ? and substr(item, 1, 4) = 'asg:'"),
-  sub: db.prepare("select 1 from data where token = ? and item = ?"),
+  sub: db.prepare("select body from data where token = ? and item = ?"),
 };
 // задания из несданных домашек ученика в тренажёре не показываются, чтобы нельзя было подсмотреть ответ
 function hwIds(token) {
   const s = new Set();
   for (const r of PQ.asg.all(token)) {
-    if (PQ.sub.get(token, 'sub:' + r.item.slice(4))) continue;
+    const sb = PQ.sub.get(token, 'sub:' + r.item.slice(4)); if (sb && !/"part":true/.test(sb.body)) continue;
     try { for (const t of JSON.parse(r.body).tasks || []) s.add(t.id); } catch (e) {}
   }
   return s;
@@ -347,6 +369,13 @@ function packFix(cur, byId) {
     if (PACK_BAD.has(t.id)) { drop.add(t.id); continue; }
     if (cur.exam === 'ent_inf') entFix(t);
     if (/_inf$/.test(cur.exam) && FILE_NUMS.has(t.num) && !(t.files && t.files.length) && !t.file && FILE_RX.test(t.text || '')) { drop.add(t.id); continue; }
+    if (firstPart(t.exam, t.num)) {
+      // «23\n32» — любой из этих ответов верный; доказательства и ответы, которые не набрать, в первой части не нужны
+      const alt = String(t.ans || '').split('\n').map(x => x.trim()).filter(Boolean);
+      // (в 25–27 ЕГЭ по информатике ответ — таблица чисел, там нужны все строки)
+      if (alt.length > 1 && (/_inf$/.test(t.exam) ? parseInt(t.num, 10) < 25 : t.num !== '6' && alt.every(x => /^-?\d+([.,]\d+)?$/.test(x)))) { t.ans = alt.join('|'); if (t.kind === 'photo') t.kind = 'short'; }
+      if (t.kind === 'photo' || /_(math|prof)$/.test(cur.exam) && /\n/.test(String(t.ans || ''))) { drop.add(t.id); continue; }
+    }
     if (/_(math|prof|base)$/.test(cur.exam) && t.kind === 'short' && /\n|[а-яё]{4,}\s+[а-яё]/i.test(String(t.ans || ''))) t.kind = 'photo';
     if ((t.num === '20' || t.num === '21') && /описанн\w* в задани\w* 19|для игры, описанной/i.test(t.text || '')) {
       const x = skn(t); let q = null;
@@ -392,8 +421,29 @@ function packsLoad() {
       for (const t of tasks) byId.set(t.id, t); }
     for (const cur of byExam.values()) { packFix(cur, byId); await tick(); }
     PK.byExam = byExam; PK.byId = byId; PK.mt = mt; PK.v++;
+    try { hwRepair(); } catch (e) { console.error('hw repair', e.message); }
   })().finally(() => { PK.loading = null; if (PK.again) { PK.again = false; packsLoad(); } });
   return PK.loading;
+}
+// уже выданные домашки: задания первой части, выданные как «решение на фото», становятся обычными, а исправленные ключи ЕНТ обновляются
+function hwRepair() {
+  for (const row of db.prepare("select token, item, body from data where substr(item, 1, 4) = 'asg:'").all()) {
+    let a; try { a = JSON.parse(row.body); } catch (e) { continue; } if (!a || !Array.isArray(a.tasks)) continue;
+    const kr = Q.get.get(row.token, 'key:' + row.item.slice(4)); if (!kr) continue; const k = JSON.parse(kr.body) || {}; k.ans = k.ans || {}; k.kind = k.kind || {};
+    const ch = [];
+    for (const t of a.tasks) { const p = PK.byId.get(t.id); if (!p || !p.ans || p.kind === 'photo') continue;
+      const ph = t.kind === 'photo' && firstPart(p.exam, p.num), key = !!ENT_KEY[t.id] && k.ans[t.id] !== p.ans, nul = ENT_NULL.has(t.id) && t.text && t.text !== p.text;
+      if (!ph && !key && !nul) continue;
+      if (ph) { t.kind = p.kind; k.kind[t.id] = p.kind; } if (nul) t.text = p.text; k.ans[t.id] = p.ans; ch.push(t.id); }
+    if (!ch.length) continue;
+    const now = Date.now(), sr = Q.get.get(row.token, 'sub:' + row.item.slice(4));
+    if (sr) { const sb = JSON.parse(sr.body) || {}; sb.res = sb.res || {}; let sc = 0, tot = 0;
+      for (const n of ch) { const g = (sb.answers || {})[n]; if (g && checkOne(k.kind[n] || 'short', k.ans[n], g)) sb.res[n] = true; else if (sb.res[n] === null) delete sb.res[n]; }
+      for (const n of Object.keys(k.ans)) { if (k.kind[n] === 'photo') continue; tot++; if (sb.res[n] === true) sc++; }
+      sb.score = sc; sb.total = tot; Q.put.run(row.token, 'sub:' + row.item.slice(4), JSON.stringify(sb), now); }
+    Q.put.run(row.token, 'key:' + row.item.slice(4), JSON.stringify(k), now); Q.put.run(row.token, row.item, JSON.stringify(a), now);
+    console.log('hw repair', row.item, ch.length);
+  }
 }
 // готовые наборы из репозитория (папка packs/, только файлы с тегом: ege_prof.prob.json) — сами копируются в базы сервера
 function packsSeed() {
@@ -615,12 +665,13 @@ function practiceTutor(req, res, p, q, body, token, D) {
     const out = {}, tz = tzOf(q);
     for (const tk of D.tokens) {
       const hw = [], auto = [];
-      for (const r of PX.subs.all(tk)) { let sb; try { sb = JSON.parse(r.body); } catch (e) { continue; } if (!sb || sb.by === 't') continue;
+      for (const r of PX.subs.all(tk)) { let sb; try { sb = JSON.parse(r.body); } catch (e) { continue; } if (!sb || sb.by === 't' || sb.part) continue;
         const aid = r.item.slice(4); const a = jget(tk, 'asg:' + aid); if (!a) continue; const g = jget(tk, 'grade:' + aid) || {};
         if (!(Date.parse(sb.at) > (g.seen || 0))) continue;
         // домашка только из заданий с автопроверкой (первая часть) — проверять нечего, репетитору достаточно знать результат
         const tasks = Array.isArray(a.tasks) ? a.tasks : [];
-        if (tasks.length && tasks.every(t => t.kind !== 'photo')) auto.push({ id: aid, title: String(a.title || 'Домашка').slice(0, 120), score: +sb.score || 0, total: +sb.total || tasks.length, tries: +sb.tries || 1, at: Date.parse(sb.at) || 0 });
+        const ka = (jget(tk, 'key:' + aid) || {}).ans || {};
+        if (tasks.length && tasks.every(t => t.kind !== 'photo' && String(ka[t.id] || '').trim())) auto.push({ id: aid, title: String(a.title || 'Домашка').slice(0, 120), score: +sb.score || 0, total: +sb.total || tasks.length, tries: +sb.tries || 1, at: Date.parse(sb.at) || 0 });
         else hw.push(aid); }
       let tr = 0; for (const a of PX.attNew.all(tk)) { const g = PG.get.get(tk, a.id); if (!g || a.at > g.at) tr++; }
       const days = daysOf(tk, tz, now);
@@ -669,7 +720,7 @@ function practiceTutor(req, res, p, q, body, token, D) {
     if (Object.keys(g.mark).length || g.done) {
       const sb = jget(token, 'sub:' + asg) || { answers: {}, res: {}, right: {}, att: {}, first: {}, tries: 0, by: 't', at: new Date(now).toISOString() };
       sb.res = sb.res || {}; let sc = 0, tot = 0;
-      for (const n of ids) { if (kind(n) === 'photo') { sb.res[n] = null; continue; } tot++; if (g.mark[n] !== undefined) sb.res[n] = g.mark[n]; if (sb.res[n] === true) sc++; }
+      for (const n of ids) { if (kind(n) === 'photo') { sb.res[n] = null; continue; } if (g.mark[n] === undefined && !String(key.ans[n] || '').trim()) continue; tot++; if (g.mark[n] !== undefined) sb.res[n] = g.mark[n]; if (sb.res[n] === true) sc++; }
       sb.score = sc; sb.total = tot; Q.put.run(token, 'sub:' + asg, JSON.stringify(sb), now);
     }
     Q.put.run(token, 'grade:' + asg, JSON.stringify(g), now);
@@ -702,10 +753,16 @@ function hwSol(res, q, D) {
   if (!/^[A-Za-z0-9_-]{1,40}$/.test(asg)) return fail(res, 400, 'bad request');
   const key = jget(token, 'key:' + asg), sub = jget(token, 'sub:' + asg); if (!key || !sub || !Object.hasOwn(key.ans || {}, id)) return fail(res, 403, 'Решение откроется после сдачи');
   const g = jget(token, 'grade:' + asg) || {}, photo = ((key.kind || {})[id]) === 'photo', show = key.show === true || key.show === 'true';
-  const ok = (sub.res || {})[id] === true || (g.mark || {})[id] === true || g.done || (photo ? (g.pts || {})[id] != null : show && ((sub.att || {})[id] || 0) >= 3);
-  if (!ok) return fail(res, 403, 'Решение откроется, когда исправите ошибку или репетитор проверит работу');
-  const t = D.byId.get(id) || PK.byId.get(id); if (!t) return sendJson(res, 200, { ans: String(key.ans[id] || ''), sol: '', solh: '' });
-  return sendJson(res, 200, { ans: t.ans || String(key.ans[id] || ''), ansh: t.ansh || '', sol: t.sol || '', solh: t.solh || '' });
+  const ok = (sub.res || {})[id] === true || (g.mark || {})[id] === true || g.done || (photo ? (g.pts || {})[id] != null : !!(sub.open || {})[id] || (show && ((sub.att || {})[id] || 0) >= 3 && (sub.right || {})[id] != null));
+  let give = false;
+  if (!ok && !photo && show && q.get('give') === '1' && (sub.res || {})[id] === false && ((sub.att || {})[id] || 0) >= 1) {
+    // ученик ошибся и решил посмотреть решение — задание закрывается как нерешённое
+    give = true; (sub.open = sub.open || {})[id] = 1; (sub.right = sub.right || {})[id] = String(key.ans[id] || ''); sub.at = new Date().toISOString(); hwDone(sub, key, false);
+    Q.put.run(token, 'sub:' + asg, JSON.stringify(sub), Date.now());
+  }
+  if (!ok && !give) return fail(res, 403, 'Решение откроется, когда исправите ошибку или репетитор проверит работу');
+  const t = D.byId.get(id) || PK.byId.get(id); if (!t) return sendJson(res, 200, { ans: String(key.ans[id] || ''), sol: '', solh: '', ...(give ? { sub } : {}) });
+  return sendJson(res, 200, { ...(give ? { sub } : {}), ans: t.ans || String(key.ans[id] || ''), ansh: t.ansh || '', sol: t.sol || '', solh: t.solh || '' });
 }
 async function practice(req, res, url) {
   if (/^\/api\/practice\/(attach|attfile)$/.test(url.pathname)) { if (!allow('pr:' + clientIp(req), 15, 300)) return fail(res, 429, 'slow down'); return practiceAttach(req, res, url, practiceData()); }
