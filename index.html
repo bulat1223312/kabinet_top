@@ -1722,6 +1722,27 @@ p.ttext{white-space:pre-wrap}
 .ldph .ldc2{position:absolute;z-index:-1;width:26%;left:-6%;bottom:14%;border-radius:24%;background:var(--mint-b)}
 @media(min-width:981px){.ldm-mock{grid-column:2;grid-row:1}.ldm-hw{grid-column:3;grid-row:1}.ldm-prog{grid-column:2/4;grid-row:2}}
 @media(max-width:600px){.ldfacts{grid-template-columns:1fr;gap:0}.ldfacts li{flex-direction:row;align-items:baseline;gap:14px;padding:12px 0;border-top:1px solid var(--line)}.ldfacts li:first-child{border-top:2px solid var(--ink,#17141F)}.ldfacts b{flex:none;width:132px;font-size:19px}.ldfacts span{font-size:14px}}
+/* план до экзамена */
+.pltr{display:flex;gap:4px;margin:14px 0}.pltr i{flex:1 1 0;min-width:3px;height:12px;border-radius:5px;background:var(--line);overflow:hidden;position:relative}.pltr i b{display:block;height:100%;background:var(--vio)}.pltr i.owe{background:#F3CF86}.pltr i.cur{outline:2px solid var(--ink);outline-offset:1px}
+.plsec{padding:24px 12px 12px}.plsec>.phead,.plsec>.pltr,.plsec>.plst{margin-left:12px;margin-right:12px}.plsec h3{font-size:18px;font-weight:700}.plsec .hwl{margin:0 12px}
+.pldays{display:flex;align-items:baseline;gap:8px;white-space:nowrap}.pldays b{font:800 34px/1 var(--fd);letter-spacing:-.02em}.pldays small{color:var(--ink2);font-size:14px}
+.plst{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:var(--ink2)}
+.plb{flex:0 0 120px;height:8px;border-radius:8px;background:var(--line);overflow:hidden}.plb i{display:block;height:100%;border-radius:8px;background:var(--mint-b)}.pli.f b{color:var(--ink2);font-weight:600}
+.plnote{margin:8px 24px;padding:12px 14px;border-radius:14px;background:var(--amber-l);color:#5B3B00;overflow-wrap:anywhere}
+.plwk{list-style:none;margin:0;padding:0 12px 12px}.plwk li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.plwk .pld{color:var(--ink2)}.plwk .cur .pld{color:var(--ink);font-weight:700}.plt{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}.plt span{padding:2px 9px;border-radius:8px;background:var(--sf2)}.plt span.f{background:var(--mint-l);color:#0B6E50}.plwk .cur .plt span:not(.f){background:var(--vio-l);color:var(--vio-d)}.plt em{font-style:normal;color:var(--mut)}
+.plmini li{display:flex;gap:10px;padding:7px 0;font-size:14px}.plmini small{color:var(--mut)}.plmini b{white-space:nowrap}.plmini b.ok{color:#0B6E50}
+.plform{max-width:820px}.plform h4{margin:22px 0 8px;font:700 15px/1.3 var(--fd)}.plform h4:first-child{margin-top:0}.plform .stexs{margin-top:0}
+.plnums{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}.plnums.topic{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}.plnums button{height:46px;padding:0 6px;border-radius:14px;justify-content:center;font:700 16px/1.15 var(--fd);border-color:transparent;box-shadow:none}.plnums.topic button{font-size:14px;white-space:normal}
+.plnums .weak,.pllg .weak{background:var(--red-l);color:#B11E34}.plnums .new,.pllg .new{background:var(--vio-l);color:var(--vio-d)}.plnums .ok,.pllg .ok{background:var(--mint-l);color:#0B6E50}.plnums .off{background:transparent;border:1.5px dashed #B9B4C8;color:var(--mut);text-decoration:line-through}
+.pllg{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0 0;font-size:13px;color:var(--ink2)}.pllg span{display:flex;align-items:center;gap:6px}.pllg i{width:14px;height:14px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(23,20,31,.12)}
+.plgo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.plsum{margin-bottom:18px}.plsum .sttiles{margin-top:0}.plsum .pltr{margin-bottom:4px}.plpast{margin-bottom:18px}
+.plgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:18px;align-items:start}.plw.cur{box-shadow:0 0 0 2px var(--vio)}
+.plwh{display:flex;align-items:center;gap:10px}.plwh h3{margin:0}.plwh small{margin-left:8px;font:500 14px/1 var(--f);color:var(--mut)}
+.pled li{display:flex;align-items:center;gap:8px;padding:9px 0}.pled .grow{min-width:0;display:flex;flex-direction:column}.pled .grow b{font-size:15px;overflow-wrap:anywhere}.pled small{color:var(--mut);font-size:13px}.pled .f .grow b{color:#0B6E50}
+.plq{display:flex;align-items:center;border-radius:12px;background:var(--sf2);flex:none}.plq b{min-width:24px;text-align:center}.plq button,.plmv button{width:36px;height:36px;padding:0;background:transparent;border-color:transparent;box-shadow:none;justify-content:center}.plmv{display:flex;flex:none}.plq button:disabled,.plmv button:disabled{opacity:.3}
+.plwf{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.plwf select{flex:1 1 170px;min-width:0;height:40px}.plni{width:100%;margin-top:8px;box-sizing:border-box}
+@media(max-width:700px){.plb{display:none}.pltr{gap:2px}.pltr i{border-radius:3px}.pldays{flex-direction:column;align-items:flex-end;gap:2px}.plsec>.phead{flex-wrap:nowrap;align-items:flex-start}.plwk li{grid-template-columns:92px minmax(0,1fr)}.pled li{flex-wrap:wrap}.pled .grow{flex:1 1 100%}.plmv{margin-left:auto}.plq button,.plmv button{width:44px;height:44px}.plgo .pri{flex:1 1 100%;order:3}.plform .plgo>span:first-child{flex:1 1 100%}}
 </style>
 </head>
 <body>
@@ -3005,7 +3026,7 @@ const Cloud={on:!!(CFG.url&&CFG.key),t:{},last:null,
  async rpc(fn,args){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),20000);
   try{const r=await fetch(String(CFG.url).replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',signal:ctl.signal,headers:{apikey:CFG.key,Authorization:'Bearer '+CFG.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
    if(!r.ok)throw new Error('cloud '+r.status);const t=await r.text();return t?JSON.parse(t):null}finally{clearTimeout(tm)}},
- info(s){const now=Date.now();return{v:2,name:s.name,tutor:S.settings.tutor,subjects:S.settings.subjects,hw:s.hw,exam:s.exam||'',
+ info(s){const now=Date.now();return{v:2,name:s.name,tutor:S.settings.tutor,subjects:S.settings.subjects,hw:s.hw,exam:s.exam||'',...(s.plan?{plan:s.plan}:{}),
   boards:s.boards.map(b=>({id:b.id,title:b.title,updated:b.updated})),
   lessons:s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>now-36e5).map(l=>lessonAt(l).toISOString()).sort().slice(0,6),asgs:(s.asgs||[]).slice(0,30).map(a=>({id:a.id,title:a.title,at:a.at,n:a.n,...(isDay(a.due)?{due:a.due}:{})})),
   sched:s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>now-75*6e4).map(l=>lessonAt(l).toISOString()).sort().slice(0,40),
@@ -3104,6 +3125,7 @@ async function route(){
  if(h[0]==='bank')return viewBank();
  const s=S.students.find(x=>x.id===h[1]);
  if(h[0]==='s'&&s&&h[2]==='stats')return viewStats(s);
+ if(h[0]==='s'&&s&&h[2]==='plan'&&Vault.on&&window.KABINET_SERVER)return viewPlan(s);
  if(h[0]==='s'&&s)return viewStudent(s);
  if(h[0]==='b'&&s){const b=s.boards.find(x=>x.id===h[2]);if(b)return viewRoom(s,b)}
  viewHome();
@@ -3239,6 +3261,7 @@ ${Vault.on?'<section class="panel rise" id="prattpanel" hidden></section><sectio
    ${row('cal',nx?esc(dayLabel(nx.date))+(nx.time?', '+esc(nx.time):''):'Занятие не назначено',nx?'следующее занятие':'добавьте дату и время','les',miss?`отметить: ${miss}`:'')}
    ${row('coin',bal.left<0?`Долг: ${-bal.left} ${plural(-bal.left,'занятие','занятия','занятий')}`:bal.left?`Оплачено вперёд: ${bal.left}`:'Оплаты вперёд нет',`проведено ${bal.done}, оплачено ${bal.paid}`,'les',bal.left<0?'к оплате':'')}
    ${Vault.on&&window.KABINET_SERVER?row('target',s.exam&&EXAMS[s.exam]?esc(EXAMS[s.exam].t):'Предмет не выбран','предмет подготовки','set',s.exam?'':'выбрать'):''}</ul></section>`})()}
+${Vault.on&&window.KABINET_SERVER?'<section class="panel rise" id="planpanel"><h3>План до экзамена</h3><p class="hint"><span class="spin"></span></p></section>':''}
 ${Vault.on?'<section class="panel rise" id="prpanel"><h3>Тренажёр</h3><p class="hint"><span class="spin"></span></p></section>':''}
 </div></div></div><div class="stabp" data-tab="les"${tab==='les'?'':' hidden'}><div class="two"><div class="col">
  <section class="panel rise"><h3>Занятия</h3>
@@ -3432,7 +3455,7 @@ function stHwDraw(token,L){const box=$('#hwlist'),ord=(p,q)=>{const x=isDay(p.a.
  const row=({a,st})=>{const x=dueInfo(a.due),open=st.k==='new'||st.k==='part';return `<li><a class="hwi" href="#/hw/${esc(token)}/${esc(a.id)}"><span class="hwic ${st.k}">${ic(st.k==='done'?'check':st.k==='wait'?'clock':st.k==='fix'?'redo':'pen')}</span><span class="grow"><b>${esc(a.title)}</b><small>${esc(a.n)} ${plural(+a.n||0,'задание','задания','заданий')}${open&&x?' · '+esc(x.t):''}</small></span>${open&&x&&x.n<=1?`<span class="chip ${x.cls}">${esc(x.short)}</span>`:''}${st.k==='new'?'':`<span class="chip ${st.cls}">${esc(st.t)}</span>`}${ic('right')}</a></li>`};
  const grp=(t,l)=>l.length?`<h4 class="hwg">${t}</h4><ul class="list hwl">${l.map(row).join('')}</ul>`:'';
  box.innerHTML=grp('Нужно сделать',todo)+grp('Есть ошибки — исправь',fix)+(rest.length?(todo.length||fix.length?`<details class="hwold"><summary>Сданные · ${rest.length}</summary><ul class="list hwl">${rest.map(row).join('')}</ul></details>`:grp('Сдано',rest.slice(0,3))+(rest.length>3?`<details class="hwold"><summary>Ещё ${rest.length-3}</summary><ul class="list hwl">${rest.slice(3).map(row).join('')}</ul></details>`:'')):'');
- const top=todo[0]||fix[0];$('#now').innerHTML=top?nowCard({kind:'hw',token,...top}):nowCard({kind:'free',token,did:rest.length>0})}
+ const top=todo[0]||fix[0];$('#now').innerHTML=top?nowCard({kind:'hw',token,...top}):nowCard({kind:'free',token,did:rest.length>0});if(!top)planNow()}
 async function viewJoin(token){
  const my=rid;document.title='Кабинет ученика';
  if(!Cloud.on)return joinBox(token);
@@ -3458,6 +3481,7 @@ async function viewJoin(token){
  <section class="panel rise shw" id="hwsec"><div class="phead"><h3>Домашка</h3></div>
   ${info.hw?`<div class="hwbig">${esc(info.hw)}</div>`:''}
   <div id="hwlist">${asgs.length?'<p class="hint"><span class="spin"></span></p>':info.hw?'':'<p class="empty">Пока ничего не задано. Отдыхай!</p>'}</div></section>
+ ${window.KABINET_SERVER&&planOk(info.plan)?'<section class="panel plsec rise" id="plansec" hidden></section>':''}
  ${stHelp(token)}
  <section class="mystat rise" id="mystat" hidden></section>
  <article class="panel exmap rise" id="exmap" hidden></article>
@@ -5395,7 +5419,7 @@ Object.assign(A,{async mkdel(el){const T=MK.tut;if(!T)return;const r=(T.d.result
  if(!(await sure('Удалить попытку?',`«${r.name}» от ${fmtDate(r.at)} пропадёт из статистики у вас и у ученика. Вернуть нельзя.`,'Удалить')))return;
  try{PR.student=false;await prApi('/api/practice/mockdel',{t:T.s.token,aid:r.aid});toast('Попытка удалена');mkTutor(T.s)}catch(e){toast(e.message)}}});
 async function prTutorPanel(s){const box=$('#prpanel');if(!box||!Vault.on)return;
- PR.student=false;prTutorAtt(s);mkTutor(s);
+ PR.student=false;prTutorAtt(s);mkTutor(s);planPanel(s);
  try{const H=await stHist(s,true);if(!$('#prpanel')||!curS||curS.id!==s.id)return;const ids=Object.keys(H.st);const ok=ids.filter(id=>H.st[id].ok).length,first=ids.filter(id=>H.st[id].first===1).length,last=Math.max(0,...ids.map(id=>H.st[id].last));
   const exs=[...new Set(ids.map(id=>(stMeta(H,id)||{}).exam).filter(Boolean))];
   box.innerHTML=`<div class="row"><h3>Успехи ученика</h3><span class="grow"></span>${ids.length?`<a class="btn mini pri" href="#/s/${s.id}/stats">${ic('list')}Подробная статистика</a>`:''}</div>${ids.length?`
@@ -5566,6 +5590,150 @@ function homeCards(c,token){
  mp.hidden=false;mp.innerHTML=`<div class="phead"><div><h3>Мой прогресс · ${esc(EXAMS[ex].t)}</h3><p class="hint">Освоено ${done} из ${rows.length}${inp?`, в работе ${inp}`:''} · нажми, чтобы потренировать</p></div><span class="mpc" data-cu>${Math.round(done/rows.length*100)}%</span></div>
   <div class="mcells${topic?' wide':''}">${rows.map((r,i)=>`<a class="mc ${r.lv}" style="--i:${i}" href="${href(r.n)}" title="${esc(numTitle(ex,r.n)||'')}${r.pc==null?'':' · '+r.pc+'% верно'}"><b>${esc(topic?numTitle(ex,r.n)||r.n:r.n)}</b><small data-cu="${r.pc==null?'':r.pc}">${r.pc==null?'—':r.pc+'%'}</small></a>`).join('')}</div>`;
  animNums(mp)}
+/* ---------- план до экзамена ----------
+   s.plan = { ex, date, start (понедельник), from (с какого дня считаем решённое), at, weeks:[{t:[{n,q,r?}|{k:'mock'}], note}] }
+   Ученик получает план в info. Прогресс не хранится: считается по верно решённым заданиям (тренажёр и домашки),
+   поэтому решённое заранее или с опозданием засчитывается в свою неделю само. */
+// основные дни по расписанию на 2027 год (приказы Минпросвещения и Рособрнадзора от декабря 2026). ЕНТ ученик выбирает сам
+const PLAN_DATES={ege_prof:'2027-06-07',ege_inf:'2027-06-18',oge_math:'2027-06-02',oge_inf:'2027-06-05'};
+const dAdd=(d,n)=>{const x=new Date(d+'T12:00:00');x.setDate(x.getDate()+n);return ymd(x)};
+const dDiff=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
+const dMon=d=>dAdd(d,-((new Date(d+'T12:00:00').getDay()+6)%7));
+const planRange=(a,b)=>{const x=new Date(a+'T12:00:00'),y=new Date(b+'T12:00:00'),m=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.','');return x.getMonth()===y.getMonth()?x.getDate()+'–'+m(y):m(x)+' – '+m(y)};
+const planName=(ex,n)=>numTitle(ex,n)||numTitle(ex,String(n).split('.')[0])||'';
+const planOk=P=>!!(P&&EXAMS[P.ex]&&isDay(P.date)&&isDay(P.start)&&Array.isArray(P.weeks)&&P.weeks.length);
+/* насколько получается номер: weak — слабая тема, new — мало решал, ok — получается */
+function planLevels(H,ex,nums){const o={};for(const n of nums)o[n]={n:0,ok:0};
+ for(const [id,x] of Object.entries(H.st||{})){const m=stMeta(H,id);if(!m||m.exam!==ex||!o[m.num])continue;o[m.num].n++;if(x.ok&&(x.first===1||x.old&&!x.wrong))o[m.num].ok++}
+ for(const n of nums){const v=o[n];v.p=v.n?Math.round(v.ok/v.n*100):0;v.k=v.n>=2&&v.p<67?'weak':v.n>=3?'ok':'new'}return o}
+const PLAN_LV={weak:['слабая тема','neg'],new:['мало решал','soft'],ok:['получается','ok']};
+/* порядок тем: сначала слабые, потом новые, в конце то, что получается; первая часть раньше второй */
+function planOrder(ex,nums,L){const tier=n=>{const p2=firstPart(ex,n)?0:2;return L[n].k==='ok'?4:p2+(L[n].k==='weak'?0:1)};
+ return nums.slice().sort((a,b)=>tier(a)-tier(b)||(L[a].k==='new'?0:L[a].p-L[b].p)||numSort(a,b))}
+function planWeeksN(start,date){return Math.max(1,Math.min(60,Math.floor(dDiff(start,dAdd(date,-1))/7)+1))}
+function planStart(date){const t=today(),m=dMon(t),nx=dAdd(m,7);return dDiff(m,t)>=4&&dDiff(nx,date)>=2?nx:m}
+function planBuild(o){const {ex,date,nums,L,counts,q,mocks}=o,start=planStart(date),W=planWeeksN(start,date),ord=planOrder(ex,nums,L);
+ const mN=W>=10?3:W>=5?2:W>=2?1:0,tw=W-mN,per=Math.max(Math.min(o.per,ord.length),Math.min(ord.length,Math.ceil(ord.length/tw))),left={...counts},weeks=[];
+ const base=n=>firstPart(ex,n)?q:Math.max(2,Math.round(q/2));
+ let i=0,pass=0;const next=skip=>{for(let g=0;g<ord.length*2;g++){if(i>=ord.length){i=0;pass++}const n=ord[i++];const rep=pass>0||L[n].k==='ok',k=Math.min(rep?Math.max(2,Math.round(base(n)/2)):base(n),left[n]||0);if(k<=0||skip.has(n))continue;left[n]-=k;return{n,q:k,...(pass>0?{r:1}:{})}}return null};
+ const fill=c=>{const t=[],sk=new Set();while(t.length<c){const x=next(sk);if(!x)break;sk.add(x.n);t.push(x)}return t};
+ for(let w=0;w<W;w++){const fin=w>=tw;
+  const t=fill(fin?Math.min(2,ord.length):per);
+  if(mocks&&(fin||((w+1)%5===0&&w<tw-1)))t.push({k:'mock'});
+  weeks.push({t,note:''})}
+ return{ex,date,start,from:today()<start?today():start,at:Date.now(),weeks}}
+/* got — сколько верных решений по номерам с начала плана, mk — время пройденных пробников */
+function planCalc(P,got,mk){const g={...got},ms=(mk||[]).slice().sort((a,b)=>a-b),t=today(),cur=Math.floor(dDiff(P.start,t)/7),L=[];let behind=0,need=0,done=0,all=0,allD=0;
+ P.weeks.forEach((w,i)=>{const from=dAdd(P.start,7*i),to0=dAdd(from,6),to=to0>=P.date?(from<P.date?dAdd(P.date,-1):from):to0,t0=+new Date(from+'T00:00:00');
+  const items=(w.t||[]).map((x,j)=>{if(x.k==='mock'){const z=ms.findIndex(m=>m>=t0);if(z>=0)ms.splice(z,1);return{...x,j,q:1,d:z>=0?1:0}}
+   const d=Math.min(+x.q||0,Math.max(0,g[x.n]||0));g[x.n]=(g[x.n]||0)-d;return{...x,j,d}});
+  const tk=items.filter(x=>x.k!=='mock'),nd=tk.reduce((a,x)=>a+x.q,0),dn=tk.reduce((a,x)=>a+x.d,0),full=items.length>0&&items.every(x=>x.d>=x.q);
+  all+=nd;allD+=dn;if(i<cur){behind+=nd-dn}if(i<=cur){need+=nd;done+=dn}
+  L.push({i,from,to,items,need:nd,done:dn,full,note:w.note||'',st:i<cur?'past':i===cur?'cur':'fut'})});
+ const days=dDiff(t,P.date),ci=Math.max(0,Math.min(cur,L.length-1)),W=L[ci],owe=L.slice(0,Math.max(0,cur)).flatMap(w=>w.items.filter(x=>x.d<x.q));
+ const over=days<0,wait=cur<0,wk=over?null:W;
+ const s=over?{k:'over',t:'экзамен прошёл',cls:'soft'}:wait?{k:'wait',t:'начнётся в понедельник',cls:'soft'}:behind>0?{k:'late',t:`отставание: ${behind} ${plural(behind,'задание','задания','заданий')}`,cls:behind>Math.max(10,W.need)?'neg':'warn'}:W.full||!W.items.length?{k:'done',t:'неделя сделана',cls:'ok'}:{k:'ok',t:'по плану',cls:'ok'};
+ return{L,cur,ci,W:wk,days,behind,need,done,all,allD,owe,s,over}}
+const planGotC=(P,c)=>{const o={},t0=+new Date((P.from||P.start)+'T00:00:00');for(const p of Object.values(c.progress||{}))if(p[4]===P.ex&&p[0]&&p[3]>=t0)o[p[5]]=(o[p[5]]||0)+1;return o};
+const planGotH=(P,H)=>{const o={},t0=+new Date((P.from||P.start)+'T00:00:00');for(const [id,x] of Object.entries(H.st||{})){if(!x.ok||x.last<t0)continue;const m=stMeta(H,id);if(m&&m.exam===P.ex)o[m.num]=(o[m.num]||0)+1}return o};
+const planMk=(P,R)=>(R||[]).filter(r=>r.ex===P.ex).map(r=>+r.at);
+/* дорожка недель: закрашено — сделано, рамка — сейчас */
+const planTrack=C=>`<div class="pltr" role="img" aria-label="Неделя ${C.ci+1} из ${C.L.length}">${C.L.map(w=>{const p=w.need?Math.round(w.done/w.need*100):w.full?100:0;return `<i class="${w.st}${w.st==='past'&&!w.full&&w.items.length?' owe':''}" title="${planRange(w.from,w.to)}"><b style="width:${p}%"></b></i>`}).join('')}</div>`;
+const planDays=n=>n===0?'сегодня':n===1?'завтра':n+' '+plural(n,'день','дня','дней');
+
+/* ученик: блок на главной */
+let PLH=null;
+function planHome(token,P,c,my){const box=$('#plansec');if(!box||my!==rid)return;if(!planOk(P)||!c){box.hidden=true;return}
+ const C=planCalc(P,planGotC(P,c),planMk(P,(MK.tok===token&&MK.data||{}).results));if(C.over){box.hidden=true;PLH=null;return}
+ const E=EXAMS[P.ex],href=x=>x.k==='mock'?`#/practice/${esc(token)}/${P.ex}`:`#/practice/${esc(token)}/${P.ex}/n/${encodeURIComponent(x.n)}`;
+ const name=x=>x.k==='mock'?'Пробник целиком':E.topic?planName(P.ex,x.n):`№ ${x.n} · ${planName(P.ex,x.n)}`;
+ const row=x=>{const f=x.d>=x.q;return `<li><a class="hwi pli${f?' f':''}" href="${href(x)}"><span class="hwic ${f?'done':''}">${ic(f?'check':x.k==='mock'?'clock':x.r?'redo':'target')}</span><span class="grow"><b>${esc(name(x))}</b><small>${x.k==='mock'?(f?'пройден':'вариант как на экзамене, с таймером'):`${x.r?'повторение · ':''}верно ${x.d} из ${x.q}`}</small></span><span class="plb" aria-hidden="true"><i style="width:${Math.round(x.d/(x.q||1)*100)}%"></i></span>${ic('right')}</a></li>`};
+ const merge=new Map();for(const x of C.owe){const k=x.k||x.n,m=merge.get(k);if(m){m.q+=x.q;m.d+=x.d}else merge.set(k,{...x})}
+ const owe=[...merge.values()],w=C.W,left=w.items.filter(x=>x.d<x.q),nl=left.filter(x=>x.k!=='mock').reduce((a,x)=>a+x.q-x.d,0);
+ const lead=C.cur<0?'Можно начать раньше: решённое сразу засчитается.':C.behind?'Сначала догони прошлые недели, потом берись за эту.':!w.items.length?'На этой неделе по плану отдых.':!left.length?'Всё на эту неделю сделано. Отличная работа!':nl?`Осталось ${nl} ${plural(nl,'задание','задания','заданий')} до ${esc(new Date(w.to+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'}))}.`:'Остался только пробник.';
+ const op=$('#plall')&&$('#plall').open;box.hidden=false;
+ box.innerHTML=`<div class="phead"><div><h3>План до экзамена</h3><p class="hint">${esc(E.t)} · ${esc(new Date(P.date+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'long'}))}</p></div><span class="pldays"><b>${C.days}</b><small>${plural(C.days,'день','дня','дней')} до экзамена</small></span></div>
+  ${planTrack(C)}<p class="plst"><span class="chip ${C.s.cls}">${esc(C.s.t.replace(/^./,z=>z.toUpperCase()))}</span><span>${lead}</span></p>
+  ${owe.length?`<h4 class="hwg">Догнать</h4><ul class="list hwl">${owe.map(row).join('')}</ul>`:''}
+  ${w.items.length?`<h4 class="hwg">${C.cur<0?'Первая неделя':'Эта неделя'}, ${planRange(w.from,w.to)}</h4><ul class="list hwl">${w.items.map(row).join('')}</ul>`:''}
+  ${w.note?`<p class="plnote">${esc(w.note)}</p>`:''}
+  <details class="hwold" id="plall"${op?' open':''}><summary>Весь план по неделям</summary><ol class="plwk">${C.L.map(x=>`<li class="${x.st}${x.full?' full':''}"><span class="pld">${planRange(x.from,x.to)}</span><span class="plt">${x.items.map(z=>`<span class="${z.d>=z.q?'f':''}">${z.k==='mock'?'Пробник':esc(E.topic?planName(P.ex,z.n):'№ '+z.n)}</span>`).join('')||'<em>отдых</em>'}</span></li>`).join('')}<li class="fin"><span class="pld">${esc(new Date(P.date+'T12:00').toLocaleDateString('ru-RU',{day:'numeric',month:'short'}).replace('.',''))}</span><span class="plt"><b>Экзамен</b></span></li></ol></details>`;
+ const nx=owe[0]||left[0];PLH=nx?{token,x:nx,href:href(nx),name:name(nx),owe:!!owe.length}:null;planNow()}
+/* домашки нет — главное дело берём из плана */
+function planNow(){const n=$('#now .nowc.calm');if(!n||!PLH||!location.hash.includes(PLH.token))return;const x=PLH.x;
+ $('#now').innerHTML=`<div class="nowc plan"><p class="nl1">${PLH.owe?'Догоняем план':'По плану на этой неделе'}</p><h2>${esc(PLH.name)}</h2>${x.k==='mock'?'<p class="nl2">Реши вариант целиком, как на экзамене</p>':`<div class="nbar" role="img" aria-label="Верно ${x.d} из ${x.q}"><i style="width:${Math.round(x.d/x.q*100)}%"></i></div><p class="nl3">Верно ${x.d} из ${x.q}</p>`}<a class="btn nowb" href="${PLH.href}">${x.k==='mock'?'Выбрать вариант':x.d?'Продолжить':'Начать'}</a></div>`}
+
+/* репетитор: данные для плана */
+async function planData(s,ex){await Packs.loadList();const pk=(Packs.list||[]).find(p=>p.exam===ex),counts={...(pk&&pk.nums||{})};let H={st:{},tasks:{}},M={mocks:[],results:[]};
+ try{H=await stHist(s,true)}catch(e){}try{PR.student=false;M=await prApi(`/api/practice/mocks?t=${encodeURIComponent(s.token)}`)}catch(e){}
+ const nums=Object.keys(counts).filter(n=>counts[n]>0).sort(numSort);return{H,counts,nums,L:planLevels(H,ex,nums),R:M.results||[],mocks:(M.mocks||[]).some(m=>m.exam===ex)}}
+async function planPanel(s){const box=$('#planpanel');if(!box)return;
+ if(!planOk(s.plan)){box.innerHTML=`<h3>План до экзамена</h3><p class="hint">Темы по неделям до даты экзамена, начиная со слабых. Ученик видит, что делать на этой неделе и успевает ли он.</p><a class="btn pri" href="#/s/${s.id}/plan">${ic('plus')}Составить план</a>`;return}
+ const P=s.plan;let H={st:{}},R=[];try{H=await stHist(s,true);PR.student=false;R=(await prApi(`/api/practice/mocks?t=${encodeURIComponent(s.token)}`)).results||[]}catch(e){}if(!box.isConnected||!planOk(s.plan))return;
+ const C=planCalc(P,planGotH(P,H),planMk(P,R)),w=C.W;
+ box.innerHTML=`<div class="row"><h3>План до экзамена</h3><span class="grow"></span><span class="chip ${C.s.cls}">${esc(C.s.t)}</span></div><p class="hint">${C.over?'Экзамен прошёл':`До экзамена ${planDays(C.days)}`} · решено ${C.done} из ${C.need} к концу этой недели</p>${planTrack(C)}
+  ${w&&w.items.length?`<ul class="list plmini">${w.items.map(x=>`<li><span class="grow">${x.k==='mock'?'Пробник':esc(numLabel(P.ex,x.n))}${x.k==='mock'||EXAMS[P.ex].topic?'':` <small>${esc(planName(P.ex,x.n))}</small>`}</span><b class="${x.d>=x.q?'ok':''}">${x.k==='mock'?(x.d?'пройден':'не пройден'):x.d+' из '+x.q}</b></li>`).join('')}</ul>`:''}
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><a class="btn mini" href="#/s/${s.id}/plan">${ic('pen')}Открыть и поправить</a>${w&&w.items.some(x=>x.k!=='mock'&&x.d<x.q)?`<button class="mini" data-a="planhw">${ic('plus')}ДЗ на эту неделю</button>`:''}</div>`}
+Object.assign(A,{async planhw(){const s=curS;if(!s||!planOk(s.plan))return;const P=s.plan,C=planCalc(P,planGotH(P,await stHist(s)),[]);if(!C.W)return;const m=new Map();for(const x of C.W.items)if(x.k!=='mock'&&x.d<x.q)m.set(x.n,(m.get(x.n)||0)+x.q-x.d);hwBuild(s,{ex:P.ex,rows:[...m].map(([n,count])=>({n,count}))})}});
+
+/* репетитор: страница плана */
+async function viewPlan(s){const my=rid;curS=s;document.title='План — '+s.name;const E0=s.plan&&s.plan.ex||s.exam;
+ const head=x=>tutorNav('#/')+`<main class="wrap plpage"><a class="back" href="#/s/${s.id}">${ic('back')}${esc(s.name)}</a>${x}</main>`;
+ app.innerHTML=head('<div class="joinbox"><span class="spin"></span>Собираю данные…</div>');
+ await Packs.loadList();await Bank.load();const exams=EX_ORDER.filter(k=>k!=='other'&&(Packs.list||[]).some(p=>p.exam===k));if(my!==rid)return;
+ if(!exams.length){app.innerHTML=head('<div class="shead"><h1>План до экзамена</h1></div><section class="panel"><p class="empty">Для плана нужна база заданий на сервере.</p></section>');return}
+ const F={ex:exams.includes(E0)?E0:exams[0],date:'',per:2,q:10,off:new Set(),mocks:true};let D=null,mode=planOk(s.plan)?'edit':'new';
+ const load=async ex=>{D=null;D=await planData(s,ex)};const defDate=ex=>{const d=PLAN_DATES[ex];return d&&d>today()?d:''};
+ if(s.plan&&s.plan.date>today())F.date=s.plan.date;else F.date=defDate(F.ex);
+ await load(F.ex);if(my!==rid)return;
+ const save=()=>{s.plan.at=Date.now();touch(s)};
+ const drawNew=()=>{const nums=D.nums.filter(n=>!F.off.has(n)),topic=EXAMS[F.ex].topic,okD=isDay(F.date)&&dDiff(today(),F.date)>=2&&dDiff(today(),F.date)<=420,W=okD?planWeeksN(planStart(F.date),F.date):0;
+  const P=okD&&nums.length?planBuild({ex:F.ex,date:F.date,nums,L:D.L,counts:D.counts,per:F.per,q:F.q,mocks:F.mocks&&D.mocks}):null,real=P?Math.max(...P.weeks.map(w=>w.t.filter(x=>x.n).length)):0,avg=P?Math.round(P.weeks.reduce((a,w)=>a+w.t.reduce((b,x)=>b+(x.q||0),0),0)/P.weeks.length):0;
+  const sy=scrollY;app.innerHTML=head(`<div class="shead"><div><h1>${planOk(s.plan)?'Новый план':'План до экзамена'}</h1><p class="hint" style="margin:6px 0 0;font-size:15px">Начнём со слабых тем ученика. Потом любую неделю можно поправить руками.</p></div></div>
+   <section class="panel plform">
+   ${exams.length>1?`<h4>Предмет</h4><div class="stexs">${exams.map(k=>`<button class="${k===F.ex?'act':''}" data-px="${k}">${esc(EXAMS[k].t)}</button>`).join('')}</div>`:''}
+   <h4>Дата экзамена</h4><div class="form"><input type="date" id="pldate" value="${esc(F.date)}" min="${dAdd(today(),2)}" aria-label="Дата экзамена"><span class="hint" style="margin:0">${F.ex==='ent_inf'?'День ЕНТ ученик выбирает сам при подаче заявления.':F.date&&F.date===PLAN_DATES[F.ex]?'Основной день по расписанию 2027 года.':''}</span></div>
+   <h4>Новых тем в неделю</h4><div class="pseg">${[1,2,3,4].map(v=>`<button class="${F.per===v?'act':''}" data-pp="${v}">${v}</button>`).join('')}</div>
+   <h4>Заданий на тему</h4><div class="pseg">${[5,10,15,20].map(v=>`<button class="${F.q===v?'act':''}" data-pq="${v}">${v}</button>`).join('')}</div><p class="hint" style="margin:6px 0 0">На задания с развёрнутым ответом и на повторение — вдвое меньше.</p>
+   ${D.mocks?`<label class="tgl" style="margin-top:18px"><input type="checkbox" id="plmk"${F.mocks?' checked':''}><span><b>Пробники</b><small>Раз в пять недель и каждую неделю перед экзаменом.</small></span></label>`:''}
+   <h4>Что готовим</h4><p class="hint" style="margin:0 0 4px">Нажмите, чтобы убрать номер, который ученик не будет делать.</p>
+   <div class="plnums${topic?' topic':''}">${D.nums.map(n=>`<button class="${F.off.has(n)?'off':D.L[n].k}" aria-pressed="${!F.off.has(n)}" data-pn="${esc(n)}" title="${esc(planName(F.ex,n))}${D.L[n].n?` · верно с первой попытки ${D.L[n].ok} из ${D.L[n].n}`:''}">${esc(topic?planName(F.ex,n):n)}</button>`).join('')}</div>
+   <p class="pllg"><span><i class="weak"></i>слабая тема</span><span><i class="new"></i>мало решал</span><span><i class="ok"></i>получается</span></p>
+   <div class="plgo"><span>${P?`<b>${W} ${plural(W,'неделя','недели','недель')}</b>, примерно ${avg} ${plural(avg,'задание','задания','заданий')} в неделю${real>F.per?`. Чтобы всё успеть, будет до ${real} тем в неделю`:''}`:okD?'Выберите хотя бы один номер':'Укажите дату экзамена'}</span><span class="grow"></span>${planOk(s.plan)?'<button data-pa="back">Отмена</button>':''}<button class="pri" data-pa="make"${P?'':' disabled'}>Составить план</button></div></section>`);scrollTo(0,sy)};
+ const drawEdit=()=>{const P=s.plan,E=EXAMS[P.ex],C=planCalc(P,planGotH(P,D.H),planMk(P,D.R)),nm=n=>E.topic?planName(P.ex,n):`№ ${n} · ${planName(P.ex,n)}`,last=P.weeks.length-1;
+  const item=(w,x)=>{const lv=x.n&&D.L[x.n];return `<li class="${x.d>=x.q?'f':''}"><span class="grow"><b>${x.k==='mock'?'Пробник целиком':esc(nm(x.n))}</b><small>${x.k==='mock'?(x.d?'пройден':'не пройден'):`${x.r?'повторение · ':lv&&lv.k==='weak'?'слабая тема · ':''}верно ${x.d} из ${x.q}`}</small></span>
+    ${x.k==='mock'?'':`<span class="plq"><button data-pe="m" data-w="${w.i}" data-j="${x.j}" aria-label="Меньше заданий"${x.q<=1?' disabled':''}>${ic('minus')}</button><b>${x.q}</b><button data-pe="p" data-w="${w.i}" data-j="${x.j}" aria-label="Больше заданий"${x.q>=60?' disabled':''}>${ic('plus')}</button></span>`}
+    <span class="plmv"><button class="icb" data-pe="u" data-w="${w.i}" data-j="${x.j}" title="На неделю раньше" aria-label="На неделю раньше"${w.i===0?' disabled':''}>${ic('chevu')}</button><button class="icb" data-pe="d" data-w="${w.i}" data-j="${x.j}" title="На неделю позже" aria-label="На неделю позже"${w.i===last?' disabled':''}>${ic('chev')}</button><button class="icb" data-pe="x" data-w="${w.i}" data-j="${x.j}" title="Убрать" aria-label="Убрать">${ic('x')}</button></span></li>`};
+  const week=w=>`<section class="panel plw ${w.st}" data-wk="${w.i}"><div class="plwh"><h3>${w.st==='cur'?'Эта неделя':`Неделя ${w.i+1}`}<small>${planRange(w.from,w.to)}</small></h3><span class="grow"></span>${w.full?'<span class="chip ok">сделано</span>':w.need?`<span class="chip ${w.st==='past'?'warn':'soft'}">${w.done} из ${w.need}</span>`:''}</div>
+   <ul class="list pled">${w.items.map(x=>item(w,x)).join('')||'<li class="empty">Отдых: на эту неделю ничего нет.</li>'}</ul>
+   <div class="plwf"><select data-padd="${w.i}" aria-label="Добавить тему"><option value="">Добавить тему…</option>${D.nums.map(n=>`<option value="${esc(n)}">${esc(nm(n))}</option>`).join('')}${D.mocks?'<option value="mock">Пробник целиком</option>':''}</select>${w.i<last&&w.items.some(x=>x.n)?`<button class="mini" data-pe="s" data-w="${w.i}" title="Эта неделя станет свободной, темы сдвинутся дальше">Сделать неделей отдыха</button>`:''}</div>
+   <input class="plni" data-pnote="${w.i}" maxlength="300" value="${esc(w.note)}" placeholder="Заметка ученику на эту неделю" aria-label="Заметка ученику на неделю ${w.i+1}"></section>`;
+  const past=C.L.filter(w=>w.st==='past'),rest=C.L.filter(w=>w.st!=='past'),sy=scrollY,op=$('#plpast')&&$('#plpast').open;
+  app.innerHTML=head(`<div class="shead"><div><h1>План до экзамена</h1><p class="hint" style="margin:6px 0 0;font-size:15px">${esc(E.t)} · изменения сохраняются сами, ученик сразу их видит</p></div><div class="acts"><button data-pa="new">${ic('redo')}Пересобрать</button><button class="danger" data-pa="del">${ic('trash')}Удалить</button></div></div>
+   <section class="panel plsum"><div class="sttiles"><span><b>${C.over?'—':C.days}</b>${C.over?'экзамен прошёл':plural(C.days,'день','дня','дней')+' до экзамена'}</span><span><b>${C.done} из ${C.need}</b>решено к концу этой недели</span><span><b>${C.behind||'нет'}</b>${C.behind?plural(C.behind,'задание','задания','заданий')+' отставания':'отставания'}</span></div>${planTrack(C)}
+    ${C.behind>Math.max(10,(C.W||{need:0}).need)?`<p class="paywarn">${ic('clock')}Отставание больше недели. Нажмите «Пересобрать»: темы разложатся заново с учётом того, что уже получается.</p>`:''}</section>
+   ${past.length?`<details class="hwold plpast" id="plpast"${op?' open':''}><summary>Прошедшие недели · ${past.length}</summary><div class="plgrid">${past.map(week).join('')}</div></details>`:''}
+   <div class="plgrid">${rest.map(week).join('')}</div>`);scrollTo(0,sy)};
+ const draw=()=>{if(my!==rid)return;mode==='edit'?drawEdit():drawNew()};draw();
+ app.onchange=async e=>{if(my!==rid||!$('.plpage'))return;const el=e.target;
+  if(el.id==='pldate'){F.date=el.value;draw()}else if(el.id==='plmk'){F.mocks=el.checked;draw()}
+  else if(el.dataset.pnote!=null){s.plan.weeks[+el.dataset.pnote].note=el.value.trim().slice(0,300);save()}
+  else if(el.dataset.padd!=null&&el.value){const w=s.plan.weeks[+el.dataset.padd],v=el.value;if(v==='mock')w.t.push({k:'mock'});else{const x=w.t.find(z=>z.n===v);if(x)x.q=Math.min(60,x.q+5);else w.t.push({n:v,q:Math.min(firstPart(s.plan.ex,v)?10:5,D.counts[v]||10)})}save();draw()}};
+ app.onclick=async e=>{if(my!==rid||!$('.plpage'))return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.px){F.ex=d.px;F.date=defDate(d.px);F.off.clear();b.disabled=true;await load(d.px);draw()}
+  else if(d.pp){F.per=+d.pp;draw()}else if(d.pq){F.q=+d.pq;draw()}
+  else if(d.pn!=null){F.off.has(d.pn)?F.off.delete(d.pn):F.off.add(d.pn);draw()}
+  else if(d.pa==='back'){mode='edit';F.ex=s.plan.ex;await load(F.ex);draw()}
+  else if(d.pa==='new'){mode='new';F.off=new Set(D.nums.filter(n=>!s.plan.weeks.some(w=>w.t.some(x=>x.n===n))));scrollTo(0,0);draw()}
+  else if(d.pa==='del'){if(!(await sure('Удалить план?','Ученик больше не увидит план. Решённые задания и статистика останутся.','Удалить',true))||my!==rid)return;delete s.plan;touch(s);toast('План удалён');location.hash='#/s/'+s.id}
+  else if(d.pa==='make'){const had=planOk(s.plan);if(had&&!(await sure('Заменить план?','Старый план и заметки к неделям пропадут. Решённые задания останутся.','Заменить')))return;if(my!==rid)return;
+   s.plan=planBuild({ex:F.ex,date:F.date,nums:D.nums.filter(n=>!F.off.has(n)),L:D.L,counts:D.counts,per:F.per,q:F.q,mocks:F.mocks&&D.mocks});if(!s.exam)s.exam=F.ex;save();mode='edit';scrollTo(0,0);draw();toast('План готов, ученик его уже видит')}
+  else if(d.pe){const W=s.plan.weeks,i=+d.w,j=+d.j,w=W[i],x=w&&w.t[j];
+   if(d.pe==='s'){let carry=w.t.filter(z=>z.n);w.t=w.t.filter(z=>!z.n);for(let k=i+1;k<W.length;k++){const own=W[k].t.filter(z=>z.n),mk=W[k].t.filter(z=>!z.n);if(k===W.length-1){for(const z of own){const y=carry.find(q=>q.n===z.n);y?y.q=Math.min(60,y.q+z.q):carry.push(z)}W[k].t=[...carry,...mk]}else{W[k].t=[...carry,...mk];carry=own}}}
+   else if(!x)return;else if(d.pe==='m')x.q=Math.max(1,x.q-1);else if(d.pe==='p')x.q=Math.min(60,x.q+1);else if(d.pe==='x')w.t.splice(j,1);
+   else{const to=W[i+(d.pe==='u'?-1:1)];if(!to)return;w.t.splice(j,1);const y=x.n&&to.t.find(z=>z.n===x.n);if(y)y.q=Math.min(60,y.q+x.q);else to.t.push(x)}
+   save();draw()}}}
+
 /* пробники на главной ученика */
 async function mkHome(token,c,my){const box=$('#mkhome');if(!box)return;PR.token=token;PR.student=true;await mkLoad(true);if(my!==rid||!box.isConnected)return;
  if(stuExam(token)==='ent_inf'&&(c.exams||{}).ent_inf){box.hidden=false;box.innerHTML=`<div class="mkhh"><div><h3>Пробный ЕНТ</h3><p class="hint">40 заданий как на настоящем тесте, 80 минут, до 50 баллов. Каждый раз новый вариант.</p></div><a class="btn pri" href="#/practice/${esc(token)}/ent_inf/c/${encodeURIComponent(`fmt=ent&pick=new&tm=${PR_EXAM_MIN.ent_inf}&t=Пробный ЕНТ&v=${uid()}`)}">Начать</a></div>`;return}
@@ -5591,7 +5759,7 @@ async function mkHome(token,c,my){const box=$('#mkhome');if(!box)return;PR.token
 async function myStats(token,my){const box=$('#mystat');if(!box)return;let c;
  try{PR.student=true;c=await prApi(`/api/practice/catalog?t=${encodeURIComponent(token)}&tz=${new Date().getTimezoneOffset()}`);c.token=token;c.t=Date.now();PR.cat=c}catch(e){return}
  if(my!==rid||!box.isConnected)return;
- homeCards(c,token);mkHome(token,c,my);
+ homeCards(c,token);{const P=((Cloud.last||{}).info||{}).plan,ph=()=>planHome(token,P,c,my);if(P){PLH=null;mkHome(token,c,my).then(ph,ph)}else mkHome(token,c,my)}
  const P=Object.entries(c.progress||{}),okN=P.filter(([,p])=>p[0]).length;const acts=c.acts||[];
  if(!P.length&&!acts.length&&$('a.promo')){box.hidden=true;return}if(!P.length&&!acts.length){box.hidden=false;box.innerHTML=`<div class="msfirst"><span class="mi">${ic('play',1)}</span><div><b>Начни с тренажёра</b><span>Реши первые задания — здесь появятся твои успехи, серия дней и работа над ошибками.</span></div><a class="btn pri" href="#/practice/${esc(token)}">Решать</a></div>`;return}
  const dk=t=>{const d=new Date(t);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};const days=new Set(acts.map(a=>dk(a[0])));
