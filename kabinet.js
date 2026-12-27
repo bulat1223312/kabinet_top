@@ -773,6 +773,26 @@ function hwSol(res, q, D) {
   const t = D.byId.get(id) || PK.byId.get(id); if (!t) return sendJson(res, 200, { ans: String(key.ans[id] || ''), sol: '', solh: '', ...(give ? { sub } : {}) });
   return sendJson(res, 200, { ...(give ? { sub } : {}), ans: t.ans || String(key.ans[id] || ''), ansh: t.ansh || '', sol: t.sol || '', solh: t.solh || '' });
 }
+/* доска урока: ученик вписал ответ под заданием. Возвращаем только «верно/неверно»; сам ответ — отдельной просьбой */
+async function boardCheck(req, res) {
+  if (!allow('pr:' + clientIp(req), 15, 300)) return fail(res, 429, 'Слишком часто, подождите немного');
+  const b = await readJson(req, 8 * 1024), D = practiceData(), tutor = !!session(req), token = String(b.t || '');
+  if (!tutor && !D.tokens.has(token)) return fail(res, 403, 'Ссылка больше не работает');
+  const t = D.byId.get(String(b.id || '')) || PK.byId.get(String(b.id || ''));
+  if (!t || (t.kind || 'short') === 'photo' || !String(t.ans || '').trim()) return fail(res, 404, 'У этого задания нет ответа для проверки');
+  if (b.reveal) {
+    if (!tutor && hwIds(token).has(t.id)) return fail(res, 403, 'Это задание есть в несданной домашке, ответ откроется там');
+    return sendJson(res, 200, { ans: String(t.ans).slice(0, 300) });
+  }
+  const a = String(b.answer == null ? '' : b.answer).slice(0, 300); if (!a.trim()) return fail(res, 400, 'Пустой ответ');
+  const r = { ok: checkOne(t.kind || 'short', t.ans, matchGiven(t, a)) === true };
+  if (!r.ok && t.exam === 'ege_inf' && (t.num === '26' || t.num === '27')) {
+    const k = String(t.ans).split('|')[0].trim().split(/\s+/), g = a.trim().split(/[\s,;]+/).filter(Boolean);
+    if (k.length === 2 && g.length === 2) { r.max = 2; r.pts = (knorm(k[0]) === knorm(g[0])) + (knorm(k[1]) === knorm(g[1])); }
+  }
+  if (!tutor) practiceMark(token, t.id, r.ok, Date.now(), a, 'tr', t.exam === 'ege_inf' && (t.num === '26' || t.num === '27') ? (r.ok ? 2 : r.pts || 0) : null);
+  return sendJson(res, 200, r);
+}
 async function practice(req, res, url) {
   if (/^\/api\/practice\/(attach|attfile)$/.test(url.pathname)) { if (!allow('pr:' + clientIp(req), 15, 300)) return fail(res, 429, 'slow down'); return practiceAttach(req, res, url, practiceData()); }
   const ip = clientIp(req);
@@ -1354,6 +1374,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/functions/v1/turn') return await turn(req, res);
     if (p === '/api/mat' || p === '/api/mat/file') { if (!allow('mat:' + clientIp(req), 60, 300)) return fail(res, 429, 'slow down'); return await materials(req, res, url); }
+    if (p === '/api/board/check' && req.method === 'POST') return await boardCheck(req, res);
     if (p.startsWith('/api/practice/')) return await practice(req, res, url);
     if (p.startsWith('/api/fipi/')) return await fipi(req, res, url);
     if (p === '/api/packs' || p.startsWith('/api/packs/')) return await packsApi(req, res, url);
