@@ -1746,7 +1746,7 @@ p.ttext{white-space:pre-wrap}
 /* доска: ответ под заданием и решение для репетитора */
 .tans{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
 .tan{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:auto;display:flex;flex-direction:column;gap:8px;max-width:440px;padding:8px;border-radius:16px;background:#fff;box-shadow:0 0 0 1px rgba(23,20,31,.08),0 10px 24px -14px rgba(23,20,31,.4);touch-action:manipulation}
-.tan.good{background:var(--mint-l);box-shadow:none}.tan.bad{box-shadow:0 0 0 2px #F2B4BE}
+
 .tarow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tan input,.tan textarea{width:190px;height:44px;padding:0 12px;font-size:17px;border-radius:12px;background:var(--sf2)}.tan textarea{width:250px;height:64px;padding:8px 12px;resize:vertical}
 .room .tan .pri{height:44px;padding:0 16px;font-weight:700}.room .tan .tax{height:36px;padding:0 10px;font-size:14px;color:var(--ink2);text-decoration:none}.tan .letb{margin:0;gap:6px}
 .room .tan .letb button,.room .tan .hwpair button{min-width:46px;width:46px;height:44px;padding:0;justify-content:center;background:var(--sf2)}.room .tan .letb button.on,.room .tan .hwpair button.on{background:var(--vio);color:#fff}
@@ -1759,6 +1759,58 @@ p.ttext{white-space:pre-wrap}
 .room.hassol .vcard .hwbox{display:none}.room.hassol .zoom{right:auto;left:12px}.room.sharing .tdans{display:none}
 @media(min-width:901px){.room.solwide .vcard{width:460px}.room.solwide .vid{display:flex;justify-content:center;background:#1D1A27;border-radius:13px}.room.solwide #rv{width:auto;height:150px}.room.solwide #lv{width:90px}.vcard.min .solp{width:252px}.room.solwide .vcard.min .solp{width:444px}}
 @media(max-width:900px){.vcard{max-height:calc(100dvh - 200px)}.room.hassol .vcard{width:calc(100vw - 24px)}.room.hassol .vbody{display:none}.solp{max-height:46dvh}.solh [data-a=solwide]{display:none}.vcard.min .solt small{display:none}.room.hassol .vcard.min .solt small{display:block}.room.hassol .zoom{left:auto;right:12px}.tan{max-width:min(420px,94vw)}}
+/* ответ на доске: вид и момент верного ответа */
+.tan{border-radius:20px;padding:7px;box-shadow:0 0 0 1px rgba(23,20,31,.07),0 1px 2px rgba(23,20,31,.06),0 18px 36px -20px rgba(43,28,120,.45);transition:box-shadow .25s var(--ease)}
+.tan:focus-within{box-shadow:0 0 0 2px var(--vio),0 18px 36px -18px rgba(107,78,255,.55)}.tan input,.tan textarea{border-color:transparent;box-shadow:none;background:transparent;font:700 19px/1.3 var(--fd);letter-spacing:-.01em}.tan input:focus,.tan textarea:focus{outline:none;box-shadow:none;border-color:transparent}.tan input::placeholder,.tan textarea::placeholder{font-weight:500;color:var(--mut)}
+.room .tan .pri{position:relative;overflow:hidden;border-radius:14px;background:var(--ink);transition:background .2s,transform .12s}.room .tan .pri:hover{background:#2B2540}.room .tan .pri:active{transform:scale(.97)}.tan.busy .pri::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);animation:tsheen .9s linear infinite}
+.tan.bad:not(:focus-within){box-shadow:0 0 0 1.5px #F0A9B5,0 18px 36px -22px rgba(177,30,52,.45)}
+.tan.good{isolation:isolate;overflow:hidden;padding:9px 16px 9px 10px;border-radius:22px;color:#fff;background:linear-gradient(140deg,#241E38,#17141F 60%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),inset 0 1px 0 rgba(255,255,255,.16),0 20px 40px -20px rgba(23,20,31,.75)}
+.tan.good .tav{color:#fff;font:700 17px/1 var(--fd);gap:10px;padding:0}.tan.good .tag.big{padding-left:12px;border-left:1px solid rgba(255,255,255,.2);font:800 24px/1.15 var(--fd);letter-spacing:-.02em;color:#F3DFB4}.room .tan.good .tax{color:#C9C3DD}.room .tan.good .tax:hover{background:rgba(255,255,255,.1)}
+.tck{width:30px;height:30px;flex:none}.tck circle{fill:#19C391}.tck path{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1}
+.tan.fx .tck{animation:tpop .5s cubic-bezier(.2,1.5,.4,1) both}.tan.fx .tck path{animation:tdraw .45s .25s var(--ease) both}.tan.fx .tag.big{animation:trise .55s .35s var(--ease) both}
+.tan.fx::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 48%,rgba(243,223,180,.34) 52%,transparent 65%);transform:translateX(-100%);animation:tsheen 1.1s .55s var(--ease) both}
+.tan.nope>*{animation:tnope .38s var(--ease)}
+.tfx{position:absolute;left:0;top:0;overflow:visible}.tfx rect{fill:none;stroke-linecap:round}.tfx .tfg{stroke-width:14;opacity:0;filter:blur(12px);animation:tglow 2.3s var(--ease) both}.tfx .tfa,.tfx .tfb{stroke-width:3.5;stroke-dasharray:.3 .7;animation:trun 1.7s cubic-bezier(.5,.05,.2,1) both}.tfx .tfb{--o:.5}
+@keyframes trun{0%{stroke-dashoffset:calc(1.15 + var(--o,0));opacity:0}12%{opacity:1}70%{opacity:1}100%{stroke-dashoffset:var(--o,0);opacity:0}}
+@keyframes tglow{0%{opacity:0}45%{opacity:.6}100%{opacity:0}}
+@keyframes tsheen{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+@keyframes tdraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes tpop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+@keyframes trise{from{transform:translateY(12px);opacity:0}to{transform:none;opacity:1}}
+@keyframes tnope{25%{transform:translateX(-5px)}60%{transform:translateX(4px)}85%{transform:translateX(-2px)}}
+@media(prefers-reduced-motion:reduce){.tan *,.tan::after,.tan.busy .pri::after{animation:none!important}}
+/* клетки бланка */
+.tan{padding:12px 12px 12px 18px;border-radius:24px;max-width:none;width:max-content;gap:10px;font-family:var(--fd)}
+.tarow{gap:14px}.tlb{font:600 16px/1 var(--fd);letter-spacing:-.01em;color:var(--ink2)}
+.room .tan .tcells{position:relative;display:block;margin:0;padding:0;cursor:text}.tcb{display:flex;gap:4px}.tcb i,.tag.big i{display:grid;place-items:center;width:36px;height:48px;border-radius:10px;font:700 26px/1 var(--fd);font-style:normal;font-variant-numeric:tabular-nums lining-nums;letter-spacing:0;color:var(--ink);background:#F6F4FB;box-shadow:inset 0 0 0 1.5px #DDD8EA;transition:background .15s,box-shadow .15s}
+.tcb i.on{background:#fff;box-shadow:inset 0 0 0 1.5px #A79DCB;animation:tkey .18s var(--ease)}.tcells:focus-within .at{box-shadow:inset 0 0 0 2px var(--vio),0 0 0 4px rgba(107,78,255,.14)}.tcells:focus-within .at:empty::after{content:"";width:2px;height:24px;border-radius:2px;background:var(--vio);animation:tcar 1.05s steps(1) infinite}
+.tlong{display:flex;align-items:center;min-height:48px;max-width:420px;font:700 22px/1.25 var(--fd);overflow-wrap:anywhere}.tan .tcells input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;font-size:16px}
+.tan textarea{width:300px;height:76px;background:#F6F4FB;box-shadow:inset 0 0 0 1.5px #DDD8EA;font-variant-numeric:tabular-nums}
+.tan:focus-within{box-shadow:0 0 0 1px rgba(107,78,255,.35),0 22px 44px -20px rgba(107,78,255,.6)}
+.room .tan .pri{height:48px;padding:0 22px;border-radius:14px;font:700 17px/1 var(--fd);letter-spacing:-.01em}
+.room .tan .letb{gap:6px}.room .tan .letb button,.room .tan .hwpair button{width:48px;min-width:48px;height:48px;border-radius:12px;font:700 22px/1 var(--fd);background:#F6F4FB;box-shadow:inset 0 0 0 1.5px #DDD8EA;transition:background .15s,color .15s,transform .15s var(--ease)}.room .tan .letb button:hover:not(.on),.room .tan .hwpair button:hover:not(.on){background:#fff;box-shadow:inset 0 0 0 1.5px var(--vio)}
+.room .tan .letb button.on,.room .tan .hwpair button.on{background:var(--ink);box-shadow:none;color:#F3DFB4;transform:translateY(-2px)}.tan .hwpair b{font:800 22px/1 var(--fd)}
+.tan.bad .tcb i.on{box-shadow:inset 0 0 0 1.5px #EE9BA9;color:#B11E34}.tan.bad .tcells:focus-within .at{box-shadow:inset 0 0 0 2px var(--vio),0 0 0 4px rgba(107,78,255,.14)}
+.tav{font:700 17px/1 var(--fd);letter-spacing:-.01em;padding:0}.room .tan .tax{font:600 15px/1 var(--fd);height:40px}
+.tan .tag{font:700 20px/1.2 var(--fd);font-variant-numeric:tabular-nums}.tag.was{color:var(--mut);text-decoration:line-through;text-decoration-color:#E3344C;text-decoration-thickness:2px}.tan .tag.r{display:flex;align-items:baseline;gap:10px;padding:0;background:none;color:var(--ink)}.tag.r small{font:600 15px/1 var(--fd);color:var(--ink2)}.tag.r b{font:800 26px/1.15 var(--fd);letter-spacing:-.02em}
+.tan.good{padding:12px 14px 12px 16px;border-radius:24px}.tan.good .tarow{gap:16px}.tan.good .tav{font-size:19px;gap:11px}.tan.good .tag.big{display:flex;gap:4px;padding:0;border:0;letter-spacing:0;font:800 24px/1.2 var(--fd)}
+.tan.good .tag.big i{height:44px;width:34px;color:#F6E3BA;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(243,223,180,.32)}.tan.good .tlong{min-height:44px;color:#F6E3BA}
+.tan.fx .tag.big{animation:none}.tan.fx .tag.big i{animation:tflip .5s calc(.3s + var(--i)*.09s) cubic-bezier(.2,1.3,.4,1) both}
+@keyframes tflip{0%{transform:perspective(300px) rotateX(-90deg);opacity:0;box-shadow:inset 0 0 0 1px #F3DFB4,0 0 22px rgba(243,223,180,.9)}100%{transform:none;opacity:1}}
+@keyframes tkey{from{transform:scale(.86)}to{transform:none}}@keyframes tcar{50%{opacity:0}}
+/* шрифты панели решения */
+.solp{border-radius:18px}.solh{padding:6px 6px 4px}.solt b{font:700 16px/1.2 var(--fd);letter-spacing:-.01em}.solbd{border-radius:14px;padding:14px 16px;font-size:15px;line-height:1.55}.solbd .soln{font:600 14px/1.2 var(--fd)}.solbd .ansl{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:12px;border-bottom:1px solid var(--line);font:600 15px/1.2 var(--fd);color:var(--ink2)}.solbd .ansv,.solbd .ansl b,.solbd .ansl .rich{font:800 24px/1.15 var(--fd);letter-spacing:-.02em;color:var(--ink);overflow-wrap:anywhere}.room .solbd .sol{font-size:15px}.solst{font:600 15px/1.35 var(--fd)}.room .soltabs button{font-family:var(--fd)}
+@media(max-width:900px){.tan{max-width:112vw}.room.hassol .solbd{font-size:15px}}
+/* палитра сайта: фиолетовый — действие, мятный — верно */
+.room .tan .pri{background:var(--vio);color:#fff}.room .tan .pri:hover{background:var(--vio-d)}
+.tcb i,.room .tan .letb button,.room .tan .hwpair button,.tan textarea{background:var(--sf2);box-shadow:inset 0 0 0 1.5px var(--line)}.tcb i.on{background:#fff;box-shadow:inset 0 0 0 1.5px var(--vio)}
+.room .tan .letb button.on,.room .tan .hwpair button.on{background:var(--vio);color:#fff}
+.tan.bad .tcb i.on{background:var(--red-l);box-shadow:none;color:#B11E34}.tan.bad:not(:focus-within){box-shadow:0 0 0 1px rgba(23,20,31,.07),0 18px 36px -20px rgba(43,28,120,.45)}
+.tan.good{color:#0B6E50;background:var(--mint-l);box-shadow:0 0 0 1.5px rgba(25,195,145,.35),0 20px 40px -22px rgba(11,110,80,.55)}.tan.good .tav{color:#0B6E50}.tan.good .tag.big i{color:#0B6E50;background:#fff;box-shadow:none}.tan.good .tlong,.tan.good .tag.big{color:#0B6E50}.room .tan.good .tax{color:#0B6E50}.room .tan.good .tax:hover{background:rgba(255,255,255,.6)}.tck circle{fill:var(--mint-b)}
+.tan.fx::after{background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%)}
+.tag.r b{color:#0B6E50}
+@keyframes tflip{0%{transform:perspective(300px) rotateX(-90deg);opacity:0}100%{transform:none;opacity:1}}
+.solp{background:var(--vio-l)}.solt .ic{color:var(--vio)}.solt small{color:var(--vio-d)}.room .soltabs button.act{background:var(--vio)}
 </style>
 </head>
 <body>
@@ -3777,7 +3829,7 @@ const B={board:null,cur:0,tool:'pen',color:'#17141F',size:3,imgs:new Map(),undo:
    case'add':{const it=o.item;if(!pg||!okItem(it))return;pg.items.push(it);if(o.p===this.cur){if(it.t==='i')this.renderImgs();else this.draw(this.kK,it)}break}
    case'pts':{const it=this.find(o.p,o.id);if(!it||it.t!=='s'||!Array.isArray(o.pts)||!o.pts.every(num)||it.pts.length>60000)return;const n=it.pts.length;for(const v of o.pts)it.pts.push(v);if(o.p===this.cur)this.stroke(this.kK,it,n);break}
    case'upd':{const it=this.find(o.p,o.id);if(!it||(it.t!=='i'&&it.t!=='t')||!o.patch)return;for(const k of it.t==='t'?['x','y']:['x','y','w','h'])if(num(o.patch[k]))it[k]=o.patch[k];if(it.t==='t'&&typeof o.patch.txt==='string'&&o.patch.txt)it.txt=o.patch.txt.slice(0,2000);if(o.p===this.cur){if(it.t==='t')this.render();else this.renderImgs();this.renderOver()}break}
-   case'ans':{const it=this.find(o.p,o.id);if(!it||!it.task)return;const a=TaskQ.cleanA(o.a);if(a)it.a=a;else delete it.a;Tans.dr.delete(o.id);if(o.p===this.cur)this.renderImgs();if(from&&a&&Net.role==='tutor'&&!a.r)toast(a.ok?'Ученик ответил верно':'Ученик ответил неверно',2200);break}
+   case'ans':{const it=this.find(o.p,o.id);if(!it||!it.task)return;const a=TaskQ.cleanA(o.a);if(a)it.a=a;else delete it.a;Tans.dr.delete(o.id);if(o.p===this.cur){this.renderImgs();if(a&&!a.r)Tans.party(o.id,a.ok)}if(from&&a&&Net.role==='tutor'&&!a.r)toast(a.ok?'Ученик ответил верно':'Ученик ответил неверно',2200);break}
    case'aq':{const it=this.find(o.p,o.id);if(!it||it.t!=='i')return;const q=TaskQ.clean(o.q);if(!q)return;it.q=q;if(o.p===this.cur)this.renderImgs();break}
    case'del':{if(!pg)return;pg.items=pg.items.filter(i=>i.id!==o.id);this.imgs.delete(o.id);if(this.sel&&this.sel.id===o.id)this.sel=null;if(o.p===this.cur)this.render();break}
    case'clear':{if(!pg)return;pg.items=[];if(o.p===this.cur){this.sel=null;this.render()}break}
@@ -3840,24 +3892,33 @@ const TaskQ={
  clean(q){if(!q||!['t','n','l','p'].includes(q.k))return null;const L=(Array.isArray(q.L)?q.L:[]).filter(x=>/^[A-F]$/.test(x)),N=(Array.isArray(q.N)?q.N:[]).map(String).filter(x=>/^[1-9]$/.test(x));if(q.k==='l')return L.length>1?{k:'l',L,m:q.m?1:0}:{k:'t'};if(q.k==='p')return L.length&&N.length>1?{k:'p',L,N}:{k:'t'};return{k:q.k}},
  cleanA(a){if(!a||typeof a!=='object')return null;const n=v=>Number.isInteger(v)&&v>=0&&v<1000?v:0;return{v:String(a.v==null?'':a.v).slice(0,300),ok:a.ok===true,n:n(a.n),...(a.r?{r:String(a.r).slice(0,300)}:{}),...(a.max?{pts:n(a.pts),max:n(a.max)}:{})}}};
 const Tans={els:new Map(),dr:new Map(),box:null,
- reset(){this.els.clear();this.dr.clear();this.box=$('#tans');if(this.box)this.box.innerHTML=''},
+ fx:new Map(),
+ reset(){this.els.clear();this.dr.clear();this.fx.clear();this.box=$('#tans');if(this.box)this.box.innerHTML=''},
  place(){const box=this.box;if(!box||!box.isConnected||!B.board)return;const v=B.v,keep=new Set();
   for(const it of B.page().items){if(it.t!=='i'||!it.task||!it.q)continue;const a=TaskQ.cleanA(it.a);if(B.ro&&!a)continue;const w=it.w*v.z,x=(it.x-v.x)*v.z,y=(it.y+it.h-v.y)*v.z;
+   const g=this.fx.get(it.id);if(g){const h=it.h*v.z,W=Math.round(w),H=Math.round(h);g.style.transform=`translate(${x}px,${y-h}px)`;if(g._w!==W||g._h!==H){g._w=W;g._h=H;g.setAttribute('width',W);g.setAttribute('height',H);for(const c of g.querySelectorAll('rect')){c.setAttribute('width',Math.max(1,W-2));c.setAttribute('height',Math.max(1,H-2));c.setAttribute('rx',W*.024)}}}
    if(w<130||x>B.cw||x+w<0||y>B.ch+40||y<-160)continue;keep.add(it.id);let e=this.els.get(it.id);if(!e){e=document.createElement('div');e.className='tan';e.dataset.id=it.id;this.els.set(it.id,e);box.appendChild(e);for(const n of['pointerdown','dblclick'])e.addEventListener(n,z=>z.stopPropagation());e.addEventListener('wheel',z=>{if(!z.target.closest('textarea'))B.wheel(z)},{passive:false})}
    const h=JSON.stringify([it.q,a]);if(e._h!==h){e._h=h;this.paint(e,it,a)}
    const s=clamp(w/540,.8,1.1);e.style.transform=`translate(${Math.round(x)}px,${Math.round(y+8)}px) scale(${s.toFixed(3)})`}
   for(const [id,e] of this.els)if(!keep.has(id)){e.remove();this.els.delete(id)}},
+ // верный ответ: один раз пробегает свет по контуру задания. Видят оба, при открытии старой доски не повторяется
+ party(id,ok){const e=this.els.get(id);if(!e)return;const c=ok?'fx':'nope';e.classList.remove('fx','nope');void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ok?2600:600);
+  if(!ok||matchMedia('(prefers-reduced-motion:reduce)').matches)return;const old=this.fx.get(id);if(old)old.remove();
+  const w=document.createElement('div');w.innerHTML=`<svg class="tfx" aria-hidden="true"><defs><linearGradient id="tfg-${esc(id)}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6B4EFF"/><stop offset="1" stop-color="#19C391"/></linearGradient></defs>${['tfg','tfa','tfb'].map(k=>`<rect class="${k}" x="1" y="1" pathLength="1" stroke="url(#tfg-${esc(id)})"/>`).join('')}</svg>`;
+  const g=w.firstChild;this.fx.set(id,g);this.box.appendChild(g);this.place();setTimeout(()=>{g.remove();if(this.fx.get(id)===g)this.fx.delete(id)},2400)},
  val(it){const d=this.dr.get(it.id);return d!==undefined?d:it.a?String(it.a.v||''):''},
  paint(e,it,a){const q=TaskQ.clean(it.q)||{k:'t'},T=Net.role==='tutor',nice=x=>esc(String(x)).replace(/\|/g,' или ').replace(/_/g,'–').replace(/\n/g,'<br>'),again=T&&!B.ro&&a?`<button class="tax" data-tb="new" title="Очистить ответ, чтобы решить ещё раз">${ic('redo')}Заново</button>`:'';
   e.className='tan'+(a&&a.ok?' good':a&&!a.r?' bad':'');
-  if(a&&(a.ok||a.r||B.ro)){e.innerHTML=`<div class="tarow" role="status">${a.ok?`<b class="tav">${ic('check')}Верно</b>${a.v?`<span class="tag">${nice(a.v)}</span>`:''}`:`${a.v?`<b class="tav no">${ic('x')}Неверно</b><span class="tag">${nice(a.v)}</span>`:''}${a.r?`<span class="tag r">Ответ: <b>${nice(a.r)}</b></span>`:''}`}${again}</div>`;return}
+  if(a&&(a.ok||a.r||B.ro)){e.innerHTML=`<div class="tarow" role="status">${a.ok?`<b class="tav"><svg class="tck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path pathLength="1" d="M7 12.4l3.4 3.4L17.2 9"/></svg>Верно</b>${a.v?`<span class="tag big">${q.k==='n'?nice(a.v):this.cells(a.v.replace(/_/g,'–'))}</span>`:''}`:`${a.v?`<span class="tag was">${nice(a.v)}</span>`:''}${a.r?`<span class="tag r"><small>Ответ</small><b>${nice(a.r)}</b></span>`:''}`}${again}</div>`;return}
   const val=this.val(it);let f;
   if(q.k==='p'){const c=pairVal(val,q);f=`<div class="hwpair">${q.L.map((l,i)=>`<div role="group" aria-label="Пара для ${l}"><b>${l}</b>${q.N.map(n=>`<button data-tp="${i}" data-v="${n}" class="${c[i]===n?'on':''}" aria-pressed="${c[i]===n}">${n}</button>`).join('')}</div>`).join('')}</div>`}
   else if(q.k==='l'){f=`<div class="letb${q.m?' multi':''}" role="group" aria-label="${q.m?'Можно выбрать несколько':'Варианты ответа'}">${q.L.map(l=>`<button data-tl="${l}" class="${val.toUpperCase().includes(l)?'on':''}" aria-pressed="${val.toUpperCase().includes(l)}">${l}</button>`).join('')}</div>`}
   else if(q.k==='n')f=`<textarea rows="2" placeholder="Числа через пробел" aria-label="Ответ" spellcheck="false">${esc(val)}</textarea>`;
-  else f=`<input value="${esc(val)}" placeholder="Ответ" aria-label="Ответ" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">`;
-  e.innerHTML=`<div class="tarow">${f}<button class="pri" data-tb="ok">Проверить</button></div>${a?`<div class="tarow" role="status"><b class="tav no">${ic('x')}${a.max&&a.pts?`Верно наполовину, ${a.pts} из ${a.max}`:'Неверно'}</b><button class="tax" data-tb="show">Показать ответ</button>${again}</div>`:q.m?'<small class="tam">Можно выбрать несколько</small>':''}`;
-  const i=e.querySelector('input,textarea');if(i){i.oninput=()=>this.dr.set(it.id,i.value.slice(0,300));i.onkeydown=z=>{z.stopPropagation();if(z.key==='Enter'&&q.k!=='n'){z.preventDefault();this.check(it.id)}}}},
+  else f=`<label class="tcells"><span class="tcb" aria-hidden="true">${this.cells(val,val.length)}</span><input value="${esc(val)}" maxlength="300" aria-label="Ответ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></label>`;
+  e.innerHTML=`<div class="tarow">${q.k==='p'?'':`<span class="tlb">${q.m?'Все верные':'Ответ'}</span>`}${f}<button class="pri" data-tb="ok">Проверить</button></div>${a?`<div class="tarow" role="status"><b class="tav no">${ic('x')}${a.max&&a.pts?`Верно наполовину, ${a.pts} из ${a.max}`:'Неверно'}</b><button class="tax" data-tb="show">Показать ответ</button>${again}</div>`:''}`;
+  const i=e.querySelector('input,textarea');if(i){const cb=e.querySelector('.tcb'),re=()=>{if(cb)cb.innerHTML=this.cells(i.value,Math.min(i.selectionStart==null?i.value.length:i.selectionStart,11))};i.oninput=()=>{this.dr.set(it.id,i.value.slice(0,300));re()};if(cb)for(const n of['keyup','click','focus'])i.addEventListener(n,re);i.onkeydown=z=>{z.stopPropagation();if(z.key==='Enter'&&q.k!=='n'){z.preventDefault();this.check(it.id)}}}},
+ // клетки, как в бланке ответов; длинный ответ — обычной строкой
+ cells(v,at){v=String(v);if(v.length>12)return `<span class="tlong">${esc(v)}</span>`;const n=at==null?v.length:Math.min(12,Math.max(5,v.length+1));let o='';for(let i=0;i<n;i++)o+=`<i class="${v[i]!==undefined&&v[i]!==' '?'on':''}${i===at?' at':''}" style="--i:${i}">${esc(v[i]||'')}</i>`;return o},
  item(id){return B.find(B.cur,id)},
  click(b){const e=b.closest('.tan'),it=e&&this.item(e.dataset.id);if(!it||B.ro)return;const d=b.dataset,q=TaskQ.clean(it.q);
   if(d.tb==='ok')return this.check(it.id);if(d.tb==='show')return this.check(it.id,true);if(d.tb==='new'){this.dr.delete(it.id);return B.doOp({op:'ans',p:B.cur,id:it.id,a:null})}
@@ -3866,12 +3927,12 @@ const Tans={els:new Map(),dr:new Map(),box:null,
   const nv=this.val(it);for(const x of e.querySelectorAll('[data-tl],[data-tp]')){const on=x.dataset.tl?nv.includes(x.dataset.tl):nv[+x.dataset.tp]===x.dataset.v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}},
  async check(id,reveal){const it=this.item(id),p=B.cur,bd=B.board,e=this.els.get(id);if(!it||!e||this.busy)return;const v=this.val(it).trim(),q=TaskQ.clean(it.q);
   if(!reveal){if(!v||q.k==='p'&&v.includes('_')||q.k==='p'&&v.length<q.L.length)return toast(q.k==='p'?'Сначала выбери все пары':'Сначала впиши ответ',1600);if(it.a&&it.a.v===v)return toast('Этот ответ уже проверен',1600)}
-  this.busy=true;for(const b of e.querySelectorAll('button'))b.disabled=true;
+  this.busy=true;e.classList.add('busy');for(const b of e.querySelectorAll('button'))b.disabled=true;
   try{const T=Net.role==='tutor',h={'Content-Type':'application/json'};if(T)h.Authorization='Bearer '+Vault.tok;const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);let j;
    try{const r=await fetch(location.origin+'/api/board/check',{method:'POST',headers:h,signal:ctl.signal,body:JSON.stringify({t:T?'':Net.token,id:it.task,answer:v,reveal:reveal?1:0})});j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||'Не получилось проверить')}finally{clearTimeout(tm)}
-   if(B.board!==bd)return;const o=TaskQ.cleanA(it.a)||{v:'',ok:false,n:0},a=reveal?{...o,r:j.ans}:{v,ok:j.ok===true,n:o.n+1,...(j.max?{pts:j.pts,max:j.max}:{})};this.dr.delete(id);B.doOp({op:'ans',p,id,a});if(a.ok&&!T)toast('Верно!',1500)}
+   if(B.board!==bd)return;const o=TaskQ.cleanA(it.a)||{v:'',ok:false,n:0},a=reveal?{...o,r:j.ans}:{v,ok:j.ok===true,n:o.n+1,...(j.max?{pts:j.pts,max:j.max}:{})};this.dr.delete(id);B.doOp({op:'ans',p,id,a});}
   catch(x){toast(x.name==='AbortError'||x instanceof TypeError?'Нет связи с сервером. Попробуй ещё раз':x.message,3000)}
-  finally{this.busy=false;for(const b of e.querySelectorAll('button'))b.disabled=false}},
+  finally{this.busy=false;e.classList.remove('busy');for(const b of e.querySelectorAll('button'))b.disabled=false}},
  // на старых досках у заданий ещё нет поля ответа — дописываем при открытии репетитором
  async heal(){if(!window.KABINET_SERVER||!Vault.on)return;const bd=B.board,l=[];bd.pages.forEach((g,p)=>g.items.forEach(it=>{if(it.t==='i'&&it.task&&it.q===undefined)l.push([p,it])}));if(!l.length)return;
   await Sol.load(l.map(x=>x[1].task));if(B.board!==bd)return;for(const [,it] of l){const m=Sol.m.get(it.task);if(!m)continue;const p=bd.pages.findIndex(g=>g.items.includes(it)),q=TaskQ.of(m.t);if(p>=0&&q)B.doOp({op:'aq',p,id:it.id,q})}}};
@@ -3897,7 +3958,7 @@ const Sol={m:new Map(),cur:null,share:false,force:false,
   el.innerHTML=`<div class="solh"><button class="solt" data-a="solfold" aria-expanded="${!off}">${ic('eye')}<span><b>Решение</b><small>видите только вы</small></span></button><span class="grow"></span>${off?'':`<button class="icb" data-a="solwide" title="${wide?'Уже':'Шире'}" aria-label="${wide?'Сделать уже':'Сделать шире'}">${ic(wide?'collapse':'expand')}</button>`}<button class="icb" data-a="solfold" title="${off?'Показать решение':'Скрыть решение'}" aria-label="${off?'Показать решение':'Скрыть решение'}">${ic(off?'chev':'chevu')}</button></div>
    ${off?'':hid?`<div class="solbd"><p class="hint" style="margin:0 0 8px">Скрыто: вы показываете экран, и ученик увидел бы решение.</p><button class="mini" data-a="solforce">Всё равно показать</button></div>`
     :`${l.length>1?`<div class="soltabs" role="tablist">${l.map(x=>`<button role="tab" aria-selected="${x===it}" class="${x===it?'act':''}" data-a="soltab" data-id="${esc(x.id)}">${esc(lab(x))}${x.a?`<i class="${x.a.ok?'ok':'no'}"></i>`:''}</button>`).join('')}</div>`:''}
-    <div class="solbd">${m===undefined?'<p class="hint" style="margin:0"><span class="spin"></span>Загружаю…</p>':m===null?'<p class="hint" style="margin:0">Этого задания уже нет в базе.</p>':`${l.length>1?'':`<p class="soln">${esc(numLabel(m.t.exam,m.t.num))}</p>`}${ansHTML(m.r,m.t)||`<div class="ansl">Ответ: ${esc(m.r.ans||'—')}</div>`}${a?`<p class="solst ${a.ok?'ok':'no'}">${a.v?`Ученик: <b>${esc(a.v)}</b> — ${a.ok?'верно':'неверно'}${a.n>1?`, ${a.n} ${plural(a.n,'попытка','попытки','попыток')}`:''}`:''}${a.r?`${a.v?'. ':''}Ответ открыт`:''}</p>`:''}${m.r.solh||m.r.sol?solHTML(m.r).replace('<details>','<details open>'):'<p class="hint">Решения в базе нет.</p>'}`}</div>`}`;
+    <div class="solbd">${m===undefined?'<p class="hint" style="margin:0"><span class="spin"></span>Загружаю…</p>':m===null?'<p class="hint" style="margin:0">Этого задания уже нет в базе.</p>':`${l.length>1?'':`<p class="soln">${esc(numLabel(m.t.exam,m.t.num))}</p>`}${m.r.ansh?ansHTML(m.r,m.t):m.r.ans?`<div class="ansl">Ответ <b>${esc(m.r.ans).replace(/\|/g,' или ').replace(/\n/g,'<br>')}</b></div>`:''}${a?`<p class="solst ${a.ok?'ok':'no'}">${a.v?`Ученик: <b>${esc(a.v)}</b> — ${a.ok?'верно':'неверно'}${a.n>1?`, ${a.n} ${plural(a.n,'попытка','попытки','попыток')}`:''}`:''}${a.r?`${a.v?'. ':''}Ответ открыт`:''}</p>`:''}${m.r.solh||m.r.sol?solHTML(m.r).replace('<details>','<details open>'):'<p class="hint">Решения в базе нет.</p>'}`}</div>`}`;
   const nb=el.querySelector('.solbd');if(nb&&sc)nb.scrollTop=sc;const tb=el.querySelector('.soltabs .act');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'});
   const miss=l.map(x=>x.task).filter(x=>!this.m.has(x));if(miss.length&&!this.ld){this.ld=true;try{await this.load(miss);this.ld=false;this.draw()}catch(e){this.ld=false;const x=$('#solp .solbd');if(x)x.innerHTML='<p class="hint" style="margin:0 0 8px">Не удалось загрузить решение.</p><button class="mini" data-a="solretry">Повторить</button>'}}},
  sharing(on){this.share=!!on;this.force=false;this.sync();const r=$('#room');if(r)r.classList.toggle('sharing',this.share)}};
