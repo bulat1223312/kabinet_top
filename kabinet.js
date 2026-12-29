@@ -183,11 +183,22 @@ const NUM = /^-?(0|[1-9][0-9]*)(\.[0-9]+)?$/;
 const LAT = { 'а': 'a', 'в': 'b', 'с': 'c', 'д': 'd', 'е': 'e', 'ф': 'f', 'б': 'b', 'г': 'g' };
 const cnorm = x => [...String(x == null ? '' : x).toLowerCase().replace(/[^a-zа-яё]/g, '')].map(c => LAT[c] || c).sort().join('');
 
+// «110°», «14 км/ч», «5 000 000 рублей» — это число: единицы в ключе и в ответе ученика не мешают. «897 тыс. рублей» сюда не входит
+const UNIT = /^(-?\d+(?:\.\d+)?)(?:°|∘|%|градус[а-я]*|руб(?:\.|л[а-я]*)?|км\/ч|км|м\/с|кг|г|см|мм|м|дм|литр[а-я]*|л|час[а-я]*|ч|мин(?:ут[а-я]*|\.)?|сек(?:унд[а-я]*|\.)?|дн[а-я]*|день|детал[а-я]*|штук[а-я]*|шт\.?|процент[а-я]*)$/;
+const bare = x => { const m = UNIT.exec(x); return m ? m[1] : x; };
+// несколько чисел через «;»: порядок и пробелы не важны
+const listOf = v => String(v == null ? '' : v).replace(/[()]/g, '').split(/;|\s+и\s+/).map(x => bare(knorm(x).replace(/^[a-zа-я]\d?=/, ''))).filter(Boolean);
 function checkOne(kind, key, given) {
   for (const alt of String(key == null ? '' : key).split('|')) {
     const x = kind === 'choice' ? cnorm(alt) : knorm(alt), y = kind === 'choice' ? cnorm(given) : knorm(given);
     if (kind !== 'choice' && /\n/.test(alt)) { const nums = v => String(v == null ? '' : v).split(/[\s,;]+/).filter(Boolean).join(' '); if (nums(alt) === nums(given)) return true; }
     if (x !== '' && (x === y || (NUM.test(x) && NUM.test(y) && Number(x) === Number(y)))) return true;
+    if (kind !== 'choice' && /\d/.test(x)) {
+      const bx = bare(x), by = bare(y), ux = x.slice(bx.length, bx.length + 2), uy = y.slice(by.length, by.length + 2);
+      if (ux && uy && ux !== uy && !/[°∘г]/.test(ux[0] + uy[0])) continue; // метры вместо километров — ошибка
+      if ((bx !== x || by !== y) && NUM.test(bx) && NUM.test(by) && Number(bx) === Number(by)) return true;
+      if (/;/.test(alt) && !/[()]/.test(alt)) { const a = listOf(alt), b = listOf(given); if (a.length > 1 && a.length === b.length && a.concat(b).every(v => NUM.test(v)) && a.map(Number).sort((p, q) => p - q).join() === b.map(Number).sort((p, q) => p - q).join()) return true; }
+    }
   }
   return false;
 }
@@ -338,6 +349,8 @@ const PK = { v: 0, byExam: new Map(), byId: new Map() };
 // ученик решает на листе, открывает решение и оценивает себя по критериям
 function longAnswer(t) {
   if (t.kind === 'photo') return true;
+  // вторая часть по математике: в поле можно вписать только одно число (хоть с единицами), остальное — решение на листе
+  if ((t.exam === 'ege_prof' && +t.num >= 13 || t.exam === 'oge_math' && +t.num >= 20) && t.kind !== 'choice' && !String(t.ans || '').split('|').every(a => NUM.test(bare(knorm(a))))) return true;
   return /[π∈ℤℝ√∞∪∩≤≥]|(^|\s)[аб]\)|\bk\b/.test(String(t.ans || ''));
 }
 // починка готовых баз после загрузки (не трогает файлы на диске):
@@ -435,6 +448,9 @@ function hwRepair() {
     const ch = [];
     let nn = false; for (const t of a.tasks) { const p = PK.byId.get(t.id); if (p && t.exam === p.exam && t.num !== p.num) { t.num = p.num; nn = true; } } // номера экзамена поменялись
     if (nn) { Q.put.run(row.token, row.item, JSON.stringify(a), Date.now()); console.log('hw renum', row.item); }
+    // вторая часть с ответом словами («Доказательство»): в домашке, к которой ещё не приступали, это решение на листе
+    if (!Q.get.get(row.token, 'sub:' + row.item.slice(4))) { let pn = 0; for (const t of a.tasks) { const p = PK.byId.get(t.id); if (p && p.kind === 'photo' && t.kind !== 'photo' && !firstPart(p.exam, p.num)) { t.kind = 'photo'; k.kind[t.id] = 'photo'; pn++; } }
+      if (pn) { const now = Date.now(); Q.put.run(row.token, 'key:' + row.item.slice(4), JSON.stringify(k), now); Q.put.run(row.token, row.item, JSON.stringify(a), now); console.log('hw photo', row.item, pn); } }
     for (const t of a.tasks) { const p = PK.byId.get(t.id); if (!p || !p.ans || p.kind === 'photo') continue;
       const ph = t.kind === 'photo' && firstPart(p.exam, p.num), key = !!ENT_KEY[t.id] && k.ans[t.id] !== p.ans, nul = ENT_NULL.has(t.id) && t.text && t.text !== p.text;
       if (!ph && !key && !nul) continue;

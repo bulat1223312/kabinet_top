@@ -1762,7 +1762,7 @@ p.ttext{white-space:pre-wrap}
 .tcb i,.tag i{display:grid;place-items:center;box-sizing:border-box;width:38px;height:50px;border-radius:11px;font:700 27px/1 var(--fd);font-style:normal;font-variant-numeric:tabular-nums lining-nums;color:var(--ink);background:var(--sf2);box-shadow:inset 0 0 0 1.5px var(--line);transition:background .18s,box-shadow .18s}
 .tcells:hover i{box-shadow:inset 0 0 0 1.5px #CFC6F5}.tcb i.on{background:var(--vio-l);box-shadow:none;color:var(--vio-d);animation:tkey .22s cubic-bezier(.2,1.6,.4,1)}
 .tcells:focus-within .at{background:#fff;box-shadow:inset 0 0 0 2px var(--vio),0 0 0 5px rgba(107,78,255,.13)}.tcells:focus-within .at:empty::after{content:"";width:2px;height:25px;border-radius:2px;background:var(--vio);animation:tcar 1.05s steps(1) infinite}
-.tlong{display:flex;align-items:center;min-height:50px;max-width:430px;font:700 22px/1.25 var(--fd);overflow-wrap:anywhere}.tcb .tlong{min-width:150px;padding:0 14px;border-radius:11px;background:var(--vio-l);color:var(--vio-d)}
+.tlong{display:flex;align-items:center;min-height:50px;max-width:430px;font:700 22px/1.25 var(--fd);overflow-wrap:anywhere}.tcb .tlong{min-width:150px;padding:7px 14px;border-radius:11px;background:var(--vio-l);color:var(--vio-d)}
 .tan .tcells input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;font-size:16px}
 .tan textarea{width:300px;height:78px;padding:10px 14px;border:0;border-radius:12px;resize:vertical;font:700 19px/1.4 var(--fd);font-variant-numeric:tabular-nums;background:var(--sf2);box-shadow:inset 0 0 0 1.5px var(--line)}.tan textarea:focus{outline:none;background:#fff;box-shadow:inset 0 0 0 2px var(--vio),0 0 0 5px rgba(107,78,255,.13)}.tan textarea::placeholder{font-weight:500;color:var(--mut)}
 .room .tan .pri{position:relative;overflow:hidden;height:50px;padding:0 24px;border-radius:15px;font:700 17px/1 var(--fd);letter-spacing:-.01em;background:var(--vio);color:#fff;box-shadow:0 12px 22px -12px rgba(107,78,255,.9);transition:background .2s,transform .14s var(--ease),box-shadow .2s}.room .tan .pri:hover{background:var(--vio-d)}.room .tan .pri:active{transform:scale(.96);box-shadow:none}
@@ -1788,6 +1788,7 @@ p.ttext{white-space:pre-wrap}
 @media(max-width:900px){.room.hassol .solbd{font-size:15px}}
 .solp{background:var(--vio-l)}.solt .ic{color:var(--vio)}.solt small{color:var(--vio-d)}.room .soltabs button.act{background:var(--vio)}
 @media(min-width:901px){.room.solwide.code .vcard,.room.solwide.sheet .vcard{width:268px}.room.solwide.code .vcard .solp,.room.solwide.sheet .vcard .solp{width:auto}}
+.tcells:focus-within .tlong{background:#fff;box-shadow:inset 0 0 0 2px var(--vio),0 0 0 5px rgba(107,78,255,.13)}
 </style>
 </head>
 <body>
@@ -3828,7 +3829,7 @@ const B={board:null,cur:0,tool:'pen',color:'#17141F',size:3,imgs:new Map(),undo:
    case'share':Share.remote(!!o.on);return;
    case'sc':case'sf':case'sm':case'sdel':case'sfm':case'sins':if(!Sheet.applyOp(o,from))return;break;
    case'ssel':Sheet.applyOp(o,from);return;
-   case'state':this.board=this.clean(o.board);this.cur=this.board.pages[o.cur]?o.cur:0;this.views=[];this.sel=null;this.live=null;this.imgs.clear();this.undo=[];Code.load();Run.envChanged();Sheet.reset();if(this.view==='sheet')Sheet.mount();this.render();return;
+   case'state':this.board=this.clean(o.board);this.cur=this.board.pages[o.cur]?o.cur:0;this.views=[];this.sel=null;this.live=null;this.imgs.clear();this.undo=[];Code.load();Run.envChanged();Sheet.reset();if(this.view==='sheet')Sheet.mount();this.render();if(from&&Net.role==='student')Tans.late();return;
    default:return}
   this.dirty()},
  dirty(){this.dirtyF=true;if(!this.onSave)return;clearTimeout(this.st);this.st=setTimeout(()=>this.flushSave(),1200)},
@@ -3871,12 +3872,14 @@ const TaskQ={
   const re=t.kind==='choice'?/(?:^|\n)([A-F])\)\s/g:/укажите букву|все верные буквы/i.test(x)?/(?:^|[\s(])([A-F])\)\s/g:null,L=re?[...new Set([...x.matchAll(re)].map(m=>m[1]))]:[];
   if(L.length>=2)return{k:'l',L,m:t.sub==='Несколько ответов'||/все верные буквы/i.test(x)?1:0};
   return t.exam==='ege_inf'&&/^(25|27)$/.test(t.num)?{k:'n'}:{k:'t'}},
- clean(q){if(!q||!['t','n','l','p'].includes(q.k))return null;const L=(Array.isArray(q.L)?q.L:[]).filter(x=>/^[A-F]$/.test(x)),N=(Array.isArray(q.N)?q.N:[]).map(String).filter(x=>/^[1-9]$/.test(x));if(q.k==='l')return L.length>1?{k:'l',L,m:q.m?1:0}:{k:'t'};if(q.k==='p')return L.length&&N.length>1?{k:'p',L,N}:{k:'t'};return{k:q.k}},
- cleanA(a){if(!a||typeof a!=='object')return null;const n=v=>Number.isInteger(v)&&v>=0&&v<1000?v:0;return{v:String(a.v==null?'':a.v).slice(0,300),ok:a.ok===true,n:n(a.n),...(a.r?{r:String(a.r).slice(0,300)}:{}),...(a.max?{pts:n(a.pts),max:n(a.max)}:{})}}};
+ clean(q){if(!q||typeof q!=='object'||!['t','n','l','p'].includes(q.k))return null;const L=(Array.isArray(q.L)?q.L:[]).filter(x=>/^[A-F]$/.test(x)),N=(Array.isArray(q.N)?q.N:[]).map(String).filter(x=>/^[1-9]$/.test(x));if(q.k==='l')return L.length>1?{k:'l',L,m:q.m?1:0}:{k:'t'};if(q.k==='p')return L.length&&N.length>1?{k:'p',L,N}:{k:'t'};return{k:q.k}},
+ cleanA(a){if(!a||typeof a!=='object')return null;const n=v=>Number.isInteger(v)&&v>=0&&v<1000?v:0;return{v:String(a.v==null?'':a.v).slice(0,300),ok:a.ok===true,n:n(a.n),...(a.t?{t:1}:{}),...(a.r?{r:String(a.r).slice(0,300)}:{}),...(a.max?{pts:n(a.pts),max:n(a.max)}:{})}}};
 const Tans={els:new Map(),dr:new Map(),box:null,
- fx:new Map(),
- reset(){this.els.clear();this.dr.clear();this.fx.clear();this.box=$('#tans');if(this.box)this.box.innerHTML=''},
- est(it){return it.t==='i'&&it.task&&it.q?(TaskQ.clean(it.q).k==='p'?.16+.15*(it.q.L||[]).length:.25)*it.w:0},
+ fx:new Map(),pend:new Map(),
+ // ответ проверен, пока репетитора не было на связи: досылаем, когда он вернулся
+ late(){const l=[...this.pend];this.pend.clear();for(const [id,x] of l){const it=B.find(x.p,id);if(it&&!it.a)B.doOp({op:'ans',p:x.p,id,a:x.a})}},
+ reset(){this.pend.clear();this.els.clear();this.dr.clear();this.fx.clear();this.box=$('#tans');if(this.box)this.box.innerHTML=''},
+ est(it){const q=it.t==='i'&&it.task?TaskQ.clean(it.q):null;return q?(q.k==='p'?.16+.15*q.L.length:.25)*it.w:0},
  scale(w){return w<300?w/375:clamp(w/540,.8,1.15)},
  place(){const box=this.box;if(!box||!box.isConnected||!B.board)return;const v=B.v,keep=new Set();
   for(const it of B.page().items){if(it.t!=='i'||!it.task||!it.q)continue;const a=TaskQ.cleanA(it.a);if(B.ro&&!a)continue;const w=it.w*v.z,x=(it.x-v.x)*v.z,y=(it.y+it.h-v.y)*v.z;
@@ -3905,17 +3908,17 @@ const Tans={els:new Map(),dr:new Map(),box:null,
  // клетки, как в бланке ответов; длинный ответ — обычной строкой
  cells(v,at){v=String(v);if(v.length>12)return `<span class="tlong">${esc(v)}</span>`;const n=at==null?v.length:Math.min(12,Math.max(5,v.length+1));let o='';for(let i=0;i<n;i++)o+=`<i class="${v[i]!==undefined&&v[i]!==' '?'on':''}${i===at?' at':''}" style="--i:${i}">${esc(v[i]||'')}</i>`;return o},
  item(id){return B.find(B.cur,id)},
- click(b){const e=b.closest('.tan'),it=e&&this.item(e.dataset.id);if(!it||B.ro)return;const d=b.dataset,q=TaskQ.clean(it.q);
+ click(b){const e=b.closest('.tan'),it=e&&this.item(e.dataset.id);if(!it||B.ro)return;const d=b.dataset,q=TaskQ.clean(it.q)||{k:'t'};
   if(d.tb==='ok')return this.check(it.id);if(d.tb==='show')return this.check(it.id,true);if(d.tb==='new'){this.dr.delete(it.id);return B.doOp({op:'ans',p:B.cur,id:it.id,a:null})}
   if(d.tl){const v=this.val(it).toUpperCase().replace(/[^A-F]/g,'');this.dr.set(it.id,q.m?(v.includes(d.tl)?v.replace(d.tl,''):[...v+d.tl].sort().join('')):d.tl)}
   else if(d.tp!=null){const c=pairVal(this.val(it),q);c[+d.tp]=c[+d.tp]===d.v?'_':d.v;this.dr.set(it.id,c.join(''))}else return;
   const nv=this.val(it);for(const x of e.querySelectorAll('[data-tl],[data-tp]')){const on=x.dataset.tl?nv.includes(x.dataset.tl):nv[+x.dataset.tp]===x.dataset.v;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)}},
- async check(id,reveal){const it=this.item(id),p=B.cur,bd=B.board,e=this.els.get(id);if(!it||!e||this.busy)return;const v=this.val(it).trim(),q=TaskQ.clean(it.q);
+ async check(id,reveal){const it=this.item(id),p=B.cur,bd=B.board,e=this.els.get(id);if(!it||!e||this.busy)return;const v=this.val(it).trim(),q=TaskQ.clean(it.q)||{k:'t'},foc=e.contains(document.activeElement)&&/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)||e.querySelector('input')&&matchMedia('(hover:hover)').matches;
   if(!reveal){if(!v||q.k==='p'&&v.includes('_')||q.k==='p'&&v.length<q.L.length)return toast(q.k==='p'?'Сначала выбери все пары':'Сначала впиши ответ',1600);if(it.a&&it.a.v===v)return toast('Этот ответ уже проверен',1600)}
   this.busy=true;e.classList.add('busy');for(const b of e.querySelectorAll('button'))b.disabled=true;
   try{const T=Net.role==='tutor',h={'Content-Type':'application/json'};if(T)h.Authorization='Bearer '+Vault.tok;const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),15000);let j;
    try{const r=await fetch(location.origin+'/api/board/check',{method:'POST',headers:h,signal:ctl.signal,body:JSON.stringify({t:T?'':Net.token,id:it.task,answer:v,reveal:reveal?1:0})});j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||'Не получилось проверить')}finally{clearTimeout(tm)}
-   if(B.board!==bd)return;const o=TaskQ.cleanA(it.a)||{v:'',ok:false,n:0},a=reveal?{...o,r:j.ans}:{v,ok:j.ok===true,n:o.n+1,...(j.max?{pts:j.pts,max:j.max}:{})};this.dr.delete(id);B.doOp({op:'ans',p,id,a});}
+   if(B.board!==bd)return;const o=TaskQ.cleanA(it.a)||{v:'',ok:false,n:0},a=reveal?{...o,r:j.ans}:{v,ok:j.ok===true,n:o.n+1,...(T?{t:1}:{}),...(j.max?{pts:j.pts,max:j.max}:{})};this.dr.delete(id);B.doOp({op:'ans',p,id,a});if(!T&&![...Net.peers.values()].some(x=>x.role==='tutor'))this.pend.set(id,{p,a});if(foc&&!a.ok&&!a.r){const i=this.els.get(id)&&this.els.get(id).querySelector('input,textarea');if(i){i.focus({preventScroll:true});if(i.select)i.select()}}}
   catch(x){toast(x.name==='AbortError'||x instanceof TypeError?'Нет связи с сервером. Попробуй ещё раз':x.message,3000)}
   finally{this.busy=false;e.classList.remove('busy');for(const b of e.querySelectorAll('button'))b.disabled=false}},
  // на старых досках у заданий ещё нет поля ответа — дописываем при открытии репетитором
@@ -3927,7 +3930,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
    Живёт только на экране репетитора: в доску, в сообщения ученику и в облако не попадает. При показе экрана прячется. */
 const Sol={m:new Map(),cur:null,share:false,force:false,
  pref(k,v){try{if(v===undefined){const x=localStorage.getItem('kab-sol-'+k);return x===null?k==='off'&&innerWidth<=900:x==='1'};localStorage.setItem('kab-sol-'+k,v?'1':'0')}catch(e){return false}},
- reset(){this.cur=null;this.h='';this.share=!!Net.shareTrack;this.force=false},
+ reset(){this.m.clear();this.cur=null;this.h='';this.share=!!Net.shareTrack;this.force=false},
  async load(ids){ids=[...new Set(ids)].filter(x=>!this.m.has(x));if(!ids.length)return;try{await Bank.load()}catch(e){}
   const pk=[];for(const id of ids){const t=(Bank.meta||[]).find(x=>x.id===id);if(t)this.m.set(id,{t,r:{ans:t.ans,sol:typeof t.sol==='string'?t.sol:''}});else pk.push(id)}
   for(let i=0;i<pk.length;i+=100){const part=pk.slice(i,i+100),o={method:'POST',headers:{'Content-Type':'application/json'}};
@@ -3943,7 +3946,7 @@ const Sol={m:new Map(),cur:null,share:false,force:false,
   el.innerHTML=`<div class="solh"><button class="solt" data-a="solfold" aria-expanded="${!off}">${ic('eye')}<span><b>Решение</b><small>видите только вы</small></span></button><span class="grow"></span>${off?'':`<button class="icb" data-a="solwide" title="${wide?'Уже':'Шире'}" aria-label="${wide?'Сделать уже':'Сделать шире'}">${ic(wide?'collapse':'expand')}</button>`}<button class="icb" data-a="solfold" title="${off?'Показать решение':'Скрыть решение'}" aria-label="${off?'Показать решение':'Скрыть решение'}">${ic(off?'chev':'chevu')}</button></div>
    ${off?'':hid?`<div class="solbd"><p class="hint" style="margin:0 0 8px">Скрыто: вы показываете экран, и ученик увидел бы решение.</p><button class="mini" data-a="solforce">Всё равно показать</button></div>`
     :`${l.length>1?`<div class="soltabs" role="tablist">${l.map(x=>`<button role="tab" aria-selected="${x===it}" class="${x===it?'act':''}" data-a="soltab" data-id="${esc(x.id)}">${esc(lab(x))}${x.a?`<i class="${x.a.ok?'ok':'no'}"></i>`:''}</button>`).join('')}</div>`:''}
-    <div class="solbd">${m===undefined?'<p class="hint" style="margin:0"><span class="spin"></span>Загружаю…</p>':m===null?'<p class="hint" style="margin:0">Этого задания уже нет в базе.</p>':`${l.length>1?'':`<p class="soln">${esc(numLabel(m.t.exam,m.t.num))}</p>`}${m.r.ansh?ansHTML(m.r,m.t):m.r.ans?`<div class="ansl">Ответ <b>${esc(m.r.ans).replace(/\|/g,' или ').replace(/\n/g,'<br>')}</b></div>`:''}${a?`<p class="solst ${a.ok?'ok':'no'}">${a.v?`Ученик: <b>${esc(a.v)}</b> — ${a.ok?'верно':'неверно'}${a.n>1?`, ${a.n} ${plural(a.n,'попытка','попытки','попыток')}`:''}`:''}${a.r?`${a.v?'. ':''}Ответ открыт`:''}</p>`:''}${m.r.solh||m.r.sol?solHTML(m.r).replace('<details>','<details open>'):'<p class="hint">Решения в базе нет.</p>'}`}</div>`}`;
+    <div class="solbd">${m===undefined?'<p class="hint" style="margin:0"><span class="spin"></span>Загружаю…</p>':m===null?'<p class="hint" style="margin:0">Этого задания уже нет в базе.</p>':`${l.length>1?'':`<p class="soln">${esc(numLabel(m.t.exam,m.t.num))}</p>`}${m.r.ansh?ansHTML(m.r,m.t):m.r.ans?`<div class="ansl">Ответ <b>${esc(m.r.ans).replace(/\|/g,' или ').replace(/\n/g,'<br>')}</b></div>`:''}${a?`<p class="solst ${a.ok?'ok':'no'}">${a.v?`${a.t?'Ваш ответ':'Ученик'}: <b>${esc(a.v)}</b> — ${a.ok?'верно':'неверно'}${a.n>1?`, ${a.n} ${plural(a.n,'попытка','попытки','попыток')}`:''}`:''}${a.r?`${a.v?'. ':''}Ответ открыт`:''}</p>`:''}${m.r.solh||m.r.sol?solHTML(m.r).replace('<details>','<details open>'):'<p class="hint">Решения в базе нет.</p>'}`}</div>`}`;
   const nb=el.querySelector('.solbd');if(nb&&sc)nb.scrollTop=sc;const tb=el.querySelector('.soltabs .act');if(tb)tb.scrollIntoView({block:'nearest',inline:'nearest'});
   const miss=l.map(x=>x.task).filter(x=>!this.m.has(x));if(miss.length&&!this.ld){this.ld=true;try{await this.load(miss);this.ld=false;this.draw()}catch(e){this.ld=false;const x=$('#solp .solbd');if(x)x.innerHTML='<p class="hint" style="margin:0 0 8px">Не удалось загрузить решение.</p><button class="mini" data-a="solretry">Повторить</button>'}}},
  sharing(on){this.share=!!on;this.force=false;this.sync();const r=$('#room');if(r)r.classList.toggle('sharing',this.share)}};
@@ -5815,12 +5818,12 @@ async function planPanel(s){const box=$('#planpanel');if(!box)return;
 Object.assign(A,{async planhw(){const s=curS;if(!s||!planOk(s.plan))return;const P=s.plan,C=planCalc(P,planGotH(P,await stHist(s)),[]);if(!C.W)return;const m=new Map();for(const x of C.W.items)if(x.k!=='mock'&&x.d<x.q)m.set(x.n,(m.get(x.n)||0)+x.q-x.d);hwBuild(s,{ex:P.ex,rows:[...m].map(([n,count])=>({n,count}))})}});
 
 /* репетитор: страница плана */
-async function viewPlan(s){const my=rid;curS=s;document.title='План — '+s.name;const E0=s.plan&&s.plan.ex||s.exam;
+async function viewPlan(s){let mode='new';const my=rid;curS=s;const fresh=()=>{s=S.students.find(x=>x.id===s.id)||s;if(mode==='edit'&&!planOk(s.plan))mode='new'};document.title='План — '+s.name;const E0=s.plan&&s.plan.ex||s.exam;
  const head=x=>tutorNav('#/')+`<main class="wrap plpage"><a class="back" href="#/s/${s.id}">${ic('back')}${esc(s.name)}</a>${x}</main>`;
  app.innerHTML=head('<div class="joinbox"><span class="spin"></span>Собираю данные…</div>');
  await Packs.loadList();await Bank.load();const exams=EX_ORDER.filter(k=>k!=='other'&&(Packs.list||[]).some(p=>p.exam===k));if(my!==rid)return;
  if(!exams.length){app.innerHTML=head('<div class="shead"><h1>План до экзамена</h1></div><section class="panel"><p class="empty">Для плана нужна база заданий на сервере.</p></section>');return}
- const F={ex:exams.includes(E0)?E0:exams[0],date:'',per:2,q:10,off:new Set(),mocks:true};let D=null,mode=planOk(s.plan)?'edit':'new';
+ const F={ex:exams.includes(E0)?E0:exams[0],date:'',per:2,q:10,off:new Set(),mocks:true};let D=null;mode=planOk(s.plan)?'edit':'new';
  const load=async ex=>{D=null;D=await planData(s,ex)};const defDate=ex=>{const d=PLAN_DATES[ex];return d&&d>today()?d:''};
  if(s.plan&&s.plan.date>today())F.date=s.plan.date;else F.date=defDate(F.ex);
  await load(F.ex);if(my!==rid)return;
@@ -5852,19 +5855,19 @@ async function viewPlan(s){const my=rid;curS=s;document.title='План — '+s.
     ${C.behind>Math.max(10,(C.W||{need:0}).need)?`<p class="paywarn">${ic('clock')}Отставание больше недели. Нажмите «Пересобрать»: темы разложатся заново с учётом того, что уже получается.</p>`:''}</section>
    ${past.length?`<details class="hwold plpast" id="plpast"${op?' open':''}><summary>Прошедшие недели · ${past.length}</summary><div class="plgrid">${past.map(week).join('')}</div></details>`:''}
    <div class="plgrid">${rest.map(week).join('')}</div>`);scrollTo(0,sy)};
- const draw=()=>{if(my!==rid)return;mode==='edit'?drawEdit():drawNew()};draw();
- app.onchange=async e=>{if(my!==rid||!$('.plpage'))return;const el=e.target;
+ const draw=()=>{if(my!==rid)return;fresh();mode==='edit'?drawEdit():drawNew()};draw();
+ app.onchange=async e=>{if(my!==rid||!$('.plpage'))return;const el=e.target,was=mode;fresh();if(was!==mode)return draw();
   if(el.id==='pldate'){F.date=el.value;draw()}else if(el.id==='plmk'){F.mocks=el.checked;draw()}
   else if(el.dataset.pnote!=null){s.plan.weeks[+el.dataset.pnote].note=el.value.trim().slice(0,300);save()}
   else if(el.dataset.padd!=null&&el.value){const w=s.plan.weeks[+el.dataset.padd],v=el.value;if(v==='mock')w.t.push({k:'mock'});else{const x=w.t.find(z=>z.n===v);if(x)x.q=Math.min(60,x.q+5);else w.t.push({n:v,q:Math.min(firstPart(s.plan.ex,v)?10:5,D.counts[v]||10)})}save();draw()}};
- app.onclick=async e=>{if(my!==rid||!$('.plpage'))return;const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ app.onclick=async e=>{if(my!==rid||!$('.plpage'))return;const b=e.target.closest('button');if(!b)return;const d=b.dataset,was=mode;fresh();if(was!==mode)return draw();
   if(d.px){F.ex=d.px;F.date=defDate(d.px);F.off.clear();b.disabled=true;await load(d.px);draw()}
   else if(d.pp){F.per=+d.pp;draw()}else if(d.pq){F.q=+d.pq;draw()}
   else if(d.pn!=null){F.off.has(d.pn)?F.off.delete(d.pn):F.off.add(d.pn);draw()}
   else if(d.pa==='back'){mode='edit';F.ex=s.plan.ex;await load(F.ex);draw()}
   else if(d.pa==='new'){mode='new';F.off=new Set(D.nums.filter(n=>!s.plan.weeks.some(w=>w.t.some(x=>x.n===n))));scrollTo(0,0);draw()}
-  else if(d.pa==='del'){if(!(await sure('Удалить план?','Ученик больше не увидит план. Решённые задания и статистика останутся.','Удалить',true))||my!==rid)return;delete s.plan;touch(s);toast('План удалён');location.hash='#/s/'+s.id}
-  else if(d.pa==='make'){const had=planOk(s.plan);if(had&&!(await sure('Заменить план?','Старый план и заметки к неделям пропадут. Решённые задания останутся.','Заменить')))return;if(my!==rid)return;
+  else if(d.pa==='del'){if(!(await sure('Удалить план?','Ученик больше не увидит план. Решённые задания и статистика останутся.','Удалить',true))||my!==rid)return;fresh();delete s.plan;touch(s);toast('План удалён');location.hash='#/s/'+s.id}
+  else if(d.pa==='make'){const had=planOk(s.plan);if(had&&!(await sure('Заменить план?','Старый план и заметки к неделям пропадут. Решённые задания останутся.','Заменить')))return;if(my!==rid)return;fresh();
    s.plan=planBuild({ex:F.ex,date:F.date,nums:D.nums.filter(n=>!F.off.has(n)),L:D.L,counts:D.counts,per:F.per,q:F.q,mocks:F.mocks&&D.mocks});if(!s.exam)s.exam=F.ex;save();mode='edit';scrollTo(0,0);draw();toast('План готов, ученик его уже видит')}
   else if(d.pe){const W=s.plan.weeks,i=+d.w,j=+d.j,w=W[i],x=w&&w.t[j];
    if(d.pe==='s'){let carry=w.t.filter(z=>z.n);w.t=w.t.filter(z=>!z.n);for(let k=i+1;k<W.length;k++){const own=W[k].t.filter(z=>z.n),mk=W[k].t.filter(z=>!z.n);if(k===W.length-1){for(const z of own){const y=carry.find(q=>q.n===z.n);y?y.q=Math.min(60,y.q+z.q):carry.push(z)}W[k].t=[...carry,...mk]}else{W[k].t=[...carry,...mk];carry=own}}}
