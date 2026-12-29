@@ -1789,6 +1789,8 @@ p.ttext{white-space:pre-wrap}
 .solp{background:var(--vio-l)}.solt .ic{color:var(--vio)}.solt small{color:var(--vio-d)}.room .soltabs button.act{background:var(--vio)}
 @media(min-width:901px){.room.solwide.code .vcard,.room.solwide.sheet .vcard{width:268px}.room.solwide.code .vcard .solp,.room.solwide.sheet .vcard .solp{width:auto}}
 .tcells:focus-within .tlong{background:#fff;box-shadow:inset 0 0 0 2px var(--vio),0 0 0 5px rgba(107,78,255,.13)}
+.wkl .grow{display:flex;flex-direction:column;gap:2px}.wkl .grow b{font:700 16px/1.25 var(--fd)}.wkl small{color:var(--mut);font-size:13px}
+.form.lf{display:flex!important;flex-wrap:wrap;gap:8px;align-items:center}.form.lf>*{flex:0 0 auto!important;width:auto;margin:0}.form.lf #wd{flex:1 1 150px}.form.lf #lw{width:72px!important}.form.lf .pri{flex:0 1 auto}
 </style>
 </head>
 <body>
@@ -3049,7 +3051,23 @@ const saveS=()=>{clearTimeout(saveT);saveT=setTimeout(saveNow,300)};
 const touch=s=>{saveS();if(s)Cloud.queue(s)};
 const emptyBoard=()=>({pages:[{items:[]}],code:{lang:'py',text:'',stdin:'',env:Kum.envClean()},sheet:{sh:[{n:'Лист1',c:{},w:{},f:null,ch:[]}]}});
 const studentLink=s=>location.origin+location.pathname+'#/join/'+s.token;
-const balance=s=>{const paid=s.payments.reduce((a,p)=>a+(+p.count||0),0),done=s.lessons.filter(l=>l.status==='done').length;return{paid,done,left:paid-done}};
+/* ---------- еженедельные занятия ----------
+   s.week = [{id, d (0 — вс … 6 — сб), t:'15:00', h (часов), from, off:['2027-01-01']}]. Сами занятия — обычные записи в s.lessons с ключом l.wk = id:дата,
+   поэтому перенос, «Проведено» и оплата работают как у разовых. Список сам продлевается на 13 недель вперёд. */
+const lh=l=>{const h=+l.h;return h>0&&h<=8?h:1};
+const lEnd=l=>+lessonAt(l)+(lh(l)*60+15)*6e4;
+const hrs=h=>String(h).replace('.',',')+' '+(Number.isInteger(h)?plural(h,'час','часа','часов'):'часа');
+const WD=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'],WDS=['вс','пн','вт','ср','чт','пт','сб'];
+const weekRules=s=>(Array.isArray(s.week)?s.week:[]).filter(w=>w&&w.id&&w.d>=0&&w.d<=6&&/^\d\d:\d\d$/.test(w.t));
+function weekFill(s,force){const rs=weekRules(s);if(!rs.length)return false;const t0=today(),plus=n=>{const x=new Date(t0+'T12:00:00');x.setDate(x.getDate()+n);return ymd(x)},near=plus(77),lim=plus(91),have=new Set(s.lessons.map(l=>l.wk).filter(Boolean));let ch=false;
+ for(const w of rs){const off=new Set(Array.isArray(w.off)?w.off:[]);let last='';for(const k of have)if(k.startsWith(w.id+':')&&k.slice(w.id.length+1)>last)last=k.slice(w.id.length+1);for(const o of off)if(o>last)last=o;
+  if(!force&&last>=near)continue;const x=new Date((w.from&&w.from>t0?w.from:t0)+'T12:00:00');x.setDate(x.getDate()+(w.d-x.getDay()+7)%7);
+  for(let d=ymd(x);d<=lim;x.setDate(x.getDate()+7),d=ymd(x)){const k=w.id+':'+d;if(have.has(k)||off.has(d))continue;s.lessons.push({id:'w'+w.id+d.replace(/-/g,''),date:d,time:w.t,status:'plan',wk:k,...(lh(w)!==1?{h:lh(w)}:{})});have.add(k);ch=true}}
+ return ch}
+// пересечение с другим постоянным занятием в тот же день
+function clash(s,d,t,h){const m=x=>+x.slice(0,2)*60+ +x.slice(3),a=m(t),b=a+h*60;for(const o of S.students)for(const w of weekRules(o))if(w.d===d&&!(o===s&&w.t===t)&&m(w.t)<b&&m(w.t)+lh(w)*60>a)return o.name+', '+w.t;return ''}
+function weekAll(){if(Vault.on&&(!Vault.last||Vault.err))return;for(const s of S.students)if(weekFill(s))touch(s)}
+const balance=s=>{const paid=s.payments.reduce((a,p)=>a+(+p.count||0),0),done=s.lessons.filter(l=>l.status==='done').reduce((a,l)=>a+lh(l),0);return{paid,done,left:paid-done}};
 const balChip=s=>{const b=balance(s);return b.left>0?`<span class="chip">оплачено вперёд: ${b.left}</span>`:b.left<0?`<span class="chip neg">не оплачено: ${-b.left}</span>`:balance(s).done?'<span class="chip soft">всё оплачено</span>':''};
 const AVC=['#6B4EFF','#0E9F74','#E8590C','#E3344C','#2F6FEB','#17141F'];
 const avatar=(n,big)=>{let h=0;for(const c of n)h=(h*31+c.codePointAt(0))>>>0;return `<span class="av${big?' big':''}" style="background:${AVC[h%AVC.length]}">${esc((n.trim()[0]||'?').toUpperCase())}</span>`};
@@ -3075,7 +3093,7 @@ const Cloud={on:!!(CFG.url&&CFG.key),t:{},last:null,
  info(s){const now=Date.now();return{v:2,name:s.name,tutor:S.settings.tutor,subjects:S.settings.subjects,hw:s.hw,exam:s.exam||'',...(s.plan?{plan:s.plan}:{}),
   boards:s.boards.map(b=>({id:b.id,title:b.title,updated:b.updated})),
   lessons:s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>now-36e5).map(l=>lessonAt(l).toISOString()).sort().slice(0,6),asgs:(s.asgs||[]).slice(0,30).map(a=>({id:a.id,title:a.title,at:a.at,n:a.n,...(isDay(a.due)?{due:a.due}:{})})),
-  sched:s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>now-75*6e4).map(l=>lessonAt(l).toISOString()).sort().slice(0,40),
+  sched:s.lessons.filter(l=>l.status==='plan'&&lEnd(l)>now).map(l=>lessonAt(l).toISOString()).sort().slice(0,40),hrs:Object.fromEntries(s.lessons.filter(l=>l.status==='plan'&&lEnd(l)>now&&lh(l)!==1).sort((a,b)=>lessonAt(a)-lessonAt(b)).slice(0,40).map(l=>[lessonAt(l).toISOString(),lh(l)])),
   past:s.lessons.filter(l=>l.status!=='plan').map(l=>({at:lessonAt(l).toISOString(),st:l.status})).sort((a,b)=>a.at<b.at?1:-1).slice(0,40),
   pay:s.showPay===false?null:(()=>{const b=balance(s);return{...b,skip:s.lessons.filter(l=>l.status==='skip').length,cur:cur(),list:s.payments.slice().sort((a,b)=>a.date<b.date?1:-1).slice(0,20).map(p=>({date:p.date,count:+p.count||0,sum:p.sum===''||p.sum==null?null:+p.sum}))}})()}},
  queue(s){if(!this.on)return;clearTimeout(this.t[s.id]);this.t[s.id]=setTimeout(()=>this.pushInfo(s),2000)},
@@ -3151,7 +3169,8 @@ function viewLanding(){
  app.querySelectorAll('.ldnav a,.ldlogo').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href').slice(1);const el=id&&id[0]!=='/'?document.getElementById(id):null;e.preventDefault();(el||document.body).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}));
 }
 
-async function route(){
+async function route(){try{if(/^#?\/?(s\/|money|$)/.test(location.hash.replace(/^#/,'')))weekAll()}catch(e){console.warn(e)}
+
  await Room.leave();
  curS=curB=null;rid++;
  app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');
@@ -3234,9 +3253,9 @@ function lessonRow(s,l,home){const at=lessonAt(l),over=l.status==='plan'&&+at<Da
  const mv=`<button class="mini" data-a="lsmove" ${d} title="Перенести на другой день или время" aria-label="Перенести">${ic('clock')}<span class="lgl">Перенести</span></button>`;
  const acts=l.status==='plan'?(canMark?`<button class="mini" data-a="lsset" data-v="done" ${d}>Проведено</button><button class="mini" data-a="lsset" data-v="skip" ${d}><span class="lgl">Не состоялось</span><span class="lsh">Не было</span></button>`:'')+mv:`<button class="mini" data-a="lsset" data-v="plan" ${d}>Вернуть</button>`;
  return `<li class="lrow${isToday&&l.status==='plan'?' today':''}${l.status!=='plan'?' past':''}"><span class="cal"><b>${at.getDate()}</b><small>${esc(wd)}, ${esc(mo)}</small></span>
-  <span class="lmain"><b>${esc(l.time||'—')}</b>${home?` <a class="who" href="#/s/${s.id}">${esc(s.name)}</a>`:` <span class="ldl">${esc(dayLabel(l.date))}</span>`}${stt}${l.from&&l.status==='plan'?`<span class="chip soft" title="Занятие перенесли">перенесено с ${esc(movedFrom(l.from))}</span>`:''}${home&&s.goal?`<small>${esc(s.goal)}</small>`:''}</span>
+  <span class="lmain"><b>${esc(l.time||'—')}</b>${home?` <a class="who" href="#/s/${s.id}">${esc(s.name)}</a>`:` <span class="ldl">${esc(dayLabel(l.date))}</span>`}${lh(l)!==1?`<span class="chip soft">${hrs(lh(l))}</span>`:''}${stt}${l.from&&l.status==='plan'?`<span class="chip soft" title="Занятие перенесли">перенесено с ${esc(movedFrom(l.from))}</span>`:''}${home&&s.goal?`<small>${esc(s.goal)}</small>`:''}</span>
   <span class="lacts${home?' below':''}">${acts}${home?'':`<button class="mini icb" data-a="lsdel" ${d} title="Удалить занятие" aria-label="Удалить занятие">${ic('x')}</button>`}</span></li>`}
-function nextOf(s){const n=s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>Date.now()-75*6e4).sort((a,b)=>lessonAt(a)-lessonAt(b))[0];
+function nextOf(s){const n=s.lessons.filter(l=>l.status==='plan'&&lEnd(l)>Date.now()).sort((a,b)=>lessonAt(a)-lessonAt(b))[0];
  return n?`<span class="nextl">${ic('clock')}${esc(dayLabel(n.date))}, ${esc(n.time||'')}</span>`:'<span class="nextl none">занятий не запланировано</span>'}
 function countdown(at){const m=Math.round((at-Date.now())/6e4);if(m<=0)return{t:'идёт сейчас',now:true};if(m<60)return{t:'через '+m+' мин'};const h=Math.floor(m/60),r=m%60;if(h<24)return{t:'через '+h+' ч'+(r?' '+r+' мин':'')};const d=Math.round(h/24);return{t:'через '+d+' '+plural(d,'день','дня','дней')}}
 let homeSeen=false;
@@ -3244,7 +3263,7 @@ function viewHome(){setTimeout(()=>homeSeen=true,1500);if(Cloud.on&&!Cloud.mig){
  document.title='Кабинет — '+S.settings.tutor;
  const lim=Date.now()+14*864e5,up=[],td=today();let nt=0;
  S.students.forEach(s=>s.lessons.forEach(l=>{if(l.status==='plan'){if(l.date===td)nt++;const at=+lessonAt(l);if(at<=lim)up.push({s,l,at})}}));up.sort((a,b)=>a.at-b.at);
- const next=up.find(x=>x.at>Date.now()-75*6e4);
+ const next=up.find(x=>lEnd(x.l)>Date.now());
  const dateLine=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
  let nx;
  if(next){const cd=countdown(next.at),ns=next.s,nl=next.l;
@@ -3266,7 +3285,7 @@ function viewHome(){setTimeout(()=>homeSeen=true,1500);if(Cloud.on&&!Cloud.mig){
  const tl=[];S.students.forEach(s=>s.lessons.forEach(l=>{if(l.date===td)tl.push({s,l,at:+lessonAt(l)})}));tl.sort((a,b)=>a.at-b.at);
  const tRow=({s,l,at})=>{const past=l.status!=='plan',cur=next&&next.l===l,over=l.status==='plan'&&at<Date.now(),b=balance(s),d=`data-s="${s.id}" data-id="${l.id}"`;
   const st=l.status==='done'?'<span class="chip soft">проведено</span>':l.status==='skip'?'<span class="chip neg">не состоялось</span>':over?'<span class="chip warn">отметьте</span>':b.left<0?`<span class="chip neg">долг: ${-b.left}</span>`:b.left>0?'<span class="chip ok">оплачено</span>':'';
-  return `<li class="trow${past?' past':''}${cur?' cur':''}"><span class="tt">${esc(l.time||'—')}</span><span class="grow"><a class="who" href="#/s/${s.id}">${esc(s.name)}</a><small>${esc(s.goal||'')}</small></span>${st}${l.status==='plan'&&(over||cur)?`<span class="tacts"><button class="mini" data-a="lsset" data-v="done" ${d}>Проведено</button><button class="mini" data-a="lsset" data-v="skip" ${d}><span class="lgl">Не состоялось</span><span class="lsh">Не было</span></button></span>`:''}</li>`};
+  return `<li class="trow${past?' past':''}${cur?' cur':''}"><span class="tt">${esc(l.time||'—')}</span><span class="grow"><a class="who" href="#/s/${s.id}">${esc(s.name)}</a><small>${lh(l)!==1?esc(hrs(lh(l)))+(s.goal?' · ':''):''}${esc(s.goal||'')}</small></span>${st}${l.status==='plan'&&(over||cur)?`<span class="tacts"><button class="mini" data-a="lsset" data-v="done" ${d}>Проведено</button><button class="mini" data-a="lsset" data-v="skip" ${d}><span class="lgl">Не состоялось</span><span class="lsh">Не было</span></button></span>`:''}</li>`};
  const todayP=`<article class="panel tday rise" style="animation-delay:.12s"><div class="phead"><h3>Сегодня</h3><span class="hint">${tl.length?tl.length+' '+plural(tl.length,'занятие','занятия','занятий'):''}</span></div><ul class="tlist">${tl.map(tRow).join('')||'<li class="empty">Сегодня занятий нет — можно отдохнуть или собрать домашки.</li>'}</ul></article>`;
  const upl=up.filter(x=>x.l.date!==td).slice(0,10);
  app.innerHTML=tutorNav('#/',`${Vault.on?'<input type="file" id="imp" hidden>':`<button class="ghost icb" data-a="export" title="Скачать копию всех данных в файл" aria-label="Скачать копию">${ic('save')}</button><label class="btn ghost icb" title="Загрузить копию из файла" aria-label="Загрузить копию">${ic('upl')}<input type="file" id="imp" accept=".json" hidden></label>`}<span class="me" title="${esc(S.settings.tutor)}">${initials(S.settings.tutor)}</span>`)+`
@@ -3301,7 +3320,7 @@ function viewStudent(s){
  </section>
 ${Vault.on?'<section class="panel rise" id="prattpanel" hidden></section><section class="panel rise" id="mkpanel" hidden></section>':''}
 </div><div class="col">
- ${(()=>{const nx=s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)>Date.now()-75*6e4).sort((a,b)=>lessonAt(a)-lessonAt(b))[0],miss=s.lessons.filter(l=>l.status==='plan'&&+lessonAt(l)<Date.now()-75*6e4).length;
+ ${(()=>{const nx=s.lessons.filter(l=>l.status==='plan'&&lEnd(l)>Date.now()).sort((a,b)=>lessonAt(a)-lessonAt(b))[0],miss=s.lessons.filter(l=>l.status==='plan'&&lEnd(l)<=Date.now()).length;
   const row=(i,b,h,tab,act)=>`<li><button class="sumr" data-a="stab" data-v="${tab}"><span class="hic">${ic(i)}</span><span class="grow"><b>${b}</b><small>${h}</small></span>${act?`<span class="chip warn">${act}</span>`:''}${ic('right')}</button></li>`;
   return `<section class="panel rise stsum"><h3>Коротко</h3><ul class="list">
    ${row('cal',nx?esc(dayLabel(nx.date))+(nx.time?', '+esc(nx.time):''):'Занятие не назначено',nx?'следующее занятие':'добавьте дату и время','les',miss?`отметить: ${miss}`:'')}
@@ -3310,8 +3329,12 @@ ${Vault.on?'<section class="panel rise" id="prattpanel" hidden></section><sectio
 ${Vault.on&&window.KABINET_SERVER?'<section class="panel rise" id="planpanel"><h3>План до экзамена</h3><p class="hint"><span class="spin"></span></p></section>':''}
 ${Vault.on?'<section class="panel rise" id="prpanel"><h3>Тренажёр</h3><p class="hint"><span class="spin"></span></p></section>':''}
 </div></div></div><div class="stabp" data-tab="les"${tab==='les'?'':' hidden'}><div class="two"><div class="col">
+ <section class="panel rise"><h3>Каждую неделю</h3>
+  ${weekRules(s).length?`<ul class="list wkl">${weekRules(s).sort((a,b)=>(a.d+6)%7-(b.d+6)%7||(a.t<b.t?-1:1)).map(w=>`<li><span class="grow"><b>${WD[w.d][0].toUpperCase()+WD[w.d].slice(1)}, ${esc(w.t)}</b><small>${hrs(lh(w))}${priceOf(s)?' · '+esc(money(priceOf(s)*lh(w))):''}${w.from&&w.from>today()?' · начиная с '+esc(movedFrom(w.from)):''}</small></span><button class="mini icb" data-a="wkdel" data-id="${esc(w.id)}" title="Убрать из расписания" aria-label="Убрать из расписания">${ic('x')}</button></li>`).join('')}</ul>`:'<p class="hint" style="margin:0">Постоянные дни и время. Занятия появляются сами, бессрочно.</p>'}
+  <div class="form lf"><select id="wd" aria-label="День недели">${[1,2,3,4,5,6,0].map(d=>`<option value="${d}">${WD[d]}</option>`).join('')}</select><input type="time" id="wt" value="${esc(lastTime)}" aria-label="Время"><select id="wh" aria-label="Сколько часов">${[1,1.5,2,2.5,3].map(h=>`<option value="${h}">${hrs(h)}</option>`).join('')}</select><button class="pri" data-a="wkadd">Добавить</button></div>
+ </section>
  <section class="panel rise"><h3>Занятия</h3>
-  <div class="form"><input type="date" id="ld" value="${today()}" aria-label="Дата"><input type="time" id="lt" value="${esc(lastTime)}" aria-label="Время"><span>× недель</span><input type="number" id="lw" min="1" max="30" value="1" aria-label="Недель подряд"><button class="pri" data-a="lsadd">Добавить</button></div>
+  <div class="form lf"><input type="date" id="ld" value="${today()}" aria-label="Дата"><input type="time" id="lt" value="${esc(lastTime)}" aria-label="Время"><span>× недель</span><input type="number" id="lw" min="1" max="30" value="1" aria-label="Недель подряд"><select id="lhh" aria-label="Сколько часов">${[1,1.5,2,2.5,3].map(h=>`<option value="${h}">${hrs(h)}</option>`).join('')}</select><button class="pri" data-a="lsadd">Добавить</button></div>
   <p class="hint" style="margin:10px 0 0">${Cloud.on?'Ученик видит расписание у себя в кабинете. ':''}После урока отметьте «Проведено» или «Не состоялось» — от этого считается, сколько занятий осталось оплаченных.</p>
   ${(()=>{const pl=ls.filter(l=>l.status==='plan'),pa=ls.filter(l=>l.status!=='plan'),hid=Math.max(0,pl.length-6)+Math.max(0,pa.length-4);
    return `<ul class="list lslist${LSALL===s.id?' all':''}">${pl.map((l,i)=>lessonRow(s,l,false).replace('<li class="lrow','<li class="lrow'+(i>=6?' lmore':''))).join('')}${pa.length?`<li class="lsep">Прошедшие</li>`:''}${pa.map((l,i)=>lessonRow(s,l,false).replace('<li class="lrow','<li class="lrow'+(i>=4?' lmore':''))).join('')}${ls.length?'':'<li class="empty">Занятий пока нет. Добавьте дату и время выше — можно сразу на несколько недель вперёд.</li>'}</ul>
@@ -3338,7 +3361,7 @@ ${Vault.on?'<section class="panel rise" id="prpanel"><h3>Тренажёр</h3><p
   <label>Имя<input data-f="name" value="${esc(s.name)}"></label>
   <label>Цель<input data-f="goal" value="${esc(s.goal)}" placeholder="ОГЭ информатика, олимпиады, оценки…"></label>
   <label>Контакт<input data-f="contact" value="${esc(s.contact)}" placeholder="Telegram, телефон"></label>
-  <label>Цена одного занятия, ${esc(cur())}<input data-f="price" value="${esc(s.price)}" inputmode="decimal" placeholder="например, 2000"></label>
+  <label>Цена за час, ${esc(cur())}<input data-f="price" value="${esc(s.price)}" inputmode="decimal" placeholder="например, 2000"><small class="hint" style="margin:4px 0 0">Обычное занятие считается за час. Урок на 2 часа стоит вдвое больше и списывает 2 оплаченных занятия.</small></label>
   <label>Заметки (видите только вы)<textarea data-f="notes">${esc(s.notes)}</textarea></label>
  </section>
 </div><div class="col">
@@ -3370,12 +3393,12 @@ function viewMoney(mk){
  const rows=S.students.map(s=>{const pr=priceOf(s),L=s.lessons.filter(l=>inM(l.date,K));const done=L.filter(l=>l.status==='done').length,skip=L.filter(l=>l.status==='skip').length;
   const plan=L.filter(l=>l.status==='plan'&&l.date>=td).length,miss=L.filter(l=>l.status==='plan'&&l.date<td).length;
   const got=s.payments.filter(p=>inM(p.date,K)).reduce((a,p)=>a+paySum(s,p),0),bal=balance(s);
-  return {s,pr,done,skip,plan,miss,got,earned:done*pr,expect:plan*pr,bal,debt:bal.left<0?-bal.left*pr:0}}).filter(r=>r.done||r.skip||r.plan||r.miss||r.got||r.bal.left<0);
+  const hs=f=>L.filter(f).reduce((a,l)=>a+lh(l),0);return {s,pr,done,skip,plan,miss,got,earned:hs(l=>l.status==='done')*pr,expect:hs(l=>l.status==='plan'&&l.date>=td)*pr,bal,debt:bal.left<0?-bal.left*pr:0}}).filter(r=>r.done||r.skip||r.plan||r.miss||r.got||r.bal.left<0);
  const T=rows.reduce((a,r)=>{for(const k of['done','skip','plan','miss','got','earned','expect','debt'])a[k]+=r[k];return a},{done:0,skip:0,plan:0,miss:0,got:0,earned:0,expect:0,debt:0});
  const debtors=rows.filter(r=>r.bal.left<0).length,noPrice=S.students.filter(s=>!priceOf(s)&&s.lessons.length).length;
  // последние 6 месяцев: получено и заработано
  const H=[...Array(6)].map((_,i)=>{const d=new Date(Y,M-5+i,1),k=key(d.getFullYear(),d.getMonth());let got=0,earned=0;
-  for(const s of S.students){got+=s.payments.filter(p=>inM(p.date,k)).reduce((a,p)=>a+paySum(s,p),0);earned+=s.lessons.filter(l=>l.status==='done'&&inM(l.date,k)).length*priceOf(s)}
+  for(const s of S.students){got+=s.payments.filter(p=>inM(p.date,k)).reduce((a,p)=>a+paySum(s,p),0);earned+=s.lessons.filter(l=>l.status==='done'&&inM(l.date,k)).reduce((a,l)=>a+lh(l),0)*priceOf(s)}
   return {k,lbl:d.toLocaleDateString('ru-RU',{month:'short'}).replace('.',''),got,earned,cur:k===K}});
  const mx=Math.max(1,...H.map(h=>Math.max(h.got,h.earned)));
  const mName=new Date(Y,M,1).toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');
@@ -3461,13 +3484,13 @@ function stHelp(token){let seen=false;try{seen=localStorage.getItem('kab-help')=
   <p class="hint" style="margin-bottom:0">Добавь эту страницу в закладки или на главный экран телефона — ссылка постоянная.</p></section>`}
 function stHelpWire(){const h=$('#sthelp');if(!h)return;const b=h.querySelector('[data-hlp]');if(b)b.onclick=()=>{try{localStorage.setItem('kab-help','1')}catch(e){}h.hidden=true;const o=$('#helpopen');if(o)o.hidden=false};
  const o=$('#helpopen');if(o){o.hidden=!h.hidden;o.onclick=()=>{h.hidden=false;o.hidden=true;h.scrollIntoView({behavior:'smooth',block:'start'})}}}
-function stLessons(info){const P=info.pay&&typeof info.pay==='object'?info.pay:null;
- const up=(Array.isArray(info.sched)?info.sched:Array.isArray(info.lessons)?info.lessons:[]).map(t=>new Date(t)).filter(d=>!isNaN(d)&&+d>Date.now()-75*6e4).sort((a,b)=>a-b);
+function stLessons(info){const uh=d=>{const h=info.hrs&&typeof info.hrs==='object'?+info.hrs[d.toISOString()]:0;return h>0&&h<=8?h:1};let need=0;const P=info.pay&&typeof info.pay==='object'?info.pay:null;
+ const up=(Array.isArray(info.sched)?info.sched:Array.isArray(info.lessons)?info.lessons:[]).map(t=>new Date(t)).filter(d=>!isNaN(d)&&+d>Date.now()-(uh(d)*60+15)*6e4).sort((a,b)=>a-b);
  const past=(Array.isArray(info.past)?info.past:[]).map(x=>({d:new Date(x.at),st:x.st})).filter(x=>!isNaN(x.d));
  const tm=d=>d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
  const cal=d=>`<span class="cal"><b>${d.getDate()}</b><small>${esc(d.toLocaleDateString('ru-RU',{weekday:'short'}))}, ${esc(d.toLocaleDateString('ru-RU',{month:'short'}).replace('.',''))}</small></span>`;
  const left=P?+P.left||0:0;
- const upRow=(d,i)=>`<li class="lrow${ymd(d)===today()?' today':''}">${cal(d)}<span class="lmain"><b>${esc(tm(d))}</b> <span class="ldl">${esc(dayLabel(ymd(d)))}</span><small class="lcd">${esc(countdown(+d).t)}</small></span>${P?(i<left?'<span class="chip ok">оплачено</span>':left<0?'<span class="chip warn">к оплате</span>':''):''}</li>`;
+ const upRow=d=>{need+=uh(d);return `<li class="lrow${ymd(d)===today()?' today':''}">${cal(d)}<span class="lmain"><b>${esc(tm(d))}</b> <span class="ldl">${esc(dayLabel(ymd(d)))}${uh(d)!==1?', '+hrs(uh(d)):''}</span><small class="lcd">${esc(countdown(+d).t)}</small></span>${P?(need<=left?'<span class="chip ok">оплачено</span>':left<0?'<span class="chip warn">к оплате</span>':''):''}</li>`};
  const pastRow=x=>`<li class="lrow past">${cal(x.d)}<span class="lmain"><b>${esc(tm(x.d))}</b> <span class="ldl">${esc(x.d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'}))}</span></span>${x.st==='done'?'<span class="chip ok">было</span>':'<span class="chip soft">пропуск</span>'}</li>`;
  let bal='';
  if(P){const n=Math.abs(left),cls=left<0?'neg':left===0?'zero':left===1?'low':'ok';
@@ -4272,7 +4295,9 @@ const A={
  async delboard(el){const s=curS,b=s&&s.boards.find(x=>x.id===el.dataset.id);if(!b||!await sure('Удалить доску «'+b.title+'»?','Всё, что на ней нарисовано, пропадёт.','Удалить',true))return;s.boards=s.boards.filter(x=>x!==b);DB.del('board:'+b.id);Cloud.del(s,'board:'+b.id);touch(s);if(curS===s)viewStudent(s)},
  copy(){copyText(studentLink(curS))},invite(){copyText(studentLink(curS))},
  lsadd(){const s=curS,d=$('#ld').value,t=$('#lt').value,w=Math.max(1,Math.min(30,parseInt($('#lw').value,10)||1));if(!s)return;if(!/^\d{4}-\d\d-\d\d$/.test(d))return toast('Укажите дату занятия');
-  const[y,m,dd]=d.split('-').map(Number);for(let i=0;i<w;i++)s.lessons.push({id:uid()+i,date:ymd(new Date(y,m-1,dd+7*i)),time:/^\d\d:\d\d$/.test(t)?t:'',status:'plan'});touch(s);rerender()},
+  const[y,m,dd]=d.split('-').map(Number);for(let i=0;i<w;i++)s.lessons.push({id:uid()+i,date:ymd(new Date(y,m-1,dd+7*i)),time:/^\d\d:\d\d$/.test(t)?t:'',status:'plan',...(+$('#lhh').value>1?{h:+$('#lhh').value}:{})});touch(s);rerender()},
+ wkadd(){const s=curS,t=$('#wt').value,d=+$('#wd').value,h=+$('#wh').value||1;if(!s)return;if(!/^\d\d:\d\d$/.test(t))return toast('Укажите время');if(weekRules(s).some(w=>w.d===d&&w.t===t))return toast('Такое занятие уже есть в расписании');s.week=[...weekRules(s),{id:uid(),d,t,h}];const o=clash(s,d,t,h);weekFill(s,true);touch(s);rerender();toast(o?`Добавлено. Внимание: пересекается с занятием — ${o}`:'Добавлено: каждую неделю, '+WD[d]+', '+t,o?6000:2500)},
+ async wkdel(el){const s=curS,w=s&&weekRules(s).find(x=>x.id===el.dataset.id);if(!w||!await sure('Убрать из расписания?',`${WD[w.d][0].toUpperCase()+WD[w.d].slice(1)}, ${w.t}. Будущие занятия по этому дню исчезнут, прошедшие и перенесённые останутся.`,'Убрать',true)||curS!==s)return;s.week=s.week.filter(x=>x.id!==w.id);s.lessons=s.lessons.filter(l=>!(l.wk&&l.wk.startsWith(w.id+':')&&l.status==='plan'&&!l.from&&+lessonAt(l)>Date.now()));touch(s);rerender()},
  lsset(el){const s=stOf(el),l=s&&s.lessons.find(x=>x.id===el.dataset.id);if(!l||!['plan','done','skip'].includes(el.dataset.v))return;l.status=el.dataset.v;touch(s);
   const li=el.closest('li');if(!curS&&li){li.classList.add('gone');const my=rid;setTimeout(()=>{if(my===rid)rerender()},230)}else rerender()},
  async lsmove(el){const s=stOf(el),l=s&&s.lessons.find(x=>x.id===el.dataset.id);if(!l)return;
@@ -4291,7 +4316,7 @@ const A={
  stexam(el){const s=curS;if(!s)return;s.exam=el.dataset.v||'';touch(s);for(const b of $$('.stexs button')){const on=b===el;b.classList.toggle('act',on);b.setAttribute('aria-checked',on)}toast(s.exam?'Предмет: '+EXAMS[s.exam].t:'Предмет не выбран')},
  showpay(el){const s=stOf(el);if(!s)return;s.showPay=el.checked;touch(s);toast(el.checked?'Ученик увидит оплату у себя в кабинете':'Оплата скрыта от ученика')},
  lsall(){LSALL=LSALL===curS.id?null:curS.id;rerender()},
- lsdel(el){const s=stOf(el);if(!s)return;s.lessons=s.lessons.filter(x=>x.id!==el.dataset.id);touch(s);rerender()},
+ lsdel(el){const s=stOf(el);if(!s)return;const wl=s.lessons.find(x=>x.id===el.dataset.id);if(wl&&wl.wk){const i=wl.wk.lastIndexOf(':'),w=weekRules(s).find(x=>x.id===wl.wk.slice(0,i));if(w)w.off=[...(w.off||[]).filter(d=>d>=today()),wl.wk.slice(i+1)]}s.lessons=s.lessons.filter(x=>x.id!==el.dataset.id);touch(s);rerender()},
  payadd(){const s=curS,d=$('#pd').value,c=parseInt($('#pc').value,10),sum=$('#ps').value.trim();if(!s)return;if(!/^\d{4}-\d\d-\d\d$/.test(d))return toast('Укажите дату оплаты');if(!(c>0&&c<=200))return toast('Укажите, сколько занятий оплачено');
   const pr=priceOf(s);s.payments.push({id:uid(),date:d,count:c,sum:sum&&isFinite(+sum)?+sum:pr?pr*c:''});touch(s);rerender()},
  async paydel(el){const s=curS;if(!s||!await sure('Удалить эту оплату?','','Удалить',true))return;s.payments=s.payments.filter(x=>x.id!==el.dataset.id);touch(s);if(curS===s)rerender()},
