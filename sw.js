@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
   if (p.startsWith('/api/') || p.startsWith('/py/') || p === '/sw.js' || p.startsWith('/manifest')) return;
   if (req.mode === 'navigate' || p === '/' || p === '/index.html') return e.respondWith(shell(e));
   if (p === '/config.js') return e.respondWith(netFirst(req));
-  if (/\.(woff2?|mjs|png|svg|ico)$/i.test(p)) return e.respondWith(cacheFirst(req));
+  if (/\.(woff2?|mjs|png|svg|ico)$|\/nb-[a-z]+\.(jpg|webp)$/i.test(p)) return e.respondWith(cacheFirst(req));
 });
 
 async function shell(e) {
